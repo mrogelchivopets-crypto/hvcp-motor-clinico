@@ -26,6 +26,16 @@ header{background:var(--surface);border-bottom:1px solid var(--border);padding:1
 .htitle{font-size:14px;font-weight:600}
 .hsub{font-size:12px;color:var(--sub)}
 .hspace{flex:1}
+header{flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:10px}
+.hbar{display:flex;align-items:flex-start;gap:14px}.hinfo{flex:1;min-width:0}
+.hright{display:flex;align-items:center;gap:10px}
+.thbtn{width:38px;height:38px;flex:none;border-radius:50%;border:1px solid var(--border2);background:var(--surface2);color:var(--text);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.thbtn:hover{border-color:var(--sub)}.thbtn svg{width:18px;height:18px}
+.htools{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
+.hgrp{display:flex;gap:8px;flex-wrap:wrap}.hgrp+.hgrp{padding-left:16px;border-left:1px solid var(--border)}.hmed{margin-left:auto}
+.hb{min-height:36px;padding:7px 14px;font-size:13px;font-weight:500;border-radius:8px;border:1px solid var(--border2);background:var(--surface2);color:var(--text);cursor:pointer;white-space:nowrap}
+.hb:hover{border-color:var(--sub)}.hb.hbp{background:var(--accent);border-color:var(--accent);color:#fff}.hb.sub{background:none;color:var(--sub)}
+@media (max-width:700px){.hclock{white-space:normal}.hright .netst{white-space:normal;text-align:right;max-width:90px}.htools{display:grid;grid-template-columns:1fr 1fr;gap:8px}.hgrp{display:contents}.hb{width:100%;min-height:42px;font-size:14px}}
 .reset{background:none;border:1px solid var(--border2);border-radius:6px;padding:6px 12px;font-size:12px;cursor:pointer;color:var(--sub)}
 .reset:hover{color:var(--text);border-color:var(--sub)}
 .invbar{background:#2A1F0A;border-bottom:1px solid #5C4310;color:#F5C56B;font-size:12px;padding:8px 20px}
@@ -121,12 +131,12 @@ header{background:var(--surface);border-bottom:1px solid var(--border);padding:1
 .pf-caja{background:var(--surface);border:1px solid var(--border2);border-radius:12px;max-width:520px;width:100%;padding:20px;color:var(--text)}
 .pf-caja h2{font-size:20px;margin:0 0 6px}.pf-caja .muted{margin-bottom:10px}
 .pf-lista{display:flex;flex-direction:column;gap:8px;margin:12px 0}.pf-lista button,.pf-btn{min-height:48px;font-size:16px;border-radius:10px;border:1px solid var(--border2);background:var(--surface2);color:var(--text);padding:10px 14px;text-align:left;cursor:pointer}
-.pf-btn.pri{background:var(--accent);border-color:var(--accent);color:#fff;text-align:center}.pf-fila{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.pf-fila .pf-btn{flex:1;text-align:center}
+.pf-btn.pri{background:var(--accent);border-color:var(--accent);color:#fff;text-align:center;font-family:inherit;font-size:16px;font-weight:600;padding:10px 14px;border-radius:10px;margin-top:0}.pf-fila{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.pf-fila .pf-btn{flex:1;text-align:center}
 .pf-lbl{display:block;font-size:13px;font-weight:600;margin:10px 0 4px;color:var(--text)}
 .pf-in{width:100%;min-height:48px;font-size:18px;border-radius:10px;border:1px solid var(--border2);background:var(--surface2);color:var(--text);padding:8px 12px;margin:6px 0}
 .pf-pin{letter-spacing:.5em;text-align:center;font-family:var(--mono)}
 .pf-msg{margin-top:8px;font-size:14px}.pf-msg.err{color:#FCA5A5}.pf-aviso{background:var(--surface2);border:1px solid var(--border2);border-radius:10px;padding:10px 12px;font-size:13.5px;margin:10px 0}
-.mc-item{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--border);padding:10px 0}.mc-item:last-child{border-bottom:0}
+.mc-acc{display:flex;gap:6px;flex:none}.mc-item{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--border);padding:10px 0}.mc-item:last-child{border-bottom:0}
 .mc-item .mc-t{display:flex;flex-direction:column;min-width:0}.mc-item .mc-t b{font-family:var(--mono)}.mc-item .mc-t span{font-size:13px;color:var(--sub)}
 :root[data-theme="light"] .pf-msg.err{color:#B42318}
 .hemobox{border:1px solid;border-radius:8px;padding:8px 12px;font-size:13.5px;line-height:1.4}
@@ -394,20 +404,22 @@ details[open]>summary .sg-ocu{display:inline}
 </head>
 <body>
 <header>
-  <span class="badge">HVCP ER</span>
-  <div><div class="htitle" id="htitle">Motor Clínico de Urgencias · registro en línea</div><div class="hsub">Signos → sistemas implicados → diagnósticos presuntivos · Codificación VetCIE-1</div><div class="hclock" id="hclock" aria-label="Fecha y hora"></div></div>
-  <span class="hspace"></span>
-  <span class="netst" id="netst" role="status" aria-live="polite"></span>
-  <button class="reset" id="medbtn" onclick="medCambiar()" title="Médico activo">Iniciar sesión</button>
-  <button class="reset" id="miscasosbtn" onclick="misCasosAbrir()">Mis casos</button>
-  <button class="reset" id="salirbtn" onclick="medSalir()" title="Cerrar la sesión del médico en este dispositivo" style="display:none">Cerrar sesión</button>
-  <button class="reset" id="themebtn" onclick="toggleTheme()" title="Cambiar a modo claro u oscuro">Modo claro</button>
-  <button class="reset" id="regbtn" onclick="regToggle(!REG.abierto)">Registro de casos</button>
-  <button class="reset" onclick="nuevoPaciente()">Nuevo paciente</button>
+  <div class="hbar">
+    <span class="badge">HVCP ER</span>
+    <div class="hinfo"><div class="htitle" id="htitle">Motor Clínico de Urgencias · registro en línea</div><div class="hsub">Signos → sistemas implicados → diagnósticos presuntivos · Codificación VetCIE-1</div><div class="hclock" id="hclock" aria-label="Fecha y hora"></div></div>
+    <div class="hright"><span class="netst" id="netst" role="status" aria-live="polite"></span>
+      <button class="thbtn" id="themebtn" onclick="toggleTheme()" title="Cambiar a modo claro" aria-label="Cambiar a modo claro"></button></div>
+  </div>
+  <nav class="htools" aria-label="Acciones del motor">
+    <div class="hgrp" aria-label="Paciente"><button class="hb hbp" onclick="nuevoPaciente()">Nuevo paciente</button><button class="hb" id="recbtn" onclick="recAbrir()" title="Abrir un caso registrado con su código MC: ver la nota SOAP o agregar datos">Recuperar caso</button></div>
+    <div class="hgrp" aria-label="Registro"><button class="hb" id="miscasosbtn" onclick="misCasosAbrir()">Mis casos</button><button class="hb" id="regbtn" onclick="regToggle(!REG.abierto)">Registro de casos</button></div>
+    <div class="hgrp hmed" aria-label="Médico"><button class="hb" id="medbtn" onclick="medCambiar()" title="Médico activo">Iniciar sesión</button><button class="hb sub" id="salirbtn" onclick="medSalir()" title="Cerrar la sesión del médico en este dispositivo" style="display:none">Cerrar sesión</button></div>
+  </nav>
 </header>
 <div id="borrador" class="borbar" style="display:none" role="status"></div>
 <div id="perfil" class="pf-fondo" style="display:none" role="dialog" aria-modal="true" aria-label="Perfil del médico"></div>
 <div id="miscasos" class="pf-fondo" style="display:none" role="dialog" aria-modal="true" aria-label="Mis casos"></div>
+<div id="recdlg" class="pf-fondo" style="display:none" role="dialog" aria-modal="true" aria-label="Recuperar un caso"></div>
 <div id="jswarn"><b>El motor no se está ejecutando.</b><br>En iPhone, la vista previa de WhatsApp o de la app Archivos no ejecuta la página. Ábrala con el enlace en <b>Safari</b> (o Chrome), o use «Compartir → Abrir en Safari».</div>
 <noscript><div style="background:#4A1616;color:#FFC9C9;padding:14px;margin:16px;border-radius:8px">Esta herramienta necesita JavaScript. Ábrala en Safari o Chrome.</div></noscript>
 <nav class="stepnav" id="stepnav"></nav>
@@ -424,7 +436,7 @@ details[open]>summary .sg-ocu{display:inline}
     <div class="card"><div class="card-h">Exámenes sugeridos</div><div class="card-b" id="labs"></div></div>
     <div class="card" id="secSoap"><div class="card-h">Nota SOAP para el expediente</div><div class="card-b"><div class="opts" style="margin-bottom:10px"><button class="opt on" onclick="genSOAP()">Generar nota SOAP</button><button class="opt" onclick="copySOAP()">Copiar</button><span class="muted" id="soapmsg" style="align-self:center"></span></div>
       <textarea id="soap" class="soap" spellcheck="false" placeholder="Complete paciente, motivo y signos, y pulse «Generar nota SOAP». Puede editar el texto antes de copiarlo."></textarea>
-      <div class="regsoap"><div class="wt" style="flex-wrap:wrap"><label class="muted reg-no"><input type="checkbox" id="regno"> No registrar (prueba o docencia)</label><label class="muted reg-no"><input type="checkbox" id="regre" onchange="regReToggle()"> Reevaluación de un paciente ya registrado</label><input id="regrecod" class="reg-in" style="display:none;max-width:230px" maxlength="9" placeholder="Código anterior MC-…, opcional" autocomplete="off"></div><div id="regmsg" class="regmsg"></div></div>
+      <div class="regsoap"><div class="wt" style="flex-wrap:wrap"><label class="muted reg-no"><input type="checkbox" id="regno"> No registrar (prueba o docencia)</label><label class="muted reg-no"><input type="checkbox" id="regre" onchange="regReToggle()"> Reevaluación de un paciente ya registrado</label><input id="regrecod" class="reg-in" style="display:none;max-width:230px" maxlength="9" placeholder="Código anterior MC-…, opcional" autocomplete="off" onkeydown="if(event.key==='Enter')recDesdeReeval()"><button class="opt" id="regrecbtn" style="display:none" onclick="recDesdeReeval()">Recuperar caso</button></div><div id="regmsg" class="regmsg"></div></div>
     </div></div>
     <div class="card"><div class="card-h">Fluidoterapia</div><div class="card-b" id="fluids"></div></div>
     <div class="card" id="iriscard" style="display:none"><div class="card-h">Estadificación IRIS (ERC)</div><div class="card-b"></div></div>
@@ -2031,7 +2043,7 @@ genSOAP=function(){
 // a genSOAPbase() o regTrasSOAP() (la única entrada de la interfaz es genSOAP(), que muestra el aviso de faltantes).
 {const _sdx=scoreDx; scoreDx=function(){if(ST.conc==="ssv")return [];return _sdx.apply(this,arguments)};}
 function setConc(v){ST.conc=v;renderAll()}
-{const _gsb=genSOAPbase, _rts=regTrasSOAP;
+{const _gsb=genSOAPbase, _rts=regTrasSOAP; window.__soapSinValidar=_gsb;
  genSOAPbase=function(){if(faltantes().length||!MED)return;return _gsb.apply(this,arguments)};
  regTrasSOAP=function(){if(faltantes().length||!MED)return;return _rts.apply(this,arguments)};}
 
@@ -2253,7 +2265,7 @@ const pe=DX.find(x=>x.id==="periodontal"); if(pe) pe.s.fistmax=10;
 })();
 
 // ═══ Reevaluación del mismo paciente (no duplica casos) y avisos de captura ═══
-function regReToggle(){const c=document.getElementById("regre"),i=document.getElementById("regrecod");if(i){i.style.display=c&&c.checked?"":"none";if(c&&c.checked)i.focus()}}
+function regReToggle(){const c=document.getElementById("regre"),i=document.getElementById("regrecod"),b=document.getElementById("regrecbtn");if(b)b.style.display=c&&c.checked?"":"none";if(i){i.style.display=c&&c.checked?"":"none";if(c&&c.checked)i.focus()}}
 function regReeval(){
   const c=document.getElementById("regre"); if(!c||!c.checked) return false;
   const i=document.getElementById("regrecod"), cod=(i&&i.value||"").trim().toUpperCase(), ok=/^MC-[A-HJ-NP-Z2-9]{6}$/.test(cod);
@@ -3157,8 +3169,14 @@ function renderBar(l,all){const el=document.getElementById("bbar");if(!el)return
  const alb=nr?`<button class="bb-al r" onclick="irA('secAl')">⚠ ${nr} crítica${nr>1?"s":""}</button>`:ny?`<button class="bb-al y" onclick="irA('secAl')">${ny} alerta${ny>1?"s":""}</button>`:`<span class="bb-al n">Sin alertas</span>`;
  const dx=top.length?top.map((x,i)=>`<div class="${i?"":"r1"}">${i+1}. ${esc(x.d.n)}</div>`).join(""):`<div class="muted">Elija motivo y signos para ver diagnósticos</div>`;
  el.innerHTML=`<div class="bb-top">${alb}<div class="bb-dx">${insuf?`<div class="muted" style="font-size:11px">Datos insuficientes · más probables:</div>`:""}${dx}</div></div><div class="bb-btns"><button onclick="irA('secDx')">Ver resultado</button><button class="pri" onclick="genSOAP();irA('secSoap')">Nota SOAP</button></div>`}
-function toggleTheme(){const r=document.documentElement,l=r.getAttribute("data-theme")!=="light";if(l)r.setAttribute("data-theme","light");else r.removeAttribute("data-theme");try{localStorage.setItem("hvcp_tema",l?"light":"dark")}catch(e){}const b=document.getElementById("themebtn");if(b)b.textContent=l?"Modo oscuro":"Modo claro"}
-try{if(localStorage.getItem("hvcp_tema")==="light"){document.documentElement.setAttribute("data-theme","light");setTimeout(()=>{const b=document.getElementById("themebtn");if(b)b.textContent="Modo oscuro"},0)}}catch(e){}
+function toggleTheme(){const r=document.documentElement,l=r.getAttribute("data-theme")!=="light";if(l)r.setAttribute("data-theme","light");else r.removeAttribute("data-theme");try{localStorage.setItem("hvcp_tema",l?"light":"dark")}catch(e){}themePintar()}
+// Botón del tema aparte: muestra el modo al que cambia (sol = claro, luna = oscuro).
+function themePintar(){const b=document.getElementById("themebtn");if(!b)return;const claro=document.documentElement.getAttribute("data-theme")==="light",t=claro?"Cambiar a modo oscuro":"Cambiar a modo claro";
+  b.title=t;b.setAttribute("aria-label",t);
+  b.innerHTML=claro?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>'
+   :'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>'}
+try{if(localStorage.getItem("hvcp_tema")==="light"){document.documentElement.setAttribute("data-theme","light");}}catch(e){}
+setTimeout(themePintar,0);
 function renderAll(){renderS1();renderS2();renderS3();renderRight()}
 function resetAll(){regReset();ST.openSys.clear();ST.t0=null;ST.sbusca="";ST.m2open=false;ST.ex={};ST.soapSel.clear();ST.hxs.clear();ST.motivo2=null;Object.assign(ST,{avisoMot:false,valTried:false,conc:null,motivo:null,esp:null,peso:null,edad:null,sexo:null,hemo:null,ans:{}});ST.vac.clear();ST.signs.clear();ST.open.clear();ST.fl={tipo:"rl",desh:"0",horas:"24",perd:0,form:"b",ped:false,na:"",iris:{crea:"",sdma:"",upc:"",pas:""}};renderAll();document.getElementById("soap").value="";document.getElementById("soapmsg").textContent="";window.scrollTo(0,0)}
 
@@ -3170,7 +3188,7 @@ const VCAP={"14":"Enfermedades de la Piel y Tejido Subcutáneo","01":"Enfermedad
 // ═══════════════════════════════════════════════════════════════
 // V6 (v8.0): única fuente de la versión. Se usa en el título, el encabezado, la nota SOAP, el pie y el registro.
 // version.json (raíz del repositorio) debe tener los mismos valores: «Nuevo paciente» lo compara para actualizar.
-const MC_VERSION="8.0", MC_BUILD="2026-11-28a";
+const MC_VERSION="8.0", MC_BUILD="2026-11-28b";
 const MOTOR_VER=MC_VERSION; // nombre anterior (registro, scripts de catálogo, exportación y retroalimentación)
 document.title="HVCP ER Motor Clínico v"+MC_VERSION+" · registro en línea";
 {const h=document.getElementById("htitle");if(h)h.textContent="Motor Clínico de Urgencias v"+MC_VERSION+" · registro en línea";}
@@ -3281,7 +3299,7 @@ async function regCierreRCP(id,prueba){
 // Arma el caso y lo deja en la cola local; colaEnviar() lo sube en cuanto haya red y sesión.
 async function regGuardar(prueba){
   const c=REG.cur;if(!c)return;
-  const min=ST.t0?Math.max(0,Math.round((Date.now()-ST.t0)/60000)):null;
+  const min=c.rec?(c.min??null):ST.t0?Math.max(0,Math.round((Date.now()-ST.t0)/60000)):null;
   const doc={id:c.id,f:c.f,fa:new Date().toISOString(),v:MOTOR_VER+"+"+MOTOR_BUILD,prueba:!!prueba,sesion:REG.sesion,min,medicoId:MED?MED.id:null,medico:MED?MED.nombre:null,
     alertas:(ST._al||[]).map(a=>[a[0],a[1]]),...regSnapshot()};
   colaPoner({t:"caso",k:c.id,p:doc});
@@ -3290,7 +3308,7 @@ async function regGuardar(prueba){
   else if(r.ok)regMsg(`Caso ${c.id} registrado. El código queda en la nota SOAP del expediente.`,"ok");
   else regMsg(`Caso ${c.id} guardado en este dispositivo: se enviará al registro en cuanto haya conexión. El código ya está en la nota SOAP.`,"warn");
 }
-function regReset(){if(REG.cur||ST.motivo||ST.esp)regEvento("nuevo_paciente");REG.cur=null;const n=document.getElementById("regno");if(n)n.checked=false;const re1=document.getElementById("regre");if(re1)re1.checked=false;const rc=document.getElementById("regrecod");if(rc){rc.value="";rc.style.display="none"}regMsg("")}
+function regReset(){if(REG.cur||ST.motivo||ST.esp)regEvento("nuevo_paciente");REG.cur=null;const n=document.getElementById("regno");if(n)n.checked=false;const re1=document.getElementById("regre");if(re1)re1.checked=false;const rc=document.getElementById("regrecod");if(rc){rc.value="";rc.style.display="none"}const rb=document.getElementById("regrecbtn");if(rb)rb.style.display="none";regMsg("")}
 // ─── Vista del registro ───
 // ═══ V5 (v8.0) — Perfil por médico: nombre + PIN de 4 dígitos, verificado en el servidor (bcrypt) ═══
 // Se entra con usuario (el nombre) y PIN en cualquier dispositivo. El perfil activo queda en el dispositivo hasta «Cerrar sesión» (o pulsar el nombre para cambiar de médico). El servidor solo acepta el médico en un caso o
@@ -3391,7 +3409,7 @@ function misCasosCerrar(){const el=document.getElementById("miscasos");if(el)el.
 function mcDx(c){const top=c.top||[],soap=c.soap||[];const s=top.find(t=>soap.includes(t.c))||top[0];return s?s.n:"Sin diagnóstico presuntivo"}
 function misCasosRender(){
   const el=document.getElementById("miscasos");if(!el)return;
-  const item=c=>'<div class="mc-item"><div class="mc-t"><b>'+esc(c.codigo)+'</b><span>'+esc(fCorta(c.f))+' · '+esc(c.cerrado?(c.sinDx?"Sin diagnóstico definitivo":"Definitivo: "+(c.dx||"")):"SOAP: "+mcDx(c))+'</span></div><button class="pf-btn" style="min-height:40px" onclick="misCasosIr(\''+c.codigo+'\')">'+(c.cerrado?"Ver cierre":"Cerrar")+'</button></div>';
+  const item=c=>'<div class="mc-item"><div class="mc-t"><b>'+esc(c.codigo)+'</b><span>'+esc(fCorta(c.f))+' · '+esc(c.cerrado?(c.sinDx?"Sin diagnóstico definitivo":"Definitivo: "+(c.dx||"")):"SOAP: "+mcDx(c))+'</span></div><div class="mc-acc"><button class="pf-btn" style="min-height:40px" onclick="misCasosNota(\''+c.codigo+'\')" title="Ver la nota SOAP o agregar datos en el motor">Nota</button><button class="pf-btn" style="min-height:40px" onclick="misCasosIr(\''+c.codigo+'\')">'+(c.cerrado?"Ver cierre":"Cerrar")+'</button></div></div>';
   const vc=c=>!c.cerrado&&vencido(c.f,null),pend=(MC.casos||[]).filter(c=>!c.cerrado&&!vc(c)),cerr=(MC.casos||[]).filter(c=>c.cerrado),venc=(MC.casos||[]).filter(vc);
   el.innerHTML='<div class="pf-caja"><h2>Mis casos</h2><p class="muted">'+esc(MED?MED.nombre:"")+'</p>'+(MC.msg?'<p class="muted">'+esc(MC.msg)+'</p>':"")+
     (MC.casos?'<h3 style="font-size:15px;margin:10px 0 4px">Pendientes de cerrar, últimas '+VENCE_H+' h ('+pend.length+')</h3>'+(pend.map(item).join("")||'<p class="muted">Ninguno.</p>')+
@@ -3400,6 +3418,61 @@ function misCasosRender(){
     '<div class="pf-fila"><button class="pf-btn" onclick="misCasosCerrar()">Volver al motor</button></div></div>';
 }
 function misCasosIr(cod){misCasosCerrar();regToggle(true);REG.sel=null;REG.accCod=cod;regRender();regAbrirCodigo()}
+// ═══ Recuperar un caso por su código (28/11/2026) ═══
+// Carga en el motor los datos guardados del caso (paciente, examen, motivo, signos y respuestas) y vuelve a armar la nota SOAP.
+// El caso queda como «caso en curso»: si el médico agrega datos y genera la nota otra vez, se actualiza ese mismo caso (no se crea otro).
+// La nota se arma con las reglas de la versión actual del motor; la fecha y los minutos hasta la SOAP del registro original no cambian.
+const REC={cod:"",msg:"",err:false,ocupado:false};
+function recNorm(v){return String(v||"").trim().toUpperCase().replace(/\s+/g,"").replace(/^MC(?!-)/,"MC-")}
+function recAbrir(cod){REC.cod=cod!=null?cod:(REC.cod||"");REC.msg="";REC.err=false;REC.ocupado=false;const el=document.getElementById("recdlg");if(!el)return;el.style.display="flex";recRender();
+  setTimeout(()=>{const i=document.getElementById("reccod");if(i){i.focus();i.select()}},50)}
+function recCerrar(){const el=document.getElementById("recdlg");if(el)el.style.display="none"}
+function recRender(){const el=document.getElementById("recdlg");if(!el)return;
+  el.innerHTML='<div class="pf-caja"><h2>Recuperar un caso</h2><p class="muted">Escriba el código MC que quedó en la nota SOAP. El motor carga los datos del paciente y vuelve a armar la nota. Puede agregar lo que falte y generar la nota otra vez: se actualiza el mismo caso, no se crea otro.</p>'+
+   '<label class="pf-lbl" for="reccod">Código del caso</label><input id="reccod" class="pf-in" style="font-family:var(--mono);text-transform:uppercase" maxlength="12" placeholder="MC-7K3PQ2" autocomplete="off" autocapitalize="characters" spellcheck="false" value="'+esc(REC.cod)+'" onkeydown="if(event.key===\'Enter\')recBuscar()">'+
+   '<div class="pf-msg'+(REC.err?" err":"")+'" role="status">'+esc(REC.msg)+'</div>'+
+   '<div class="pf-fila"><button class="pf-btn" onclick="recCerrar()">Cancelar</button><button class="pf-btn pri" onclick="recBuscar()"'+(REC.ocupado?" disabled":"")+'>'+(REC.ocupado?"Buscando…":"Recuperar")+'</button></div></div>'}
+function recAviso(t,err){REC.msg=t;REC.err=!!err;REC.ocupado=false;recRender()}
+async function recBuscar(){
+  const i=document.getElementById("reccod"),v=recNorm(i?i.value:REC.cod);REC.cod=v;
+  if(!/^MC-[A-HJ-NP-Z2-9]{6}$/.test(v)){recAviso("El código tiene el formato MC- seguido de 6 letras o números (por ejemplo MC-7K3PQ2).",true);return}
+  // Un caso que todavía está en la cola de este dispositivo se recupera desde ahí (sirve sin conexión).
+  const q=colaLeer().find(x=>x.k===v&&x.t!=="cierre");
+  if(q){if(!recConfirmar(v))return;recCerrar();recCargar({id:v,f:q.p.f,min:q.p.min,prueba:q.p.prueba,ent:q.p.ent,sal:q.p.sal,por:REG.uid,medico:q.p.medico},null);return}
+  REC.ocupado=true;REC.msg="";REC.err=false;recRender();
+  if(!(await regSesionLista())){recAviso("Sin conexión con el registro. Intente de nuevo cuando haya red.",true);return}
+  try{const {data,error}=await REG.sb.rpc("caso_por_codigo",{p_codigo:v});if(error)throw error;
+    if(!data||!data.caso){recAviso("No existe un caso con ese código (o fue anulado).",true);return}
+    REC.ocupado=false;if(!recConfirmar(v)){recRender();return}
+    recCerrar();recCargar(data.caso,data.cierre)}
+  catch(e){recAviso(/demasiadas_consultas/.test(e&&e.message)?"Demasiadas búsquedas seguidas. Espere unos minutos.":"No se pudo buscar el caso. Revise la conexión.",true)}
+}
+function recConfirmar(cod){if(REG.cur&&REG.cur.id===cod)return true;return !(pacienteEnCurso()&&!soapHecha())||confirm(`Hay un paciente en pantalla sin nota SOAP. ¿Reemplazarlo por el caso ${cod}?`)}
+function recCargar(c,k){
+  if(REG.abierto)regToggle(false);
+  borPausa=true;resetAll();
+  const e=c.ent||{},s=c.sal||{},cp=o=>JSON.parse(JSON.stringify(o||{}));
+  Object.assign(ST,{esp:e.esp||null,peso:e.peso==null||e.peso===""?null:+e.peso,edad:e.edad||null,sexo:e.sexo||null,conc:e.conc||null,ex:cp(e.ex),motivo:e.motivo||null,motivo2:e.motivo2||null,ans:cp(e.ans)});
+  [["vac",e.vac],["hxs",e.hxs],["signs",e.signs]].forEach(([n,a])=>{ST[n].clear();(Array.isArray(a)?a:[]).forEach(x=>ST[n].add(x))});
+  // Diagnósticos que el médico eligió para la nota (si no la dejó en automático)
+  if(s.soapAuto===false)(s.soap||[]).forEach(code=>{const t=(s.top||[]).find(x=>x.c===code),d=(t&&DX.find(x=>x.id===t.id))||DX.find(x=>x.c===code);if(d)ST.soapSel.add(d.id)});
+  REG.cur={id:c.id,f:c.f,min:c.min??null,rec:true,ajeno:!!(c.por&&REG.uid&&c.por!==REG.uid)};
+  const no=document.getElementById("regno");if(no)no.checked=!!c.prueba;
+  borPausa=false;renderAll();
+  // Nota SOAP con los datos guardados (aunque falte un obligatorio en un caso anterior a la v8.0)
+  const t=document.getElementById("soap");
+  try{(window.__soapSinValidar||genSOAPbase)()}catch(err){console.warn(err)}
+  if(t&&t.value){const L=t.value.split("\n");L.splice(1,0,`Caso recuperado del registro · creado el ${fCorta(c.f)}${c.medico?" por "+c.medico:""}`);if(!c.prueba)L.push(`Registro Motor Clínico: ${c.id}`);t.value=L.join("\n")}
+  borBorrar();
+  const fx=faltantes().map(x=>x.l||x.k).filter(Boolean);
+  const cierre=k?(k.sinDx?" Ya está cerrado sin diagnóstico definitivo.":k.dx&&k.dx.n?` Ya está cerrado: ${k.dx.n}.`:""):"";
+  regMsg(`Caso ${c.id} recuperado.${cierre} Si agrega datos, pulse «Generar nota SOAP»: se actualiza este mismo caso.${fx.length?" Faltan datos obligatorios: "+fx.slice(0,6).join(", ")+(fx.length>6?"…":"")+".":""}${REG.cur.ajeno&&!MED?" Se creó en otro dispositivo: para guardar cambios entre con su usuario y PIN.":""}`,"ok");
+  const sec=document.getElementById("secSoap");if(sec)setTimeout(()=>sec.scrollIntoView({behavior:"smooth",block:"start"}),60);
+  toastMsg&&toastMsg(`Caso ${c.id} recuperado`);
+}
+function recDesdeReeval(){const i=document.getElementById("regrecod"),v=recNorm(i&&i.value);if(!v){recAbrir("");return}recAbrir(v);recBuscar()}
+function recDesdeFicha(){const x=REG.sel;if(!x)return;const k=REG.cierres&&REG.cierres.get(x.id);if(!recConfirmar(x.id))return;REG.sel=null;REG.ed=null;recCargar(x,k||null)}
+function misCasosNota(cod){misCasosCerrar();recAbrir(cod);recBuscar()}
 // Sin perfil activo, «Generar nota SOAP» (y la barra inferior y «Copiar») abre la pantalla de perfil.
 {const _g=genSOAP; genSOAP=function(){if(!MED){perfilAbrir();return}const r=_g.apply(this,arguments);if(soapHecha())borBorrar();return r}}
 setTimeout(medPintar,0);
@@ -3522,7 +3595,7 @@ function regFicha(){
   const cons=[];if(ex.fc)cons.push(`FC ${ex.fc}`);if(ex.fr)cons.push(`FR ${ex.fr}`);if(ex.temp)cons.push(`T ${ex.temp} °C`);if(ex.muc)cons.push(`mucosas ${lab(EX_MUC,ex.muc).toLowerCase()}`);if(ex.tllc)cons.push(`TLLC ${lab(EX_TLLC,ex.tllc)}`);if(ex.dh)cons.push(`DH ${lab(EX_DH,ex.dh)}`);if(ex.cc)cons.push(`CC ${ex.cc}/5`);
   const sig=(e.signsAll||[]).filter(z=>SIGNS[z]).map(z=>SIGNS[z][0].toLowerCase());
   const quick=s.top.slice(0,4);
-  return `<button class="opt" onclick="regCerrarFicha()" style="margin-bottom:12px">${REG.admin?"← Lista de casos":"← Volver"}</button>
+  return `<div class="opts" style="margin-bottom:12px"><button class="opt" onclick="regCerrarFicha()">${REG.admin?"← Lista de casos":"← Volver"}</button><button class="opt on" onclick="recDesdeFicha()" title="Carga los datos del paciente en el motor y arma la nota SOAP; puede agregar datos y volver a generarla">Ver nota SOAP o agregar datos</button></div>
   <div class="reg-grid"><div class="card"><div class="card-h">${esc(x.id)}<span class="cnt">${esc(fCorta(x.f))} · motor v${esc(x.v)}</span></div><div class="card-b reg-ficha">
    <p><b>Paciente:</b> ${esc(lab(P_ESP,e.esp)||"especie no indicada")}${e.peso?`, ${fmt(e.peso)} kg`:""}${e.edad?`, ${esc(lab(P_EDAD,e.edad))}`:""}${e.sexo?`, ${esc(lab(P_SEXO,e.sexo).toLowerCase())}`:""}${e.hemo?` · ${esc(lab(P_HEMO,e.hemo))}`:""}${e.hemoEf&&e.hemoEf!==e.hemo?` <span class="lk m" title="El motor analizó al paciente con el estado que indican las constantes">Analizado como ${esc(lab(P_HEMO,e.hemoEf).toLowerCase())}</span>`:""}</p>
    <p><b>Motivo:</b> ${esc(nombreMotivo(e.motivo))}${e.motivo2?` · secundario: ${esc(nombreMotivo(e.motivo2))}`:""}</p>
@@ -3956,7 +4029,10 @@ async function colaEnviar_(){
     if(/fetch|network|Failed|timeout/i.test(msg)||!error.code)return {ok:false};
     // Error de validación del servidor: se reintenta 5 veces y luego se descarta (queda en consola).
     const x=c.find(z=>z.t===it.t&&z.k===it.k);if(x){x.n=(x.n||0)+1;x.err=msg;if(x.n>=5){console.warn("Registro: caso descartado",x);c=c.filter(z=>z!==x)}colaEscribir(c)}
-    if(/codigo_ocupado/.test(msg))regMsg(`El código ${it.k} ya existe en otro dispositivo. Pulse «Nuevo paciente» y genere la nota de nuevo.`,"err");
+    if(/codigo_ocupado/.test(msg)){
+      // Caso recuperado de otro dispositivo sin permiso para actualizarlo: no se reintenta.
+      if(REG.cur&&REG.cur.rec&&REG.cur.id===it.k){colaEscribir(colaLeer().filter(z=>!(z.t===it.t&&z.k===it.k)));regMsg(`El caso ${it.k} se creó en otro dispositivo y no se pudo actualizar desde aquí. Entre con su usuario y PIN, o agregue los datos desde el dispositivo donde se creó. La nota SOAP sí está en pantalla.`,"err")}
+      else regMsg(`El código ${it.k} ya existe en otro dispositivo. Pulse «Nuevo paciente» y genere la nota de nuevo.`,"err")}
     return {ok:false};
   }
   return {ok:!colaLeer().length};

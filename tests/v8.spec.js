@@ -462,3 +462,80 @@ test("Administrador: pestaña «Usuarios» con perfiles de médico y sus estadí
   expect(errores).toEqual([]);
   await ctx.close();
 });
+
+test("Recuperar caso: carga los datos, arma la nota SOAP y al regenerarla actualiza el mismo caso", async ({ browser }) => {
+  const { ctx, page, errores } = await abrir(browser);
+  await llenar(page, { ...COMPLETO, conc: "alerta" });
+  const g = await generar(page);
+  const cod = (g.soap.match(/Registro Motor Clínico: (MC-[A-Z0-9]{6})/) || [])[1];
+  expect(cod).toBeTruthy();
+  const antes = await page.evaluate(() => ({ ex: JSON.stringify(ST.ex), signs: [...ST.signs], motivo: ST.motivo, peso: ST.peso, min: JSON.parse(localStorage.getItem("mc_cola_registro"))[0].p.min }));
+  // Otro paciente en pantalla y luego «Recuperar caso» con el código (el caso sigue en la cola: sin conexión)
+  await page.evaluate(() => resetAll());
+  await page.locator("#recbtn").click();
+  await expect(page.locator("#recdlg")).toBeVisible();
+  await page.locator("#reccod").fill(cod.toLowerCase().replace("-", " "));
+  await page.locator("#recdlg .pf-btn.pri").click();
+  await expect(page.locator("#recdlg")).toBeHidden();
+  const r = await page.evaluate(() => ({ ex: JSON.stringify(ST.ex), signs: [...ST.signs], motivo: ST.motivo, peso: ST.peso, cur: REG.cur, soap: document.getElementById("soap").value, msg: document.getElementById("regmsg").textContent }));
+  expect(r.ex).toBe(antes.ex);
+  expect(r.signs).toEqual(antes.signs);
+  expect(r.motivo).toBe(antes.motivo);
+  expect(r.peso).toBe(antes.peso);
+  expect(r.cur.id).toBe(cod);
+  expect(r.soap).toContain("Caso recuperado del registro");
+  expect(r.soap).toContain(`Registro Motor Clínico: ${cod}`);
+  expect(r.msg).toContain(`Caso ${cod} recuperado`);
+  // Agrega un dato y genera la nota otra vez: no crea otro caso
+  await page.evaluate(() => setEx("gluc", "60"));
+  const g2 = await generar(page);
+  const cola = await page.evaluate(() => JSON.parse(localStorage.getItem("mc_cola_registro")));
+  expect(g2.cola).toBe(1);
+  expect(cola[0].k).toBe(cod);
+  expect(cola[0].p.ent.ex.gluc).toBe("60");
+  expect(cola[0].p.min).toBe(antes.min);
+  expect(errores).toEqual([]);
+  await ctx.close();
+});
+
+test("Recuperar caso: código inválido, desde la reevaluación y desde la ficha del registro", async ({ browser }) => {
+  const { ctx, page, errores } = await abrir(browser);
+  await page.evaluate(() => recAbrir("MC-12"));
+  await page.locator("#recdlg .pf-btn.pri").click();
+  await expect(page.locator("#recdlg .pf-msg")).toContainText("formato MC-");
+  await page.evaluate(() => recCerrar());
+  // La casilla de reevaluación muestra el botón «Recuperar caso»
+  await page.locator("#regre").check();
+  await expect(page.locator("#regrecbtn")).toBeVisible();
+  // Desde la ficha de un caso (por ejemplo, el admin o el cierre por código)
+  const r = await page.evaluate(() => {
+    const caso = { id: "MC-ABCDE2", f: new Date(Date.now() - 5 * 36e5).toISOString(), min: 12, prueba: false, medico: "Dra. Uno", por: "otro-dispositivo",
+      ent: { esp: "f", peso: 4.2, edad: "e2", sexo: "hc", conc: "alerta", vac: ["triple"], hxs: [], ex: { fc: "180", fr: "40", temp: "38.5", muc: "rosa", tllc: "n", pulso: "n", dh: "0", card: "n", pulm: "n", cc: "3" }, motivo: "dig", signs: ["vom"], ans: {} },
+      sal: { top: [], soap: [], soapAuto: true } };
+    REG.casos = [caso]; REG.cierres = new Map([["MC-ABCDE2", { sinDx: true }]]); REG.sel = caso;
+    recDesdeFicha();
+    return { cur: REG.cur, esp: ST.esp, soap: document.getElementById("soap").value, msg: document.getElementById("regmsg").textContent };
+  });
+  expect(r.cur).toMatchObject({ id: "MC-ABCDE2", min: 12, rec: true });
+  expect(r.esp).toBe("f");
+  expect(r.soap).toContain("creado el");
+  expect(r.soap).toContain("por Dra. Uno");
+  expect(r.msg).toContain("Ya está cerrado sin diagnóstico definitivo");
+  expect(errores).toEqual([]);
+  await ctx.close();
+});
+
+test("Encabezado ordenado: grupos de botones y el tema en un botón aparte", async ({ browser }) => {
+  const { ctx, page, errores } = await abrir(browser);
+  const grupos = await page.evaluate(() => [...document.querySelectorAll("header .hgrp")].map((g) => [...g.querySelectorAll("button")].map((b) => b.id || b.textContent.trim())));
+  expect(grupos).toEqual([["Nuevo paciente", "recbtn"], ["miscasosbtn", "regbtn"], ["medbtn", "salirbtn"]]);
+  const tema = page.locator("header .hright #themebtn");
+  await expect(tema).toHaveAttribute("aria-label", "Cambiar a modo claro");
+  await tema.click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  await expect(tema).toHaveAttribute("aria-label", "Cambiar a modo oscuro");
+  await tema.click();
+  await expect(tema).toHaveAttribute("aria-label", "Cambiar a modo claro");
+  expect(errores).toEqual([]);
+  await ctx.close();
+});

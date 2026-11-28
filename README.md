@@ -55,6 +55,8 @@ En el panel, vaya a **SQL Editor → New query**. Pegue y ejecute (**Run**) **en
 3. `supabase/migrations/20261117000300_indicadores.sql`: vistas de indicadores.
 4. `supabase/migrations/20261117000400_admin.sql`: funciones del admin.
 5. `supabase/migrations/20261119000500_hemo_efectivo.sql`: estado hemodinámico efectivo (motor v7.9.7).
+6. `supabase/migrations/20261120000600_rol_lector.sql` a `20261127000900_v8_lector_y_marcas.sql`: rol lector, segunda confirmación y perfiles de médico (v8.0).
+7. `supabase/migrations/20261128001000_recuperar_caso.sql`: «Recuperar caso» desde otro dispositivo con el médico que entró con su PIN.
 
 Cuando se agregue una migración nueva a un proyecto que ya está funcionando, se ejecuta **solo esa**. Conviene correrla primero en el proyecto de prueba y después en el de producción.
 

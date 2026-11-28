@@ -1,5 +1,25 @@
 # Historial de cambios del Motor Clínico
 
+## v8.0 — compilación 2026-11-28b · 28/11/2026 · «Recuperar caso» y encabezado ordenado (pedido por Melvyn)
+
+### Recuperar un caso por su código
+- **Motivo:** no había forma de volver a ver la nota SOAP de un caso ni de agregarle datos. La casilla «Reevaluación de un paciente ya registrado» pedía el código pero no cargaba nada.
+- **Qué cambió:** botón **«Recuperar caso»** en el encabezado. Con el código MC, el motor carga los datos guardados del caso (paciente, conciencia, examen, motivo, signos, respuestas y diagnósticos elegidos para la nota) y vuelve a armar la nota SOAP, con la línea «Caso recuperado del registro · creado el … por …» y el código. El caso queda como caso en curso: si el médico agrega datos y pulsa «Generar nota SOAP», **se actualiza ese mismo caso** (no se crea otro). La fecha y los minutos hasta la SOAP del registro original no cambian.
+- **Otras entradas:** botón «Recuperar caso» junto al código en la casilla de reevaluación; botón **«Ver nota SOAP o agregar datos»** en la ficha del caso (cierre por código y panel del admin); botón **«Nota»** en cada caso de «Mis casos». Un caso que todavía está en la cola del dispositivo se recupera sin conexión.
+- **La nota se arma con las reglas de la versión actual del motor.** En casos anteriores a la v8.0 que no tienen todos los obligatorios, la nota se muestra igual y se avisa qué falta.
+- **Migración 10** (`supabase/migrations/20261128001000_recuperar_caso.sql`): `registrar_caso` acepta la actualización desde otro dispositivo si en ese dispositivo hay un médico que entró con su usuario y PIN (sesión abierta y perfil activo); conserva el médico que creó el caso y guarda el último que lo actualizó (`casos.actualizado_por_medico`). Un dispositivo sin perfil sigue sin poder cambiar casos de otros. **Sin la 10, todo funciona en el dispositivo donde se creó el caso**; desde otro dispositivo se ve la nota y aparece un aviso al intentar guardar. **Pendiente: aplicarla en producción** (SQL Editor, primero en el proyecto de prueba).
+
+### Encabezado
+- Botones en tres grupos: **Paciente** (Nuevo paciente, Recuperar caso), **Registro** (Mis casos, Registro de casos) y **Médico** (nombre, Cerrar sesión). En el celular quedan en una cuadrícula de dos columnas del mismo tamaño.
+- **El modo claro u oscuro va aparte**, como botón redondo con ícono (sol o luna) junto al estado de conexión.
+- Corregido: los botones principales de las ventanas (perfil, recuperar) salían con letra monoespaciada pequeña por un choque de estilos con `.pri`.
+
+### Verificación
+- `node --check` del script, OK. Lógica clínica sin cambios.
+- `tests/v8.spec.js`: 3 pruebas nuevas (recuperar desde la cola, actualizar sin crear otro caso y conservar los minutos; código inválido, reevaluación y ficha; grupos del encabezado y botón del tema). 25/25 OK. `v8_consola.spec.js` en Chromium OK (WebKit no está instalado en este entorno).
+- Migración 10 probada en un Postgres 16 local con las 10 migraciones: sin perfil → `codigo_ocupado`; médico con PIN en otro dispositivo → actualiza y conserva médico, fecha y minutos; tras «Cerrar sesión» → `codigo_ocupado`; con el id de otro médico sin su PIN → `codigo_ocupado`; el dispositivo original sigue actualizando.
+- Capturas: `docs/v8/capturas/encabezado-*.png`, `recuperar-caso-dialogo.png`, `recuperar-caso-nota.png`.
+
 ## v8.0 — compilación 2026-11-28a · 28/11/2026 · pestaña «Usuarios» en el panel de administrador (pedido por Melvyn)
 
 - **Qué cambió:** pestaña nueva **«Usuarios»** junto a Casos · Indicadores · Uso. Lista todos los perfiles de médico (también los que no tienen casos en el período) con: estado (Activo, Inactivo o Bloqueado por PIN), fecha de creación del perfil, casos generados, pendientes (< 30 h), cerrados, cerrados por tiempo, % cerrados, cierres hechos por ese médico, casos con diagnóstico definitivo, acierto top-1 y top-3 del motor (sin RCP), mediana hasta la nota SOAP, último caso y dispositivos con la sesión abierta. Los casos anteriores a la v8.0 van en «Sin perfil».
