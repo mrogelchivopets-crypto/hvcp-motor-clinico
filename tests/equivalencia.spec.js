@@ -1,7 +1,11 @@
-// Equivalencia clínica: el motor nuevo (index.html) debe dar EXACTAMENTE el mismo resultado
-// que el original v7.9.6 (tests/fixtures/original_v7_9_6.html) para las mismas entradas.
+// Equivalencia clínica «antes / después»: el motor en la carpeta (index.html) debe dar EXACTAMENTE el mismo
+// resultado que la última versión guardada en git (HEAD) para las mismas entradas. Así se comprueba que un cambio
+// no mueve diagnósticos, puntajes ni alertas sin querer. Si el cambio SÍ debe moverlos (un ajuste de reglas
+// aprobado, M#), las diferencias que muestra la prueba son justamente las que hay que revisar y anotar en CAMBIOS.md.
+// Desde la v8.0 (28/11/2026) reemplaza la comparación fija con la v7.9.6, que dejó de servir con el estado
+// hemodinámico calculado y la escala de conciencia.
 //
-// Cada caso se genera al azar (semilla fija, reproducible) en el original usando los propios
+// Cada caso se genera al azar (semilla fija, reproducible) en la versión base usando los propios
 // catálogos del motor (MOTIVOS, SIGNS, QS, VAC, HXS, EX_*) y las mismas funciones que usa la
 // interfaz (setEsp, setMotivo, toggleSign, answer, setEx…). Las acciones se repiten tal cual en
 // la versión nueva y se compara:
@@ -11,21 +15,40 @@
 //   · la nota SOAP completa (con la hora congelada para que la fecha coincida)
 //
 // Variables opcionales:
-//   EQ_BASE=/tests/fixtures/anterior.html  compara contra otra versión (la que deja catalogo:importar)
+//   EQ_CASOS=800                           número de casos (por defecto 800, el mínimo que pide CLAUDE.md)
+//   EQ_REF=origin/main                     compara contra otra referencia de git (por defecto HEAD)
+//   EQ_BASE=/tests/fixtures/anterior.html  compara contra un archivo (la versión que deja catalogo:importar);
+//                                          tests/fixtures/original_v7_9_6.html es la v7.9.6 (solo con EQ_V7=1)
 //   EQ_MODO=diagnostico                    compara solo el razonamiento clínico (diagnósticos, puntajes,
 //                                          alertas, preguntas, sistemas, fluidoterapia e IRIS) y no el texto
 //                                          que sale del catálogo (planes, exámenes, nota SOAP), que es lo que
 //                                          cambia a propósito al actualizar medicamentos o exámenes.
 import { test, expect } from "@playwright/test";
+import { execFileSync } from "node:child_process";
+import { writeFileSync, mkdirSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 
-const CASOS = Number(process.env.EQ_CASOS || 240);
-const BASE = process.env.EQ_BASE || "/tests/fixtures/original_v7_9_6.html";
+const RAIZ = join(dirname(fileURLToPath(import.meta.url)), "..");
+const CASOS = Number(process.env.EQ_CASOS || 800);
+// Versión base: por defecto el index.html de HEAD, escrito en tests/fixtures/base_git.html (no se sube al repositorio).
+function baseDesdeGit() {
+  const ref = process.env.EQ_REF || "HEAD";
+  const html = execFileSync("git", ["show", `${ref}:index.html`], { cwd: RAIZ, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 });
+  mkdirSync(join(RAIZ, "tests", "fixtures"), { recursive: true });
+  writeFileSync(join(RAIZ, "tests", "fixtures", "base_git.html"), html);
+  return "/tests/fixtures/base_git.html";
+}
+const BASE = process.env.EQ_BASE || baseDesdeGit();
+// El generador de casos de la v8.0 marca el estado de conciencia (obligatorio desde la v8.0); EQ_V7=1 lo omite
+// para comparar dos versiones anteriores a la v8.0.
+const CON_CONC = !process.env.EQ_V7;
 const SOLO_DX = process.env.EQ_MODO === "diagnostico";
 const LOTES = 8;
 const HORA_FIJA = new Date("2026-11-17T10:30:00-06:00");
 
 // Se ejecuta dentro de la página original: genera y aplica un caso, devuelve las acciones.
-function generarYAplicar(semilla) {
+function generarYAplicar([semilla, conConc]) {
   let s = semilla >>> 0 || 1;
   const rnd = () => { s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; };
   const p = (prob) => rnd() < prob;
@@ -39,6 +62,8 @@ function generarYAplicar(semilla) {
   if (p(0.85)) hacer("setEdad", uno(P_EDAD)[0]);
   if (p(0.85)) hacer("setSexo", uno(P_SEXO)[0]);
   if (p(0.85)) hacer("setHemo", uno(P_HEMO)[0]);
+  // v8.0: estado de conciencia (sobre todo alerta; a veces deprimido, estupor, coma, Crítico ER o sin signos vitales)
+  if (conConc && typeof setConc === "function" && p(0.9)) { const r = rnd(); hacer("setConc", r < 0.55 ? "alerta" : r < 0.75 ? "dep" : r < 0.83 ? "estupor" : r < 0.88 ? "coma" : r < 0.96 ? "crit" : "ssv"); }
   if (p(0.8)) hacer("setPeso", num(0.8, 55, 1));
   if (esp && p(0.7)) { const n = 1 + Math.floor(rnd() * 2); for (let i = 0; i < n; i++) hacer("setVac", uno(VAC[esp])[0]); }
   if (p(0.5)) { const n = 1 + Math.floor(rnd() * 3); for (let i = 0; i < n; i++) hacer("setHx", uno(HXS)[0]); }
@@ -106,7 +131,7 @@ function extraer(soloDx) {
       .filter((id) => !soloDx || !["dxlist", "labs"].includes(id)).map((id) => [id, html(id)])),
   };
   if (soloDx) return salida;
-  genSOAPbase();
+  (window.__soapSinValidar || genSOAPbase)();
   // El número de versión de la nota puede diferir del original a propósito (p. ej. 7.9.6 → 7.9.7).
   salida.soap = document.getElementById("soap").value.replace(/Motor Clínico HVCP v[\d.]+/g, "Motor Clínico HVCP v·");
   salida.soapmsg = document.getElementById("soapmsg").textContent;
@@ -120,7 +145,15 @@ async function listo(page) {
 
 async function abrir(browser, ruta) {
   const ctx = await browser.newContext();
-  await ctx.route("**/*", (r) => (new URL(r.request().url()).hostname === "127.0.0.1" ? r.continue() : r.abort()));
+  await ctx.route("**/*", (r) => {
+    const u = new URL(r.request().url());
+    if (u.hostname !== "127.0.0.1") return r.abort();
+    // Las dos versiones sin registro en línea (el registro no influye en el resultado clínico).
+    if (u.pathname.endsWith("/config.js")) return r.fulfill({ contentType: "text/javascript", body: 'window.HVCP_CONFIG={supabaseUrl:"https://TU-PROYECTO.supabase.co",supabaseAnonKey:"x"};' });
+    return r.continue();
+  });
+  // v8.0: perfil de médico simulado, para que no aparezca la pantalla de perfil.
+  await ctx.addInitScript(() => { try { localStorage.setItem("hvcp_medico", JSON.stringify({ id: "00000000-0000-4000-8000-000000000001", nombre: "Prueba" })); localStorage.setItem("hvcp_aviso_pin", "1"); } catch (e) {} });
   const page = await ctx.newPage();
   const errores = [];
   page.on("pageerror", (e) => errores.push(String(e)));
@@ -143,7 +176,7 @@ for (let lote = 0; lote < LOTES; lote++) {
       await Promise.all([O.page.reload(), N.page.reload()]);
       await listo(O.page);
       await listo(N.page);
-      const log = await O.page.evaluate(generarYAplicar, semilla);
+      const log = await O.page.evaluate(generarYAplicar, [semilla, CON_CONC]);
       await N.page.evaluate(aplicar, log);
       const [a, b] = await Promise.all([O.page.evaluate(extraer, SOLO_DX), N.page.evaluate(extraer, SOLO_DX)]);
       const msj = `caso ${caso} (semilla ${semilla}); acciones: ${JSON.stringify(log)}`;
@@ -151,7 +184,7 @@ for (let lote = 0; lote < LOTES; lote++) {
       expect(b, msj).toEqual(a);
       comparados++; if (a.dx.length) conDx++;
     }
-    expect(O.errores, "errores en el original").toEqual([]);
+    expect(O.errores, "errores en la versión base").toEqual([]);
     expect(N.errores, "errores en la versión nueva").toEqual([]);
     console.log(`lote ${lote + 1}: ${comparados} casos idénticos (${conDx} con diagnósticos)`);
     await O.ctx.close(); await N.ctx.close();

@@ -56,7 +56,7 @@ let iguales = 0; const difs = [];
 for (let i = 0; i < N_ID; i++) {
   const semilla = 7919 * (i + 1) + 104729;
   await V7.p.evaluate(() => __reset()); await V8.p.evaluate(() => __reset());
-  const log = await V7.p.evaluate((s) => __gen(s), semilla);
+  const log = await V7.p.evaluate((s) => __gen([s, false]), semilla);
   await V8.p.evaluate((l) => __apl(l), log);
   const h = await emparejar();
   const [a, n] = await Promise.all([V7.p.evaluate(() => __top()), V8.p.evaluate(() => __top())]);

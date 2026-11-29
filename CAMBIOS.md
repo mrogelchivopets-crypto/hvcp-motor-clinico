@@ -1,5 +1,13 @@
 # Historial de cambios del Motor Clínico
 
+## Pruebas · 29/11/2026 · prueba de equivalencia «antes / después» (pedido por Melvyn)
+
+- **Motivo:** `tests/equivalencia.spec.js` comparaba con la v7.9.6 y fallaba desde la v8.0 (estado hemodinámico calculado y escala de conciencia), aunque el motor estuviera bien.
+- **Qué cambió:** ahora compara el `index.html` de la carpeta con el de la última versión guardada en git (`HEAD`; otra referencia con `EQ_REF`), escrito en `tests/fixtures/base_git.html` (no se sube). Por defecto 800 casos. El generador marca el estado de conciencia (alerta, deprimido, estupor, coma, Crítico ER, sin signos vitales), las dos versiones corren sin registro en línea y con un perfil de médico simulado, y la nota SOAP se arma aunque falte un obligatorio. `EQ_BASE` sigue sirviendo para `catalogo:importar`; `EQ_V7=1` omite la conciencia para comparar versiones anteriores a la v8.0. `tests/regresion_v8.mjs` ajustado a la nueva forma de llamar al generador.
+- **Uso:** correrla **antes del commit** (después, las dos versiones son iguales). Actualizados `CLAUDE.md` y el README.
+- **Sin cambios en el motor** (no cambia la compilación).
+- **Verificación:** 800/800 casos idénticos (6,4 min). Prueba de sensibilidad: con `CONC_SUBE` cambiado de 10 a 25, 4 de los 8 lotes fallan con la diferencia en el top-5; restaurado.
+
 ## v8.0 — compilación 2026-11-28b · 28/11/2026 · «Recuperar caso» y encabezado ordenado (pedido por Melvyn)
 
 ### Recuperar un caso por su código

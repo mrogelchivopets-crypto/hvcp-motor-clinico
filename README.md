@@ -271,7 +271,7 @@ npm run test:rls
 npm run test:flujo
 ```
 
-- **`test:equivalencia`** compara 240 combinaciones al azar entre el original (`tests/fixtures/original_v7_9_6.html`) y `index.html`, con semilla fija, así que siempre son las mismas combinaciones. Compara:
+- **`test:equivalencia`** («antes / después») compara 800 combinaciones al azar entre el `index.html` de la carpeta y el de la última versión guardada en git (`HEAD`), con semilla fija, así que siempre son las mismas combinaciones. **Córrala antes del commit**: después del commit las dos versiones son iguales y la prueba no detecta nada. Para comparar contra otra referencia, `EQ_REF=origin/main`. Compara:
   - la lista completa de diagnósticos y sus puntajes, incluido el top 5;
   - los hallazgos a favor y en contra;
   - `altaList`;

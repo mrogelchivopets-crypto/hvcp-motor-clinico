@@ -14,7 +14,7 @@
 1. Solo cambios autorizados por la Dirección General.
 2. No cambiar el nombre ni `MC_VERSION` (hoy 8.0) salvo indicación expresa. Actualizar `MC_BUILD` (fecha y letra, p. ej. `2026-11-27a`) y `version.json` con los mismos valores: «Nuevo paciente» lo compara para actualizar los dispositivos. `MOTOR_VER` y `MOTOR_BUILD` son alias; no editarlos.
 3. Ajustes de reglas o pesos: bloque IIFE antes de `const ST = {`.
-4. Verificar: `node --check` del script inline, reproducción de todos los casos del registro antes/después y `tests/equivalencia.spec.js` (≥ 800 casos) comparando top-5, lista de alta probabilidad y alertas.
+4. Verificar: `node --check` del script inline, reproducción de todos los casos del registro antes/después y `tests/equivalencia.spec.js` (800 casos por defecto) comparando top-5, lista de alta probabilidad y alertas. Esta prueba compara el `index.html` de la carpeta con el de `HEAD`: correrla **antes del commit**. En un ajuste de reglas aprobado, las diferencias que muestra son las esperadas: revisarlas y anotarlas en `CAMBIOS.md`.
 5. Agregar una sección al inicio de `CAMBIOS.md` con fecha, hora, propuesta (M#) y los códigos de caso que la originaron.
 6. `git pull --rebase origin main`, commit y `git push origin main`.
 
