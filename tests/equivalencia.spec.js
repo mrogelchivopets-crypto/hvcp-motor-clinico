@@ -17,6 +17,9 @@
 // Variables opcionales:
 //   EQ_CASOS=800                           número de casos (por defecto 800, el mínimo que pide CLAUDE.md)
 //   EQ_REF=origin/main                     compara contra otra referencia de git (por defecto HEAD)
+//   EQ_REPORTE=1                           no se detiene en la primera diferencia: guarda TODOS los casos distintos
+//                                          (entradas, top-5, alta y alertas antes/después) en test-results/equivalencia_reporte_<lote>.json
+//                                          para revisar un ajuste de reglas aprobado
 //   EQ_BASE=/tests/fixtures/anterior.html  compara contra un archivo (la versión que deja catalogo:importar);
 //                                          tests/fixtures/original_v7_9_6.html es la v7.9.6 (solo con EQ_V7=1)
 //   EQ_MODO=diagnostico                    compara solo el razonamiento clínico (diagnósticos, puntajes,
@@ -43,6 +46,7 @@ const BASE = process.env.EQ_BASE || baseDesdeGit();
 // El generador de casos de la v8.0 marca el estado de conciencia (obligatorio desde la v8.0); EQ_V7=1 lo omite
 // para comparar dos versiones anteriores a la v8.0.
 const CON_CONC = !process.env.EQ_V7;
+const REPORTE = !!process.env.EQ_REPORTE;
 const SOLO_DX = process.env.EQ_MODO === "diagnostico";
 const LOTES = 8;
 const HORA_FIJA = new Date("2026-11-17T10:30:00-06:00");
@@ -144,6 +148,14 @@ function sinAgregadosNoUsados(a, b) {
   const r = { ...b.respuestas };
   for (const k of Object.keys(r)) if (!(k in a.respuestas) && /^s_/.test(k) && r[k] === "no") delete r[k];
   const vistas = { ...b.vistas };
+  // Signos que no existen en la base: se quita su botón si no está marcado
+  const nuevos = Object.keys(b.respuestas).filter((k) => /^s_/.test(k) && !(k in a.respuestas)).map((k) => k.slice(2));
+  for (const [id, html] of Object.entries(vistas)) {
+    if (!html || !a.vistas[id] || html === a.vistas[id]) continue;
+    let h = html;
+    for (const sg of nuevos) h = h.replace(new RegExp(`<button class="chip[^"]*" aria-pressed="false" onclick="toggleSign\\('${sg}'\\)">[^<]*</button>`, "g"), "");
+    vistas[id] = h;
+  }
   for (const [id, html] of Object.entries(vistas)) {
     if (!html || !a.vistas[id] || html === a.vistas[id]) continue;
     // Grupo de signos («sgrp») que no está en la base y no tiene ningún signo marcado
@@ -182,7 +194,7 @@ for (let lote = 0; lote < LOTES; lote++) {
   test(`equivalencia clínica · lote ${lote + 1}/${LOTES}`, async ({ browser }) => {
     const O = await abrir(browser, BASE);
     const N = await abrir(browser, process.env.EQ_NUEVO || "/index.html");
-    let comparados = 0, conDx = 0;
+    let comparados = 0, conDx = 0; const distintos = [];
     for (let i = 0; i < porLote; i++) {
       const caso = lote * porLote + i;
       if (caso >= CASOS) break;
@@ -195,13 +207,26 @@ for (let lote = 0; lote < LOTES; lote++) {
       const [a, b0] = await Promise.all([O.page.evaluate(extraer, SOLO_DX), N.page.evaluate(extraer, SOLO_DX)]);
       const b = sinAgregadosNoUsados(a, b0);
       const msj = `caso ${caso} (semilla ${semilla}); acciones: ${JSON.stringify(log)}`;
-      expect(b.dx.slice(0, 5).map((x) => [x.id, x.sc]), "top 5 y puntajes · " + msj).toEqual(a.dx.slice(0, 5).map((x) => [x.id, x.sc]));
-      expect(b, msj).toEqual(a);
+      if (REPORTE) {
+        if (JSON.stringify(a) !== JSON.stringify(b)) {
+          const t5 = (o) => o.dx.slice(0, 5).map((x) => `${x.id} ${x.sc}`), al = (o) => o.alertas.map((x) => x[1]);
+          const partes = Object.keys(b).filter((k) => JSON.stringify(a[k]) !== JSON.stringify(b[k]));
+          if (b.vistas && a.vistas) partes.push(...Object.keys(b.vistas).filter((k) => a.vistas[k] !== b.vistas[k]).map((k) => "vistas." + k));
+          distintos.push({ caso, semilla, acciones: log, partes, top5: { antes: t5(a), despues: t5(b) }, alta: { antes: a.alta, despues: b.alta }, alertas: { antes: al(a), despues: al(b) } });
+        }
+      } else {
+        expect(b.dx.slice(0, 5).map((x) => [x.id, x.sc]), "top 5 y puntajes · " + msj).toEqual(a.dx.slice(0, 5).map((x) => [x.id, x.sc]));
+        expect(b, msj).toEqual(a);
+      }
       comparados++; if (a.dx.length) conDx++;
     }
     expect(O.errores, "errores en la versión base").toEqual([]);
     expect(N.errores, "errores en la versión nueva").toEqual([]);
-    console.log(`lote ${lote + 1}: ${comparados} casos idénticos (${conDx} con diagnósticos)`);
+    if (REPORTE) {
+      mkdirSync(join(RAIZ, "test-results"), { recursive: true });
+      writeFileSync(join(RAIZ, "test-results", `equivalencia_reporte_${lote + 1}.json`), JSON.stringify(distintos, null, 1));
+      console.log(`lote ${lote + 1}: ${comparados - distintos.length} idénticos, ${distintos.length} distintos (test-results/equivalencia_reporte_${lote + 1}.json)`);
+    } else console.log(`lote ${lote + 1}: ${comparados} casos idénticos (${conDx} con diagnósticos)`);
     await O.ctx.close(); await N.ctx.close();
   });
 }

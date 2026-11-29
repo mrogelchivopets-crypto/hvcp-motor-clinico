@@ -271,7 +271,7 @@ npm run test:rls
 npm run test:flujo
 ```
 
-- **`test:equivalencia`** («antes / después») compara 800 combinaciones al azar entre el `index.html` de la carpeta y el de la última versión guardada en git (`HEAD`), con semilla fija, así que siempre son las mismas combinaciones. **Córrala antes del commit**: después del commit las dos versiones son iguales y la prueba no detecta nada. Para comparar contra otra referencia, `EQ_REF=origin/main`. Compara:
+- **`test:equivalencia`** («antes / después») compara 800 combinaciones al azar entre el `index.html` de la carpeta y el de la última versión guardada en git (`HEAD`), con semilla fija, así que siempre son las mismas combinaciones. **Córrala antes del commit**: después del commit las dos versiones son iguales y la prueba no detecta nada. Para comparar contra otra referencia, `EQ_REF=origin/main`. En un ajuste de reglas aprobado, `EQ_REPORTE=1` no se detiene en la primera diferencia y guarda todos los casos distintos (entradas, top-5, alta y alertas antes y después) en `test-results/equivalencia_reporte_<lote>.json` para revisarlos. Los signos nuevos que el caso no usó no cuentan como diferencia. Compara:
   - la lista completa de diagnósticos y sus puntajes, incluido el top 5;
   - los hallazgos a favor y en contra;
   - `altaList`;

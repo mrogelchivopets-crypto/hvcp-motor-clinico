@@ -1,5 +1,23 @@
 # Historial de cambios del Motor Clínico
 
+## v8.0 — compilación 2026-11-29b · 29/11/2026 · ovario remanente, piometra del muñón y ligadura del uréter (M16, pedido de la Dirección General)
+
+Origen: Melvyn pidió agregar las tres complicaciones que habían quedado fuera de M15. Sin códigos de caso de origen.
+
+- **Signo nuevo:** «Signos de celo en hembra esterilizada» (vulva inflamada, sangrado, atrae machos; la gata vocaliza o se revuelca). Solo se ofrece en hembras esterilizadas; está en los motivos urinario o reproductivo y posquirúrgico.
+- **Preguntas nuevas:** hace cuánto la esterilizaron (solo con celo o descarga vulvar, en hembras esterilizadas), si recibe hormonas (progestágenos, o cremas o geles con estrógenos de una persona de la casa) y desde cuándo gotea orina (desde la cirugía y constante, meses o años después, o desde antes). Van en la parte S de la nota SOAP.
+- **Síndrome de ovario remanente** (GEN-REP-515, código nuevo): signo de celo en hembra esterilizada; +10 meses o años después de la esterilización; −35 con estrógenos de la casa (imitan el celo). Plan: citología vaginal, progesterona 2–3 semanas después del celo (> 2 ng/mL) o AMH, laparotomía en celo o diestro revisando ambos pedículos. No urgente.
+- **Piometra del muñón uterino** (GEN-REP-516, código nuevo; en los indicadores equivale a Piometra, GEN-REP-245): solo en hembras esterilizadas o de sexo no registrado, y solo con descarga vulvar, signos de celo o progestágenos; +25 con progestágenos. La piometra actual sigue excluida en hembras esterilizadas. Diferencial en el texto: granuloma del muñón.
+- **Ligadura o lesión del uréter durante la cirugía** (GEN-URI-517, código nuevo): solo con cirugía reciente (signo «Operado recientemente», antecedente «Cirugía reciente», tipo de cirugía o goteo desde la cirugía); +20 OVH, +15 cirugía urinaria, +35 goteo constante desde la cirugía, −20 goteo tardío y acostada (incompetencia del esfínter), +10 días a semanas después, +10 líquido libre. Plan: ecografía (hidronefrosis e hidrouréter), creatinina, referir a cirugía pronto.
+- **Literatura:** Ball et al., JAVMA 2010 (ovario remanente, 21 casos); Animals 2025;15:3106 (93 casos, AMH); Adin, Vet Clin North Am 2011; Hagman, Vet Clin North Am 2018; Walton et al., Front Vet Sci 2022 (ligadura bilateral de uréteres); Fossum 2019; Tobias & Johnston 2018.
+- **Prueba de equivalencia:** modo `EQ_REPORTE=1` (guarda todos los casos distintos para revisarlos) y ya no cuenta como diferencia el botón de un signo nuevo sin marcar.
+
+### Verificación
+- `node --check` del script, OK. Sin migración.
+- `v8.spec.js`: prueba nueva con 7 escenarios (ovario remanente en perra y gata, piometra del muñón con y sin progestágenos, piometra en hembra entera, ligadura del uréter con fístula y bilateral) y 4 controles en los que no deben aparecer (macho sin cirugía, goteo tardío sin cirugía, hembra esterilizada con vómito sin descarga, hembra entera). 26/26 OK.
+- **Equivalencia contra la compilación 2026-11-29a (800 casos, `EQ_REPORTE=1`): 736 idénticos y 64 distintos, todos esperados y revisados.** En ninguno cambia el 1.er diagnóstico, la lista de alta probabilidad ni las alertas. Entran al top-5 la ligadura del uréter (3 casos) y la piometra del muñón (4). La ligadura del uréter aparece en 45 casos, todos con cirugía reciente registrada; la piometra del muñón en 7, todos con descarga vulvar, celo o progestágenos (4 hembras esterilizadas y 3 sin sexo registrado); la pregunta del goteo aparece en 16, todos con incontinencia. La prueba normal (sin `EQ_REPORTE`) falla por estos 64 casos, como corresponde a un ajuste de reglas.
+- Reproducción de los casos del registro: no se pudo hacer en esta sesión (sin acceso a Supabase).
+
 ## v8.0 — compilación 2026-11-29a · 29/11/2026 · complicaciones posquirúrgicas (M15, pedido de la Dirección General)
 
 Origen: comentario de un médico compartido por Melvyn: llegarán pacientes operados aquí o en otras veterinarias con complicaciones posquirúrgicas, y el motor no tenía cómo registrarlas ni orientar el diagnóstico. Sin códigos de caso de origen (propuesta nueva, no salió del análisis del registro).

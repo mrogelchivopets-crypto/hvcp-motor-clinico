@@ -575,3 +575,42 @@ test("M15 · complicaciones posquirúrgicas: cada escenario deja primero el diag
   expect(errores).toEqual([]);
   await ctx.close();
 });
+
+test("M16 · ovario remanente, piometra del muñón y ligadura del uréter", async ({ browser }) => {
+  const { ctx, page, errores } = await abrir(browser);
+  const E = [
+    ["ovrem", "c", "hc", "uro", ["celoc"], { espcuando: "m24" }],
+    ["ovrem", "f", "hc", "uro", ["celoc"], { espcuando: "ant" }],
+    ["piom_munon", "c", "hc", "uro", ["desv", "pupd", "letar", "fieb"], { espcuando: "ant" }],
+    ["piom_munon", "f", "hc", "uro", ["desv", "vom"], { hormq: "prog" }],
+    ["piometra", "c", "he", "uro", ["desv", "pupd", "letar", "fieb"], { celo: "si" }],
+    ["lig_ureter", "c", "hc", "posq", ["incont"], { cxtipo: "ovh", cxdias: "d14", incpost: "post" }],
+    ["lig_ureter", "c", "hc", "posq", ["olig", "vom", "dabd"], { cxtipo: "ovh", cxdias: "d2" }],
+  ];
+  const top = await page.evaluate((E) => E.map(([, esp, sexo, mot, signs, ans]) => {
+    resetAll(); setEsp(esp); setSexo(sexo); setConc("alerta"); setMotivo(mot);
+    signs.forEach((s) => { if (!ST.signs.has(s)) toggleSign(s); });
+    Object.entries(ans).forEach(([q, v]) => answer(q, v)); renderAll();
+    return (scoreDx()[0] || { d: {} }).d.id;
+  }), E);
+  expect(top).toEqual(E.map((e) => e[0]));
+  // No aparecen donde no corresponde
+  const ids = await page.evaluate(() => {
+    const correr = (sexo, mot, signs, ans) => { resetAll(); setEsp("c"); setSexo(sexo); setConc("alerta"); setMotivo(mot); signs.forEach((s) => { if (!ST.signs.has(s)) toggleSign(s); }); Object.entries(ans).forEach(([q, v]) => answer(q, v)); renderAll(); return scoreDx().map((x) => x.d.id); };
+    return {
+      macho: correr("mc", "uro", ["olig", "vom"], {}),                 // sin cirugía: no hay ligadura del uréter
+      tardia: correr("hc", "uro", ["incont"], { incpost: "tard" }),     // goteo tardío sin cirugía
+      vomito: correr("hc", "dig", ["vom", "fieb"], {}),                 // hembra esterilizada sin descarga ni celo
+      entera: correr("he", "uro", ["desv"], {}),                        // hembra entera: piometra, no la del muñón
+    };
+  });
+  expect(ids.macho).not.toContain("lig_ureter");
+  expect(ids.tardia).not.toContain("lig_ureter");
+  expect(ids.vomito).not.toContain("piom_munon");
+  expect(ids.entera).not.toContain("piom_munon");
+  expect(ids.entera).not.toContain("ovrem");
+  // Indicadores: la piometra del muñón cuenta como acierto si el cierre dice «Piometra»
+  expect(await page.evaluate(() => DX_EQUIV["GEN-REP-516"])).toBe("GEN-REP-245");
+  expect(errores).toEqual([]);
+  await ctx.close();
+});
