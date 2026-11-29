@@ -539,3 +539,39 @@ test("Encabezado ordenado: grupos de botones y el tema en un botón aparte", asy
   expect(errores).toEqual([]);
   await ctx.close();
 });
+
+test("M15 · complicaciones posquirúrgicas: cada escenario deja primero el diagnóstico esperado", async ({ browser }) => {
+  const { ctx, page, errores } = await abrir(browser);
+  const E = [
+    ["evisc", "c", ["evisc", "dehisc"], { cxtipo: "ovh", cxdias: "d5", collar: "no" }, {}],
+    ["isq", "f", ["hqinf", "hqpus", "fieb"], { cxtipo: "orq", cxdias: "d5" }, {}],
+    ["seroma", "c", ["hqbulto"], { cxtipo: "masa", cxdias: "d5", hqbultoq: "seroma" }, {}],
+    ["hernia_inc", "c", ["hqbulto"], { cxtipo: "ovh", cxdias: "d14", hqbultoq: "reduc" }, {}],
+    ["hem_posq", "c", ["pali", "colap", "dist"], { cxtipo: "ovh", cxdias: "d0" }, { muc: "pali", tllc: "l", pulso: "deb", fc: "170" }],
+    ["peritonitis", "c", ["dabd", "vom", "fieb"], { cxtipo: "gi", cxdias: "d5" }, {}],
+    ["vendaje", "c", ["vendaje", "hqedema"], { cxtipo: "orto", cxdias: "d2" }, {}],
+    ["dehisc", "c", ["dehisc", "hqsuc"], { cxtipo: "orq", cxdias: "d5", collar: "no" }, {}],
+  ];
+  const r = await page.evaluate((E) => E.map(([id, esp, signs, ans, ex]) => {
+    resetAll(); setEsp(esp); setConc("alerta"); setMotivo("posq");
+    signs.forEach((s) => { if (!ST.signs.has(s)) toggleSign(s); });
+    Object.entries(ex).forEach(([k, v]) => setEx(k, v));
+    Object.entries(ans).forEach(([q, v]) => answer(q, v));
+    renderAll();
+    return [id, (scoreDx()[0] || { d: {} }).d.id, (ST._al || []).map((a) => a[1])];
+  }), E);
+  r.forEach(([esperado, top]) => expect(top, esperado).toBe(esperado));
+  expect(r.find((x) => x[0] === "evisc")[2]).toContain("Evisceración: emergencia quirúrgica");
+  expect(r.find((x) => x[0] === "peritonitis")[2]).toContain("Sospecha de fuga de la sutura intestinal");
+  expect(r.find((x) => x[0] === "vendaje")[2]).toContain("Retire el vendaje");
+  // Sin datos posquirúrgicos, ninguno de los diagnósticos nuevos aparece
+  const sinPosq = await page.evaluate(() => { resetAll(); setEsp("c"); setConc("alerta"); setMotivo("piel"); toggleSign("herida"); toggleSign("pus"); renderAll();
+    return scoreDx().map((x) => x.d.id).filter((id) => ["isq", "dehisc", "evisc", "seroma", "hernia_inc", "hem_posq", "vendaje"].includes(id)); });
+  expect(sinPosq).toEqual([]);
+  // La historia quirúrgica va en la parte S de la nota SOAP
+  const soap = await page.evaluate(() => { resetAll(); setEsp("c"); setConc("alerta"); setMotivo("posq"); toggleSign("hqinf"); answer("cxtipo", "ovh"); answer("cxdias", "d5"); answer("cxdonde", "otra"); renderAll(); window.__soapSinValidar(); return document.getElementById("soap").value; });
+  expect(soap).toContain("Qué cirugía se le hizo: Esterilización de hembra (OVH)");
+  expect(soap).toContain("Dónde se operó: En otra veterinaria");
+  expect(errores).toEqual([]);
+  await ctx.close();
+});

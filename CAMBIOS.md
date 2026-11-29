@@ -1,5 +1,28 @@
 # Historial de cambios del Motor Clínico
 
+## v8.0 — compilación 2026-11-29a · 29/11/2026 · complicaciones posquirúrgicas (M15, pedido de la Dirección General)
+
+Origen: comentario de un médico compartido por Melvyn: llegarán pacientes operados aquí o en otras veterinarias con complicaciones posquirúrgicas, y el motor no tenía cómo registrarlas ni orientar el diagnóstico. Sin códigos de caso de origen (propuesta nueva, no salió del análisis del registro).
+
+- **Antecedente:** «Cirugía reciente» ya existía (solo sumaba en peritonitis y esofagitis); ahora también suma en los diagnósticos nuevos.
+- **Motivo nuevo:** «Complicación posquirúrgica (operado recientemente)», que marca el signo «Operado recientemente».
+- **Signos nuevos** (grupo «Herida quirúrgica y posoperatorio»): herida enrojecida, caliente o dolorosa; secreción purulenta o mal olor; herida contaminada o sucia; puntos abiertos (dehiscencia); órganos o grasa expuestos (evisceración); aumento de volumen; edema o inflamación; sangrado, hematoma o equimosis; lesión por debajo de un vendaje.
+- **Preguntas nuevas:** qué cirugía (OVH, castración, digestiva, urinaria, otra abdominal, mastectomía o masa, ortopédica, torácica o respiratoria, otra), hace cuánto (< 24 h, 1–2, 3–5, 6–14, 15–30 días), dónde se operó (este hospital u otra veterinaria), collar isabelino y reposo, y cómo es el aumento de volumen (seroma, infección, reducible, hematoma). Las cuatro primeras van en la parte S de la nota SOAP.
+- **Diagnósticos nuevos** (códigos VetCIE-1 nuevos): infección del sitio quirúrgico (GEN-CIR-508), dehiscencia de la herida (GEN-CIR-509), evisceración (GEN-CIR-510), seroma (GEN-CIR-511), hernia incisional (GEN-CIR-512), hemorragia posquirúrgica (GEN-CIR-513) y lesión por vendaje (GEN-CIR-514). Cada uno con exámenes y plan con los fármacos del listado HVCP. Sus signos llave son los nuevos: no aparecen en casos sin datos posquirúrgicos.
+- **Diagnósticos existentes**, solo con las preguntas o signos nuevos: peritonitis séptica +25 con cirugía digestiva (fuga de la sutura intestinal; +10 más a los 3–5 días), neumonía +15 con anestesia en las últimas 48 h, obstrucción de vías aéreas superiores +20 con cirugía respiratoria, uroabdomen +20 con cirugía urinaria, shock séptico con secreción purulenta o evisceración, shock hipovolémico con sangrado de la herida, dolor agudo con «operado recientemente».
+- **Alertas nuevas:** evisceración (emergencia quirúrgica, qué hacer), retirar el vendaje, sospecha de fuga de la sutura intestinal (cirugía digestiva + dolor, vómito, fiebre o shock) y posible hemorragia en las primeras 48 h.
+- **Literatura:** Tobias & Johnston, Veterinary Surgery: Small Animal (2018); Fossum, Small Animal Surgery (2019); BSAVA Manual of Wound Management; Eugster et al., Vet Surg 2004; Gower, Weisse & Brown, JAVMA 2009; Ralphs, Jessen & Lipowitz, JAVMA 2003; Adin, Vet Clin North Am 2011; Anderson & White, Vet Surg 2000; Ovbey et al., Vet Anaesth Analg 2014.
+- **No incluidas** (poco frecuentes en urgencias o sin datos para distinguirlas en el motor): síndrome de ovario remanente, piometra del muñón, ligadura de uréter, ceguera posanestésica felina, hipocalcemia tras tiroidectomía, fascitis necrotizante (queda como signo de alarma en la infección del sitio quirúrgico). Se pueden agregar si el registro muestra casos.
+- **Textos actualizados:** nota de la pestaña «Uso» y la regla de `CLAUDE.md` sobre médicos anónimos (desde la v8.0 los casos llevan el perfil del médico).
+- **Prueba de equivalencia:** ya no cuenta como diferencia un agregado al catálogo que el caso no usó (signo nuevo sin marcar y su grupo en la lista); cualquier otra diferencia sigue fallando.
+
+### Verificación
+- `node --check` del script, OK. Sin migración (el registro guarda motivo, signos y respuestas como texto y JSON).
+- 8 escenarios clínicos (`v8.spec.js`, prueba nueva): evisceración, infección (gato), seroma, hernia incisional, hemorragia post-OVH, fuga intestinal, lesión por vendaje y dehiscencia quedan 1.º, con sus alertas; sin datos posquirúrgicos no aparece ningún diagnóstico nuevo; la nota SOAP lleva la historia quirúrgica. `v8.spec.js` 25/25 OK.
+- `tests/equivalencia.spec.js` contra HEAD: **800/800 casos idénticos** (top-5, puntajes, alta, alertas, vistas y nota SOAP). Prueba de sensibilidad con `CONC_SUBE` alterado: 4 de 8 lotes fallan; restaurado.
+- Reproducción de los casos del registro: no se pudo hacer en esta sesión (sin acceso a Supabase). Como ningún caso registrado tiene los signos o preguntas nuevos, su resultado no cambia (lo confirma la equivalencia).
+- Captura: `docs/v8/capturas/m15-posquirurgico-signos.png`.
+
 ## Pruebas · 29/11/2026 · prueba de equivalencia «antes / después» (pedido por Melvyn)
 
 - **Motivo:** `tests/equivalencia.spec.js` comparaba con la v7.9.6 y fallaba desde la v8.0 (estado hemodinámico calculado y escala de conciencia), aunque el motor estuviera bien.

@@ -138,6 +138,20 @@ function extraer(soloDx) {
   return salida;
 }
 
+// Agregados al catálogo que el caso no usó (signos nuevos sin marcar, su grupo en la lista de signos): no son una
+// diferencia clínica. Se quitan de la versión nueva solo si no existen en la base; cualquier otro cambio sigue fallando.
+function sinAgregadosNoUsados(a, b) {
+  const r = { ...b.respuestas };
+  for (const k of Object.keys(r)) if (!(k in a.respuestas) && /^s_/.test(k) && r[k] === "no") delete r[k];
+  const vistas = { ...b.vistas };
+  for (const [id, html] of Object.entries(vistas)) {
+    if (!html || !a.vistas[id] || html === a.vistas[id]) continue;
+    // Grupo de signos («sgrp») que no está en la base y no tiene ningún signo marcado
+    vistas[id] = html.replace(/<details class="sgrp"[^>]*>.*?<\/div><\/details>/g, (g) => (a.vistas[id].includes(g.slice(0, g.indexOf("</summary>"))) || /aria-pressed="true"/.test(g) ? g : ""));
+  }
+  return { ...b, respuestas: r, vistas };
+}
+
 async function listo(page) {
   await page.waitForLoadState("load");
   expect(await page.evaluate(() => typeof scoreDx === "function" && typeof renderAll === "function")).toBe(true);
@@ -178,7 +192,8 @@ for (let lote = 0; lote < LOTES; lote++) {
       await listo(N.page);
       const log = await O.page.evaluate(generarYAplicar, [semilla, CON_CONC]);
       await N.page.evaluate(aplicar, log);
-      const [a, b] = await Promise.all([O.page.evaluate(extraer, SOLO_DX), N.page.evaluate(extraer, SOLO_DX)]);
+      const [a, b0] = await Promise.all([O.page.evaluate(extraer, SOLO_DX), N.page.evaluate(extraer, SOLO_DX)]);
+      const b = sinAgregadosNoUsados(a, b0);
       const msj = `caso ${caso} (semilla ${semilla}); acciones: ${JSON.stringify(log)}`;
       expect(b.dx.slice(0, 5).map((x) => [x.id, x.sc]), "top 5 y puntajes · " + msj).toEqual(a.dx.slice(0, 5).map((x) => [x.id, x.sc]));
       expect(b, msj).toEqual(a);

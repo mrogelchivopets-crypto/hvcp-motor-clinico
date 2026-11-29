@@ -19,6 +19,6 @@
 6. `git pull --rebase origin main`, commit y `git push origin main`.
 
 ## Reglas fijas
-- Los médicos son anónimos: identificar por código de caso (MC-…) o dispositivo.
+- Desde la v8.0 cada caso lleva el perfil del médico (usuario y PIN). En reportes y análisis, identificar los casos por su código (MC-…) y a los médicos por el nombre de su perfil; los casos anteriores a la v8.0 o sin perfil, por dispositivo («Anónimo · disp.»).
 - Nunca copiar datos de propietarios. No subir `.env` ni claves (solo la publishable key de `config.js`).
 - Los archivos de OneDrive («Registro del motor») son salidas de la exportación: no editarlos a mano.
