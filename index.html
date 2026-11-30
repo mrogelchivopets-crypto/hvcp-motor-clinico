@@ -2575,6 +2575,16 @@ ADDX({id:"lig_ureter",n:"Ligadura o lesión del uréter durante la cirugía",c:"
  tx:[["_","Ecografía: hidronefrosis e hidrouréter hasta el muñón o el pedículo; urografía excretora o TC para confirmar"],["_","Referir a cirugía de inmediato: liberar la ligadura, reimplantar el uréter o colocar un stent; nefrectomía si el riñón no funciona"],["hartmann","Si hay falla renal: fluidos con control de la diuresis y del potasio"],["_","Si hay anuria: manejo de falla renal aguda (ver IRIS); nefrostomía si no se puede operar pronto"],["_","Analgesia según dolor"]],
  ref:"Adin 2011; Fossum 2019; Walton et al., Front Vet Sci 2022"});
 })();
+// M17 · 30/11/2026: Edema pulmonar cardiogénico (ICC). El ritmo de galope o la arritmia del examen físico ya no suman como
+// «cardiopatía o soplo» (+30) si no hay antecedente cardíaco; conservan su propio peso (galope +25, arritmia +15). El soplo no cambia.
+// Casos: MC-534HEV, MC-237UHT, MC-3SZ3C4, MC-GGBYCR, MC-DEBY6Q, MC-BA2XZ6, MC-W6G2ZT (ICC 1.ª sin confirmarse).
+// M18 · 30/11/2026: en los indicadores, Hipocalcemia (GEN-END-390) equivale a Hipocalcemia puerperal / eclampsia (GEN-REP-111). Casos: MC-H3PVVS, MC-8EYNFA.
+(()=>{
+  const _exD=exDerive;
+  exDerive=function(){const r=_exD(),e=ST.ex||{};if((e.card==="galope"||e.card==="arrit")&&!(ST.hxs&&ST.hxs.has("card")))r.a.cardx=e.card;return r};
+  const d=DX.find(x=>x.id==="icc"); if(d) d.r.push(["cardx",["galope","arrit"],-30,"Galope o arritmia sin cardiopatía conocida: no cuentan como cardiopatía"]);
+  Object.assign(DX_EQUIV,{"GEN-END-390":"GEN-REP-111"});
+})();
 const ST = {hxs:new Set(),motivo2:null,soapSel:new Set(),openSys:new Set(),motivo:null,esp:null,peso:null,edad:null,sexo:null,hemo:null,vac:new Set(),signs:new Set(),ans:{},open:new Set(),
   fl:{tipo:"rl",desh:"0",horas:"24",perd:0,form:"b",ped:false,na:"",iris:{crea:"",sdma:"",upc:"",pas:""}}};
 
@@ -3352,7 +3362,7 @@ const VCAP={"14":"Enfermedades de la Piel y Tejido Subcutáneo","01":"Enfermedad
 // ═══════════════════════════════════════════════════════════════
 // V6 (v8.0): única fuente de la versión. Se usa en el título, el encabezado, la nota SOAP, el pie y el registro.
 // version.json (raíz del repositorio) debe tener los mismos valores: «Nuevo paciente» lo compara para actualizar.
-const MC_VERSION="8.0", MC_BUILD="2026-11-29b";
+const MC_VERSION="8.0", MC_BUILD="2026-11-30a";
 const MOTOR_VER=MC_VERSION; // nombre anterior (registro, scripts de catálogo, exportación y retroalimentación)
 document.title="HVCP ER Motor Clínico v"+MC_VERSION+" · registro en línea";
 {const h=document.getElementById("htitle");if(h)h.textContent="Motor Clínico de Urgencias v"+MC_VERSION+" · registro en línea";}
