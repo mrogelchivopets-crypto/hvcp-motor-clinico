@@ -614,3 +614,33 @@ test("M16 · ovario remanente, piometra del muñón y ligadura del uréter", asy
   expect(errores).toEqual([]);
   await ctx.close();
 });
+
+test("M20–M23 · FeLV/FIV, eclampsia en periparto, seroma con edema y equivalencias", async ({ browser }) => {
+  const { ctx, page, errores } = await abrir(browser);
+  const r = await page.evaluate(() => {
+    const correr = (esp, sexo, mot, signs, ans, ex) => { resetAll(); setEsp(esp); setSexo(sexo); setConc("alerta"); setMotivo(mot);
+      signs.forEach((s) => { if (!ST.signs.has(s)) toggleSign(s); }); Object.entries(ex || {}).forEach(([k, v]) => setEx(k, v)); Object.entries(ans).forEach(([q, v]) => answer(q, v)); renderAll();
+      return scoreDx().map((x) => [x.d.id, Math.round(x.sc)]); };
+    const retroSin = correr("f", "me", "dig", ["vom", "diar", "letar", "pali"], {}).find((x) => x[0] === "retro");
+    const retroPos = correr("f", "me", "dig", ["vom", "diar", "letar", "pali"], { felvq: "pos" }).find((x) => x[0] === "retro");
+    const retroNeg = correr("f", "me", "dig", ["vom", "diar", "letar", "pali"], { felvq: "neg" }).find((x) => x[0] === "retro");
+    const perraFelv = visibleQs().some((q) => q.id === "felvq") && ST.esp === "f";
+    resetAll(); setEsp("c"); toggleSign("letar"); renderAll(); const enPerro = visibleQs().some((q) => q.id === "felvq");
+    const eclHe = correr("c", "he", "rep", ["temb", "fasc"], {}, { mam: "si" }).map((x) => x[0]);
+    const eclHeSinPeri = correr("c", "he", "neu", ["temb", "fasc"], {}).map((x) => x[0]);
+    const seroma = correr("c", "mc", "posq", ["hqedema"], { cxtipo: "masa", cxdias: "d5" }, { temp: "38.5" }).map((x) => x[0]);
+    const cierre = regDatosCierre({ tests: { felv: "pos" } }, { esp: "f", ans: {} });
+    return { retroSin, retroPos, retroNeg, perraFelv, enPerro, eclHe, eclHeSinPeri, seroma, cierre,
+      eq: [DX_EQUIV["FEL-INF-065"], DX_EQUIV["FEL-INF-IMM-031"], DX_EQUIV["PER-RES-CAR-021"]] };
+  });
+  expect(r.retroPos[1] - (r.retroSin ? r.retroSin[1] : 0)).toBe(45);
+  expect(r.retroNeg ? r.retroNeg[1] : 0).toBeLessThan(r.retroSin ? r.retroSin[1] : 99);
+  expect(r.enPerro).toBe(false);
+  expect(r.eclHe).toContain("eclampsia");
+  expect(r.eclHeSinPeri).not.toContain("eclampsia");
+  expect(r.seroma[0]).toBe("seroma");
+  expect(r.cierre).toEqual({ felvq: "pos" });
+  expect(r.eq).toEqual(["FEL-INF-065 / FEL-INF-IMM-031", "FEL-INF-065 / FEL-INF-IMM-031", "GEN-CAR-324"]);
+  expect(errores).toEqual([]);
+  await ctx.close();
+});

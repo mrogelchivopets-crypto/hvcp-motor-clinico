@@ -1,5 +1,25 @@
 # Historial de cambios del Motor Clínico
 
+## v8.0 — compilación 2026-11-30b · 30/11/2026 · casos en que el motor no llegó al diagnóstico (M20–M23, pedido de la Dirección General)
+
+Origen: análisis del registro del 30/11 a las 16:00 (297 casos, 176 cierres; 152 evaluables: definitivo codificado, con confirmación y sin RCP), pedido por Melvyn. Con la compilación 2026-11-30a: 97 en 1.er lugar y 123 entre los 3 primeros; 29 fuera del top-3 (4 por datos que solo quedaron en el cierre, 5 fuera del catálogo y 20 de ajuste, 9 de ellos ya citados en secciones anteriores).
+
+- **M20 · Prueba FeLV / FIV.** El cierre registra la prueba (28 cierres, 11 positivos) pero el motor no tenía dónde ingresarla. Pregunta nueva «¿Resultado de la prueba FeLV / FIV?» (gatos, en exámenes): retrovirosis +45 con positivo y −30 con negativo; micoplasmosis +10 con positivo. «Reproducir con los datos del cierre» la toma de `tests.felv`. En los indicadores, FeLV (FEL-INF-065) y FIV (FEL-INF-IMM-031) equivalen a la retrovirosis del motor (antes contaban como «fuera del catálogo»). Casos: MC-38VGBW y MC-4UXZLJ (FeLV definitivo; retrovirosis 9.ª) y los positivos MC-C2SXFV, MC-QKJAFE, MC-RH436M, MC-A2DMYT, MC-STJQB4. Peso elegido entre 35, 40 y 45: con 45 se gana más sin perjudicar más casos.
+- **M21 · Eclampsia en hembra registrada como «entera».** Antes quedaba excluida (y con −60) si no estaba marcada «en lactancia / posparto». Ahora entra en una hembra entera con signos de periparto (motivo de parto o posparto, glándula mamaria en el examen, parto o mastitis), con +15 y el texto «confirmar si parió o está lactando». En los demás sexos no cambia. Caso: MC-8EYNFA (temblores, fasciculaciones, glándula mamaria, motivo de posparto; hipocalcemia por laboratorio): de no aparecer a 2.º.
+- **M22 · Calibración de M15 con el primer caso real.** Seroma: también se activa con «Edema o inflamación de la zona operada» (+15) y suma +5 sin fiebre. Hemorragia posquirúrgica: −10 a los 3–5 días. Caso: MC-38CNT2 (seroma tras extirpación de masa, registrado con edema y no con aumento de volumen): de no aparecer a 2.º (1.º hemoparásitos con 4Dx positivo y anemia, concomitante).
+- **M23 · Indicadores:** Edema pulmonar (PER-RES-CAR-021, capítulo cardiovascular) equivale a Edema pulmonar cardiogénico / ICC (GEN-CAR-324). Casos: MC-6GGUP4 y MC-BANPER (siguen fuera del top-3: 22.º y 7.º; ahora cuentan como diagnóstico del motor y no como «fuera del catálogo»).
+- Implementación: bloque IIFE antes de `const ST = {`; la condición de periparto de M21 está en `scoreDx` (línea de exclusión de la eclampsia) y el mapeo de FeLV en `regDatosCierre`.
+
+### Verificación
+- `node --check` del script, OK.
+- **Los 152 cierres evaluables, antes y después:** con los datos registrados, 1.er lugar 97 → 97 y top-3 123 → **125**; con los datos del cierre, 1.er lugar 105 → 105 y top-3 127 → **130**. Mejoran MC-38CNT2, MC-8EYNFA, MC-38VGBW (con la FeLV del cierre: 1.º), MC-4UXZLJ (4.º), MC-6GGUP4 y MC-BANPER. Bajan un lugar, siempre dentro del top-3 y solo con la FeLV positiva del cierre: MC-QKJAFE (estreñimiento, 1.º → 2.º) y MC-RH436M (neoplasia de bazo, 2.º → 3.º), porque la retrovirosis sube; es clínicamente esperable (FeLV como causa de fondo).
+- `tests/equivalencia.spec.js` contra HEAD con `EQ_REPORTE=1` (800 casos): 339 distintos, todos revisados. 331 solo muestran la pregunta nueva (gatos o especie sin marcar) sin cambio en el top-5 ni en la lista de alta. Cambia el 1.º en 2 (el seroma sube, M22). Entran al top-5: seroma (2), eclampsia (1, hembra entera con glándula mamaria y convulsiones) y miasis (1, porque baja la hemorragia a los 5 días). Ninguna alerta cambia.
+- `tests/v8.spec.js`: prueba nueva de M20–M23; 27/27 OK.
+
+### Retroalimentación (sin cambio en el motor)
+- **Datos que solo quedaron en el cierre** (con ellos el definitivo habría quedado 1.º o 3.º): MC-QKJAFE (estreñimiento; resultados de laboratorio), MC-3MLE88 (ehrlichiosis; 4Dx positivo no ingresado), MC-7AKYEE (fractura; radiografía no ingresada). MC-7DLPEQ ya estaba citado.
+- **Señales a vigilar** (1 caso cada una; < 3 para cambiar pesos): megaesófago registrado como estreñimiento (MC-PMT6A7), gastroenteritis bacteriana con 4Dx positivo (MC-FELAS4), colangitis felina con vesícula anormal en la ecografía (MC-RT98SU), traqueobronquitis infecciosa por debajo del colapso traqueal (MC-YZ633T), neumotórax traumático 4.º (MC-XDUBQB), hiperplasia prostática 4.ª (MC-Q8RYRL), ERC felina por debajo de panleucopenia (MC-4TMEY6), IRA 10.ª (MC-CN3GM9). Cierres con datos inconsistentes o sin signos: MC-83L5H2 (neoplasia urinaria registrada con motivo ocular), MC-C2SXFV (sin signos registrados).
+
 ## v8.0 — compilación 2026-11-30a · 30/11/2026 16:25 · ICC sin doble conteo de galope o arritmia (M17); hipocalcemia ≡ eclampsia (M18) y cistitis ≡ infección urinaria (M19)
 
 Autorizadas por la Dirección General (Melvyn Rogel) el 30/11/2026, tras el análisis de las 10:35.
