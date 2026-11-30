@@ -1,0 +1,857 @@
+[
+ {
+  "n": 1,
+  "pmcid": "PMC10064162",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10064162/",
+  "titulo": "Electroencephalographic patterns in a mechanically ventilated cat with permethrin intoxication.",
+  "dx_final": "Permethrin intoxication (spot-on) with status epilepticus",
+  "dx_id": "permetrina",
+  "especie": "f",
+  "sexo": "mc",
+  "edad": "e2",
+  "motivo": "neu",
+  "signs": [
+   "conv",
+   "expt"
+  ],
+  "ans": {
+   "toxt": "perm",
+   "convt": "status"
+  },
+  "cita": "A 1-year-old male castrated domestic shorthair cat was presented in a condition of status epilepticus following incidental permethrin spot-on administration by its owner."
+ },
+ {
+  "n": 2,
+  "pmcid": "PMC4663799",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4663799/",
+  "titulo": "Intravenous lipid emulsion and dexmedetomidine for treatment of feline permethrin intoxication: a report from 4 cases. (Case 1)",
+  "dx_final": "Feline permethrin intoxication (canine spot-on applied by owner)",
+  "dx_id": "permetrina",
+  "especie": "f",
+  "sexo": "hc",
+  "edad": "e2",
+  "peso": 2.5,
+  "conc": "dep",
+  "motivo": "tox",
+  "signs": [
+   "temb",
+   "fasc",
+   "conv",
+   "taqp",
+   "expt"
+  ],
+  "ex": {
+   "temp": "38.5",
+   "fc": "128",
+   "fr": "52",
+   "muc": "rosa"
+  },
+  "ans": {
+   "toxt": "perm",
+   "toxtime": "t1"
+  },
+  "cita": "A 5-year-old, 2.5 Kg, spayed female, domestic European short hair cat, was presented for twitching and muscle tremors after the owner applied a topical permethrin flea product ... 2 hours prior to presentation. ... The cat was depressed and indifferent and had convulsions after few minutes."
+ },
+ {
+  "n": 3,
+  "pmcid": "PMC6332764",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6332764/",
+  "titulo": "Xylitol toxicosis and serotonin-like syndrome occurring simultaneously in a dog secondary to ingestion of Natrol 5-HTP Fast Dissolve Tablets.",
+  "dx_final": "Xylitol toxicosis and serotonin-like syndrome (Natrol 5-HTP tablets)",
+  "dx_id": "xilitol",
+  "especie": "c",
+  "sexo": "mc",
+  "edad": "e2",
+  "peso": 8,
+  "conc": "alerta",
+  "motivo": "tox",
+  "signs": [
+   "temb",
+   "midr",
+   "taqp",
+   "disn",
+   "expt"
+  ],
+  "ex": {
+   "temp": "37.7",
+   "fc": "120",
+   "fr": "60",
+   "muc": "rosa",
+   "tllc": "n",
+   "gluc": "176"
+  },
+  "ans": {
+   "toxt": "xil",
+   "gluc": "n",
+   "nak": "n",
+   "hep_lab": "n"
+  },
+  "cita": "Upon arrival, the patient was agitated and tremoring. ... bilateral mydriasis was reported. The patient was ambulatory and responsive. Heart rate was 120 beats per minute (bpm), respiratory rate was 60 breaths per minute, and rectal temperature was 37.7°C."
+ },
+ {
+  "n": 4,
+  "pmcid": "PMC8604114",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8604114/",
+  "titulo": "Autoimmune polyendocrine syndrome with hypoadrenocorticism and diabetes mellitus in a dog: A rare case.",
+  "dx_final": "Hypoadrenocorticism concurrent with diabetes mellitus (autoimmune polyendocrine syndrome)",
+  "dx_id": "addison",
+  "especie": "c",
+  "sexo": "hc",
+  "edad": "e3",
+  "conc": "dep",
+  "motivo": "gen",
+  "signs": [
+   "anor",
+   "ment",
+   "vom"
+  ],
+  "hxs": [
+   "dm"
+  ],
+  "ans": {
+   "nak": [
+    "hipona",
+    "hipocl"
+   ],
+   "gluc": "lo",
+   "dm": "si"
+  },
+  "cita": "A 9-year-old spayed female miniature poodle diagnosed with insulin-dependent diabetes mellitus emergently visited our clinic for anorexia, severe depression, and vomiting. Hyponatremia, hypochloridemia, and recurrent hypoglycaemia were found."
+ },
+ {
+  "n": 5,
+  "pmcid": "PMC3118290",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3118290/",
+  "titulo": "A Dog with Pseudo-Addison Disease Associated with Trichuris vulpis Infection.",
+  "dx_final": "Trichuris vulpis infection (pseudo-Addison disease)",
+  "dx_id": "ge_parasit",
+  "especie": "c",
+  "motivo": "dig",
+  "signs": [
+   "vom",
+   "diar",
+   "anor",
+   "pesop"
+  ],
+  "ans": {
+   "nak": [
+    "bajo",
+    "hiperk",
+    "hipona"
+   ]
+  },
+  "cita": "A female Rottweiler dog was presented with a history of intermittent vomiting and diarrhoea, dysorexia, weakness, and weight loss. ... electrolyte analyses ... demonstrated hyponatremia and hyperkalemia with a decreased sodium/potassium ratio."
+ },
+ {
+  "n": 6,
+  "pmcid": "PMC9889692",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9889692/",
+  "titulo": "Electroencephalography of rapid eye movement sleep behavior disorder in a dog with generalized tetanus.",
+  "dx_final": "Generalized tetanus",
+  "dx_id": "tetanos",
+  "especie": "c",
+  "sexo": "he",
+  "edad": "e0",
+  "conc": "alerta",
+  "motivo": "neu",
+  "signs": [
+   "rigid",
+   "mios",
+   "pus"
+  ],
+  "cita": "A 3-month-old intact female Airedale dog was presented ... for evaluation of rapid-onset generalized increased muscle tone and abnormal facial expression. On neurological examination, the dog had normal mentation, ... with marked generalized extensor rigidity and intermittent muscle spasms, trismus, risus sardonicus, miosis oculus uterque (OU)... Multiple small grass awn lesions with suppurative discharge were noted on the paws and digits."
+ },
+ {
+  "n": 7,
+  "pmcid": "PMC7082871",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7082871/",
+  "titulo": "Urethral obstruction and urolithiasis associated with patent urachus in a 12-week-old kitten.",
+  "dx_final": "Urethral obstruction (urethral plug, struvite urolithiasis) with patent urachus",
+  "dx_id": "obs_uret_f",
+  "especie": "f",
+  "sexo": "me",
+  "edad": "e0",
+  "conc": "alerta",
+  "motivo": "uro",
+  "signs": [
+   "estr",
+   "olig",
+   "dabd",
+   "hemu"
+  ],
+  "ans": {
+   "vejiga": "grande",
+   "nak": "hiperk",
+   "orinq": "obst"
+  },
+  "cita": "On the third day, vocalizing in the litterbox, stranguria and decreased urine production were noted, without hematuria. At the referring veterinary clinic, an enlarged, firm bladder ... were diagnosed. ... hyperkalemia (7.1 mmol/l)."
+ },
+ {
+  "n": 8,
+  "pmcid": "PMC7128840",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7128840/",
+  "titulo": "Skin fragility syndrome in a cat with cholangiohepatitis and hepatic lipidosis.",
+  "dx_final": "Cholangiohepatitis and hepatic lipidosis (with skin fragility syndrome)",
+  "dx_id": "colangitis",
+  "especie": "f",
+  "sexo": "hc",
+  "edad": "e3",
+  "conc": "dep",
+  "motivo": "met",
+  "signs": [
+   "vom",
+   "anor",
+   "pesop",
+   "icter",
+   "letar"
+  ],
+  "ans": {
+   "hep_lab": "alta",
+   "dur": "d3"
+  },
+  "cita": "The cat was admitted ... with a 6-week history of vomiting, inappetence and weight loss. Remarkable signs were weakness, lethargy and profound jaundice that had been present for 10 days according to the owner."
+ },
+ {
+  "n": 9,
+  "pmcid": "PMC13314154",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13314154/",
+  "titulo": "Successful management of recurrent feline hepatic lipidosis with equine placenta extract supplementation: A case report.",
+  "dx_final": "Feline hepatic lipidosis",
+  "dx_id": "lipidosis",
+  "especie": "f",
+  "sexo": "mc",
+  "edad": "e4",
+  "motivo": "met",
+  "signs": [
+   "anor",
+   "vom",
+   "icter"
+  ],
+  "ans": {
+   "hep_lab": "alta",
+   "dur": "d2"
+  },
+  "cita": "A 14-year-old neutered male Egyptian Mau cat presented with a 1-week history of anorexia, intermittent vomiting, and jaundice. Plasma biochemistry revealed markedly elevated levels of alanine aminotransferase (ALT: 7270 U/L) ... and total bilirubin (5.5 mg/dl)."
+ },
+ {
+  "n": 10,
+  "pmcid": "PMC9781145",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9781145/",
+  "titulo": "Transmission of Escherichia coli Causing Pyometra between Two Female Dogs.",
+  "dx_final": "Pyometra (E. coli)",
+  "dx_id": "piometra",
+  "especie": "c",
+  "sexo": "he",
+  "edad": "e2",
+  "motivo": "uro",
+  "signs": [
+   "letar",
+   "anor",
+   "desv"
+  ],
+  "ans": {
+   "desvq": "pus"
+  },
+  "cita": "Two 5-year-old Chow Chow dogs ... were referred to a veterinary hospital with suspected pyometra. Both animals showed prostration, anorexia, and purulent vulvar discharge over a 1-week period."
+ },
+ {
+  "n": 11,
+  "pmcid": "PMC9857122",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9857122/",
+  "titulo": "Stump pyometra in a spayed female dog secondary to tamoxifen.",
+  "dx_final": "Stump pyometra",
+  "dx_id": "piom_munon",
+  "especie": "c",
+  "sexo": "hc",
+  "edad": "e2",
+  "peso": 23.7,
+  "conc": "alerta",
+  "motivo": "uro",
+  "signs": [
+   "desv",
+   "celoc"
+  ],
+  "ex": {
+   "temp": "38.8"
+  },
+  "ans": {
+   "desvq": "pus",
+   "eco": "utero",
+   "leuco": "n",
+   "palp": "normal"
+  },
+  "cita": "The owners had noted more pronounced vulvar swelling and licking. ... The vulva was moderately enlarged with moderate amounts of purulent discharge noted. A brief point-of-care ultrasound revealed a fluid-filled structure in the caudal abdomen near the urinary bladder."
+ },
+ {
+  "n": 12,
+  "pmcid": "PMC9546364",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9546364/",
+  "titulo": "Elective cricothyrotomy in a dog with transient laryngeal paralysis secondary to Australian paralysis tick (Ixodes holocyclus) envenomation.",
+  "dx_final": "Tick paralysis (Ixodes holocyclus) with aspiration pneumonia",
+  "dx_id": "prn",
+  "especie": "c",
+  "sexo": "hc",
+  "edad": "e2",
+  "peso": 20.7,
+  "motivo": "neu",
+  "signs": [
+   "paresia",
+   "regurg",
+   "disn"
+  ],
+  "ex": {
+   "pulm": "crep"
+  },
+  "ans": {
+   "garr": "si",
+   "ausc": "crep",
+   "tfast": "lineasb"
+  },
+  "cita": "A 2-year-old female spayed German shepherd dog weighing 20.7 kg was referred ... for a 12-h history of generalised weakness progressing to non-ambulatory tetraparesis. A paralysis tick (Ixodes holocyclus) was removed ... An increased respiratory effort was observed with harsh lung sounds and crackles ... The dog regurgitated during the initial exam."
+ },
+ {
+  "n": 13,
+  "pmcid": "PMC5661758",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5661758/",
+  "titulo": "Persistent pit viper envenomation in a cat.",
+  "dx_final": "Suspected pit viper envenomation",
+  "dx_id": "ofidismo",
+  "especie": "f",
+  "sexo": "hc",
+  "edad": "e2",
+  "conc": "dep",
+  "motivo": "hem",
+  "signs": [
+   "herida",
+   "petq",
+   "pali",
+   "letar",
+   "colap",
+   "tlc",
+   "taqp",
+   "sial",
+   "inflam",
+   "expt"
+  ],
+  "ex": {
+   "muc": "pali",
+   "pulso": "deb",
+   "gluc": "365"
+  },
+  "ans": {
+   "toxt": "serp",
+   "hto": "low",
+   "pas": "bajo",
+   "nak": "hipok",
+   "gluc": "vhi"
+  },
+  "cita": "On physical examination, the cat was obtunded and in lateral recumbency. It had weak femoral pulses, pale oral mucous membranes, sinus tachycardia, tachypnea and hypersalivation. There was active hemorrhage from the puncture wounds ... The right forelimb was painful on palpation and had diffuse swelling."
+ },
+ {
+  "n": 14,
+  "pmcid": "PMC11119382",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11119382/",
+  "titulo": "Atropine sulfate as a continuous intravenous infusion for the treatment of organophosphate toxicity in a cat.",
+  "dx_final": "Organophosphate toxicity (suspected)",
+  "dx_id": "anticolin",
+  "especie": "f",
+  "sexo": "mc",
+  "edad": "e2",
+  "conc": "dep",
+  "motivo": "tox",
+  "signs": [
+   "brad",
+   "ment",
+   "taqp",
+   "anor",
+   "expt"
+  ],
+  "ans": {
+   "toxt": "carb"
+  },
+  "cita": "A 1-year-old male neutered domestic shorthair cat presented on an emergency basis with clinical signs suspected to be secondary to organophosphate (OP) toxicity. The control of clinical abnormalities (bradycardia, obtundation, tachypnea, anorexia) was achieved..."
+ },
+ {
+  "n": 15,
+  "pmcid": "PMC10241178",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10241178/",
+  "titulo": "Cytokine Adsorption as an Adjunctive Treatment for Patients with Immune-Mediated Hemolytic Anemia Receiving Therapeutic Plasma Exchange: A Case Series of 3 Dogs. (Patient 1)",
+  "dx_final": "Immune-mediated hemolytic anemia",
+  "dx_id": "ahim",
+  "especie": "c",
+  "sexo": "hc",
+  "edad": "e3",
+  "motivo": "gen",
+  "signs": [
+   "letar",
+   "anor"
+  ],
+  "ans": {
+   "hto": "vlow",
+   "leuco": "alto",
+   "aglut": "pos",
+   "hep_lab": "alta",
+   "crea": "n",
+   "plaq": "bajo"
+  },
+  "cita": "Patient 1 is a 7-year Female Spayed Golden Retriever that was presented for acute onset of lethargy and anorexia. CBC showed a regenerative anemia (hematocrit 14.0% ...) and a mild leukocytosis ... hyperbilirubinemia (3.6mg/dl)."
+ },
+ {
+  "n": 16,
+  "pmcid": "PMC3315729",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3315729/",
+  "titulo": "First case of Anaplasma platys infection in a dog from Croatia.",
+  "dx_final": "Anaplasma platys infection with Babesia vogeli co-infection",
+  "dx_id": "hemopar",
+  "especie": "c",
+  "edad": "e2",
+  "motivo": "dig",
+  "signs": [
+   "diar"
+  ],
+  "ans": {
+   "plaq": "bajo",
+   "leuco": "n",
+   "pt": "baja"
+  },
+  "cita": "One month later the dog was presented to a local veterinarian in Germany due to intermittent/recurrent diarrhoea. ... Thrombocytopenia was registered as well (62 × 10^9/L) ... decreased albumin values of 2.70 g/dL."
+ },
+ {
+  "n": 17,
+  "pmcid": "PMC11185221",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11185221/",
+  "titulo": "Unilateral retrobulbar haemorrhage in a cat secondary to suspected anticoagulant rodenticide intoxication.",
+  "dx_final": "Retrobulbar haemorrhage secondary to suspected anticoagulant rodenticide intoxication",
+  "dx_id": "rodent",
+  "especie": "f",
+  "sexo": "he",
+  "edad": "e1",
+  "motivo": "oft",
+  "signs": [
+   "ojo",
+   "petq",
+   "expt"
+  ],
+  "ans": {
+   "toxt": "rod"
+  },
+  "cita": "A 6-month-old intact female mixed-breed kitten presented with severe exophthalmos of the left eye. Periocular lesions, including subconjunctival haemorrhage, third eyelid protrusion, and left eyelid oedema, were detected... Coagulation panels were markedly prolonged and severe anaemia was detected."
+ },
+ {
+  "n": 18,
+  "pmcid": "PMC10226919",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10226919/",
+  "titulo": "Successful autologous transfusion from the subcutaneous space in a domestic shorthair cat with suspected anticoagulant rodenticide toxicity.",
+  "dx_final": "Suspected anticoagulant rodenticide (brodifacoum) toxicity with large haematoma",
+  "dx_id": "rodent",
+  "especie": "f",
+  "sexo": "he",
+  "edad": "e1",
+  "motivo": "piel",
+  "signs": [
+   "bulto",
+   "expt"
+  ],
+  "ans": {
+   "toxt": "rod",
+   "exppos": "cebo"
+  },
+  "cita": "A 6-month-old female entire domestic shorthair cat was presented with a 4-day history of progressive swelling over the dorsal cranium. Subsequent diagnostics revealed a large haematoma, a secondary haemostatic defect and a moderate anaemia. The owner disclosed access to multiple brodifacoum bait stations."
+ },
+ {
+  "n": 19,
+  "pmcid": "PMC11256139",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11256139/",
+  "titulo": "Detection of Anaplasma phagocytophilum in an inflammatory pericardial effusion of a dog.",
+  "dx_final": "Inflammatory pericardial effusion with cardiac tamponade (Anaplasma phagocytophilum)",
+  "dx_id": "taponamiento",
+  "especie": "c",
+  "sexo": "hc",
+  "edad": "e4",
+  "conc": "dep",
+  "motivo": "gen",
+  "signs": [
+   "letar",
+   "anor",
+   "diar",
+   "tos"
+  ],
+  "ans": {
+   "tfast": "peric",
+   "snap4": "neg",
+   "tosdur": "ag"
+  },
+  "cita": "An 11-year-old female spayed German Wirehaired Pointer with a 1-week history of lethargy, hyporexia, diarrhea, and coughing presented with pericardial effusion causing cardiac tamponade."
+ },
+ {
+  "n": 20,
+  "pmcid": "PMC6393819",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6393819/",
+  "titulo": "Cholangiocarcinoma and hepatic myelolipoma incarcerated in a peritoneopericardial diaphragmatic hernia with pulmonary metastasis and carcinomatosis in a cat.",
+  "dx_final": "Peritoneopericardial diaphragmatic hernia with incarcerated hepatic mass (cholangiocarcinoma)",
+  "dx_id": "hernia_diaf",
+  "especie": "f",
+  "sexo": "hc",
+  "edad": "e4",
+  "conc": "dep",
+  "motivo": "res",
+  "signs": [
+   "anor",
+   "letar",
+   "taqp",
+   "disn"
+  ],
+  "ans": {
+   "tfast": "visc"
+  },
+  "cita": "A 14-year-old female neutered Persian-cross cat was presented with a 1 week history of anorexia and lethargy. On physical examination, marked tachypnoea and dyspnoea were evident. Radiographs of the thorax revealed a globoid-shaped cardiac silhouette ... consistent with a peritoneopericardial diaphragmatic hernia (PPDH)."
+ },
+ {
+  "n": 21,
+  "pmcid": "PMC6794393",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6794393/",
+  "titulo": "Surgical management of a brain abscess due to plant foreign body in a dog.",
+  "dx_final": "Intracranial (brain) abscess due to migrating plant foreign body",
+  "dx_id": "estructural",
+  "especie": "c",
+  "sexo": "he",
+  "edad": "e2",
+  "conc": "dep",
+  "motivo": "neu",
+  "signs": [
+   "conv",
+   "ment"
+  ],
+  "ex": {
+   "card": "n",
+   "pulm": "n",
+   "pulso": "n"
+  },
+  "cita": "A 3-year-old female Great Dane was referred for acute onset behavioral changes (aggression and disorientation) of 2 weeks duration, and seizures from 24 hours prior to presentation. ... The neurological examination revealed the patient to be obtunded with decreased postural reactions and menace response worse in the left side."
+ },
+ {
+  "n": 22,
+  "pmcid": "PMC9545851",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9545851/",
+  "titulo": "Acute kidney injury manifesting as renal tubular acidosis with proximal and distal renal tubular dysfunction in a dog with acute pancreatitis.",
+  "dx_final": "Acute pancreatitis with severe ileus (and AKI/renal tubular acidosis)",
+  "dx_id": "pancreatitis",
+  "especie": "c",
+  "sexo": "hc",
+  "edad": "e2",
+  "peso": 6.2,
+  "conc": "dep",
+  "motivo": "dig",
+  "signs": [
+   "vom",
+   "regurg",
+   "anor",
+   "taqp",
+   "tlc"
+  ],
+  "ex": {
+   "fc": "157",
+   "fr": "40",
+   "muc": "rosa",
+   "tllc": "l",
+   "pulso": "deb",
+   "dh": "11",
+   "gluc": "50"
+  },
+  "ans": {
+   "vomfreq": "alta",
+   "dur": "d2",
+   "hto": "high",
+   "leuco": "alto",
+   "gluc": "lo",
+   "nak": "hiperna",
+   "pt": "alta",
+   "pas": "pre"
+  },
+  "cita": "The dog had a 2-day history of frequent vomiting and regurgitation ... On presentation at the referral hospital, the dog was dull, laterally recumbent, and nonambulatory. Mucous membranes were pink and tacky with a prolonged capillary refill time of 3 s. ... The dog was tachypneic, with a respiratory rate of 40/min."
+ },
+ {
+  "n": 23,
+  "pmcid": "PMC13198501",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13198501/",
+  "titulo": "Diagnosis of acetaminophen and codeine poisoning in a dog using earwax analysis by headspace gas chromatography-mass spectrometry (HS/GC-MS).",
+  "dx_final": "Acetaminophen and codeine poisoning",
+  "dx_id": "paracet",
+  "especie": "c",
+  "edad": "e3",
+  "conc": "dep",
+  "motivo": "tox",
+  "signs": [
+   "letar",
+   "sial",
+   "anor",
+   "traum",
+   "expt"
+  ],
+  "ans": {
+   "toxt": "paracet"
+  },
+  "cita": "A 9-year-old male mixed-breed dog was admitted following a traumatic accident and subsequent administration by its owner of a human medication containing acetaminophen and codeine. Clinical evaluation revealed lethargy, hypersalivation, hyporexia, dehydration, and neurological abnormalities."
+ },
+ {
+  "n": 24,
+  "pmcid": "PMC10832429",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10832429/",
+  "titulo": "Splenic torsion in a cat with chronic anemia.",
+  "dx_final": "Splenic torsion",
+  "dx_id": "torsion_esp",
+  "especie": "f",
+  "sexo": "hc",
+  "edad": "e2",
+  "conc": "dep",
+  "motivo": "abd",
+  "signs": [
+   "letar",
+   "vom",
+   "dist",
+   "masaab"
+  ],
+  "ans": {
+   "palp": "masa"
+  },
+  "cita": "A 4-year-old female spayed domestic shorthair cat with chronic anemia was evaluated for acute-onset lethargy, vomiting, abdominal distension, and a palpably enlarged and firm spleen."
+ },
+ {
+  "n": 25,
+  "pmcid": "PMC10778221",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10778221/",
+  "titulo": "Successful Emergency Management of a Dog with Ventilator-Dependent Acquired Myasthenia Gravis with Immunoadsorption.",
+  "dx_final": "Acquired myasthenia gravis (with megaesophagus)",
+  "dx_id": "miastenia",
+  "especie": "c",
+  "sexo": "he",
+  "edad": "e2",
+  "peso": 12.5,
+  "motivo": "res",
+  "signs": [
+   "tos",
+   "paresia",
+   "disn"
+  ],
+  "ans": {
+   "tosdur": "sem"
+  },
+  "cita": "A one-year-old, female intact Samoyed, 12.5 kg, was presented with coughing for 2 weeks, progressive appendicular and axial muscle weakness, megaesophagus and labored breathing for 5 days. ... the dog ... was non-ambulatory and showed abdominal and severely labored breathing."
+ },
+ {
+  "n": 26,
+  "pmcid": "PMC3113881",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3113881/",
+  "titulo": "Acute haemoabdomen associated with Angiostrongylus vasorum infection in a dog: a case report.",
+  "dx_final": "Acute haemoabdomen associated with Angiostrongylus vasorum infection",
+  "dx_id": "hemoabd",
+  "especie": "c",
+  "sexo": "he",
+  "edad": "e2",
+  "motivo": "cv",
+  "signs": [
+   "colap",
+   "pali",
+   "ascitis"
+  ],
+  "ex": {
+   "muc": "pali"
+  },
+  "ans": {
+   "eco": "efus"
+  },
+  "cita": "A one-year-old intact female, Danish shorthaired pointer was referred to the emergency service with a history of acute collapse and pale mucous membranes after a month of reduced activity... An ultrasound examination of the abdomen indicated the presence of a large amount of free fluid."
+ },
+ {
+  "n": 27,
+  "pmcid": "PMC10365030",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10365030/",
+  "titulo": "Urinary bladder hemangiosarcoma in a cat treated with partial cystectomy and adjuvant metronomic cyclophosphamide and thalidomide.",
+  "dx_final": "Urinary bladder hemangiosarcoma",
+  "dx_id": "neo_uri",
+  "especie": "f",
+  "sexo": "mc",
+  "edad": "e2",
+  "motivo": "uro",
+  "signs": [
+   "hemu",
+   "estr"
+  ],
+  "cita": "A 4-year-old male neutered domestic shorthair cat was presented with a 3-month history of hematuria and stranguria; ultrasonography identified a large bladder mass."
+ },
+ {
+  "n": 28,
+  "pmcid": "PMC9201503",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9201503/",
+  "titulo": "Case Report: Successful Management and Long-Term Follow-Up of Bilateral Ureteral Ligation in a Dog Secondary to Cryptorchid Castration Utilizing Bilateral Ureteral Stents and a Neoureterocystostomy Procedure.",
+  "dx_final": "Bilateral ureteral ligation after cryptorchid castration",
+  "dx_id": "lig_ureter",
+  "especie": "c",
+  "sexo": "mc",
+  "edad": "e1",
+  "peso": 30,
+  "conc": "dep",
+  "motivo": "posq",
+  "signs": [
+   "letar",
+   "vom",
+   "estr",
+   "posq"
+  ],
+  "hxs": [
+   "cx"
+  ],
+  "ans": {
+   "cxtipo": "orq",
+   "cxdias": "d5"
+  },
+  "cita": "A 7-month-old male-castrated Weimaraner weighing 30 kg was presented ... for evaluation of a 4-day history of lethargy, vomiting, and stranguria following exploratory laparotomy for a left-sided unilateral cryptorchid castration."
+ },
+ {
+  "n": 29,
+  "pmcid": "PMC7227221",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7227221/",
+  "titulo": "Fatal metaldehyde poisoning in a dog confirmed by gas chromatography.",
+  "dx_final": "Metaldehyde poisoning",
+  "dx_id": "metaldehido",
+  "especie": "c",
+  "sexo": "me",
+  "edad": "e1",
+  "peso": 3.0,
+  "conc": "estupor",
+  "motivo": "tox",
+  "signs": [
+   "vom",
+   "conv",
+   "sial",
+   "ment",
+   "expt"
+  ],
+  "ans": {
+   "toxt": "metald",
+   "toxtime": "t1",
+   "convt": "status"
+  },
+  "cita": "An eleven-month-old, 3.0 kg, male German Spitz was presented for emergency care with acute vomiting and seizures 3 hours after suspected accidental ingestion of commercial molluscicide containing 3% metaldehyde. The animal was in lateral recumbency and showed stuporous mentation, salivation, tonic-clonic status epilep[ticus]"
+ },
+ {
+  "n": 30,
+  "pmcid": "PMC7444139",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7444139/",
+  "titulo": "Conventional treatment of a metaldehyde-intoxicated cat with additional use of low-dose intravenous lipid emulsion.",
+  "dx_final": "Metaldehyde intoxication (confirmed by faecal analysis after discharge)",
+  "dx_id": "metaldehido",
+  "especie": "f",
+  "sexo": "me",
+  "conc": "estupor",
+  "motivo": "neu",
+  "signs": [
+   "temb",
+   "ment",
+   "vest",
+   "expt"
+  ],
+  "cita": "An adult male intact domestic shorthair cat was presented for acute onset of generalised tremors, stupor, horizontal nystagmus, anisocoria and bilateral absence of pupillary light and palpebral reflexes."
+ },
+ {
+  "n": 31,
+  "pmcid": "PMC12206964",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12206964/",
+  "titulo": "Renal parenchymal rupture, pelvic rupture and uroabdomen secondary to bilateral renal hemorrhage and pyelonephritis in a cat.",
+  "dx_final": "Uroperitoneum/uroretroperitoneum from bilateral renal pelvic and parenchymal rupture",
+  "dx_id": "uroabd",
+  "especie": "f",
+  "sexo": "mc",
+  "edad": "e1",
+  "motivo": "uro",
+  "signs": [
+   "hemu",
+   "estr"
+  ],
+  "hxs": [
+   "obsu"
+  ],
+  "cita": "An 8-month-old male castrated domestic shorthair cat was presented for acute stranguria, pollakiuria and vocalization. The patient was diagnosed with urethral obstruction ... At 36 h after discharge, the cat started passing severely hemorrhagic urine and was diagnosed with a uroperitoneum and uroretroperitoneum."
+ },
+ {
+  "n": 32,
+  "pmcid": "PMC7934049",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7934049/",
+  "titulo": "Successful resolution of urothorax secondary to non-traumatic uroabdomen in a cat managed with peritoneal dialysis as a bridge to surgery.",
+  "dx_final": "Non-traumatic uroabdomen (urinary bladder rupture)",
+  "dx_id": "uroabd",
+  "especie": "f",
+  "sexo": "mc",
+  "edad": "e3",
+  "motivo": "cv",
+  "signs": [
+   "colap",
+   "ascitis"
+  ],
+  "ans": {
+   "nak": "hiperk"
+  },
+  "cita": "A 9-year-old neutered male domestic shorthair cat was presented for evaluation of severe hemodynamic collapse and suspected lower urinary tract disease. On admission, severe metabolic acidosis, hyperkalemia and azotemia, and electrocardiographic findings consistent with cardiotoxicity were identified."
+ },
+ {
+  "n": 33,
+  "pmcid": "PMC8288731",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8288731/",
+  "titulo": "Use of a pleural access port for the treatment of pyothorax in a cat.",
+  "dx_final": "Pyothorax (septic pleural effusion, Pasteurella multocida)",
+  "dx_id": "derrame",
+  "especie": "f",
+  "sexo": "hc",
+  "edad": "e1",
+  "conc": "dep",
+  "motivo": "res",
+  "signs": [
+   "letar",
+   "disn",
+   "taqp",
+   "fieb",
+   "posq"
+  ],
+  "hxs": [
+   "cx"
+  ],
+  "ex": {
+   "card": "apag"
+  },
+  "ans": {
+   "tfast": "pleural",
+   "ausc": "apag",
+   "cxtipo": "ovh",
+   "cxdias": "d14"
+  },
+  "cita": "An 11-month-old British short-haired cat was presented for a sudden onset of lethargy, dyspnea, and tachypnea, following an ovariohysterectomy 10 days prior ... Pyrexia and muffled cardiac sounds on the left hemithorax were noted. ... Radiography and ultrasonography confirmed a pleural effusion."
+ },
+ {
+  "n": 34,
+  "pmcid": "PMC11816129",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11816129/",
+  "titulo": "Unexpected Basal Anti-Müllerian Hormone Concentrations in a 6-Year-Old Bitch Presenting an Ovarian Remnant.",
+  "dx_final": "Ovarian remnant syndrome (histologically confirmed)",
+  "dx_id": "ovrem",
+  "especie": "c",
+  "sexo": "hc",
+  "edad": "e3",
+  "peso": 29,
+  "motivo": "uro",
+  "signs": [
+   "desv",
+   "celoc"
+  ],
+  "ex": {
+   "temp": "38.6",
+   "fc": "90",
+   "fr": "20"
+  },
+  "ans": {
+   "hormq": "no",
+   "espcuando": "m24",
+   "palp": "normal"
+  },
+  "cita": "Callie, a 6-year-old, 29 kg spayed female mixed-breed German Shepherd, was brought ... due to a serosanguineous discharge from the vulva and attraction to male dogs. The owner reported that Callie had undergone a partial ovariohysterectomy about 10 months prior to the visit."
+ }
+]

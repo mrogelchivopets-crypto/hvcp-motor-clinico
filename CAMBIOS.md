@@ -1,5 +1,21 @@
 # Historial de cambios del Motor Clínico
 
+## Validación · 30/11/2026 · 3000 simulaciones, 34 casos reales publicados y el registro (pedido por Melvyn)
+
+Motor evaluado: compilación 2026-11-30b (con M20–M23). Sin cambios en el motor en esta sección.
+
+| Fuente | Casos | 1.er lugar | Entre los 3 primeros | Antes de los cambios del 30/11 (2026-11-29b) |
+|---|---|---|---|---|
+| Simulación por perfiles (`tests/simulacion_motor.mjs`) | 3000 (152 perfiles) | 73,3 % | 91,0 % | 73,3 % · 90,7 % |
+| Casos reales publicados (`tests/casos_reales.mjs`, `docs/v8/casos_reales.json`) | 34 (18 perros, 16 gatos) | 19 (56 %) | 21 (62 %) | 19 · 21 |
+| Registro del hospital (cierres evaluables, datos registrados) | 152 | 97 (64 %) | 125 (82 %) | 97 · 123 |
+| Registro, con los resultados que solo quedaron en el cierre | 152 | 105 (69 %) | 130 (86 %) | 105 · 127 |
+
+- **Simulación** (`node tests/simulacion_motor.mjs 3000 71faf82`): un perfil por diagnóstico con especie y sexo compatibles (incluye exclusiones fuertes por sexo), conciencia, signo clave, signos de apoyo, respuestas y antecedentes que suman, el requisito del diagnóstico y ruido (un signo ajeno en la mitad de los casos). Mejoran eclampsia (55 → 65 % en el top-3), micoplasmosis (70 → 85 %) y seroma (84 → 100 %); ninguno empeora. Más débiles: intoxicación por chocolate (40 %), Helicobacter (40 %) y uvas (45 %), sobre todo cuando no se responde qué tóxico fue («exposición tóxica no identificada» queda 1.ª, que es lo correcto sin ese dato). Confusiones más frecuentes: micoplasmosis → retrovirosis, esofagitis → megaesófago, linfoma mediastínico → derrame pleural, xilitol → hipoglucemia, torsión esplénica → neoplasia esplénica. Resultado completo en `docs/v8/simulacion_motor.json`.
+- **Casos reales publicados:** 34 reportes de caso de acceso abierto (Europe PMC), codificados solo con los datos de cada fuente (PMCID y cita en el archivo). Fuera del top-3: Addison atípico en perra diabética con hipoglucemia (5.º), gastroenteritis parasitaria (6.º), colangitis con lipidosis concomitante (5.º), parálisis por garrapata con neumonía (5.º), **taponamiento con derrame pericárdico en la TFAST que no aparece** (el perro no tenía ningún signo llave), absceso cerebral (5.º), pancreatitis grave en shock (9.º), **torsión esplénica en gato** (el diagnóstico está definido solo para perros), miastenia sin regurgitación registrada, neoplasia urinaria felina (4.º), **ligadura de uréter tras laparotomía por criptorquidia** (5.º; las reglas solo suman con OVH o cirugía urinaria), metaldehído en gato sin exposición conocida (9.º) y uroabdomen tras sondaje uretral (no aparece).
+- **Prueba sin publicar (M24, propuesta):** que una respuesta de examen decisiva (regla de +40 o más en una pregunta de laboratorio o imagen) baste para considerar el diagnóstico aunque falten sus signos llave. Efecto medido: casos reales 19 → 20 en 1.er lugar (el taponamiento pasa a 1.º); registro sin cambios en el top-3; simulación 91,0 % → 91,0 %. Pendiente de autorización.
+- Propuestas de 1 caso (señales): torsión esplénica también en gatos; ligadura de uréter +10 con laparotomía (criptorquidia abdominal).
+
 ## v8.0 — compilación 2026-11-30b · 30/11/2026 · casos en que el motor no llegó al diagnóstico (M20–M23, pedido de la Dirección General)
 
 Origen: análisis del registro del 30/11 a las 16:00 (297 casos, 176 cierres; 152 evaluables: definitivo codificado, con confirmación y sin RCP), pedido por Melvyn. Con la compilación 2026-11-30a: 97 en 1.er lugar y 123 entre los 3 primeros; 29 fuera del top-3 (4 por datos que solo quedaron en el cierre, 5 fuera del catálogo y 20 de ajuste, 9 de ellos ya citados en secciones anteriores).
