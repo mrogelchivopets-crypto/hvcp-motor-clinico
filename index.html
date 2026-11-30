@@ -2579,11 +2579,12 @@ ADDX({id:"lig_ureter",n:"Ligadura o lesión del uréter durante la cirugía",c:"
 // «cardiopatía o soplo» (+30) si no hay antecedente cardíaco; conservan su propio peso (galope +25, arritmia +15). El soplo no cambia.
 // Casos: MC-534HEV, MC-237UHT, MC-3SZ3C4, MC-GGBYCR, MC-DEBY6Q, MC-BA2XZ6, MC-W6G2ZT (ICC 1.ª sin confirmarse).
 // M18 · 30/11/2026: en los indicadores, Hipocalcemia (GEN-END-390) equivale a Hipocalcemia puerperal / eclampsia (GEN-REP-111). Casos: MC-H3PVVS, MC-8EYNFA.
+// M19 · 30/11/2026: en los indicadores, Cistitis (GEN-URI-027) equivale a Infección urinaria / pielonefritis (GEN-URI-153). Caso: MC-9VJVUN.
 (()=>{
   const _exD=exDerive;
   exDerive=function(){const r=_exD(),e=ST.ex||{};if((e.card==="galope"||e.card==="arrit")&&!(ST.hxs&&ST.hxs.has("card")))r.a.cardx=e.card;return r};
   const d=DX.find(x=>x.id==="icc"); if(d) d.r.push(["cardx",["galope","arrit"],-30,"Galope o arritmia sin cardiopatía conocida: no cuentan como cardiopatía"]);
-  Object.assign(DX_EQUIV,{"GEN-END-390":"GEN-REP-111"});
+  Object.assign(DX_EQUIV,{"GEN-END-390":"GEN-REP-111","GEN-URI-027":"GEN-URI-153"});
 })();
 const ST = {hxs:new Set(),motivo2:null,soapSel:new Set(),openSys:new Set(),motivo:null,esp:null,peso:null,edad:null,sexo:null,hemo:null,vac:new Set(),signs:new Set(),ans:{},open:new Set(),
   fl:{tipo:"rl",desh:"0",horas:"24",perd:0,form:"b",ped:false,na:"",iris:{crea:"",sdma:"",upc:"",pas:""}}};

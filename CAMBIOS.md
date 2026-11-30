@@ -1,5 +1,21 @@
 # Historial de cambios del Motor Clínico
 
+## v8.0 — compilación 2026-11-30a · 30/11/2026 16:25 · ICC sin doble conteo de galope o arritmia (M17); hipocalcemia ≡ eclampsia (M18) y cistitis ≡ infección urinaria (M19)
+
+Autorizadas por la Dirección General (Melvyn Rogel) el 30/11/2026, tras el análisis de las 10:35.
+
+- **M17 · Edema pulmonar cardiogénico (ICC izquierda):** el ritmo de galope o la arritmia del examen físico ya no suman como «cardiopatía o soplo» (+30) cuando no hay antecedente cardíaco; conservan su propio peso (galope +25, arritmia +15). El soplo y el antecedente cardíaco no cambian. Casos de origen (ICC 1.ª sin confirmarse): MC-534HEV, MC-237UHT, MC-3SZ3C4, MC-GGBYCR, MC-DEBY6Q, MC-BA2XZ6 y MC-W6G2ZT.
+- **M18 · Indicadores:** Hipocalcemia (GEN-END-390) equivale a Hipocalcemia puerperal / eclampsia (GEN-REP-111) en DX_EQUIV. Casos: MC-H3PVVS y MC-8EYNFA. No cambia puntajes.
+- **M19 · Indicadores:** Cistitis (GEN-URI-027) equivale a Infección urinaria / pielonefritis (GEN-URI-153) en DX_EQUIV. Caso: MC-9VJVUN. No cambia puntajes.
+- Implementación: bloque IIFE antes de `const ST = {` (deriva `cardx` del examen y agrega la regla a la ICC; amplía DX_EQUIV).
+
+### Verificación
+- `node --check` del script, OK.
+- Registro completo (exportación del 30/11 a las 10:00, 295 casos) reproducido antes y después: 6 casos distintos, todos porque baja la ICC (MC-3SZ3C4, MC-GGBYCR, MC-DEBY6Q, MC-BA2XZ6, MC-HBSPZ4 y MC-TCGLZ5). En los 150 cierres evaluables, el diagnóstico definitivo queda 1.º en 95 (antes 94) y entre los 3 primeros en 121 (antes 119); ningún caso empeora y las 2 ICC confirmadas siguen 1.ª. M19 no cambia ninguna lista.
+- `tests/equivalencia.spec.js` contra HEAD con `EQ_REPORTE=1` (800 casos, con M17 y M18): 678 idénticos y 122 distintos, todos esperados y revisados. En los 122 el examen tiene galope o arritmia; solo cambia el puntaje de la ICC (y con él el orden, la lista de alta en 16 y la nota SOAP en 8); ninguna alerta cambia. La ICC deja el 1.er lugar en 10. M19 solo amplía DX_EQUIV.
+- `tests/v8.spec.js`: 26/26 (en la nube la librería xlsx se sirvió desde `node_modules`, porque cdnjs no es accesible desde ahí).
+- Reporte relacionado: «Casos en los que el motor no llegó al diagnóstico del médico» (29 de 150 cierres fuera del top-3: 19 por omisión de datos, 4 fuera del catálogo, 4 de ajuste y 2 inconsistentes).
+
 ## Verificación · 30/11/2026 · reproducción del registro para M15 y M16
 
 - Registro del 27/11 a las 16:00 (última exportación: 236 casos, 122 cierres), leído de OneDrive con el conector de Microsoft 365. Cada caso reproducido con todos sus datos en la compilación 2026-11-28b (antes de M15) y en la 2026-11-29b (con M15 y M16).
