@@ -52,7 +52,9 @@ const LOTES = 8;
 const HORA_FIJA = new Date("2026-11-17T10:30:00-06:00");
 
 // Se ejecuta dentro de la página original: genera y aplica un caso, devuelve las acciones.
-function generarYAplicar([semilla, conConc]) {
+// Acepta generarYAplicar(semilla) (forma anterior, la usan la tarea programada y otros scripts) o generarYAplicar([semilla, conConc]).
+function generarYAplicar(arg) {
+  const [semilla, conConc] = Array.isArray(arg) ? arg : [arg, typeof setConc === "function"];
   let s = semilla >>> 0 || 1;
   const rnd = () => { s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; };
   const p = (prob) => rnd() < prob;

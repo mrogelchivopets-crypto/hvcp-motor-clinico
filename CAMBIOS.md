@@ -1,5 +1,14 @@
 # Historial de cambios del Motor Clínico
 
+## Verificación · 30/11/2026 · reproducción del registro para M15 y M16
+
+- Registro del 27/11 a las 16:00 (última exportación: 236 casos, 122 cierres), leído de OneDrive con el conector de Microsoft 365. Cada caso reproducido con todos sus datos en la compilación 2026-11-28b (antes de M15) y en la 2026-11-29b (con M15 y M16).
+- **231 de 236 casos idénticos.** En los 5 distintos no cambia el 1.er diagnóstico, la lista de alta probabilidad ni las alertas:
+  - MC-9VJVUN (hembra esterilizada, «Cirugía reciente», oliguria; cerrado como cistitis) y MC-XB9E9E (hembra esterilizada, «Cirugía reciente», vómito): aparece abajo «Ligadura o lesión del uréter» (20 y 10 puntos). Esperado.
+  - MC-74FT3Y, MC-4KXV6X y MC-GYHDVN (incontinencia): aparece la pregunta «¿Desde cuándo gotea orina?». Esperado.
+- `tests/equivalencia.spec.js`: `generarYAplicar` vuelve a aceptar solo la semilla (como la llama la tarea programada); con un arreglo `[semilla, conConc]` sigue funcionando.
+- La exportación automática no corre desde el 27/11 a las 16:00 (computadora apagada o sin sesión de Windows): los casos del fin de semana no están en el registro de OneDrive.
+
 ## v8.0 — compilación 2026-11-29b · 29/11/2026 · ovario remanente, piometra del muñón y ligadura del uréter (M16, pedido de la Dirección General)
 
 Origen: Melvyn pidió agregar las tres complicaciones que habían quedado fuera de M15. Sin códigos de caso de origen.
