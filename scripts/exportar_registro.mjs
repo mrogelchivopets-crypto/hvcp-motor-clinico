@@ -1,7 +1,7 @@
 // Exporta el registro del hospital a una carpeta (OneDrive) sin intervención:
 //   Registro_Motor_Clinico_HVCP.xlsx        → el Excel vigente (mismas hojas que «Exportar a Excel» del panel)
 //   historico/Registro_..._AAAA-MM-DD.xlsx  → copia del día (queda la última versión de cada día)
-//   datos/registro.json                     → casos, cierres y sesiones en bruto, para el análisis diario
+//   datos/registro.json                     → casos, cierres, sesiones y perfiles de médico en bruto, para el análisis diario
 //   exportacion.log                         → una línea por ejecución
 //   Tablero_Motor_Clinico.html y Reportes/tablero/casos.json → el tablero, regenerado en cada exportación
 // Uso:  node scripts/exportar_registro.mjs            (lee .env.exportacion, ver .env.exportacion.ejemplo)
@@ -100,7 +100,9 @@ async function exportar(cfg) {
       const wb = regLibro("Todo el registro");
       const b64 = XLSX.write(wb, { bookType: "xlsx", type: "base64" });
       const datos = { generado: new Date().toISOString(), version_motor: MOTOR_VER, casos: REG.todos,
-        cierres: Object.fromEntries(REG.cierresTodos || new Map()), sesiones: REG.ses || [] };
+        cierres: Object.fromEntries(REG.cierresTodos || new Map()), sesiones: REG.ses || [],
+        // Perfiles de médico (también sin casos); null si la cuenta no puede leerlos (falta la migración 11)
+        medicos: REG.meds ? REG.meds.map((m) => ({ id: m.id, nombre: m.nombre, activo: m.activo, creado: m.creado })) : null };
       await sb.auth.signOut();
       return { b64, datos, n: REG.todos.length, cerrados: REG.todos.filter((c) => cerrado(REG.cierresTodos.get(c.id))).length };
     }, { url: cfg.SUPABASE_URL, key: cfg.SUPABASE_PUBLISHABLE_KEY, email: cfg.LECTOR_EMAIL, pass: cfg.LECTOR_PASSWORD });

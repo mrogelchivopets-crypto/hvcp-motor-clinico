@@ -3461,7 +3461,7 @@ const VCAP={"14":"Enfermedades de la Piel y Tejido Subcutáneo","01":"Enfermedad
 // ═══════════════════════════════════════════════════════════════
 // V6 (v8.0): única fuente de la versión. Se usa en el título, el encabezado, la nota SOAP, el pie y el registro.
 // version.json (raíz del repositorio) debe tener los mismos valores: «Nuevo paciente» lo compara para actualizar.
-const MC_VERSION="8.0", MC_BUILD="2026-12-01b";
+const MC_VERSION="8.0", MC_BUILD="2026-12-01c";
 const MOTOR_VER=MC_VERSION; // nombre anterior (registro, scripts de catálogo, exportación y retroalimentación)
 document.title="HVCP ER Motor Clínico v"+MC_VERSION+" · registro en línea";
 {const h=document.getElementById("htitle");if(h)h.textContent="Motor Clínico de Urgencias v"+MC_VERSION+" · registro en línea";}
@@ -4186,6 +4186,10 @@ function regLibro(etq){
       ["Estado hemodinámico","Casos","Con dx definitivo","Top-1","Top-3"],...st.porHemo.map(r=>[r.l,r.n,r.nEv,fG(r,"h1"),fG(r,"h3")]),[],
       ["Médico cambió el dx del motor",st.medVsMotor.n],["Acertó el médico",st.medVsMotor.med],["Acertó el motor",st.medVsMotor.mot],["Ninguno",st.medVsMotor.ning],[],
       ["Capítulo","n","Top-1","Top-3"],...st.cap.map(r=>[VCAP[r.c]||"Sin código",r.n,pct(r.h1,r.n),pct(r.h3,r.n)])]),"Indicadores");
+    if(REG.meds){const P=regMedFilas().filter(r=>r.m),fx=v=>v?fIso(v):"";
+      XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([["Médico","Estado del perfil","Perfil creado","Casos","Pendientes","Cerrados","Cerrados por tiempo","% cerrados","Cierres hechos","Último caso","Dispositivos con sesión"],
+        ...P.sort((a,b)=>b.gen-a.gen||a.n.localeCompare(b.n,"es")).map(r=>[r.n,r.estado,fx(r.m.creado),r.gen,r.pend,r.cerr,r.venc,r.gen?pct(r.cerr,r.gen):"",r.cierres,fx(r.ult),r.disp==null?"":r.disp]),[],
+        ["Todos los perfiles de médico creados en el motor, también los que no tienen casos en el período. Casos del período exportado."]]),"Perfiles de médico")}
     XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([["Médico","Casos generados","Pendientes (menos de "+VENCE_H+" h)","Cerrados","Cerrados por tiempo","% cerrados por el médico","Con dx definitivo","Top-1","Top-3"],
       ...st.porMed.map(r=>[r.l,r.gen,r.pend,r.cerr,r.venc,pct(r.cerr,r.gen),r.nEv,fG(r,"h1"),fG(r,"h3")]),[],
       ["Los casos anteriores a la v8.0 no tienen médico: se agrupan como «Sin perfil». El acierto excluye los casos sin signos vitales (RCP)."]]),"Por médico");

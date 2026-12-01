@@ -713,3 +713,24 @@ test("M30–M32 · lógica clínica, exámenes que diferencian y pregunta que m�
   expect(errores).toEqual([]);
   await ctx.close();
 });
+
+test("Excel: hoja «Perfiles de médico» con todos los perfiles, también sin casos", async ({ browser }) => {
+  const { ctx, page, errores } = await abrir(browser);
+  await page.addScriptTag({ path: "node_modules/xlsx/dist/xlsx.full.min.js" }).catch(() => {});
+  const r = await page.evaluate(async () => {
+    const h = (n) => new Date(Date.now() - n * 36e5).toISOString();
+    REG.meds = [{ id: "a", nombre: "Dra. Con Casos", activo: true, bloqueado_hasta: null, creado: h(50) }, { id: "b", nombre: "Dr. Sin Casos", activo: true, bloqueado_hasta: null, creado: h(40) }];
+    REG.medDisp = [];
+    REG.casos = [{ id: "MC-AAAAA2", f: h(2), v: "8.0", medicoId: "a", medico: "Dra. Con Casos", min: 5, ent: { esp: "c", ex: {}, signsAll: [] }, sal: { top: [], alta: [], soap: [], soapAuto: true, insuf: false, faltan: [], qPend: [], qVis: 0 } }];
+    REG.cierres = new Map(); REG.vet = "";
+    await cargarXLSX(); const wb = regLibro("Prueba");
+    return wb.SheetNames.includes("Perfiles de médico") ? XLSX.utils.sheet_to_json(wb.Sheets["Perfiles de médico"], { header: 1, defval: "" }) : null;
+  });
+  expect(r).not.toBeNull();
+  const nombres = r.slice(1).map((f) => f[0]);
+  expect(nombres).toContain("Dra. Con Casos");
+  expect(nombres).toContain("Dr. Sin Casos");
+  expect(r.find((f) => f[0] === "Dr. Sin Casos")[3]).toBe(0);
+  expect(errores).toEqual([]);
+  await ctx.close();
+});

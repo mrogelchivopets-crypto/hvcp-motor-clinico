@@ -1,5 +1,13 @@
 # Historial de cambios del Motor Clínico
 
+## v8.0 — compilación 2026-12-01c · 01/12/2026 · todos los perfiles de médico en el Excel (pedido por Melvyn)
+
+- **Motivo:** el listado de médicos salía solo del registro exportado, que trae casos; los perfiles creados sin casos no aparecían.
+- **Excel (`regLibro`, lo usan «Exportar a Excel» y la exportación automática):** hoja nueva **«Perfiles de médico»** con todos los perfiles, también los que tienen 0 casos: estado (activo, inactivo o bloqueado), fecha de creación, casos, pendientes, cerrados, cerrados por tiempo, % cerrados, cierres hechos, último caso y dispositivos con sesión. Solo aparece cuando la cuenta puede leer los perfiles.
+- **`scripts/exportar_registro.mjs`:** `datos/registro.json` incluye `medicos` (id, nombre, activo, creado); `null` si la cuenta no puede leerlos.
+- **Migración 11** (`supabase/migrations/20261201001100_lector_perfiles.sql`): la cuenta lectora de la exportación automática también lee `medicos` y `medico_dispositivo` (antes solo el administrador). El hash del PIN sigue sin concederse. **Pendiente: aplicarla en producción.**
+- **Verificación:** `node --check`, OK. Migraciones 01–11 en un Postgres 16 local: un veterinario no ve perfiles; la cuenta lectora ve el perfil sin casos y sus dispositivos; leer el PIN da «permission denied». `tests/v8.spec.js`: prueba nueva de la hoja; 31/31 OK. Equivalencia (80 casos): idénticos (sin cambios clínicos).
+
 ## v8.0 — compilación 2026-12-01b · 01/12/2026 · auditoría, barrido por escenarios y motor más inteligente (M30–M33)
 
 Pedido de la Dirección General: correr todas las simulaciones posibles por diagnóstico y escenario, probar que el motor no falle y hacerlo más inteligente e intuitivo.
