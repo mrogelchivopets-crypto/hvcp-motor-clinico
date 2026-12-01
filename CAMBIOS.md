@@ -1,5 +1,40 @@
 # Historial de cambios del Motor Clínico
 
+## v8.0 — compilación 2026-12-01b · 01/12/2026 · auditoría, barrido por escenarios y motor más inteligente (M30–M33)
+
+Pedido de la Dirección General: correr todas las simulaciones posibles por diagnóstico y escenario, probar que el motor no falle y hacerlo más inteligente e intuitivo.
+
+### Pruebas nuevas (se pueden repetir después de cada cambio)
+- `tests/auditoria_catalogo.mjs`: revisa que diagnósticos, signos, preguntas, motivos, reglas, fármacos, exámenes, códigos VetCIE-1 y equivalencias estén bien conectados. Resultado: **0 errores**, 0 avisos (153 diagnósticos, 102 signos, 87 preguntas, 18 motivos).
+- `tests/escenarios_dx.mjs`: cada diagnóstico en cada combinación compatible de especie × sexo × edad × conciencia, en 6 escenarios (más de 170 000 evaluaciones) y una prueba de estrés de 20 000 casos al azar. Resultado en `docs/v8/escenarios_dx.json`.
+
+| Escenario | Evaluaciones | 1.er lugar (antes → después) | Top-3 (antes → después) |
+|---|---|---|---|
+| Típico completo | 22 587 | 93,6 → **95,5 %** | 99,6 → **99,7 %** |
+| Típico + 2 signos ajenos | 22 587 | 89,1 → **91,1 %** | 99,2 → 99,5 % |
+| Mínimo (signo llave + 2 datos más fuertes) | 22 587 | 86,1 → **87,7 %** | 96,6 → 95,9 % |
+| Examen decisivo + 1 signo | 3 462 | 90,2 → **92,2 %** | 95,8 → 96,7 % |
+| Signos completos sin responder preguntas | 22 587 | 66,1 → 66,2 % | 86,1 → 86,1 % |
+| Un solo signo | 78 330 | 20,4 % | 40,9 % |
+| Estrés: casos al azar | 20 000 | 0 excepciones, 0 puntajes no numéricos, 0 notas SOAP vacías, 0 errores de página | |
+
+Conclusión: con el cuadro típico el motor deja el diagnóstico entre los 3 primeros en el 99,7 % de las evaluaciones; sin responder las preguntas, el 1.er lugar cae a 66 %. La diferencia la hacen los datos que ingresa el médico. Los 16 diagnósticos que no siempre quedan 1.º con el cuadro típico quedan todos en el top-3 y son por diseño: parvovirus primero en cachorros frente a giardiasis, coccidiosis, enteropatía, gastroenteritis bacteriana o Helicobacter (hasta que la prueba lo descarte); obstrucción uretral antes que urolitiasis o neoplasia urinaria en gatos machos; eclampsia antes que temblores en hembras lactando; hemoabdomen antes que neoplasia esplénica; hiperplasia prostática penalizada en castrados.
+
+### Cambios en el motor
+- **M30 · Lógica clínica:** piometra −50 en menores de 6 meses (antes del primer celo); hiperplasia prostática −30 adicional en castrados; con xilitol identificado, la hipoglucemia general suma +10 (antes +30) y queda 1.ª la intoxicación por xilitol; esofagitis +20 con dolor o dificultad para tragar y +10 con inicio agudo (megaesófago −10 con dolor al tragar).
+- **M31 · Exámenes que diferencian:** opciones nuevas en la ecografía («Masa en la pared de la vejiga o la uretra»: neoplasia urinaria +50, urolitiasis −15; «Imagen en diana»: intususcepción +50) y en la T-FAST o Rx de tórax («Masa en el mediastino craneal»: linfoma mediastínico +50). Pregunta nueva **«¿Hallazgo en el frotis de sangre?»** (Mycoplasma +50 micoplasmosis; Babesia o mórulas +45 hemoparásitos; esferocitos o autoaglutinación +40 AHIM; negativo −10, sin descartar).
+- **M32 · Pregunta que más ayuda a diferenciar:** cuando el 2.º diagnóstico tiene al menos el 60 % del puntaje del 1.º, una alerta azul indica la pregunta sin responder que más los separa según sus propias reglas (p. ej., «Retrovirosis felina frente a Micoplasmosis hemotrópica: Hallazgo en el frotis de sangre»; «Urolitiasis frente a Neoplasia urinaria: Hallazgo principal en la ecografía abdominal»).
+- **M33 · Limpieza:** se quitaron 5 reglas vacías de peso 0 (ira, obs_uret_f, cirdc, shock_hipo, hemoabd).
+
+### Verificación
+- `node --check`, OK. Auditoría del catálogo: 0 errores.
+- Registro (152 cierres): sin pérdidas (97 y 125 con los datos registrados; 105 y 130 con los del cierre); MC-38VGBW 9.º → 8.º.
+- Casos reales publicados (34): sin cambios (20 y 23).
+- Simulación (3000 casos contra 2026-12-01a): 1.er lugar 72,0 → 72,5 %, top-3 89,5 → 89,7 %; mejoran AHIM (85 → 90 %), micoplasmosis (95 → 100 %), esofagitis (60 → 75 %) y neoplasia urinaria (89,5 → 100 %); baja la hiperplasia prostática (80 → 75 %) solo en perfiles de machos castrados, que ahora se penalizan a propósito.
+- `tests/equivalencia.spec.js` contra 2026-12-01a con `EQ_REPORTE=1` (800 casos): 731 distintos, pero solo 9 cambian diagnósticos (top-5 o lista de alta), todos explicados: piometra en cachorras (8) e hipoglucemia con xilitol identificado (1); cambia el 1.º en 2. El resto son las alertas nuevas (pregunta que más ayuda a diferenciar, 287; recordatorio de resultados, 141) y las opciones o la pregunta nuevas. Ninguna alerta existente desaparece.
+- `tests/v8.spec.js`: prueba nueva de M30–M32; 30/30 OK (la prueba de M27 se ajustó: el frotis puede pedirse antes que la FeLV/FIV porque pesa más).
+- Trabajo hecho en la rama `verificacion-m30-m33` y pasado a `main` al terminar la verificación.
+
 ## v8.0 — compilación 2026-12-01a · 01/12/2026 · recordatorio de resultados y TVT (M27–M28); revisión de casos cercanos (M29)
 
 Autorizadas por la Dirección General el 01/12/2026, con la meta de llegar al 87 % de acierto entre los 3 primeros. Punto de partida (compilación 2026-11-30c, 152 cierres evaluables): 125 en el top-3 (82,2 %); la meta son 133. De los 27 fuera del top-3: 5 por resultados que solo quedaron en el cierre, 1 fuera del catálogo (TVT), 4 cercanos (4.º–6.º), 7 lejanos y 10 que no aparecen.

@@ -1,119 +1,39 @@
 {
- "fecha": "2026-12-01T12:57:37.376Z",
+ "fecha": "2026-12-01T14:38:24.354Z",
  "diagnosticos": 153,
  "totales": {
   "tipico": {
-   "evaluaciones": 22599,
-   "top1": 93.6,
-   "top3": 99.6
+   "evaluaciones": 22587,
+   "top1": 95.5,
+   "top3": 99.7
   },
   "sinPreg": {
-   "evaluaciones": 22599,
-   "top1": 66.1,
+   "evaluaciones": 22587,
+   "top1": 66.2,
    "top3": 86.1
   },
   "ruido": {
-   "evaluaciones": 22599,
-   "top1": 89.1,
-   "top3": 99.2
+   "evaluaciones": 22587,
+   "top1": 91.1,
+   "top3": 99.5
   },
   "llave": {
-   "evaluaciones": 78438,
+   "evaluaciones": 78330,
    "top1": 20.4,
    "top3": 40.9
   },
   "decisivo": {
-   "evaluaciones": 2754,
-   "top1": 90.2,
-   "top3": 95.8
+   "evaluaciones": 3462,
+   "top1": 92.2,
+   "top3": 96.7
   },
   "minimo": {
-   "evaluaciones": 22599,
-   "top1": 86.1,
-   "top3": 96.6
+   "evaluaciones": 22587,
+   "top1": 87.7,
+   "top3": 95.9
   }
  },
  "fallosEnTipico": [
-  {
-   "id": "myco_f",
-   "n": "Micoplasmosis hemotrópica felina",
-   "tipico_top1": 0,
-   "tipico_top3": 100,
-   "ejemplos": [
-    {
-     "esp": "f",
-     "sx": "he",
-     "ed": "e0",
-     "cn": "alerta",
-     "pos": 2,
-     "top": [
-      "retro",
-      "myco_f",
-      "ahim"
-     ]
-    },
-    {
-     "esp": "f",
-     "sx": "he",
-     "ed": "e0",
-     "cn": "dep",
-     "pos": 2,
-     "top": [
-      "retro",
-      "myco_f",
-      "ahim"
-     ]
-    },
-    {
-     "esp": "f",
-     "sx": "he",
-     "ed": "e0",
-     "cn": "estupor",
-     "pos": 2,
-     "top": [
-      "retro",
-      "myco_f",
-      "ahim"
-     ]
-    },
-    {
-     "esp": "f",
-     "sx": "he",
-     "ed": "e1",
-     "cn": "alerta",
-     "pos": 2,
-     "top": [
-      "retro",
-      "myco_f",
-      "ahim"
-     ]
-    },
-    {
-     "esp": "f",
-     "sx": "he",
-     "ed": "e1",
-     "cn": "dep",
-     "pos": 2,
-     "top": [
-      "retro",
-      "myco_f",
-      "ahim"
-     ]
-    },
-    {
-     "esp": "f",
-     "sx": "he",
-     "ed": "e1",
-     "cn": "estupor",
-     "pos": 2,
-     "top": [
-      "retro",
-      "myco_f",
-      "ahim"
-     ]
-    }
-   ]
-  },
   {
    "id": "esofagitis",
    "n": "Esofagitis (reflujo, fármacos o cáusticos)",
@@ -355,86 +275,6 @@
    ]
   },
   {
-   "id": "xilitol",
-   "n": "Intoxicación por xilitol",
-   "tipico_top1": 16.7,
-   "tipico_top3": 100,
-   "ejemplos": [
-    {
-     "esp": "c",
-     "sx": "he",
-     "ed": "e0",
-     "cn": "alerta",
-     "pos": 2,
-     "top": [
-      "hipoglucemia",
-      "xilitol",
-      "parvo"
-     ]
-    },
-    {
-     "esp": "c",
-     "sx": "he",
-     "ed": "e0",
-     "cn": "dep",
-     "pos": 2,
-     "top": [
-      "hipoglucemia",
-      "xilitol",
-      "parvo"
-     ]
-    },
-    {
-     "esp": "c",
-     "sx": "he",
-     "ed": "e0",
-     "cn": "estupor",
-     "pos": 2,
-     "top": [
-      "hipoglucemia",
-      "xilitol",
-      "enc_hep"
-     ]
-    },
-    {
-     "esp": "c",
-     "sx": "he",
-     "ed": "e1",
-     "cn": "dep",
-     "pos": 2,
-     "top": [
-      "hipoglucemia",
-      "xilitol",
-      "hepatopatia"
-     ]
-    },
-    {
-     "esp": "c",
-     "sx": "he",
-     "ed": "e1",
-     "cn": "estupor",
-     "pos": 2,
-     "top": [
-      "hipoglucemia",
-      "xilitol",
-      "enc_hep"
-     ]
-    },
-    {
-     "esp": "c",
-     "sx": "he",
-     "ed": "e2",
-     "cn": "dep",
-     "pos": 2,
-     "top": [
-      "hipoglucemia",
-      "xilitol",
-      "hepatopatia"
-     ]
-    }
-   ]
-  },
-  {
    "id": "helico",
    "n": "Gastritis por Helicobacter",
    "tipico_top1": 25,
@@ -515,161 +355,81 @@
    ]
   },
   {
-   "id": "neo_uri",
-   "n": "Neoplasia de vías urinarias (carcinoma urotelial, linfoma)",
-   "tipico_top1": 30,
-   "tipico_top3": 83.3,
+   "id": "hpb",
+   "n": "Hiperplasia prostática benigna",
+   "tipico_top1": 50,
+   "tipico_top3": 75,
    "ejemplos": [
     {
      "esp": "c",
-     "sx": "he",
-     "ed": "e0",
+     "sx": "mc",
+     "ed": "e2",
      "cn": "alerta",
-     "pos": 3,
+     "pos": 4,
      "top": [
       "urolit_c",
-      "retencion",
-      "neo_uri"
+      "itu",
+      "estrenimiento"
      ]
     },
     {
      "esp": "c",
-     "sx": "he",
-     "ed": "e0",
+     "sx": "mc",
+     "ed": "e2",
      "cn": "dep",
-     "pos": 3,
+     "pos": 4,
      "top": [
       "urolit_c",
-      "retencion",
-      "neo_uri"
+      "itu",
+      "estrenimiento"
      ]
     },
     {
      "esp": "c",
-     "sx": "he",
-     "ed": "e0",
+     "sx": "mc",
+     "ed": "e2",
      "cn": "estupor",
-     "pos": 3,
+     "pos": 4,
      "top": [
       "urolit_c",
-      "retencion",
-      "neo_uri"
+      "itu",
+      "estrenimiento"
      ]
     },
     {
      "esp": "c",
-     "sx": "he",
-     "ed": "e1",
-     "cn": "alerta",
-     "pos": 3,
-     "top": [
-      "urolit_c",
-      "retencion",
-      "neo_uri"
-     ]
-    },
-    {
-     "esp": "c",
-     "sx": "he",
-     "ed": "e1",
-     "cn": "dep",
-     "pos": 3,
-     "top": [
-      "urolit_c",
-      "retencion",
-      "neo_uri"
-     ]
-    },
-    {
-     "esp": "c",
-     "sx": "he",
-     "ed": "e1",
-     "cn": "estupor",
-     "pos": 3,
-     "top": [
-      "urolit_c",
-      "retencion",
-      "neo_uri"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "linfoma_med",
-   "n": "Linfoma mediastínico / neoplasia torácica",
-   "tipico_top1": 33.3,
-   "tipico_top3": 100,
-   "ejemplos": [
-    {
-     "esp": "c",
-     "sx": "he",
-     "ed": "e0",
-     "cn": "alerta",
-     "pos": 2,
-     "top": [
-      "derrame",
-      "linfoma_med",
-      "neumonia"
-     ]
-    },
-    {
-     "esp": "c",
-     "sx": "he",
-     "ed": "e0",
-     "cn": "dep",
-     "pos": 2,
-     "top": [
-      "derrame",
-      "linfoma_med",
-      "neumonia"
-     ]
-    },
-    {
-     "esp": "c",
-     "sx": "he",
-     "ed": "e0",
-     "cn": "estupor",
-     "pos": 2,
-     "top": [
-      "derrame",
-      "linfoma_med",
-      "neumonia"
-     ]
-    },
-    {
-     "esp": "c",
-     "sx": "he",
+     "sx": "mc",
      "ed": "e3",
      "cn": "alerta",
      "pos": 2,
      "top": [
-      "derrame",
-      "linfoma_med",
-      "icc"
+      "urolit_c",
+      "hpb",
+      "neo_uri"
      ]
     },
     {
      "esp": "c",
-     "sx": "he",
+     "sx": "mc",
      "ed": "e3",
      "cn": "dep",
      "pos": 2,
      "top": [
-      "derrame",
-      "linfoma_med",
-      "icc"
+      "urolit_c",
+      "hpb",
+      "neo_uri"
      ]
     },
     {
      "esp": "c",
-     "sx": "he",
+     "sx": "mc",
      "ed": "e3",
      "cn": "estupor",
      "pos": 2,
      "top": [
-      "derrame",
-      "linfoma_med",
-      "icc"
+      "urolit_c",
+      "hpb",
+      "neo_uri"
      ]
     }
    ]
@@ -835,101 +595,21 @@
    ]
   },
   {
-   "id": "intusus",
-   "n": "Intususcepción intestinal",
-   "tipico_top1": 66.7,
-   "tipico_top3": 100,
-   "ejemplos": [
-    {
-     "esp": "c",
-     "sx": "he",
-     "ed": "e1",
-     "cn": "alerta",
-     "pos": 2,
-     "top": [
-      "obstruc",
-      "intusus",
-      "shga"
-     ]
-    },
-    {
-     "esp": "c",
-     "sx": "he",
-     "ed": "e1",
-     "cn": "dep",
-     "pos": 2,
-     "top": [
-      "obstruc",
-      "intusus",
-      "shga"
-     ]
-    },
-    {
-     "esp": "c",
-     "sx": "he",
-     "ed": "e1",
-     "cn": "estupor",
-     "pos": 2,
-     "top": [
-      "obstruc",
-      "intusus",
-      "shga"
-     ]
-    },
-    {
-     "esp": "c",
-     "sx": "he",
-     "ed": "e2",
-     "cn": "alerta",
-     "pos": 2,
-     "top": [
-      "obstruc",
-      "intusus",
-      "shga"
-     ]
-    },
-    {
-     "esp": "c",
-     "sx": "he",
-     "ed": "e2",
-     "cn": "dep",
-     "pos": 2,
-     "top": [
-      "obstruc",
-      "intusus",
-      "shga"
-     ]
-    },
-    {
-     "esp": "c",
-     "sx": "he",
-     "ed": "e2",
-     "cn": "estupor",
-     "pos": 2,
-     "top": [
-      "obstruc",
-      "intusus",
-      "shga"
-     ]
-    }
-   ]
-  },
-  {
    "id": "hernia_perineal",
    "n": "Hernia perineal",
    "tipico_top1": 73.3,
-   "tipico_top3": 86.7,
+   "tipico_top3": 93.3,
    "ejemplos": [
     {
      "esp": "c",
      "sx": "he",
      "ed": "e0",
      "cn": "alerta",
-     "pos": 4,
+     "pos": 3,
      "top": [
-      "piometra",
       "itu",
-      "urolit_c"
+      "urolit_c",
+      "hernia_perineal"
      ]
     },
     {
@@ -937,11 +617,11 @@
      "sx": "he",
      "ed": "e0",
      "cn": "dep",
-     "pos": 4,
+     "pos": 3,
      "top": [
-      "piometra",
       "itu",
-      "urolit_c"
+      "urolit_c",
+      "hernia_perineal"
      ]
     },
     {
@@ -949,11 +629,11 @@
      "sx": "he",
      "ed": "e0",
      "cn": "estupor",
-     "pos": 4,
+     "pos": 3,
      "top": [
-      "piometra",
       "itu",
-      "urolit_c"
+      "urolit_c",
+      "hernia_perineal"
      ]
     },
     {
@@ -1070,6 +750,86 @@
       "neo_esplen",
       "torsion_esp",
       "linfoma_gi"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xilitol",
+   "n": "Intoxicación por xilitol",
+   "tipico_top1": 77.8,
+   "tipico_top3": 100,
+   "ejemplos": [
+    {
+     "esp": "c",
+     "sx": "he",
+     "ed": "e0",
+     "cn": "dep",
+     "pos": 2,
+     "top": [
+      "hipoglucemia",
+      "xilitol",
+      "parvo"
+     ]
+    },
+    {
+     "esp": "c",
+     "sx": "he",
+     "ed": "e0",
+     "cn": "estupor",
+     "pos": 2,
+     "top": [
+      "hipoglucemia",
+      "xilitol",
+      "enc_hep"
+     ]
+    },
+    {
+     "esp": "c",
+     "sx": "he",
+     "ed": "e3",
+     "cn": "estupor",
+     "pos": 2,
+     "top": [
+      "hipoglucemia",
+      "xilitol",
+      "hepatopatia"
+     ]
+    },
+    {
+     "esp": "c",
+     "sx": "he",
+     "ed": "e4",
+     "cn": "estupor",
+     "pos": 2,
+     "top": [
+      "hipoglucemia",
+      "xilitol",
+      "hepatopatia"
+     ]
+    },
+    {
+     "esp": "c",
+     "sx": "hl",
+     "ed": "e0",
+     "cn": "dep",
+     "pos": 2,
+     "top": [
+      "hipoglucemia",
+      "xilitol",
+      "eclampsia"
+     ]
+    },
+    {
+     "esp": "c",
+     "sx": "hl",
+     "ed": "e0",
+     "cn": "estupor",
+     "pos": 2,
+     "top": [
+      "hipoglucemia",
+      "xilitol",
+      "eclampsia"
      ]
     }
    ]
@@ -1325,11 +1085,11 @@
      "sx": "he",
      "ed": "e0",
      "cn": "alerta",
-     "pos": 3,
+     "pos": 2,
      "top": [
-      "piometra",
       "hemopar",
-      "linfoma_multi"
+      "linfoma_multi",
+      "erc"
      ]
     },
     {
@@ -1337,11 +1097,11 @@
      "sx": "he",
      "ed": "e0",
      "cn": "dep",
-     "pos": 3,
+     "pos": 2,
      "top": [
-      "piometra",
       "hemopar",
-      "linfoma_multi"
+      "linfoma_multi",
+      "erc"
      ]
     },
     {
@@ -1349,11 +1109,11 @@
      "sx": "he",
      "ed": "e0",
      "cn": "estupor",
-     "pos": 3,
+     "pos": 2,
      "top": [
-      "piometra",
       "hemopar",
-      "linfoma_multi"
+      "linfoma_multi",
+      "erc"
      ]
     },
     {
@@ -1361,11 +1121,11 @@
      "sx": "hl",
      "ed": "e0",
      "cn": "alerta",
-     "pos": 3,
+     "pos": 2,
      "top": [
-      "piometra",
       "hemopar",
-      "linfoma_multi"
+      "linfoma_multi",
+      "erc"
      ]
     },
     {
@@ -1373,11 +1133,11 @@
      "sx": "hl",
      "ed": "e0",
      "cn": "dep",
-     "pos": 3,
+     "pos": 2,
      "top": [
-      "piometra",
       "hemopar",
-      "linfoma_multi"
+      "linfoma_multi",
+      "erc"
      ]
     },
     {
@@ -1385,55 +1145,91 @@
      "sx": "hl",
      "ed": "e0",
      "cn": "estupor",
-     "pos": 3,
+     "pos": 2,
      "top": [
-      "piometra",
       "hemopar",
-      "linfoma_multi"
+      "linfoma_multi",
+      "erc"
      ]
     }
    ]
   },
   {
-   "id": "hpb",
-   "n": "Hiperplasia prostática benigna",
-   "tipico_top1": 87.5,
+   "id": "neo_uri",
+   "n": "Neoplasia de vías urinarias (carcinoma urotelial, linfoma)",
+   "tipico_top1": 90,
    "tipico_top3": 100,
    "ejemplos": [
     {
-     "esp": "c",
-     "sx": "mc",
-     "ed": "e2",
+     "esp": "f",
+     "sx": "me",
+     "ed": "e0",
      "cn": "alerta",
      "pos": 2,
      "top": [
-      "urolit_c",
-      "hpb",
-      "itu"
+      "obs_uret_f",
+      "neo_uri",
+      "retro"
      ]
     },
     {
-     "esp": "c",
-     "sx": "mc",
-     "ed": "e2",
+     "esp": "f",
+     "sx": "me",
+     "ed": "e0",
      "cn": "dep",
      "pos": 2,
      "top": [
-      "urolit_c",
-      "hpb",
-      "itu"
+      "obs_uret_f",
+      "neo_uri",
+      "retro"
      ]
     },
     {
-     "esp": "c",
-     "sx": "mc",
-     "ed": "e2",
+     "esp": "f",
+     "sx": "me",
+     "ed": "e0",
      "cn": "estupor",
      "pos": 2,
      "top": [
-      "urolit_c",
-      "hpb",
-      "itu"
+      "obs_uret_f",
+      "neo_uri",
+      "retro"
+     ]
+    },
+    {
+     "esp": "f",
+     "sx": "me",
+     "ed": "e1",
+     "cn": "alerta",
+     "pos": 2,
+     "top": [
+      "obs_uret_f",
+      "neo_uri",
+      "retro"
+     ]
+    },
+    {
+     "esp": "f",
+     "sx": "me",
+     "ed": "e1",
+     "cn": "dep",
+     "pos": 2,
+     "top": [
+      "obs_uret_f",
+      "neo_uri",
+      "retro"
+     ]
+    },
+    {
+     "esp": "f",
+     "sx": "me",
+     "ed": "e1",
+     "cn": "estupor",
+     "pos": 2,
+     "top": [
+      "obs_uret_f",
+      "neo_uri",
+      "retro"
      ]
     }
    ]
@@ -1922,7 +1718,7 @@
    },
    "llave": {
     "n": 720,
-    "top1": 20.8,
+    "top1": 21.7,
     "top3": 69.2
    },
    "decisivo": {
@@ -1939,7 +1735,7 @@
   "intusus": {
    "tipico": {
     "n": 180,
-    "top1": 66.7,
+    "top1": 100,
     "top3": 100
    },
    "sinPreg": {
@@ -1949,7 +1745,7 @@
    },
    "ruido": {
     "n": 180,
-    "top1": 66.7,
+    "top1": 100,
     "top3": 100
    },
    "llave": {
@@ -1958,13 +1754,13 @@
     "top3": 11.1
    },
    "decisivo": {
-    "n": 0,
-    "top1": null,
-    "top3": null
+    "n": 180,
+    "top1": 100,
+    "top3": 100
    },
    "minimo": {
     "n": 180,
-    "top1": 16.7,
+    "top1": 100,
     "top3": 100
    }
   },
@@ -2114,7 +1910,7 @@
    },
    "llave": {
     "n": 1080,
-    "top1": 19.5,
+    "top1": 20.1,
     "top3": 40
    },
    "decisivo": {
@@ -2146,7 +1942,7 @@
    },
    "llave": {
     "n": 1440,
-    "top1": 24.2,
+    "top1": 24.4,
     "top3": 65.1
    },
    "decisivo": {
@@ -2338,7 +2134,7 @@
    },
    "llave": {
     "n": 900,
-    "top1": 49,
+    "top1": 49.7,
     "top3": 77.7
    },
    "decisivo": {
@@ -2456,7 +2252,7 @@
    },
    "sinPreg": {
     "n": 180,
-    "top1": 20,
+    "top1": 26.7,
     "top3": 100
    },
    "ruido": {
@@ -2467,7 +2263,7 @@
    "llave": {
     "n": 720,
     "top1": 13.3,
-    "top3": 80
+    "top3": 82.1
    },
    "decisivo": {
     "n": 0,
@@ -2514,32 +2310,32 @@
   },
   "piometra": {
    "tipico": {
-    "n": 72,
+    "n": 60,
     "top1": 100,
     "top3": 100
    },
    "sinPreg": {
-    "n": 72,
+    "n": 60,
     "top1": 100,
     "top3": 100
    },
    "ruido": {
-    "n": 72,
+    "n": 60,
     "top1": 100,
     "top3": 100
    },
    "llave": {
-    "n": 648,
-    "top1": 48.8,
-    "top3": 66.7
+    "n": 540,
+    "top1": 51.7,
+    "top3": 68.9
    },
    "decisivo": {
-    "n": 72,
+    "n": 60,
     "top1": 100,
     "top3": 100
    },
    "minimo": {
-    "n": 72,
+    "n": 60,
     "top1": 100,
     "top3": 100
    }
@@ -2563,7 +2359,7 @@
    "llave": {
     "n": 900,
     "top1": 0,
-    "top3": 50.7
+    "top3": 51.3
    },
    "decisivo": {
     "n": 0,
@@ -2882,8 +2678,8 @@
    },
    "llave": {
     "n": 450,
-    "top1": 28,
-    "top3": 51.3
+    "top1": 28.7,
+    "top3": 52
    },
    "decisivo": {
     "n": 0,
@@ -3075,7 +2871,7 @@
    "llave": {
     "n": 900,
     "top1": 11.1,
-    "top3": 60.1
+    "top3": 60.8
    },
    "decisivo": {
     "n": 180,
@@ -3238,9 +3034,9 @@
     "top3": 33.3
    },
    "decisivo": {
-    "n": 0,
-    "top1": null,
-    "top3": null
+    "n": 90,
+    "top1": 100,
+    "top3": 100
    },
    "minimo": {
     "n": 90,
@@ -3251,7 +3047,7 @@
   "myco_f": {
    "tipico": {
     "n": 90,
-    "top1": 0,
+    "top1": 100,
     "top3": 100
    },
    "sinPreg": {
@@ -3261,7 +3057,7 @@
    },
    "ruido": {
     "n": 90,
-    "top1": 0,
+    "top1": 100,
     "top3": 100
    },
    "llave": {
@@ -3270,13 +3066,13 @@
     "top3": 23.3
    },
    "decisivo": {
-    "n": 0,
-    "top1": null,
-    "top3": null
+    "n": 90,
+    "top1": 100,
+    "top3": 100
    },
    "minimo": {
     "n": 90,
-    "top1": 0,
+    "top1": 100,
     "top3": 100
    }
   },
@@ -3699,7 +3495,7 @@
   "xilitol": {
    "tipico": {
     "n": 90,
-    "top1": 16.7,
+    "top1": 77.8,
     "top3": 100
    },
    "sinPreg": {
@@ -3709,7 +3505,7 @@
    },
    "ruido": {
     "n": 90,
-    "top1": 16.7,
+    "top1": 77.8,
     "top3": 100
    },
    "llave": {
@@ -3724,7 +3520,7 @@
    },
    "minimo": {
     "n": 90,
-    "top1": 33.3,
+    "top1": 83.3,
     "top3": 100
    }
   },
@@ -4030,7 +3826,7 @@
    "ruido": {
     "n": 180,
     "top1": 40,
-    "top3": 80
+    "top3": 83.3
    },
    "llave": {
     "n": 180,
@@ -4116,7 +3912,7 @@
    "tipico": {
     "n": 90,
     "top1": 73.3,
-    "top3": 86.7
+    "top3": 93.3
    },
    "sinPreg": {
     "n": 90,
@@ -4237,7 +4033,7 @@
    "minimo": {
     "n": 180,
     "top1": 0,
-    "top3": 83.3
+    "top3": 0
    }
   },
   "prostatitis": {
@@ -4275,8 +4071,8 @@
   "hpb": {
    "tipico": {
     "n": 24,
-    "top1": 87.5,
-    "top3": 100
+    "top1": 50,
+    "top3": 75
    },
    "sinPreg": {
     "n": 24,
@@ -4285,8 +4081,8 @@
    },
    "ruido": {
     "n": 24,
-    "top1": 87.5,
-    "top3": 100
+    "top1": 50,
+    "top3": 50
    },
    "llave": {
     "n": 96,
@@ -4301,7 +4097,7 @@
    "minimo": {
     "n": 24,
     "top1": 50,
-    "top3": 100
+    "top3": 50
    }
   },
   "neo_esplen": {
@@ -4312,7 +4108,7 @@
    },
    "sinPreg": {
     "n": 180,
-    "top1": 83.3,
+    "top1": 90,
     "top3": 100
    },
    "ruido": {
@@ -4350,7 +4146,7 @@
    "ruido": {
     "n": 180,
     "top1": 76.7,
-    "top3": 96.7
+    "top3": 100
    },
    "llave": {
     "n": 180,
@@ -4829,7 +4625,7 @@
    },
    "ruido": {
     "n": 180,
-    "top1": 70,
+    "top1": 71.7,
     "top3": 100
    },
    "llave": {
@@ -5075,8 +4871,8 @@
   "neo_uri": {
    "tipico": {
     "n": 180,
-    "top1": 30,
-    "top3": 83.3
+    "top1": 90,
+    "top3": 100
    },
    "sinPreg": {
     "n": 180,
@@ -5085,8 +4881,8 @@
    },
    "ruido": {
     "n": 180,
-    "top1": 20,
-    "top3": 60
+    "top1": 86.7,
+    "top3": 100
    },
    "llave": {
     "n": 360,
@@ -5094,20 +4890,20 @@
     "top3": 52.5
    },
    "decisivo": {
-    "n": 0,
-    "top1": null,
-    "top3": null
+    "n": 180,
+    "top1": 100,
+    "top3": 100
    },
    "minimo": {
     "n": 180,
-    "top1": 55,
-    "top3": 98.3
+    "top1": 100,
+    "top3": 100
    }
   },
   "linfoma_med": {
    "tipico": {
     "n": 180,
-    "top1": 33.3,
+    "top1": 100,
     "top3": 100
    },
    "sinPreg": {
@@ -5117,7 +4913,7 @@
    },
    "ruido": {
     "n": 180,
-    "top1": 33.3,
+    "top1": 100,
     "top3": 100
    },
    "llave": {
@@ -5126,9 +4922,9 @@
     "top3": 0
    },
    "decisivo": {
-    "n": 0,
-    "top1": null,
-    "top3": null
+    "n": 180,
+    "top1": 100,
+    "top3": 100
    },
    "minimo": {
     "n": 180,
@@ -5149,7 +4945,7 @@
    },
    "ruido": {
     "n": 90,
-    "top1": 80,
+    "top1": 83.3,
     "top3": 100
    },
    "llave": {
@@ -5900,7 +5696,7 @@
    },
    "minimo": {
     "n": 72,
-    "top1": 0,
+    "top1": 16.7,
     "top3": 100
    }
   },
@@ -6418,7 +6214,7 @@
   }
  },
  "estres": {
-  "casos": 2000,
+  "casos": 20000,
   "sinNumero": 0,
   "soapVacia": 0,
   "excepciones": 0,
