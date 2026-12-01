@@ -668,3 +668,20 @@ test("M24–M26 · examen decisivo sin signos llave, torsión esplénica en gato
   expect(errores).toEqual([]);
   await ctx.close();
 });
+
+test("M27–M28 · recordatorio de resultados y tumor venéreo transmisible", async ({ browser }) => {
+  const { ctx, page, errores } = await abrir(browser);
+  const r = await page.evaluate(() => {
+    const correr = (esp, sexo, mot, signs, ans) => { resetAll(); setEsp(esp); setSexo(sexo); setConc("alerta"); setMotivo(mot); signs.forEach((s) => { if (!ST.signs.has(s)) toggleSign(s); }); Object.entries(ans).forEach(([q, v]) => answer(q, v)); renderAll();
+      const al = (ST._al || []).find((a) => /Resultados que pueden/.test(a[1])); return { ids: scoreDx().map((x) => x.d.id), rec: al ? al[2] : "" }; };
+    return { tvt: correr("c", "he", "uro", ["masagen", "desv"], {}), tvtCito: correr("c", "he", "uro", ["masagen"], { citoq: "tvt" }), desv: correr("c", "he", "uro", ["desv"], {}),
+      gato: correr("f", "me", "gen", ["letar", "anor", "pali", "fieb"], {}), gatoCon: correr("f", "me", "gen", ["letar", "anor", "pali", "fieb"], { felvq: "pos" }) };
+  });
+  expect(r.tvt.ids[0]).toBe("tvt");
+  expect(r.tvtCito.ids[0]).toBe("tvt");
+  expect(r.desv.ids.slice(0, 3)).not.toContain("tvt");
+  expect(r.gato.rec).toMatch(/^Resultado de la prueba FeLV \/ FIV/);
+  expect(r.gatoCon.rec).not.toContain("FeLV");
+  expect(errores).toEqual([]);
+  await ctx.close();
+});

@@ -2620,6 +2620,27 @@ R("torsion_esp","especie",["f"],-10,"Rara en gatos: confirmar con ecografía Dop
 R("lig_ureter","cxtipo",["lap"],10,"Laparotomía (incluye criptorquidia abdominal): el uréter puede quedar ligado");
 R("lig_ureter","cxtipo",["orq"],5,"Castración (si fue de un testículo abdominal, cuenta como laparotomía)");
 })();
+// ═══ Hacia el 87 % (M27–M28 · 01/12/2026, autorizadas por la Dirección General) ═══
+// M27 (recordatorio de resultados) está en renderAlerts; el aviso al guardar un cierre está en la función de guardado del cierre.
+// M28 · Tumor venéreo transmisible (TVT). Caso: MC-X5LT5X (TVT confirmado; el motor no lo tenía). Signo y pregunta nuevos para poder reconocerlo.
+// Ganguly, Das & Das, Vet Comp Oncol 2016 (revisión del TVT canino).
+(function(){
+Object.assign(SIGNS,{masagen:["Masa, sangrado o secreción en vulva, vagina, pene o prepucio","Metabólico y urinario",{uro:3,piel:2}]});
+["uro","piel"].forEach(id=>{const m=MOTIVOS.find(x=>x.id===id); if(m&&!m.signs.includes("masagen")) m.signs.push("masagen")});
+QS.push({id:"citoq",lab:true,s:"piel",t:"¿Citología de la masa o lesión?",h:"Células redondas con vacuolas y mitosis: TVT. Neutrófilos y bacterias: absceso o pioderma",
+ w:["masagen","bulto","pus","desv","epist","hinch"],o:[["tvt","Células redondas con vacuolas (compatible con TVT)","r"],["inflam","Inflamatoria (neutrófilos, bacterias)","y"],["tumoral","Otras células tumorales","r"]]});
+const ADDX=o=>DX.push(Object.assign({b:0,fl:"mant",z:false,r:[],lab:[]},o));
+ADDX({id:"tvt",n:"Tumor venéreo transmisible (TVT)",c:"GEN-NEO-423",sys:"uro",sp:["c"],k:["masagen","desv","epist"],
+ s:{masagen:40,desv:15,epist:10,bulto:10,hemu:5,pus:5},
+ need:{s:["masagen"],a:[["citoq",["tvt"]]],pen:-20,txt:"Sin masa genital ni citología compatible"},
+ r:[["citoq",["tvt"],60,"Citología con células redondas compatibles con TVT"],["citoq",["inflam"],-20,""],["citoq",["tumoral"],-10,""],
+   ["sexo",["he","me"],10,"Entero (transmisión por monta)"],["edad",["e1","e2"],5,"Adulto joven"]],
+ why:"Masa friable, en coliflor y sangrante en vulva, vagina, pene o prepucio, con secreción sanguinolenta; puede extenderse a nariz, boca, piel u ojos (lamido u olfateo). Frecuente en perros enteros y callejeros. La citología por impronta o aspirado confirma (células redondas con vacuolas).",
+ lab:["!citologia","hemograma"],
+ tx:[["_","Quimioterapia con vincristina IV una vez por semana (4–6 dosis) hasta la remisión; muy eficaz"],["_","Hemograma antes de cada dosis (mielosupresión); evitar la extravasación"],["_","Esterilización y control de perros callejeros para cortar la transmisión"]],
+ ref:"Ganguly, Das & Das, Vet Comp Oncol 2016"});
+{const D=id=>DX.find(x=>x.id===id); const ab=D("absceso"), pi=D("pioderma"); if(ab) ab.r.push(["citoq",["inflam"],10,"Citología inflamatoria"]); if(pi) pi.r.push(["citoq",["inflam"],10,"Citología inflamatoria"]);}
+})();
 const ST = {hxs:new Set(),motivo2:null,soapSel:new Set(),openSys:new Set(),motivo:null,esp:null,peso:null,edad:null,sexo:null,hemo:null,vac:new Set(),signs:new Set(),ans:{},open:new Set(),
   fl:{tipo:"rl",desh:"0",horas:"24",perd:0,form:"b",ped:false,na:"",iris:{crea:"",sdma:"",upc:"",pas:""}}};
 
@@ -3013,6 +3034,10 @@ function renderAlerts(){
   if(inA(A.nak,"hipok")) al.push(["y","Hipokalemia","Suplementar K⁺ en los fluidos según el K⁺ sérico (escala de Scott); el Hartmann aporta solo 4 mEq/L. El listado HVCP no tiene KCl terapéutico (el KCl disponible es para eutanasia): gestionar su compra."]);
   if(A.pas==="salto") al.push(["y","Hipertensión severa","PAS ≥ 180 mmHg (IRIS): riesgo alto de daño a órgano blanco; repetir la medición con el paciente tranquilo."]);
   if(A.pas==="bajo") al.push(["y","Hipotensión","PAS < 90 mmHg: volumen primero; vasopresor si persiste tras reposición adecuada."]);
+  // M27: resultados de laboratorio o imagen sin ingresar que pueden cambiar el orden de los diagnósticos más probables
+  {const top=scoreDx().slice(0,5).map(x=>x.d), peso=q=>Math.max(0,...top.flatMap(d=>d.r.filter(r=>r[0]===q.id).map(r=>r[2])));
+   const pend=visibleQs().filter(q=>q.lab&&ST.ans[q.id]===undefined&&peso(q)>=30).sort((x,y)=>peso(y)-peso(x));
+   if(pend.length) al.push(["b","Resultados que pueden cambiar el diagnóstico",pend.slice(0,4).map(q=>q.t.replace(/^¿|\?$/g,"")).join(" · ")+". Si ya los tiene, ingréselos antes de generar la nota; si llegan después, use «Recuperar caso» para agregarlos."]);}
   // M15: complicaciones posquirúrgicas
   if(s.has("evisc")) al.push(["r","Evisceración: emergencia quirúrgica","Cubra los órganos con compresas estériles húmedas con solución salina tibia, no los reintroduzca, evite que se muerda (collar o sedación), antibiótico IV y analgesia, y avise al cirujano."]);
   if(s.has("vendaje")) al.push(["y","Retire el vendaje","Hinchazón o frialdad por debajo de un vendaje: retírelo ahora y revise color, temperatura y sensibilidad de los dedos."]);
@@ -3397,7 +3422,7 @@ const VCAP={"14":"Enfermedades de la Piel y Tejido Subcutáneo","01":"Enfermedad
 // ═══════════════════════════════════════════════════════════════
 // V6 (v8.0): única fuente de la versión. Se usa en el título, el encabezado, la nota SOAP, el pie y el registro.
 // version.json (raíz del repositorio) debe tener los mismos valores: «Nuevo paciente» lo compara para actualizar.
-const MC_VERSION="8.0", MC_BUILD="2026-11-30c";
+const MC_VERSION="8.0", MC_BUILD="2026-12-01a";
 const MOTOR_VER=MC_VERSION; // nombre anterior (registro, scripts de catálogo, exportación y retroalimentación)
 document.title="HVCP ER Motor Clínico v"+MC_VERSION+" · registro en línea";
 {const h=document.getElementById("htitle");if(h)h.textContent="Motor Clínico de Urgencias v"+MC_VERSION+" · registro en línea";}
@@ -3887,7 +3912,8 @@ async function regGuardarCierre(){
   if(!REG.sb){REG.edMsg="Sin conexión con el registro. Intente de nuevo cuando haya red.";regRender();return}
   try{const {data,error}=await REG.sb.rpc("guardar_cierre",{p_codigo:x.id,p:doc});if(error)throw error;
     const k=data||doc;REG.cierres.set(x.id,k);if(REG.cierresTodos&&REG.cierresTodos!==REG.cierres)REG.cierresTodos.set(x.id,k);
-    toastMsg("Información guardada");REG.edMsg=cerrado(k)?"Caso cerrado.":"Guardado. El caso sigue pendiente hasta registrar el diagnóstico definitivo (o «sin diagnóstico definitivo»)."}
+    toastMsg("Información guardada");REG.edMsg=cerrado(k)?"Caso cerrado.":"Guardado. El caso sigue pendiente hasta registrar el diagnóstico definitivo (o «sin diagnóstico definitivo»).";
+    {const falt=Object.keys(regDatosCierre(k,x.ent||{})); if(falt.length) REG.edMsg+=" Hay resultados que no se ingresaron en el motor ("+falt.map(q=>{const Q=QS.find(z=>z.id===q);return Q?Q.t.replace(/^¿|\?$/g,""):q}).join(", ")+"): pulse «Ver nota SOAP o agregar datos» para actualizar el caso."}}
   catch(e){REG.edMsg=/falta_confirmacion/.test(e&&e.message)?"Indique la base de la confirmación del diagnóstico.":/caso_no_encontrado/.test(e&&e.message)?"El caso ya no existe o fue anulado.":"No se pudo guardar. Revise la conexión e intente de nuevo."}
   regRender();
 }

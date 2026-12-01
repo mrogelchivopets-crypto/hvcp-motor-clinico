@@ -1,5 +1,24 @@
 # Historial de cambios del Motor Clínico
 
+## v8.0 — compilación 2026-12-01a · 01/12/2026 · recordatorio de resultados y TVT (M27–M28); revisión de casos cercanos (M29)
+
+Autorizadas por la Dirección General el 01/12/2026, con la meta de llegar al 87 % de acierto entre los 3 primeros. Punto de partida (compilación 2026-11-30c, 152 cierres evaluables): 125 en el top-3 (82,2 %); la meta son 133. De los 27 fuera del top-3: 5 por resultados que solo quedaron en el cierre, 1 fuera del catálogo (TVT), 4 cercanos (4.º–6.º), 7 lejanos y 10 que no aparecen.
+
+- **M27 · Recordatorio de resultados.** Alerta informativa (azul) «Resultados que pueden cambiar el diagnóstico» cuando hay preguntas de laboratorio o imagen sin responder que suman +30 o más a alguno de los 5 diagnósticos más probables; muestra hasta 4, ordenadas por cuánto pueden cambiar el resultado, y recuerda usar «Recuperar caso» si el resultado llega después. Además, al guardar un cierre con resultados que no se ingresaron en el motor, el mensaje lo dice y pide pulsar «Ver nota SOAP o agregar datos». Casos que lo originaron (resultado decisivo solo en el cierre; con él quedan 1.º–3.º): MC-3MLE88 (4Dx), MC-7DLPEQ (4Dx), MC-38VGBW (FeLV), MC-QKJAFE (FeLV y ecografía), MC-7AKYEE (TFAST).
+- **M28 · Tumor venéreo transmisible (TVT, GEN-NEO-423).** Signo nuevo «Masa, sangrado o secreción en vulva, vagina, pene o prepucio» (motivos urinario o reproductivo y piel) y pregunta nueva «¿Citología de la masa o lesión?» (células redondas compatibles con TVT, inflamatoria u otras células tumorales). Diagnóstico nuevo (solo perros): masa genital +40; citología compatible +60; enteros +10; sin masa genital ni citología, −20. Absceso y pioderma +10 con citología inflamatoria. Plan: vincristina semanal, hemograma antes de cada dosis, esterilización. Caso: MC-X5LT5X (TVT confirmado; registrado solo con «secreción purulenta» en la cara, sin masa ni citología, así que no cambia con sus datos). Referencia: Ganguly, Das & Das, Vet Comp Oncol 2016.
+- **M29 · Revisión de los 4 casos cercanos: sin cambio de pesos.** En ninguno el motor falló con los datos completos; faltaba el dato clave: neumotórax traumático 4.º (MC-XDUBQB, sin TFAST y con auscultación normal), hiperplasia prostática 4.ª (MC-Q8RYRL, sin datos de próstata), traqueobronquitis 5.ª (MC-YZ633T, perra toy mayor: el colapso traqueal 1.º es razonable) y neoplasia urinaria 6.ª (MC-83L5H2, registrada con motivo ocular). Ajustar pesos por casos aislados empeoraría otros pacientes; el recordatorio de M27 pide la TFAST o la ecografía cuando son decisivas.
+
+### Verificación
+- `node --check` del script, OK.
+- Registro (152 cierres): sin cambios (97 y 125 con los datos registrados; 105 y 130 con los del cierre). Es lo esperado: M27 y M28 no cambian puntajes con los datos ya registrados; su efecto depende de que se ingresen los resultados.
+- Casos reales publicados (34): sin cambios (20 y 23).
+- Simulación (3000 casos, contra 2026-11-30c): en los 2981 comparables, top-3 89,4 % → 89,4 % y 1.er lugar 71,7 → 71,8 %; ninguno empeora; TVT 100 % (el perfil nuevo cambia el reparto de casos, por eso la cifra absoluta difiere de la corrida anterior).
+- `tests/equivalencia.spec.js` contra HEAD con `EQ_REPORTE=1` (800 casos): 200 distintos y en ninguno cambia el top-5 ni la lista de alta; solo aparece el recordatorio de resultados (118) y la pregunta de citología donde corresponde.
+- `tests/v8.spec.js`: prueba nueva de M27–M28; 29/29 OK.
+
+### Camino al 87 %
+- Si los resultados de los 5 casos de M27 se hubieran ingresado, el top-3 sería 130/152 (85,5 %). Para llegar a 133 hace falta que el equipo ingrese los resultados en el motor (antes de la nota o después con «Recuperar caso») y cerrar más casos con datos completos; se medirá en los próximos análisis.
+
 ## v8.0 — compilación 2026-11-30c · 30/11/2026 18:00 · examen decisivo, torsión esplénica en gatos y ligadura del uréter tras laparotomía (M24–M26)
 
 Autorizadas por la Dirección General el 30/11/2026, tras la validación con 3000 simulaciones, 34 casos reales publicados y el registro (sección siguiente).

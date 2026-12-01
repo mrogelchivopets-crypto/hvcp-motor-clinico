@@ -1,75 +1,107 @@
 {
- "fecha": "2026-12-01T00:04:06.386Z",
+ "fecha": "2026-12-01T06:30:58.319Z",
  "casos": 3000,
- "perfiles": 152,
+ "perfiles": 153,
  "base": "HEAD",
  "actual": {
-  "top1": 73.2,
-  "top3": 91
+  "top1": 71.9,
+  "top3": 89.5
  },
  "comparable": {
-  "casos": 3000,
-  "actual_top1": 73.2,
-  "actual_top3": 91,
-  "base_top1": 73.2,
-  "base_top3": 90.7
+  "casos": 2981,
+  "actual_top1": 71.8,
+  "actual_top3": 89.4,
+  "base_top1": 71.7,
+  "base_top3": 89.4
  },
- "mejoran": [
-  "torsion_esp 45→85"
- ],
+ "mejoran": [],
  "empeoran": [],
  "debiles": [
-  {
-   "id": "metilx",
-   "n": "Intoxicación por metilxantinas (chocolate, cafeína)",
-   "casos": 20,
-   "top1": 40,
-   "top3": 40,
-   "top1_base": 40,
-   "top3_base": 40
-  },
   {
    "id": "helico",
    "n": "Gastritis por Helicobacter",
    "casos": 20,
-   "top1": 10,
-   "top3": 40,
-   "top1_base": 10,
-   "top3_base": 40
+   "top1": 5,
+   "top3": 15,
+   "top1_base": 5,
+   "top3_base": 15
   },
   {
-   "id": "uvas",
-   "n": "Intoxicación por uvas o pasas",
+   "id": "metilx",
+   "n": "Intoxicación por metilxantinas (chocolate, cafeína)",
    "casos": 20,
-   "top1": 40,
-   "top3": 45,
-   "top1_base": 40,
-   "top3_base": 45
+   "top1": 50,
+   "top3": 50,
+   "top1_base": 50,
+   "top3_base": 50
+  },
+  {
+   "id": "anafilaxia",
+   "n": "Anafilaxia",
+   "casos": 20,
+   "top1": 45,
+   "top3": 55,
+   "top1_base": 45,
+   "top3_base": 55
+  },
+  {
+   "id": "rabia",
+   "n": "Rabia (sospecha)",
+   "casos": 20,
+   "top1": 25,
+   "top3": 55,
+   "top1_base": 25,
+   "top3_base": 55
+  },
+  {
+   "id": "uveitis",
+   "n": "Uveítis anterior",
+   "casos": 19,
+   "top1": 57.9,
+   "top3": 57.9,
+   "top1_base": 57.9,
+   "top3_base": 57.9
   }
  ],
  "confusiones": [
   {
    "par": "myco_f→retro",
-   "casos": 15
+   "casos": 14
   },
   {
    "par": "esofagitis→megaesof",
-   "casos": 13
+   "casos": 12
   },
   {
-   "par": "torsion_esp→neo_esplen",
-   "casos": 11
-  },
-  {
-   "par": "linfoma_med→derrame",
+   "par": "maceracion→muerte_fetal",
    "casos": 11
   },
   {
    "par": "xilitol→hipoglucemia",
+   "casos": 10
+  },
+  {
+   "par": "torsion_esp→neo_esplen",
+   "casos": 10
+  },
+  {
+   "par": "enc_hep→hipoglucemia",
    "casos": 9
   },
   {
-   "par": "ce_oral→obstruc",
+   "par": "fractura→politrauma",
+   "casos": 9
+  },
+  {
+   "par": "lipidosis→hepatopatia",
+   "casos": 8
+  },
+  {
+   "par": "temblor→eclampsia",
+   "casos": 8
+  },
+  {
+   "par": "neo_uri→urolit_c",
    "casos": 8
   },
   {
@@ -77,105 +109,134 @@
    "casos": 8
   },
   {
-   "par": "lipidosis→hepatopatia",
+   "par": "linfoma_med→derrame",
+   "casos": 8
+  },
+  {
+   "par": "anafilaxia→tox_desc",
+   "casos": 8
+  },
+  {
+   "par": "itu→cif",
    "casos": 7
   },
   {
-   "par": "permetrina→tox_desc",
+   "par": "colangitis→pancreatitis",
    "casos": 7
   },
   {
-   "par": "temblor→eclampsia",
+   "par": "intusus→obstruc",
+   "casos": 7
+  },
+  {
+   "par": "neo_oral→periodontal",
    "casos": 7
   },
   {
    "par": "ge_bact→parvo",
-   "casos": 7
-  },
-  {
-   "par": "uvas→tox_desc",
-   "casos": 7
-  },
-  {
-   "par": "coccidio→parvo",
    "casos": 6
   },
   {
-   "par": "enc_hep→hipoglucemia",
+   "par": "ce_oral→obstruc",
    "casos": 6
   },
   {
-   "par": "dapp→sarna",
+   "par": "ovrem→neo_mam",
    "casos": 6
   },
   {
-   "par": "crf→neumonia",
+   "par": "rabia→estructural",
    "casos": 6
   },
   {
-   "par": "neo_oral→periodontal",
+   "par": "ge_bact→ge_aguda",
    "casos": 6
   },
   {
-   "par": "maceracion→muerte_fetal",
+   "par": "glaucoma→politrauma",
    "casos": 6
   },
   {
-   "par": "ofidismo→tox_desc",
+   "par": "giardia→parvo",
    "casos": 6
   },
   {
-   "par": "politrauma→contusion",
+   "par": "helico→pancreatitis",
    "casos": 6
-  },
-  {
-   "par": "ge_bact→panleuco",
-   "casos": 6
-  },
-  {
-   "par": "micotox→tox_desc",
-   "casos": 6
-  },
-  {
-   "par": "coccidio→ge_parasit",
-   "casos": 6
-  },
-  {
-   "par": "intusus→obstruc",
-   "casos": 6
-  },
-  {
-   "par": "colangitis→hepatopatia",
-   "casos": 5
   }
  ],
  "porDiagnostico": [
   {
-   "id": "metilx",
-   "n": "Intoxicación por metilxantinas (chocolate, cafeína)",
-   "casos": 20,
-   "top1": 40,
-   "top3": 40,
-   "top1_base": 40,
-   "top3_base": 40
-  },
-  {
    "id": "helico",
    "n": "Gastritis por Helicobacter",
    "casos": 20,
-   "top1": 10,
-   "top3": 40,
-   "top1_base": 10,
-   "top3_base": 40
+   "top1": 5,
+   "top3": 15,
+   "top1_base": 5,
+   "top3_base": 15
+  },
+  {
+   "id": "metilx",
+   "n": "Intoxicación por metilxantinas (chocolate, cafeína)",
+   "casos": 20,
+   "top1": 50,
+   "top3": 50,
+   "top1_base": 50,
+   "top3_base": 50
+  },
+  {
+   "id": "anafilaxia",
+   "n": "Anafilaxia",
+   "casos": 20,
+   "top1": 45,
+   "top3": 55,
+   "top1_base": 45,
+   "top3_base": 55
+  },
+  {
+   "id": "rabia",
+   "n": "Rabia (sospecha)",
+   "casos": 20,
+   "top1": 25,
+   "top3": 55,
+   "top1_base": 25,
+   "top3_base": 55
+  },
+  {
+   "id": "uveitis",
+   "n": "Uveítis anterior",
+   "casos": 19,
+   "top1": 57.9,
+   "top3": 57.9,
+   "top1_base": 57.9,
+   "top3_base": 57.9
+  },
+  {
+   "id": "eii",
+   "n": "Enteropatía crónica / enfermedad inflamatoria intestinal",
+   "casos": 20,
+   "top1": 25,
+   "top3": 60,
+   "top1_base": 25,
+   "top3_base": 60
+  },
+  {
+   "id": "aine_tox",
+   "n": "Intoxicación por AINE (ibuprofeno, naproxeno, diclofenaco)",
+   "casos": 20,
+   "top1": 40,
+   "top3": 60,
+   "top1_base": 40,
+   "top3_base": 60
   },
   {
    "id": "uvas",
    "n": "Intoxicación por uvas o pasas",
    "casos": 20,
-   "top1": 40,
-   "top3": 45,
-   "top1_base": 40,
-   "top3_base": 45
+   "top1": 60,
+   "top3": 60,
+   "top1_base": 60,
+   "top3_base": 60
   },
   {
    "id": "ge_bact",
@@ -187,35 +248,8 @@
    "top3_base": 60
   },
   {
-   "id": "eclampsia",
-   "n": "Hipocalcemia puerperal (eclampsia)",
-   "casos": 20,
-   "top1": 65,
-   "top3": 65,
-   "top1_base": 65,
-   "top3_base": 65
-  },
-  {
-   "id": "rabia",
-   "n": "Rabia (sospecha)",
-   "casos": 20,
-   "top1": 35,
-   "top3": 65,
-   "top1_base": 35,
-   "top3_base": 65
-  },
-  {
-   "id": "uveitis",
-   "n": "Uveítis anterior",
-   "casos": 20,
-   "top1": 60,
-   "top3": 65,
-   "top1_base": 60,
-   "top3_base": 65
-  },
-  {
-   "id": "neo_uri",
-   "n": "Neoplasia de vías urinarias (carcinoma urotelial, linfoma)",
+   "id": "vestib",
+   "n": "Síndrome vestibular periférico / idiopático",
    "casos": 20,
    "top1": 40,
    "top3": 65,
@@ -223,17 +257,89 @@
    "top3_base": 65
   },
   {
-   "id": "metritis",
-   "n": "Metritis posparto",
-   "casos": 19,
-   "top1": 63.2,
-   "top3": 68.4,
-   "top1_base": 63.2,
-   "top3_base": 68.4
+   "id": "esofagitis",
+   "n": "Esofagitis (reflujo, fármacos o cáusticos)",
+   "casos": 20,
+   "top1": 5,
+   "top3": 65,
+   "top1_base": 5,
+   "top3_base": 65
   },
   {
    "id": "glaucoma",
    "n": "Glaucoma agudo",
+   "casos": 19,
+   "top1": 47.4,
+   "top3": 68.4,
+   "top1_base": 47.4,
+   "top3_base": 68.4
+  },
+  {
+   "id": "enpc",
+   "n": "Edema pulmonar no cardiogénico",
+   "casos": 19,
+   "top1": 57.9,
+   "top3": 68.4,
+   "top1_base": 57.9,
+   "top3_base": 68.4
+  },
+  {
+   "id": "ivermectina",
+   "n": "Intoxicación por lactonas macrocíclicas (ivermectina, doramectina)",
+   "casos": 19,
+   "top1": 52.6,
+   "top3": 68.4,
+   "top1_base": 52.6,
+   "top3_base": 68.4
+  },
+  {
+   "id": "linfoma_gi",
+   "n": "Linfoma alimentario",
+   "casos": 20,
+   "top1": 40,
+   "top3": 70,
+   "top1_base": 40,
+   "top3_base": 70
+  },
+  {
+   "id": "eclampsia",
+   "n": "Hipocalcemia puerperal (eclampsia)",
+   "casos": 20,
+   "top1": 70,
+   "top3": 70,
+   "top1_base": 70,
+   "top3_base": 70
+  },
+  {
+   "id": "itu",
+   "n": "Infección urinaria / pielonefritis",
+   "casos": 20,
+   "top1": 20,
+   "top3": 70,
+   "top1_base": 20,
+   "top3_base": 70
+  },
+  {
+   "id": "hernia_diaf",
+   "n": "Hernia diafragmática",
+   "casos": 20,
+   "top1": 50,
+   "top3": 70,
+   "top1_base": 50,
+   "top3_base": 70
+  },
+  {
+   "id": "rodent",
+   "n": "Coagulopatía por rodenticida anticoagulante",
+   "casos": 20,
+   "top1": 50,
+   "top3": 70,
+   "top1_base": 50,
+   "top3_base": 70
+  },
+  {
+   "id": "fractura",
+   "n": "Fractura o luxación",
    "casos": 20,
    "top1": 45,
    "top3": 70,
@@ -241,98 +347,35 @@
    "top3_base": 70
   },
   {
-   "id": "lig_ureter",
-   "n": "Ligadura o lesión del uréter durante la cirugía",
+   "id": "torsion_esp",
+   "n": "Torsión esplénica",
    "casos": 19,
-   "top1": 73.7,
+   "top1": 15.8,
+   "top3": 73.7,
+   "top1_base": 15.8,
+   "top3_base": 73.7
+  },
+  {
+   "id": "neo_uri",
+   "n": "Neoplasia de vías urinarias (carcinoma urotelial, linfoma)",
+   "casos": 19,
+   "top1": 36.8,
+   "top3": 73.7,
+   "top1_base": 36.8,
+   "top3_base": 73.7
+  },
+  {
+   "id": "metritis",
+   "n": "Metritis posparto",
+   "casos": 19,
+   "top1": 68.4,
    "top3": 73.7,
    "top1_base": 68.4,
    "top3_base": 73.7
   },
   {
-   "id": "eii",
-   "n": "Enteropatía crónica / enfermedad inflamatoria intestinal",
-   "casos": 20,
-   "top1": 40,
-   "top3": 75,
-   "top1_base": 40,
-   "top3_base": 75
-  },
-  {
-   "id": "vestib",
-   "n": "Síndrome vestibular periférico / idiopático",
-   "casos": 20,
-   "top1": 55,
-   "top3": 75,
-   "top1_base": 55,
-   "top3_base": 75
-  },
-  {
-   "id": "tce",
-   "n": "Trauma craneoencefálico",
-   "casos": 20,
-   "top1": 50,
-   "top3": 75,
-   "top1_base": 50,
-   "top3_base": 75
-  },
-  {
-   "id": "xilitol",
-   "n": "Intoxicación por xilitol",
-   "casos": 20,
-   "top1": 35,
-   "top3": 75,
-   "top1_base": 35,
-   "top3_base": 75
-  },
-  {
-   "id": "fractura",
-   "n": "Fractura o luxación",
-   "casos": 20,
-   "top1": 55,
-   "top3": 75,
-   "top1_base": 55,
-   "top3_base": 75
-  },
-  {
-   "id": "atresia_anal",
-   "n": "Atresia anal (± fístula rectovaginal)",
-   "casos": 20,
-   "top1": 55,
-   "top3": 75,
-   "top1_base": 55,
-   "top3_base": 75
-  },
-  {
-   "id": "ivermectina",
-   "n": "Intoxicación por lactonas macrocíclicas (ivermectina, doramectina)",
-   "casos": 20,
-   "top1": 70,
-   "top3": 75,
-   "top1_base": 70,
-   "top3_base": 75
-  },
-  {
-   "id": "dirofil",
-   "n": "Dirofilariasis (gusano del corazón)",
-   "casos": 19,
-   "top1": 78.9,
-   "top3": 78.9,
-   "top1_base": 78.9,
-   "top3_base": 78.9
-  },
-  {
-   "id": "dapp",
-   "n": "Dermatitis alérgica por pulgas",
-   "casos": 19,
-   "top1": 47.4,
-   "top3": 78.9,
-   "top1_base": 47.4,
-   "top3_base": 78.9
-  },
-  {
-   "id": "alergia_piel",
-   "n": "Dermatitis alérgica (atópica o alimentaria)",
+   "id": "thc",
+   "n": "Intoxicación por marihuana (THC)",
    "casos": 19,
    "top1": 68.4,
    "top3": 78.9,
@@ -340,44 +383,80 @@
    "top3_base": 78.9
   },
   {
-   "id": "maceracion",
-   "n": "Maceración fetal (feto muerto con infección uterina)",
+   "id": "lyme",
+   "n": "Borreliosis (enfermedad de Lyme) / nefritis de Lyme",
    "casos": 19,
-   "top1": 31.6,
+   "top1": 63.2,
    "top3": 78.9,
-   "top1_base": 31.6,
+   "top1_base": 63.2,
+   "top3_base": 78.9
+  },
+  {
+   "id": "saco_anal",
+   "n": "Absceso o saculitis de sacos anales (perianal)",
+   "casos": 19,
+   "top1": 52.6,
+   "top3": 78.9,
+   "top1_base": 52.6,
+   "top3_base": 78.9
+  },
+  {
+   "id": "alergia_piel",
+   "n": "Dermatitis alérgica (atópica o alimentaria)",
+   "casos": 19,
+   "top1": 52.6,
+   "top3": 78.9,
+   "top1_base": 52.6,
+   "top3_base": 78.9
+  },
+  {
+   "id": "poliartritis",
+   "n": "Poliartritis (inmunomediada o infecciosa)",
+   "casos": 19,
+   "top1": 63.2,
+   "top3": 78.9,
+   "top1_base": 63.2,
+   "top3_base": 78.9
+  },
+  {
+   "id": "lig_ureter",
+   "n": "Ligadura o lesión del uréter durante la cirugía",
+   "casos": 19,
+   "top1": 78.9,
+   "top3": 78.9,
+   "top1_base": 78.9,
    "top3_base": 78.9
   },
   {
    "id": "giardia",
    "n": "Giardiasis",
    "casos": 20,
-   "top1": 45,
+   "top1": 40,
    "top3": 80,
-   "top1_base": 45,
+   "top1_base": 40,
    "top3_base": 80
   },
   {
-   "id": "linfoma_gi",
-   "n": "Linfoma alimentario",
+   "id": "coccidio",
+   "n": "Coccidiosis intestinal (Cystoisospora)",
    "casos": 20,
-   "top1": 50,
+   "top1": 10,
    "top3": 80,
-   "top1_base": 50,
-   "top3_base": 80
-  },
-  {
-   "id": "enc_hep",
-   "n": "Encefalopatía hepática (incluye shunt portosistémico)",
-   "casos": 20,
-   "top1": 50,
-   "top3": 80,
-   "top1_base": 50,
+   "top1_base": 10,
    "top3_base": 80
   },
   {
    "id": "tea",
    "n": "Tromboembolismo arterial felino",
+   "casos": 20,
+   "top1": 75,
+   "top3": 80,
+   "top1_base": 75,
+   "top3_base": 80
+  },
+  {
+   "id": "ofidismo",
+   "n": "Envenenamiento ofídico (vipéridos)",
    "casos": 20,
    "top1": 70,
    "top3": 80,
@@ -385,22 +464,49 @@
    "top3_base": 80
   },
   {
-   "id": "paracet",
-   "n": "Intoxicación por paracetamol",
+   "id": "miastenia",
+   "n": "Miastenia gravis",
    "casos": 20,
-   "top1": 80,
+   "top1": 70,
    "top3": 80,
-   "top1_base": 80,
+   "top1_base": 70,
    "top3_base": 80
   },
   {
-   "id": "thc",
-   "n": "Intoxicación por marihuana (THC)",
+   "id": "hpb",
+   "n": "Hiperplasia prostática benigna",
    "casos": 20,
-   "top1": 65,
+   "top1": 60,
    "top3": 80,
-   "top1_base": 65,
+   "top1_base": 60,
    "top3_base": 80
+  },
+  {
+   "id": "neo_esplen",
+   "n": "Neoplasia esplénica / masa abdominal (hemangiosarcoma, linfoma, otros)",
+   "casos": 20,
+   "top1": 75,
+   "top3": 80,
+   "top1_base": 75,
+   "top3_base": 80
+  },
+  {
+   "id": "crf",
+   "n": "Complejo respiratorio felino (herpesvirus, calicivirus)",
+   "casos": 19,
+   "top1": 68.4,
+   "top3": 84.2,
+   "top1_base": 68.4,
+   "top3_base": 84.2
+  },
+  {
+   "id": "linfoma_med",
+   "n": "Linfoma mediastínico / neoplasia torácica",
+   "casos": 19,
+   "top1": 52.6,
+   "top3": 84.2,
+   "top1_base": 52.6,
+   "top3_base": 84.2
   },
   {
    "id": "tina",
@@ -412,26 +518,80 @@
    "top3_base": 84.2
   },
   {
-   "id": "barro_biliar",
-   "n": "Barro biliar, mucocele o colecistitis",
-   "casos": 19,
-   "top1": 47.4,
-   "top3": 84.2,
-   "top1_base": 47.4,
-   "top3_base": 84.2
-  },
-  {
-   "id": "coccidio",
-   "n": "Coccidiosis intestinal (Cystoisospora)",
+   "id": "shga",
+   "n": "Síndrome de hemorragia gastrointestinal aguda (SHGA)",
    "casos": 20,
-   "top1": 20,
+   "top1": 80,
    "top3": 85,
-   "top1_base": 20,
+   "top1_base": 80,
    "top3_base": 85
   },
   {
-   "id": "intusus",
-   "n": "Intususcepción intestinal",
+   "id": "hipotir",
+   "n": "Hipotiroidismo descompensado (coma mixedematoso)",
+   "casos": 20,
+   "top1": 80,
+   "top3": 85,
+   "top1_base": 80,
+   "top3_base": 85
+  },
+  {
+   "id": "ira",
+   "n": "Insuficiencia renal aguda (IRA)",
+   "casos": 20,
+   "top1": 65,
+   "top3": 85,
+   "top1_base": 65,
+   "top3_base": 85
+  },
+  {
+   "id": "cirdc",
+   "n": "Traqueobronquitis infecciosa canina (tos de perreras)",
+   "casos": 20,
+   "top1": 60,
+   "top3": 85,
+   "top1_base": 60,
+   "top3_base": 85
+  },
+  {
+   "id": "ahim",
+   "n": "Anemia hemolítica inmunomediada (AHIM)",
+   "casos": 20,
+   "top1": 70,
+   "top3": 85,
+   "top1_base": 70,
+   "top3_base": 85
+  },
+  {
+   "id": "epilepsia",
+   "n": "Epilepsia idiopática (crisis en cluster / estatus)",
+   "casos": 20,
+   "top1": 75,
+   "top3": 85,
+   "top1_base": 75,
+   "top3_base": 85
+  },
+  {
+   "id": "estructural",
+   "n": "Enfermedad intracraneal (neoplasia, meningoencefalitis)",
+   "casos": 20,
+   "top1": 65,
+   "top3": 85,
+   "top1_base": 65,
+   "top3_base": 85
+  },
+  {
+   "id": "ivdd",
+   "n": "Enfermedad discal intervertebral (IVDD)",
+   "casos": 20,
+   "top1": 80,
+   "top3": 85,
+   "top1_base": 80,
+   "top3_base": 85
+  },
+  {
+   "id": "tce",
+   "n": "Trauma craneoencefálico",
    "casos": 20,
    "top1": 50,
    "top3": 85,
@@ -439,107 +599,44 @@
    "top3_base": 85
   },
   {
-   "id": "myco_f",
-   "n": "Micoplasmosis hemotrópica felina",
+   "id": "paracet",
+   "n": "Intoxicación por paracetamol",
    "casos": 20,
-   "top1": 15,
+   "top1": 70,
    "top3": 85,
-   "top1_base": 15,
+   "top1_base": 70,
    "top3_base": 85
   },
   {
-   "id": "ivdd",
-   "n": "Enfermedad discal intervertebral (IVDD)",
+   "id": "neo_mam",
+   "n": "Neoplasia mamaria",
    "casos": 20,
-   "top1": 65,
+   "top1": 85,
    "top3": 85,
-   "top1_base": 65,
+   "top1_base": 85,
    "top3_base": 85
   },
   {
-   "id": "aine_tox",
-   "n": "Intoxicación por AINE (ibuprofeno, naproxeno, diclofenaco)",
-   "casos": 20,
-   "top1": 65,
-   "top3": 85,
-   "top1_base": 65,
-   "top3_base": 85
-  },
-  {
-   "id": "permetrina",
-   "n": "Intoxicación por permetrina en gatos",
-   "casos": 20,
-   "top1": 60,
-   "top3": 85,
-   "top1_base": 60,
-   "top3_base": 85
-  },
-  {
-   "id": "ofidismo",
-   "n": "Envenenamiento ofídico (vipéridos)",
-   "casos": 20,
-   "top1": 55,
-   "top3": 85,
-   "top1_base": 55,
-   "top3_base": 85
-  },
-  {
-   "id": "temblor",
-   "n": "Síndrome de temblor generalizado / temblores de causa no identificada",
-   "casos": 20,
-   "top1": 20,
-   "top3": 85,
-   "top1_base": 20,
-   "top3_base": 85
-  },
-  {
-   "id": "megaesof",
-   "n": "Megaesófago",
-   "casos": 20,
-   "top1": 60,
-   "top3": 85,
-   "top1_base": 60,
-   "top3_base": 85
-  },
-  {
-   "id": "esofagitis",
-   "n": "Esofagitis (reflujo, fármacos o cáusticos)",
-   "casos": 20,
-   "top1": 15,
-   "top3": 85,
-   "top1_base": 15,
-   "top3_base": 85
-  },
-  {
-   "id": "torsion_esp",
-   "n": "Torsión esplénica",
-   "casos": 20,
-   "top1": 15,
-   "top3": 85,
-   "top1_base": 10,
-   "top3_base": 45
-  },
-  {
-   "id": "linfoma_med",
-   "n": "Linfoma mediastínico / neoplasia torácica",
+   "id": "ce_esof",
+   "n": "Cuerpo extraño esofágico",
    "casos": 19,
-   "top1": 42.1,
+   "top1": 36.8,
    "top3": 89.5,
-   "top1_base": 47.4,
+   "top1_base": 36.8,
    "top3_base": 89.5
   },
   {
-   "id": "neo_oral",
-   "n": "Neoplasia oral (melanoma, carcinoma escamoso, fibrosarcoma, épulis)",
+   "id": "micotox",
+   "n": "Intoxicación por micotoxinas tremorgénicas (basura, comida en descomposición)",
    "casos": 19,
-   "top1": 57.9,
+   "top1": 68.4,
    "top3": 89.5,
-   "top1_base": 57.9,
+   "top1_base": 68.4,
    "top3_base": 89.5
   },
   {
-   "id": "poliartritis",
-   "n": "Poliartritis (inmunomediada o infecciosa)",
+   "id": "dirofil",
+   "n": "Dirofilariasis (gusano del corazón)",
    "casos": 19,
    "top1": 78.9,
    "top3": 89.5,
@@ -547,8 +644,26 @@
    "top3_base": 89.5
   },
   {
-   "id": "muerte_fetal",
-   "n": "Muerte fetal",
+   "id": "periodontal",
+   "n": "Enfermedad periodontal (incluye absceso dental y fístula oronasal)",
+   "casos": 19,
+   "top1": 63.2,
+   "top3": 89.5,
+   "top1_base": 63.2,
+   "top3_base": 89.5
+  },
+  {
+   "id": "gecf",
+   "n": "Gingivoestomatitis crónica felina",
+   "casos": 19,
+   "top1": 63.2,
+   "top3": 89.5,
+   "top1_base": 63.2,
+   "top3_base": 89.5
+  },
+  {
+   "id": "sarna",
+   "n": "Sarna sarcóptica",
    "casos": 19,
    "top1": 73.7,
    "top3": 89.5,
@@ -556,26 +671,17 @@
    "top3_base": 89.5
   },
   {
-   "id": "piom_munon",
-   "n": "Piometra del muñón uterino",
+   "id": "barro_biliar",
+   "n": "Barro biliar, mucocele o colecistitis",
    "casos": 19,
-   "top1": 89.5,
+   "top1": 78.9,
    "top3": 89.5,
-   "top1_base": 89.5,
+   "top1_base": 78.9,
    "top3_base": 89.5
   },
   {
-   "id": "dvg",
-   "n": "Dilatación-vólvulo gástrico (DVG)",
-   "casos": 20,
-   "top1": 90,
-   "top3": 90,
-   "top1_base": 90,
-   "top3_base": 90
-  },
-  {
-   "id": "colangitis",
-   "n": "Colangitis / colangiohepatitis felina",
+   "id": "ge_aguda",
+   "n": "Gastroenteritis aguda inespecífica / indiscreción dietética",
    "casos": 20,
    "top1": 70,
    "top3": 90,
@@ -583,44 +689,35 @@
    "top3_base": 90
   },
   {
-   "id": "ira",
-   "n": "Insuficiencia renal aguda (IRA)",
+   "id": "lipidosis",
+   "n": "Lipidosis hepática felina",
    "casos": 20,
-   "top1": 75,
+   "top1": 50,
    "top3": 90,
-   "top1_base": 75,
+   "top1_base": 50,
    "top3_base": 90
   },
   {
-   "id": "itu",
-   "n": "Infección urinaria / pielonefritis",
+   "id": "colangitis",
+   "n": "Colangitis / colangiohepatitis felina",
    "casos": 20,
-   "top1": 35,
+   "top1": 50,
    "top3": 90,
-   "top1_base": 35,
+   "top1_base": 50,
    "top3_base": 90
   },
   {
-   "id": "vas",
-   "n": "Obstrucción de vías aéreas superiores (braquicefálico, parálisis laríngea)",
+   "id": "enc_hep",
+   "n": "Encefalopatía hepática (incluye shunt portosistémico)",
    "casos": 20,
-   "top1": 90,
+   "top1": 40,
    "top3": 90,
-   "top1_base": 90,
+   "top1_base": 40,
    "top3_base": 90
   },
   {
-   "id": "hernia_diaf",
-   "n": "Hernia diafragmática",
-   "casos": 20,
-   "top1": 80,
-   "top3": 90,
-   "top1_base": 85,
-   "top3_base": 90
-  },
-  {
-   "id": "shock_hipo",
-   "n": "Shock hipovolémico / hemorrágico",
+   "id": "neumotorax",
+   "n": "Neumotórax",
    "casos": 20,
    "top1": 80,
    "top3": 90,
@@ -628,53 +725,35 @@
    "top3_base": 90
   },
   {
-   "id": "taponamiento",
-   "n": "Derrame pericárdico / taponamiento cardíaco",
+   "id": "permetrina",
+   "n": "Intoxicación por permetrina en gatos",
    "casos": 20,
-   "top1": 75,
+   "top1": 85,
    "top3": 90,
-   "top1_base": 75,
+   "top1_base": 85,
    "top3_base": 90
   },
   {
-   "id": "epilepsia",
-   "n": "Epilepsia idiopática (crisis en cluster / estatus)",
+   "id": "xilitol",
+   "n": "Intoxicación por xilitol",
    "casos": 20,
-   "top1": 75,
+   "top1": 40,
    "top3": 90,
-   "top1_base": 75,
+   "top1_base": 40,
    "top3_base": 90
   },
   {
-   "id": "miastenia",
-   "n": "Miastenia gravis",
+   "id": "temblor",
+   "n": "Síndrome de temblor generalizado / temblores de causa no identificada",
    "casos": 20,
-   "top1": 70,
+   "top1": 40,
    "top3": 90,
-   "top1_base": 70,
+   "top1_base": 40,
    "top3_base": 90
   },
   {
-   "id": "neo_esplen",
-   "n": "Neoplasia esplénica / masa abdominal (hemangiosarcoma, linfoma, otros)",
-   "casos": 20,
-   "top1": 70,
-   "top3": 90,
-   "top1_base": 70,
-   "top3_base": 90
-  },
-  {
-   "id": "crf",
-   "n": "Complejo respiratorio felino (herpesvirus, calicivirus)",
-   "casos": 20,
-   "top1": 45,
-   "top3": 90,
-   "top1_base": 45,
-   "top3_base": 90
-  },
-  {
-   "id": "enpc",
-   "n": "Edema pulmonar no cardiogénico",
+   "id": "megaesof",
+   "n": "Megaesófago",
    "casos": 20,
    "top1": 65,
    "top3": 90,
@@ -682,17 +761,71 @@
    "top3_base": 90
   },
   {
-   "id": "metaldehido",
-   "n": "Intoxicación por metaldehído (cebo para caracoles)",
-   "casos": 20,
-   "top1": 75,
-   "top3": 90,
-   "top1_base": 75,
-   "top3_base": 90
+   "id": "distocia",
+   "n": "Distocia",
+   "casos": 19,
+   "top1": 94.7,
+   "top3": 94.7,
+   "top1_base": 94.7,
+   "top3_base": 94.7
   },
   {
-   "id": "periodontal",
-   "n": "Enfermedad periodontal (incluye absceso dental y fístula oronasal)",
+   "id": "etilenglicol",
+   "n": "Intoxicación por etilenglicol (anticongelante)",
+   "casos": 19,
+   "top1": 94.7,
+   "top3": 94.7,
+   "top1_base": 94.7,
+   "top3_base": 94.7
+  },
+  {
+   "id": "quem_oral",
+   "n": "Quemadura oral eléctrica o cáustica",
+   "casos": 19,
+   "top1": 94.7,
+   "top3": 94.7,
+   "top1_base": 94.7,
+   "top3_base": 94.7
+  },
+  {
+   "id": "neo_oral",
+   "n": "Neoplasia oral (melanoma, carcinoma escamoso, fibrosarcoma, épulis)",
+   "casos": 19,
+   "top1": 57.9,
+   "top3": 94.7,
+   "top1_base": 57.9,
+   "top3_base": 94.7
+  },
+  {
+   "id": "dapp",
+   "n": "Dermatitis alérgica por pulgas",
+   "casos": 19,
+   "top1": 73.7,
+   "top3": 94.7,
+   "top1_base": 73.7,
+   "top3_base": 94.7
+  },
+  {
+   "id": "pioderma",
+   "n": "Pioderma (superficial o profunda)",
+   "casos": 19,
+   "top1": 73.7,
+   "top3": 94.7,
+   "top1_base": 63.2,
+   "top3_base": 94.7
+  },
+  {
+   "id": "artrosis",
+   "n": "Artrosis u osteoartritis",
+   "casos": 19,
+   "top1": 89.5,
+   "top3": 94.7,
+   "top1_base": 89.5,
+   "top3_base": 94.7
+  },
+  {
+   "id": "artritis_sep",
+   "n": "Artritis séptica",
    "casos": 19,
    "top1": 84.2,
    "top3": 94.7,
@@ -700,89 +833,17 @@
    "top3_base": 94.7
   },
   {
-   "id": "ce_oral",
-   "n": "Cuerpo extraño oral o estrangulación lingual",
+   "id": "muerte_fetal",
+   "n": "Muerte fetal",
    "casos": 19,
-   "top1": 57.9,
+   "top1": 89.5,
    "top3": 94.7,
-   "top1_base": 57.9,
+   "top1_base": 89.5,
    "top3_base": 94.7
   },
   {
-   "id": "gecf",
-   "n": "Gingivoestomatitis crónica felina",
-   "casos": 19,
-   "top1": 78.9,
-   "top3": 94.7,
-   "top1_base": 78.9,
-   "top3_base": 94.7
-  },
-  {
-   "id": "saco_anal",
-   "n": "Absceso o saculitis de sacos anales (perianal)",
-   "casos": 19,
-   "top1": 63.2,
-   "top3": 94.7,
-   "top1_base": 63.2,
-   "top3_base": 94.7
-  },
-  {
-   "id": "sarna",
-   "n": "Sarna sarcóptica",
-   "casos": 19,
-   "top1": 73.7,
-   "top3": 94.7,
-   "top1_base": 73.7,
-   "top3_base": 94.7
-  },
-  {
-   "id": "bronq_cron",
-   "n": "Bronquitis crónica canina",
-   "casos": 19,
-   "top1": 68.4,
-   "top3": 94.7,
-   "top1_base": 68.4,
-   "top3_base": 94.7
-  },
-  {
-   "id": "ge_parasit",
-   "n": "Gastroenteritis parasitaria (nematodos, cestodos)",
-   "casos": 20,
-   "top1": 60,
-   "top3": 95,
-   "top1_base": 60,
-   "top3_base": 95
-  },
-  {
-   "id": "ge_aguda",
-   "n": "Gastroenteritis aguda inespecífica / indiscreción dietética",
-   "casos": 20,
-   "top1": 90,
-   "top3": 95,
-   "top1_base": 90,
-   "top3_base": 95
-  },
-  {
-   "id": "hepatopatia",
-   "n": "Hepatopatía aguda / insuficiencia hepática",
-   "casos": 20,
-   "top1": 80,
-   "top3": 95,
-   "top1_base": 80,
-   "top3_base": 95
-  },
-  {
-   "id": "lipidosis",
-   "n": "Lipidosis hepática felina",
-   "casos": 20,
-   "top1": 50,
-   "top3": 95,
-   "top1_base": 50,
-   "top3_base": 95
-  },
-  {
-   "id": "cad",
-   "n": "Cetoacidosis diabética / diabetes descompensada",
+   "id": "parvo",
+   "n": "Parvovirosis canina",
    "casos": 20,
    "top1": 95,
    "top3": 95,
@@ -790,8 +851,8 @@
    "top3_base": 95
   },
   {
-   "id": "addison",
-   "n": "Crisis addisoniana (hipoadrenocorticismo)",
+   "id": "pancreatitis",
+   "n": "Pancreatitis aguda",
    "casos": 20,
    "top1": 80,
    "top3": 95,
@@ -799,17 +860,26 @@
    "top3_base": 95
   },
   {
-   "id": "obs_uret_f",
-   "n": "Obstrucción uretral felina",
+   "id": "intusus",
+   "n": "Intususcepción intestinal",
    "casos": 20,
-   "top1": 90,
+   "top1": 40,
    "top3": 95,
-   "top1_base": 90,
+   "top1_base": 40,
    "top3_base": 95
   },
   {
-   "id": "uroabd",
-   "n": "Uroabdomen (ruptura de vías urinarias)",
+   "id": "addison",
+   "n": "Crisis addisoniana (hipoadrenocorticismo)",
+   "casos": 20,
+   "top1": 95,
+   "top3": 95,
+   "top1_base": 95,
+   "top3_base": 95
+  },
+  {
+   "id": "hipertir",
+   "n": "Hipertiroidismo felino",
    "casos": 20,
    "top1": 75,
    "top3": 95,
@@ -817,44 +887,8 @@
    "top3_base": 95
   },
   {
-   "id": "neumotorax",
-   "n": "Neumotórax",
-   "casos": 20,
-   "top1": 80,
-   "top3": 95,
-   "top1_base": 80,
-   "top3_base": 95
-  },
-  {
-   "id": "neumonia",
-   "n": "Neumonía bacteriana / por aspiración",
-   "casos": 20,
-   "top1": 95,
-   "top3": 95,
-   "top1_base": 95,
-   "top3_base": 95
-  },
-  {
-   "id": "asma",
-   "n": "Asma felina / bronquitis",
-   "casos": 20,
-   "top1": 90,
-   "top3": 95,
-   "top1_base": 90,
-   "top3_base": 95
-  },
-  {
-   "id": "cirdc",
-   "n": "Traqueobronquitis infecciosa canina (tos de perreras)",
-   "casos": 20,
-   "top1": 70,
-   "top3": 95,
-   "top1_base": 70,
-   "top3_base": 95
-  },
-  {
-   "id": "anafilaxia",
-   "n": "Anafilaxia",
+   "id": "derrame",
+   "n": "Derrame pleural",
    "casos": 20,
    "top1": 85,
    "top3": 95,
@@ -862,17 +896,17 @@
    "top3_base": 95
   },
   {
-   "id": "arritmia",
-   "n": "Arritmia significativa",
+   "id": "contusion",
+   "n": "Contusión pulmonar",
    "casos": 20,
-   "top1": 80,
+   "top1": 70,
    "top3": 95,
-   "top1_base": 80,
+   "top1_base": 70,
    "top3_base": 95
   },
   {
-   "id": "ahim",
-   "n": "Anemia hemolítica inmunomediada (AHIM)",
+   "id": "shock_hipo",
+   "n": "Shock hipovolémico / hemorrágico",
    "casos": 20,
    "top1": 75,
    "top3": 95,
@@ -880,12 +914,12 @@
    "top3_base": 95
   },
   {
-   "id": "rodent",
-   "n": "Coagulopatía por rodenticida anticoagulante",
+   "id": "myco_f",
+   "n": "Micoplasmosis hemotrópica felina",
    "casos": 20,
-   "top1": 70,
+   "top1": 25,
    "top3": 95,
-   "top1_base": 70,
+   "top1_base": 25,
    "top3_base": 95
   },
   {
@@ -898,62 +932,8 @@
    "top3_base": 95
   },
   {
-   "id": "tox_desc",
-   "n": "Exposición tóxica no identificada",
-   "casos": 20,
-   "top1": 90,
-   "top3": 95,
-   "top1_base": 90,
-   "top3_base": 95
-  },
-  {
    "id": "golpe_calor",
    "n": "Golpe de calor",
-   "casos": 20,
-   "top1": 75,
-   "top3": 95,
-   "top1_base": 75,
-   "top3_base": 95
-  },
-  {
-   "id": "linfoma_multi",
-   "n": "Linfoma multicéntrico",
-   "casos": 20,
-   "top1": 65,
-   "top3": 95,
-   "top1_base": 65,
-   "top3_base": 95
-  },
-  {
-   "id": "neo_mam",
-   "n": "Neoplasia mamaria",
-   "casos": 20,
-   "top1": 95,
-   "top3": 95,
-   "top1_base": 95,
-   "top3_base": 95
-  },
-  {
-   "id": "distocia",
-   "n": "Distocia",
-   "casos": 20,
-   "top1": 95,
-   "top3": 95,
-   "top1_base": 95,
-   "top3_base": 95
-  },
-  {
-   "id": "proptosis",
-   "n": "Proptosis del globo ocular",
-   "casos": 20,
-   "top1": 90,
-   "top3": 95,
-   "top1_base": 90,
-   "top3_base": 95
-  },
-  {
-   "id": "ulcera_corneal",
-   "n": "Úlcera corneal",
    "casos": 20,
    "top1": 70,
    "top3": 95,
@@ -961,8 +941,8 @@
    "top3_base": 95
   },
   {
-   "id": "micotox",
-   "n": "Intoxicación por micotoxinas tremorgénicas (basura, comida en descomposición)",
+   "id": "atresia_anal",
+   "n": "Atresia anal (± fístula rectovaginal)",
    "casos": 20,
    "top1": 60,
    "top3": 95,
@@ -970,13 +950,13 @@
    "top3_base": 95
   },
   {
-   "id": "parvo",
-   "n": "Parvovirosis canina",
+   "id": "prostatitis",
+   "n": "Prostatitis aguda / absceso prostático",
    "casos": 20,
-   "top1": 90,
-   "top3": 100,
-   "top1_base": 90,
-   "top3_base": 100
+   "top1": 70,
+   "top3": 95,
+   "top1_base": 70,
+   "top3_base": 95
   },
   {
    "id": "panleuco",
@@ -988,12 +968,12 @@
    "top3_base": 100
   },
   {
-   "id": "shga",
-   "n": "Síndrome de hemorragia gastrointestinal aguda (SHGA)",
+   "id": "ge_parasit",
+   "n": "Gastroenteritis parasitaria (nematodos, cestodos)",
    "casos": 20,
-   "top1": 100,
+   "top1": 85,
    "top3": 100,
-   "top1_base": 100,
+   "top1_base": 85,
    "top3_base": 100
   },
   {
@@ -1006,21 +986,39 @@
    "top3_base": 100
   },
   {
-   "id": "pancreatitis",
-   "n": "Pancreatitis aguda",
+   "id": "dvg",
+   "n": "Dilatación-vólvulo gástrico (DVG)",
    "casos": 20,
-   "top1": 100,
+   "top1": 95,
    "top3": 100,
-   "top1_base": 100,
+   "top1_base": 95,
    "top3_base": 100
   },
   {
    "id": "peritonitis",
    "n": "Peritonitis séptica",
    "casos": 20,
-   "top1": 95,
+   "top1": 90,
    "top3": 100,
-   "top1_base": 95,
+   "top1_base": 90,
+   "top3_base": 100
+  },
+  {
+   "id": "hepatopatia",
+   "n": "Hepatopatía aguda / insuficiencia hepática",
+   "casos": 20,
+   "top1": 80,
+   "top3": 100,
+   "top1_base": 80,
+   "top3_base": 100
+  },
+  {
+   "id": "cad",
+   "n": "Cetoacidosis diabética / diabetes descompensada",
+   "casos": 20,
+   "top1": 100,
+   "top3": 100,
+   "top1_base": 100,
    "top3_base": 100
   },
   {
@@ -1033,8 +1031,26 @@
    "top3_base": 100
   },
   {
-   "id": "hipotir",
-   "n": "Hipotiroidismo descompensado (coma mixedematoso)",
+   "id": "erc",
+   "n": "Enfermedad renal crónica agudizada",
+   "casos": 20,
+   "top1": 90,
+   "top3": 100,
+   "top1_base": 90,
+   "top3_base": 100
+  },
+  {
+   "id": "lepto",
+   "n": "Leptospirosis",
+   "casos": 20,
+   "top1": 85,
+   "top3": 100,
+   "top1_base": 85,
+   "top3_base": 100
+  },
+  {
+   "id": "obs_uret_f",
+   "n": "Obstrucción uretral felina",
    "casos": 20,
    "top1": 95,
    "top3": 100,
@@ -1042,48 +1058,21 @@
    "top3_base": 100
   },
   {
-   "id": "hipertir",
-   "n": "Hipertiroidismo felino",
-   "casos": 20,
-   "top1": 85,
-   "top3": 100,
-   "top1_base": 85,
-   "top3_base": 100
-  },
-  {
-   "id": "erc",
-   "n": "Enfermedad renal crónica agudizada",
-   "casos": 20,
-   "top1": 100,
-   "top3": 100,
-   "top1_base": 100,
-   "top3_base": 100
-  },
-  {
-   "id": "lepto",
-   "n": "Leptospirosis",
-   "casos": 20,
-   "top1": 75,
-   "top3": 100,
-   "top1_base": 75,
-   "top3_base": 100
-  },
-  {
    "id": "urolit_c",
    "n": "Urolitiasis obstructiva canina",
    "casos": 20,
-   "top1": 100,
+   "top1": 95,
    "top3": 100,
-   "top1_base": 100,
+   "top1_base": 95,
    "top3_base": 100
   },
   {
    "id": "cif",
    "n": "Cistitis idiopática felina (no obstructiva)",
    "casos": 20,
-   "top1": 85,
+   "top1": 70,
    "top3": 100,
-   "top1_base": 85,
+   "top1_base": 70,
    "top3_base": 100
   },
   {
@@ -1096,17 +1085,8 @@
    "top3_base": 100
   },
   {
-   "id": "icc",
-   "n": "Edema pulmonar cardiogénico (ICC izquierda)",
-   "casos": 20,
-   "top1": 95,
-   "top3": 100,
-   "top1_base": 95,
-   "top3_base": 100
-  },
-  {
-   "id": "derrame",
-   "n": "Derrame pleural",
+   "id": "uroabd",
+   "n": "Uroabdomen (ruptura de vías urinarias)",
    "casos": 20,
    "top1": 90,
    "top3": 100,
@@ -1114,17 +1094,44 @@
    "top3_base": 100
   },
   {
-   "id": "colap_traq",
-   "n": "Colapso traqueal",
+   "id": "icc",
+   "n": "Edema pulmonar cardiogénico (ICC izquierda)",
    "casos": 20,
-   "top1": 65,
+   "top1": 100,
    "top3": 100,
-   "top1_base": 65,
+   "top1_base": 100,
    "top3_base": 100
   },
   {
-   "id": "contusion",
-   "n": "Contusión pulmonar",
+   "id": "neumonia",
+   "n": "Neumonía bacteriana / por aspiración",
+   "casos": 20,
+   "top1": 80,
+   "top3": 100,
+   "top1_base": 80,
+   "top3_base": 100
+  },
+  {
+   "id": "asma",
+   "n": "Asma felina / bronquitis",
+   "casos": 20,
+   "top1": 100,
+   "top3": 100,
+   "top1_base": 100,
+   "top3_base": 100
+  },
+  {
+   "id": "vas",
+   "n": "Obstrucción de vías aéreas superiores (braquicefálico, parálisis laríngea)",
+   "casos": 20,
+   "top1": 100,
+   "top3": 100,
+   "top1_base": 100,
+   "top3_base": 100
+  },
+  {
+   "id": "colap_traq",
+   "n": "Colapso traqueal",
    "casos": 20,
    "top1": 80,
    "top3": 100,
@@ -1135,36 +1142,54 @@
    "id": "pif",
    "n": "Peritonitis infecciosa felina (forma efusiva)",
    "casos": 20,
-   "top1": 85,
-   "top3": 100,
-   "top1_base": 85,
-   "top3_base": 100
-  },
-  {
-   "id": "dolor_pseudo",
-   "n": "Dolor agudo no controlado como causa de taquipnea (abdominal, vertebral o musculoesquelético)",
-   "casos": 20,
    "top1": 100,
    "top3": 100,
    "top1_base": 100,
    "top3_base": 100
   },
   {
+   "id": "dolor_pseudo",
+   "n": "Dolor agudo no controlado como causa de taquipnea (abdominal, vertebral o musculoesquelético)",
+   "casos": 20,
+   "top1": 90,
+   "top3": 100,
+   "top1_base": 90,
+   "top3_base": 100
+  },
+  {
    "id": "sepsis",
    "n": "Shock séptico / SIRS",
    "casos": 20,
-   "top1": 95,
+   "top1": 75,
    "top3": 100,
-   "top1_base": 95,
+   "top1_base": 75,
+   "top3_base": 100
+  },
+  {
+   "id": "taponamiento",
+   "n": "Derrame pericárdico / taponamiento cardíaco",
+   "casos": 20,
+   "top1": 75,
+   "top3": 100,
+   "top1_base": 75,
    "top3_base": 100
   },
   {
    "id": "hemoabd",
    "n": "Hemoabdomen (masa esplénica / hemangiosarcoma)",
    "casos": 20,
-   "top1": 80,
+   "top1": 90,
    "top3": 100,
-   "top1_base": 80,
+   "top1_base": 90,
+   "top3_base": 100
+  },
+  {
+   "id": "arritmia",
+   "n": "Arritmia significativa",
+   "casos": 20,
+   "top1": 70,
+   "top3": 100,
+   "top1_base": 70,
    "top3_base": 100
   },
   {
@@ -1174,15 +1199,6 @@
    "top1": 95,
    "top3": 100,
    "top1_base": 95,
-   "top3_base": 100
-  },
-  {
-   "id": "estructural",
-   "n": "Enfermedad intracraneal (neoplasia, meningoencefalitis)",
-   "casos": 20,
-   "top1": 75,
-   "top3": 100,
-   "top1_base": 75,
    "top3_base": 100
   },
   {
@@ -1198,27 +1214,36 @@
    "id": "sapo",
    "n": "Intoxicación por sapo (Rhinella marina)",
    "casos": 20,
-   "top1": 90,
+   "top1": 75,
    "top3": 100,
-   "top1_base": 90,
+   "top1_base": 75,
+   "top3_base": 100
+  },
+  {
+   "id": "tox_desc",
+   "n": "Exposición tóxica no identificada",
+   "casos": 20,
+   "top1": 80,
+   "top3": 100,
+   "top1_base": 80,
    "top3_base": 100
   },
   {
    "id": "politrauma",
    "n": "Politrauma",
    "casos": 20,
-   "top1": 60,
+   "top1": 65,
    "top3": 100,
-   "top1_base": 60,
+   "top1_base": 65,
    "top3_base": 100
   },
   {
    "id": "mordedura",
    "n": "Heridas por mordedura",
    "casos": 20,
-   "top1": 80,
+   "top1": 100,
    "top3": 100,
-   "top1_base": 80,
+   "top1_base": 100,
    "top3_base": 100
   },
   {
@@ -1234,36 +1259,27 @@
    "id": "estrenimiento",
    "n": "Estreñimiento, obstipación o megacolon",
    "casos": 20,
-   "top1": 100,
+   "top1": 95,
    "top3": 100,
-   "top1_base": 100,
+   "top1_base": 95,
    "top3_base": 100
   },
   {
    "id": "hernia_perineal",
    "n": "Hernia perineal",
    "casos": 20,
-   "top1": 85,
+   "top1": 90,
    "top3": 100,
-   "top1_base": 85,
+   "top1_base": 90,
    "top3_base": 100
   },
   {
-   "id": "prostatitis",
-   "n": "Prostatitis aguda / absceso prostático",
+   "id": "linfoma_multi",
+   "n": "Linfoma multicéntrico",
    "casos": 20,
-   "top1": 85,
+   "top1": 55,
    "top3": 100,
-   "top1_base": 85,
-   "top3_base": 100
-  },
-  {
-   "id": "hpb",
-   "n": "Hiperplasia prostática benigna",
-   "casos": 20,
-   "top1": 75,
-   "top3": 100,
-   "top1_base": 75,
+   "top1_base": 55,
    "top3_base": 100
   },
   {
@@ -1278,60 +1294,6 @@
   {
    "id": "mastitis",
    "n": "Mastitis",
-   "casos": 20,
-   "top1": 85,
-   "top3": 100,
-   "top1_base": 85,
-   "top3_base": 100
-  },
-  {
-   "id": "tetanos",
-   "n": "Tétanos",
-   "casos": 20,
-   "top1": 95,
-   "top3": 100,
-   "top1_base": 95,
-   "top3_base": 100
-  },
-  {
-   "id": "prn",
-   "n": "Polirradiculoneuritis / parálisis flácida aguda (incluye parálisis por garrapata)",
-   "casos": 20,
-   "top1": 100,
-   "top3": 100,
-   "top1_base": 100,
-   "top3_base": 100
-  },
-  {
-   "id": "ce_esof",
-   "n": "Cuerpo extraño esofágico",
-   "casos": 20,
-   "top1": 45,
-   "top3": 100,
-   "top1_base": 45,
-   "top3_base": 100
-  },
-  {
-   "id": "etilenglicol",
-   "n": "Intoxicación por etilenglicol (anticongelante)",
-   "casos": 20,
-   "top1": 95,
-   "top3": 100,
-   "top1_base": 95,
-   "top3_base": 100
-  },
-  {
-   "id": "retencion",
-   "n": "Retención urinaria neurogénica / vejiga neurogénica",
-   "casos": 20,
-   "top1": 70,
-   "top3": 100,
-   "top1_base": 70,
-   "top3_base": 100
-  },
-  {
-   "id": "lyme",
-   "n": "Borreliosis (enfermedad de Lyme) / nefritis de Lyme",
    "casos": 19,
    "top1": 73.7,
    "top3": 100,
@@ -1339,8 +1301,44 @@
    "top3_base": 100
   },
   {
-   "id": "estom_urem",
-   "n": "Estomatitis urémica (descartar ERC o IRA)",
+   "id": "proptosis",
+   "n": "Proptosis del globo ocular",
+   "casos": 19,
+   "top1": 94.7,
+   "top3": 100,
+   "top1_base": 94.7,
+   "top3_base": 100
+  },
+  {
+   "id": "ulcera_corneal",
+   "n": "Úlcera corneal",
+   "casos": 19,
+   "top1": 73.7,
+   "top3": 100,
+   "top1_base": 73.7,
+   "top3_base": 100
+  },
+  {
+   "id": "tetanos",
+   "n": "Tétanos",
+   "casos": 19,
+   "top1": 100,
+   "top3": 100,
+   "top1_base": 100,
+   "top3_base": 100
+  },
+  {
+   "id": "prn",
+   "n": "Polirradiculoneuritis / parálisis flácida aguda (incluye parálisis por garrapata)",
+   "casos": 19,
+   "top1": 94.7,
+   "top3": 100,
+   "top1_base": 94.7,
+   "top3_base": 100
+  },
+  {
+   "id": "metaldehido",
+   "n": "Intoxicación por metaldehído (cebo para caracoles)",
    "casos": 19,
    "top1": 84.2,
    "top3": 100,
@@ -1348,12 +1346,30 @@
    "top3_base": 100
   },
   {
-   "id": "quem_oral",
-   "n": "Quemadura oral eléctrica o cáustica",
+   "id": "retencion",
+   "n": "Retención urinaria neurogénica / vejiga neurogénica",
    "casos": 19,
-   "top1": 100,
+   "top1": 63.2,
    "top3": 100,
-   "top1_base": 100,
+   "top1_base": 63.2,
+   "top3_base": 100
+  },
+  {
+   "id": "estom_urem",
+   "n": "Estomatitis urémica (descartar ERC o IRA)",
+   "casos": 19,
+   "top1": 78.9,
+   "top3": 100,
+   "top1_base": 78.9,
+   "top3_base": 100
+  },
+  {
+   "id": "ce_oral",
+   "n": "Cuerpo extraño oral o estrangulación lingual",
+   "casos": 19,
+   "top1": 68.4,
+   "top3": 100,
+   "top1_base": 68.4,
    "top3_base": 100
   },
   {
@@ -1369,18 +1385,9 @@
    "id": "absceso",
    "n": "Absceso subcutáneo o por mordedura",
    "casos": 19,
-   "top1": 100,
+   "top1": 94.7,
    "top3": 100,
-   "top1_base": 100,
-   "top3_base": 100
-  },
-  {
-   "id": "pioderma",
-   "n": "Pioderma (superficial o profunda)",
-   "casos": 19,
-   "top1": 63.2,
-   "top3": 100,
-   "top1_base": 63.2,
+   "top1_base": 94.7,
    "top3_base": 100
   },
   {
@@ -1402,30 +1409,21 @@
    "top3_base": 100
   },
   {
-   "id": "artrosis",
-   "n": "Artrosis u osteoartritis",
-   "casos": 19,
-   "top1": 89.5,
-   "top3": 100,
-   "top1_base": 89.5,
-   "top3_base": 100
-  },
-  {
    "id": "osteosarcoma",
    "n": "Osteosarcoma (neoplasia ósea)",
    "casos": 19,
-   "top1": 73.7,
-   "top3": 100,
-   "top1_base": 73.7,
-   "top3_base": 100
-  },
-  {
-   "id": "artritis_sep",
-   "n": "Artritis séptica",
-   "casos": 19,
    "top1": 89.5,
    "top3": 100,
    "top1_base": 89.5,
+   "top3_base": 100
+  },
+  {
+   "id": "maceracion",
+   "n": "Maceración fetal (feto muerto con infección uterina)",
+   "casos": 19,
+   "top1": 21.1,
+   "top3": 100,
+   "top1_base": 21.1,
    "top3_base": 100
   },
   {
@@ -1438,12 +1436,21 @@
    "top3_base": 100
   },
   {
+   "id": "bronq_cron",
+   "n": "Bronquitis crónica canina",
+   "casos": 19,
+   "top1": 84.2,
+   "top3": 100,
+   "top1_base": 84.2,
+   "top3_base": 100
+  },
+  {
    "id": "urolit_f",
    "n": "Urolitiasis vesical o sedimento urinario felino (cristaluria)",
    "casos": 19,
-   "top1": 78.9,
+   "top1": 94.7,
    "top3": 100,
-   "top1_base": 78.9,
+   "top1_base": 94.7,
    "top3_base": 100
   },
   {
@@ -1513,10 +1520,27 @@
    "id": "ovrem",
    "n": "Síndrome de ovario remanente",
    "casos": 19,
-   "top1": 73.7,
+   "top1": 68.4,
    "top3": 100,
-   "top1_base": 73.7,
+   "top1_base": 68.4,
    "top3_base": 100
+  },
+  {
+   "id": "piom_munon",
+   "n": "Piometra del muñón uterino",
+   "casos": 19,
+   "top1": 100,
+   "top3": 100,
+   "top1_base": 100,
+   "top3_base": 100
+  },
+  {
+   "id": "tvt",
+   "n": "Tumor venéreo transmisible (TVT)",
+   "casos": 19,
+   "top1": 100,
+   "top3": 100,
+   "nuevo": true
   }
  ],
  "errores": {
