@@ -59,6 +59,7 @@ Eres el analista del Motor Clínico de Urgencias del Hospital Veterinario Chivo 
    - acierto por diagnóstico y por sistema;
    - diagnósticos definitivos que el motor no tiene (código ausente en el catálogo);
    - datos que faltaron para que el motor pusiera el diagnóstico del médico en 1.er lugar: léelos de Reportes\tablero\omisiones.json (lo genera la exportación con scripts\tablero\omisiones.mjs). No reportes como faltantes los campos obligatorios (datos del paciente, vacunación, constantes y examen físico) ni el estado hemodinámico, que el motor calcula solo;
+   - exámenes recomendados por el motor en la nota SOAP, por área (laboratorio, imagen, monitoreo, pruebas rápidas y procedimientos): léelos de Reportes\tablero\omisiones.json («examenes» por caso: [id, inmediato]; «examenes_cat» con nombre y tipo);
    - frecuencia con que hemoEf ≠ hemo, por médico o dispositivo (en la v8.0 el motor calcula hemo, así que debería tender a 0);
    - cierres incompletos;
    - cuántos cierres usan dos bases de confirmación, y en cuántos la segunda vuelve objetiva la confirmación.
