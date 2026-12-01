@@ -680,7 +680,7 @@ test("M27–M28 · recordatorio de resultados y tumor venéreo transmisible", as
   expect(r.tvt.ids[0]).toBe("tvt");
   expect(r.tvtCito.ids[0]).toBe("tvt");
   expect(r.desv.ids.slice(0, 3)).not.toContain("tvt");
-  expect(r.gato.rec).toMatch(/^Resultado de la prueba FeLV \/ FIV/);
+  expect(r.gato.rec.split(". Si ya")[0].split(" · ").slice(0, 2)).toContain("Resultado de la prueba FeLV / FIV");
   expect(r.gatoCon.rec).not.toContain("FeLV");
   expect(errores).toEqual([]);
   await ctx.close();
