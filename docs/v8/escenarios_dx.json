@@ -1,0 +1,6428 @@
+{
+ "fecha": "2026-12-01T12:57:37.376Z",
+ "diagnosticos": 153,
+ "totales": {
+  "tipico": {
+   "evaluaciones": 22599,
+   "top1": 93.6,
+   "top3": 99.6
+  },
+  "sinPreg": {
+   "evaluaciones": 22599,
+   "top1": 66.1,
+   "top3": 86.1
+  },
+  "ruido": {
+   "evaluaciones": 22599,
+   "top1": 89.1,
+   "top3": 99.2
+  },
+  "llave": {
+   "evaluaciones": 78438,
+   "top1": 20.4,
+   "top3": 40.9
+  },
+  "decisivo": {
+   "evaluaciones": 2754,
+   "top1": 90.2,
+   "top3": 95.8
+  },
+  "minimo": {
+   "evaluaciones": 22599,
+   "top1": 86.1,
+   "top3": 96.6
+  }
+ },
+ "fallosEnTipico": [
+  {
+   "id": "myco_f",
+   "n": "Micoplasmosis hemotrópica felina",
+   "tipico_top1": 0,
+   "tipico_top3": 100,
+   "ejemplos": [
+    {
+     "esp": "f",
+     "sx": "he",
+     "ed": "e0",
+     "cn": "alerta",
+     "pos": 2,
+     "top": [
+      "retro",
+      "myco_f",
+      "ahim"
+     ]
+    },
+    {
+     "esp": "f",
+     "sx": "he",
+     "ed": "e0",
+     "cn": "dep",
+     "pos": 2,
+     "top": [
+      "retro",
+      "myco_f",
+      "ahim"
+     ]
+    },
+    {
+     "esp": "f",
+     "sx": "he",
+     "ed": "e0",
+     "cn": "estupor",
+     "pos": 2,
+     "top": [
+      "retro",
+      "myco_f",
+      "ahim"
+     ]
+    },
+    {
+     "esp": "f",
+     "sx": "he",
+     "ed": "e1",
+     "cn": "alerta",
+     "pos": 2,
+     "top": [
+      "retro",
+      "myco_f",
+      "ahim"
+     ]
+    },
+    {
+     "esp": "f",
+     "sx": "he",
+     "ed": "e1",
+     "cn": "dep",
+     "pos": 2,
+     "top": [
+      "retro",
+      "myco_f",
+      "ahim"
+     ]
+    },
+    {
+     "esp": "f",
+     "sx": "he",
+     "ed": "e1",
+     "cn": "estupor",
+     "pos": 2,
+     "top": [
+      "retro",
+      "myco_f",
+      "ahim"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "esofagitis",
+   "n": "Esofagitis (reflujo, fármacos o cáusticos)",
+   "tipico_top1": 0,
+   "tipico_top3": 100,
+   "ejemplos": [
+    {
+     "esp": "c",
+     "sx": "he",
+     "ed": "e0",
+     "cn": "alerta",
+     "pos": 2,
+     "top": [
+      "megaesof",
+      "esofagitis",
+      "ce_esof"
+     ]
+    },
+    {
+     "esp": "c",
+     "sx": "he",
+     "ed": "e0",
+     "cn": "dep",
+     "pos": 2,
+     "top": [
+      "megaesof",
+      "esofagitis",
+      "ce_esof"
+     ]
+    },
+    {
+     "esp": "c",
+     "sx": "he",
+     "ed": "e0",
+     "cn": "estupor",
+     "pos": 2,
+     "top": [
+      "megaesof",
+      "esofagitis",
+      "ce_esof"
+     ]
+    },
+    {
+     "esp": "c",
+     "sx": "he",
+     "ed": "e1",
+     "cn": "alerta",
+     "pos": 2,
+     "top": [
+      "megaesof",
+      "esofagitis",
+      "miastenia"
+     ]
+    },
+    {
+     "esp": "c",
+     "sx": "he",
+     "ed": "e1",
+     "cn": "dep",
+     "pos": 2,
+     "top": [
+      "megaesof",
+      "esofagitis",
+      "miastenia"
+     ]
+    },
+    {
+     "esp": "c",
+     "sx": "he",
+     "ed": "e1",
+     "cn": "estupor",
+     "pos": 2,
+     "top": [
+      "megaesof",
+      "esofagitis",
+      "miastenia"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ge_bact",
+   "n": "Gastroenteritis bacteriana (Campylobacter, Salmonella, Clostridium)",
+   "tipico_top1": 0,
+   "tipico_top3": 100,
+   "ejemplos": [
+    {
+     "esp": "c",
+     "sx": "he",
+     "ed": "e0",
+     "cn": "alerta",
+     "pos": 3,
+     "top": [
+      "parvo",
+      "ge_aguda",
+      "ge_bact"
+     ]
+    },
+    {
+     "esp": "c",
+     "sx": "he",
+     "ed": "e0",
+     "cn": "dep",
+     "pos": 3,
+     "top": [
+      "parvo",
+      "ge_aguda",
+      "ge_bact"
+     ]
+    },
+    {
+     "esp": "c",
+     "sx": "he",
+     "ed": "e0",
+     "cn": "estupor",
+     "pos": 3,
+     "top": [
+      "parvo",
+      "ge_aguda",
+      "ge_bact"
+     ]
+    },
+    {
+     "esp": "c",
+     "sx": "he",
+     "ed": "e1",
+     "cn": "alerta",
+     "pos": 3,
+     "top": [
+      "parvo",
+      "ge_aguda",
+      "ge_bact"
+     ]
+    },
+    {
+     "esp": "c",
+     "sx": "he",
+     "ed": "e1",
+     "cn": "dep",
+     "pos": 3,
+     "top": [
+      "parvo",
+      "ge_aguda",
+      "ge_bact"
+     ]
+    },
+    {
+     "esp": "c",
+     "sx": "he",
+     "ed": "e1",
+     "cn": "estupor",
+     "pos": 3,
+     "top": [
+      "parvo",
+      "ge_aguda",
+      "ge_bact"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "coccidio",
+   "n": "Coccidiosis intestinal (Cystoisospora)",
+   "tipico_top1": 8.3,
+   "tipico_top3": 100,
+   "ejemplos": [
+    {
+     "esp": "c",
+     "sx": "he",
+     "ed": "e0",
+     "cn": "alerta",
+     "pos": 2,
+     "top": [
+      "parvo",
+      "coccidio",
+      "ge_parasit"
+     ]
+    },
+    {
+     "esp": "c",
+     "sx": "he",
+     "ed": "e0",
+     "cn": "dep",
+     "pos": 2,
+     "top": [
+      "parvo",
+      "coccidio",
+      "ge_parasit"
+     ]
+    },
+    {
+     "esp": "c",
+     "sx": "he",
+     "ed": "e0",
+     "cn": "estupor",
+     "pos": 2,
+     "top": [
+      "parvo",
+      "coccidio",
+      "ge_parasit"
+     ]
+    },
+    {
+     "esp": "c",
+     "sx": "he",
+     "ed": "e1",
+     "cn": "alerta",
+     "pos": 2,
+     "top": [
+      "parvo",
+      "coccidio",
+      "ge_parasit"
+     ]
+    },
+    {
+     "esp": "c",
+     "sx": "he",
+     "ed": "e1",
+     "cn": "dep",
+     "pos": 2,
+     "top": [
+      "parvo",
+      "coccidio",
+      "ge_parasit"
+     ]
+    },
+    {
+     "esp": "c",
+     "sx": "he",
+     "ed": "e1",
+     "cn": "estupor",
+     "pos": 2,
+     "top": [
+      "parvo",
+      "coccidio",
+      "ge_parasit"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xilitol",
+   "n": "Intoxicación por xilitol",
+   "tipico_top1": 16.7,
+   "tipico_top3": 100,
+   "ejemplos": [
+    {
+     "esp": "c",
+     "sx": "he",
+     "ed": "e0",
+     "cn": "alerta",
+     "pos": 2,
+     "top": [
+      "hipoglucemia",
+      "xilitol",
+      "parvo"
+     ]
+    },
+    {
+     "esp": "c",
+     "sx": "he",
+     "ed": "e0",
+     "cn": "dep",
+     "pos": 2,
+     "top": [
+      "hipoglucemia",
+      "xilitol",
+      "parvo"
+     ]
+    },
+    {
+     "esp": "c",
+     "sx": "he",
+     "ed": "e0",
+     "cn": "estupor",
+     "pos": 2,
+     "top": [
+      "hipoglucemia",
+      "xilitol",
+      "enc_hep"
+     ]
+    },
+    {
+     "esp": "c",
+     "sx": "he",
+     "ed": "e1",
+     "cn": "dep",
+     "pos": 2,
+     "top": [
+      "hipoglucemia",
+      "xilitol",
+      "hepatopatia"
+     ]
+    },
+    {
+     "esp": "c",
+     "sx": "he",
+     "ed": "e1",
+     "cn": "estupor",
+     "pos": 2,
+     "top": [
+      "hipoglucemia",
+      "xilitol",
+      "enc_hep"
+     ]
+    },
+    {
+     "esp": "c",
+     "sx": "he",
+     "ed": "e2",
+     "cn": "dep",
+     "pos": 2,
+     "top": [
+      "hipoglucemia",
+      "xilitol",
+      "hepatopatia"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "helico",
+   "n": "Gastritis por Helicobacter",
+   "tipico_top1": 25,
+   "tipico_top3": 75,
+   "ejemplos": [
+    {
+     "esp": "c",
+     "sx": "he",
+     "ed": "e0",
+     "cn": "alerta",
+     "pos": 2,
+     "top": [
+      "parvo",
+      "helico",
+      "ge_parasit"
+     ]
+    },
+    {
+     "esp": "c",
+     "sx": "he",
+     "ed": "e0",
+     "cn": "dep",
+     "pos": 2,
+     "top": [
+      "parvo",
+      "helico",
+      "ge_parasit"
+     ]
+    },
+    {
+     "esp": "c",
+     "sx": "he",
+     "ed": "e0",
+     "cn": "estupor",
+     "pos": 2,
+     "top": [
+      "parvo",
+      "helico",
+      "ge_parasit"
+     ]
+    },
+    {
+     "esp": "c",
+     "sx": "he",
+     "ed": "e3",
+     "cn": "alerta",
+     "pos": 2,
+     "top": [
+      "pancreatitis",
+      "helico",
+      "linfoma_gi"
+     ]
+    },
+    {
+     "esp": "c",
+     "sx": "he",
+     "ed": "e3",
+     "cn": "dep",
+     "pos": 2,
+     "top": [
+      "pancreatitis",
+      "helico",
+      "linfoma_gi"
+     ]
+    },
+    {
+     "esp": "c",
+     "sx": "he",
+     "ed": "e3",
+     "cn": "estupor",
+     "pos": 2,
+     "top": [
+      "pancreatitis",
+      "helico",
+      "linfoma_gi"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "neo_uri",
+   "n": "Neoplasia de vías urinarias (carcinoma urotelial, linfoma)",
+   "tipico_top1": 30,
+   "tipico_top3": 83.3,
+   "ejemplos": [
+    {
+     "esp": "c",
+     "sx": "he",
+     "ed": "e0",
+     "cn": "alerta",
+     "pos": 3,
+     "top": [
+      "urolit_c",
+      "retencion",
+      "neo_uri"
+     ]
+    },
+    {
+     "esp": "c",
+     "sx": "he",
+     "ed": "e0",
+     "cn": "dep",
+     "pos": 3,
+     "top": [
+      "urolit_c",
+      "retencion",
+      "neo_uri"
+     ]
+    },
+    {
+     "esp": "c",
+     "sx": "he",
+     "ed": "e0",
+     "cn": "estupor",
+     "pos": 3,
+     "top": [
+      "urolit_c",
+      "retencion",
+      "neo_uri"
+     ]
+    },
+    {
+     "esp": "c",
+     "sx": "he",
+     "ed": "e1",
+     "cn": "alerta",
+     "pos": 3,
+     "top": [
+      "urolit_c",
+      "retencion",
+      "neo_uri"
+     ]
+    },
+    {
+     "esp": "c",
+     "sx": "he",
+     "ed": "e1",
+     "cn": "dep",
+     "pos": 3,
+     "top": [
+      "urolit_c",
+      "retencion",
+      "neo_uri"
+     ]
+    },
+    {
+     "esp": "c",
+     "sx": "he",
+     "ed": "e1",
+     "cn": "estupor",
+     "pos": 3,
+     "top": [
+      "urolit_c",
+      "retencion",
+      "neo_uri"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "linfoma_med",
+   "n": "Linfoma mediastínico / neoplasia torácica",
+   "tipico_top1": 33.3,
+   "tipico_top3": 100,
+   "ejemplos": [
+    {
+     "esp": "c",
+     "sx": "he",
+     "ed": "e0",
+     "cn": "alerta",
+     "pos": 2,
+     "top": [
+      "derrame",
+      "linfoma_med",
+      "neumonia"
+     ]
+    },
+    {
+     "esp": "c",
+     "sx": "he",
+     "ed": "e0",
+     "cn": "dep",
+     "pos": 2,
+     "top": [
+      "derrame",
+      "linfoma_med",
+      "neumonia"
+     ]
+    },
+    {
+     "esp": "c",
+     "sx": "he",
+     "ed": "e0",
+     "cn": "estupor",
+     "pos": 2,
+     "top": [
+      "derrame",
+      "linfoma_med",
+      "neumonia"
+     ]
+    },
+    {
+     "esp": "c",
+     "sx": "he",
+     "ed": "e3",
+     "cn": "alerta",
+     "pos": 2,
+     "top": [
+      "derrame",
+      "linfoma_med",
+      "icc"
+     ]
+    },
+    {
+     "esp": "c",
+     "sx": "he",
+     "ed": "e3",
+     "cn": "dep",
+     "pos": 2,
+     "top": [
+      "derrame",
+      "linfoma_med",
+      "icc"
+     ]
+    },
+    {
+     "esp": "c",
+     "sx": "he",
+     "ed": "e3",
+     "cn": "estupor",
+     "pos": 2,
+     "top": [
+      "derrame",
+      "linfoma_med",
+      "icc"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "linfoma_gi",
+   "n": "Linfoma alimentario",
+   "tipico_top1": 60,
+   "tipico_top3": 100,
+   "ejemplos": [
+    {
+     "esp": "c",
+     "sx": "he",
+     "ed": "e1",
+     "cn": "alerta",
+     "pos": 2,
+     "top": [
+      "eii",
+      "linfoma_gi",
+      "giardia"
+     ]
+    },
+    {
+     "esp": "c",
+     "sx": "he",
+     "ed": "e1",
+     "cn": "dep",
+     "pos": 2,
+     "top": [
+      "eii",
+      "linfoma_gi",
+      "giardia"
+     ]
+    },
+    {
+     "esp": "c",
+     "sx": "he",
+     "ed": "e1",
+     "cn": "estupor",
+     "pos": 2,
+     "top": [
+      "eii",
+      "linfoma_gi",
+      "giardia"
+     ]
+    },
+    {
+     "esp": "c",
+     "sx": "he",
+     "ed": "e2",
+     "cn": "alerta",
+     "pos": 2,
+     "top": [
+      "eii",
+      "linfoma_gi",
+      "obstruc"
+     ]
+    },
+    {
+     "esp": "c",
+     "sx": "he",
+     "ed": "e2",
+     "cn": "dep",
+     "pos": 2,
+     "top": [
+      "eii",
+      "linfoma_gi",
+      "obstruc"
+     ]
+    },
+    {
+     "esp": "c",
+     "sx": "he",
+     "ed": "e2",
+     "cn": "estupor",
+     "pos": 2,
+     "top": [
+      "eii",
+      "linfoma_gi",
+      "obstruc"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "urolit_f",
+   "n": "Urolitiasis vesical o sedimento urinario felino (cristaluria)",
+   "tipico_top1": 60,
+   "tipico_top3": 100,
+   "ejemplos": [
+    {
+     "esp": "f",
+     "sx": "me",
+     "ed": "e0",
+     "cn": "alerta",
+     "pos": 2,
+     "top": [
+      "obs_uret_f",
+      "urolit_f",
+      "retencion"
+     ]
+    },
+    {
+     "esp": "f",
+     "sx": "me",
+     "ed": "e0",
+     "cn": "dep",
+     "pos": 2,
+     "top": [
+      "obs_uret_f",
+      "urolit_f",
+      "retencion"
+     ]
+    },
+    {
+     "esp": "f",
+     "sx": "me",
+     "ed": "e0",
+     "cn": "estupor",
+     "pos": 2,
+     "top": [
+      "obs_uret_f",
+      "urolit_f",
+      "retencion"
+     ]
+    },
+    {
+     "esp": "f",
+     "sx": "me",
+     "ed": "e1",
+     "cn": "alerta",
+     "pos": 2,
+     "top": [
+      "obs_uret_f",
+      "urolit_f",
+      "retencion"
+     ]
+    },
+    {
+     "esp": "f",
+     "sx": "me",
+     "ed": "e1",
+     "cn": "dep",
+     "pos": 2,
+     "top": [
+      "obs_uret_f",
+      "urolit_f",
+      "retencion"
+     ]
+    },
+    {
+     "esp": "f",
+     "sx": "me",
+     "ed": "e1",
+     "cn": "estupor",
+     "pos": 2,
+     "top": [
+      "obs_uret_f",
+      "urolit_f",
+      "retencion"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "intusus",
+   "n": "Intususcepción intestinal",
+   "tipico_top1": 66.7,
+   "tipico_top3": 100,
+   "ejemplos": [
+    {
+     "esp": "c",
+     "sx": "he",
+     "ed": "e1",
+     "cn": "alerta",
+     "pos": 2,
+     "top": [
+      "obstruc",
+      "intusus",
+      "shga"
+     ]
+    },
+    {
+     "esp": "c",
+     "sx": "he",
+     "ed": "e1",
+     "cn": "dep",
+     "pos": 2,
+     "top": [
+      "obstruc",
+      "intusus",
+      "shga"
+     ]
+    },
+    {
+     "esp": "c",
+     "sx": "he",
+     "ed": "e1",
+     "cn": "estupor",
+     "pos": 2,
+     "top": [
+      "obstruc",
+      "intusus",
+      "shga"
+     ]
+    },
+    {
+     "esp": "c",
+     "sx": "he",
+     "ed": "e2",
+     "cn": "alerta",
+     "pos": 2,
+     "top": [
+      "obstruc",
+      "intusus",
+      "shga"
+     ]
+    },
+    {
+     "esp": "c",
+     "sx": "he",
+     "ed": "e2",
+     "cn": "dep",
+     "pos": 2,
+     "top": [
+      "obstruc",
+      "intusus",
+      "shga"
+     ]
+    },
+    {
+     "esp": "c",
+     "sx": "he",
+     "ed": "e2",
+     "cn": "estupor",
+     "pos": 2,
+     "top": [
+      "obstruc",
+      "intusus",
+      "shga"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hernia_perineal",
+   "n": "Hernia perineal",
+   "tipico_top1": 73.3,
+   "tipico_top3": 86.7,
+   "ejemplos": [
+    {
+     "esp": "c",
+     "sx": "he",
+     "ed": "e0",
+     "cn": "alerta",
+     "pos": 4,
+     "top": [
+      "piometra",
+      "itu",
+      "urolit_c"
+     ]
+    },
+    {
+     "esp": "c",
+     "sx": "he",
+     "ed": "e0",
+     "cn": "dep",
+     "pos": 4,
+     "top": [
+      "piometra",
+      "itu",
+      "urolit_c"
+     ]
+    },
+    {
+     "esp": "c",
+     "sx": "he",
+     "ed": "e0",
+     "cn": "estupor",
+     "pos": 4,
+     "top": [
+      "piometra",
+      "itu",
+      "urolit_c"
+     ]
+    },
+    {
+     "esp": "c",
+     "sx": "he",
+     "ed": "e1",
+     "cn": "alerta",
+     "pos": 4,
+     "top": [
+      "piometra",
+      "itu",
+      "urolit_c"
+     ]
+    },
+    {
+     "esp": "c",
+     "sx": "he",
+     "ed": "e1",
+     "cn": "dep",
+     "pos": 4,
+     "top": [
+      "piometra",
+      "itu",
+      "urolit_c"
+     ]
+    },
+    {
+     "esp": "c",
+     "sx": "he",
+     "ed": "e1",
+     "cn": "estupor",
+     "pos": 4,
+     "top": [
+      "piometra",
+      "itu",
+      "urolit_c"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "torsion_esp",
+   "n": "Torsión esplénica",
+   "tipico_top1": 75,
+   "tipico_top3": 100,
+   "ejemplos": [
+    {
+     "esp": "f",
+     "sx": "he",
+     "ed": "e3",
+     "cn": "alerta",
+     "pos": 2,
+     "top": [
+      "neo_esplen",
+      "torsion_esp",
+      "linfoma_gi"
+     ]
+    },
+    {
+     "esp": "f",
+     "sx": "he",
+     "ed": "e3",
+     "cn": "dep",
+     "pos": 2,
+     "top": [
+      "neo_esplen",
+      "torsion_esp",
+      "linfoma_gi"
+     ]
+    },
+    {
+     "esp": "f",
+     "sx": "he",
+     "ed": "e3",
+     "cn": "estupor",
+     "pos": 2,
+     "top": [
+      "neo_esplen",
+      "torsion_esp",
+      "linfoma_gi"
+     ]
+    },
+    {
+     "esp": "f",
+     "sx": "he",
+     "ed": "e4",
+     "cn": "alerta",
+     "pos": 2,
+     "top": [
+      "neo_esplen",
+      "torsion_esp",
+      "linfoma_gi"
+     ]
+    },
+    {
+     "esp": "f",
+     "sx": "he",
+     "ed": "e4",
+     "cn": "dep",
+     "pos": 2,
+     "top": [
+      "neo_esplen",
+      "torsion_esp",
+      "linfoma_gi"
+     ]
+    },
+    {
+     "esp": "f",
+     "sx": "he",
+     "ed": "e4",
+     "cn": "estupor",
+     "pos": 2,
+     "top": [
+      "neo_esplen",
+      "torsion_esp",
+      "linfoma_gi"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "temblor",
+   "n": "Síndrome de temblor generalizado / temblores de causa no identificada",
+   "tipico_top1": 80,
+   "tipico_top3": 100,
+   "ejemplos": [
+    {
+     "esp": "c",
+     "sx": "hl",
+     "ed": "e0",
+     "cn": "alerta",
+     "pos": 2,
+     "top": [
+      "eclampsia",
+      "temblor",
+      "moquillo"
+     ]
+    },
+    {
+     "esp": "c",
+     "sx": "hl",
+     "ed": "e0",
+     "cn": "dep",
+     "pos": 2,
+     "top": [
+      "eclampsia",
+      "temblor",
+      "moquillo"
+     ]
+    },
+    {
+     "esp": "c",
+     "sx": "hl",
+     "ed": "e0",
+     "cn": "estupor",
+     "pos": 2,
+     "top": [
+      "eclampsia",
+      "temblor",
+      "moquillo"
+     ]
+    },
+    {
+     "esp": "c",
+     "sx": "hl",
+     "ed": "e1",
+     "cn": "alerta",
+     "pos": 2,
+     "top": [
+      "eclampsia",
+      "temblor",
+      "moquillo"
+     ]
+    },
+    {
+     "esp": "c",
+     "sx": "hl",
+     "ed": "e1",
+     "cn": "dep",
+     "pos": 2,
+     "top": [
+      "eclampsia",
+      "temblor",
+      "moquillo"
+     ]
+    },
+    {
+     "esp": "c",
+     "sx": "hl",
+     "ed": "e1",
+     "cn": "estupor",
+     "pos": 2,
+     "top": [
+      "eclampsia",
+      "temblor",
+      "moquillo"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "eii",
+   "n": "Enteropatía crónica / enfermedad inflamatoria intestinal",
+   "tipico_top1": 83.3,
+   "tipico_top3": 100,
+   "ejemplos": [
+    {
+     "esp": "c",
+     "sx": "he",
+     "ed": "e0",
+     "cn": "alerta",
+     "pos": 2,
+     "top": [
+      "parvo",
+      "eii",
+      "giardia"
+     ]
+    },
+    {
+     "esp": "c",
+     "sx": "he",
+     "ed": "e0",
+     "cn": "dep",
+     "pos": 2,
+     "top": [
+      "parvo",
+      "eii",
+      "giardia"
+     ]
+    },
+    {
+     "esp": "c",
+     "sx": "he",
+     "ed": "e0",
+     "cn": "estupor",
+     "pos": 2,
+     "top": [
+      "parvo",
+      "eii",
+      "giardia"
+     ]
+    },
+    {
+     "esp": "c",
+     "sx": "hl",
+     "ed": "e0",
+     "cn": "alerta",
+     "pos": 2,
+     "top": [
+      "parvo",
+      "eii",
+      "giardia"
+     ]
+    },
+    {
+     "esp": "c",
+     "sx": "hl",
+     "ed": "e0",
+     "cn": "dep",
+     "pos": 2,
+     "top": [
+      "parvo",
+      "eii",
+      "giardia"
+     ]
+    },
+    {
+     "esp": "c",
+     "sx": "hl",
+     "ed": "e0",
+     "cn": "estupor",
+     "pos": 2,
+     "top": [
+      "parvo",
+      "eii",
+      "giardia"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "neo_esplen",
+   "n": "Neoplasia esplénica / masa abdominal (hemangiosarcoma, linfoma, otros)",
+   "tipico_top1": 83.3,
+   "tipico_top3": 100,
+   "ejemplos": [
+    {
+     "esp": "c",
+     "sx": "he",
+     "ed": "e0",
+     "cn": "alerta",
+     "pos": 2,
+     "top": [
+      "hemoabd",
+      "neo_esplen",
+      "torsion_esp"
+     ]
+    },
+    {
+     "esp": "c",
+     "sx": "he",
+     "ed": "e0",
+     "cn": "dep",
+     "pos": 2,
+     "top": [
+      "hemoabd",
+      "neo_esplen",
+      "torsion_esp"
+     ]
+    },
+    {
+     "esp": "c",
+     "sx": "he",
+     "ed": "e0",
+     "cn": "estupor",
+     "pos": 2,
+     "top": [
+      "hemoabd",
+      "neo_esplen",
+      "torsion_esp"
+     ]
+    },
+    {
+     "esp": "c",
+     "sx": "he",
+     "ed": "e1",
+     "cn": "alerta",
+     "pos": 2,
+     "top": [
+      "hemoabd",
+      "neo_esplen",
+      "torsion_esp"
+     ]
+    },
+    {
+     "esp": "c",
+     "sx": "he",
+     "ed": "e1",
+     "cn": "dep",
+     "pos": 2,
+     "top": [
+      "hemoabd",
+      "neo_esplen",
+      "torsion_esp"
+     ]
+    },
+    {
+     "esp": "c",
+     "sx": "he",
+     "ed": "e1",
+     "cn": "estupor",
+     "pos": 2,
+     "top": [
+      "hemoabd",
+      "neo_esplen",
+      "torsion_esp"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "linfoma_multi",
+   "n": "Linfoma multicéntrico",
+   "tipico_top1": 83.3,
+   "tipico_top3": 100,
+   "ejemplos": [
+    {
+     "esp": "c",
+     "sx": "he",
+     "ed": "e0",
+     "cn": "alerta",
+     "pos": 3,
+     "top": [
+      "piometra",
+      "hemopar",
+      "linfoma_multi"
+     ]
+    },
+    {
+     "esp": "c",
+     "sx": "he",
+     "ed": "e0",
+     "cn": "dep",
+     "pos": 3,
+     "top": [
+      "piometra",
+      "hemopar",
+      "linfoma_multi"
+     ]
+    },
+    {
+     "esp": "c",
+     "sx": "he",
+     "ed": "e0",
+     "cn": "estupor",
+     "pos": 3,
+     "top": [
+      "piometra",
+      "hemopar",
+      "linfoma_multi"
+     ]
+    },
+    {
+     "esp": "c",
+     "sx": "hl",
+     "ed": "e0",
+     "cn": "alerta",
+     "pos": 3,
+     "top": [
+      "piometra",
+      "hemopar",
+      "linfoma_multi"
+     ]
+    },
+    {
+     "esp": "c",
+     "sx": "hl",
+     "ed": "e0",
+     "cn": "dep",
+     "pos": 3,
+     "top": [
+      "piometra",
+      "hemopar",
+      "linfoma_multi"
+     ]
+    },
+    {
+     "esp": "c",
+     "sx": "hl",
+     "ed": "e0",
+     "cn": "estupor",
+     "pos": 3,
+     "top": [
+      "piometra",
+      "hemopar",
+      "linfoma_multi"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hpb",
+   "n": "Hiperplasia prostática benigna",
+   "tipico_top1": 87.5,
+   "tipico_top3": 100,
+   "ejemplos": [
+    {
+     "esp": "c",
+     "sx": "mc",
+     "ed": "e2",
+     "cn": "alerta",
+     "pos": 2,
+     "top": [
+      "urolit_c",
+      "hpb",
+      "itu"
+     ]
+    },
+    {
+     "esp": "c",
+     "sx": "mc",
+     "ed": "e2",
+     "cn": "dep",
+     "pos": 2,
+     "top": [
+      "urolit_c",
+      "hpb",
+      "itu"
+     ]
+    },
+    {
+     "esp": "c",
+     "sx": "mc",
+     "ed": "e2",
+     "cn": "estupor",
+     "pos": 2,
+     "top": [
+      "urolit_c",
+      "hpb",
+      "itu"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "giardia",
+   "n": "Giardiasis",
+   "tipico_top1": 91.7,
+   "tipico_top3": 100,
+   "ejemplos": [
+    {
+     "esp": "c",
+     "sx": "he",
+     "ed": "e0",
+     "cn": "alerta",
+     "pos": 2,
+     "top": [
+      "parvo",
+      "giardia",
+      "coccidio"
+     ]
+    },
+    {
+     "esp": "c",
+     "sx": "he",
+     "ed": "e0",
+     "cn": "dep",
+     "pos": 2,
+     "top": [
+      "parvo",
+      "giardia",
+      "coccidio"
+     ]
+    },
+    {
+     "esp": "c",
+     "sx": "he",
+     "ed": "e0",
+     "cn": "estupor",
+     "pos": 2,
+     "top": [
+      "parvo",
+      "giardia",
+      "coccidio"
+     ]
+    },
+    {
+     "esp": "c",
+     "sx": "hl",
+     "ed": "e0",
+     "cn": "alerta",
+     "pos": 2,
+     "top": [
+      "parvo",
+      "giardia",
+      "coccidio"
+     ]
+    },
+    {
+     "esp": "c",
+     "sx": "hl",
+     "ed": "e0",
+     "cn": "dep",
+     "pos": 2,
+     "top": [
+      "parvo",
+      "giardia",
+      "coccidio"
+     ]
+    },
+    {
+     "esp": "c",
+     "sx": "hl",
+     "ed": "e0",
+     "cn": "estupor",
+     "pos": 2,
+     "top": [
+      "parvo",
+      "giardia",
+      "coccidio"
+     ]
+    }
+   ]
+  }
+ ],
+ "porDiagnostico": {
+  "parvo": {
+   "tipico": {
+    "n": 90,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 90,
+    "top1": 83.3,
+    "top3": 100
+   },
+   "ruido": {
+    "n": 90,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 540,
+    "top1": 16.7,
+    "top3": 27.8
+   },
+   "decisivo": {
+    "n": 90,
+    "top1": 100,
+    "top3": 100
+   },
+   "minimo": {
+    "n": 90,
+    "top1": 100,
+    "top3": 100
+   }
+  },
+  "panleuco": {
+   "tipico": {
+    "n": 90,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 90,
+    "top1": 100,
+    "top3": 100
+   },
+   "ruido": {
+    "n": 90,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 540,
+    "top1": 25,
+    "top3": 27.8
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 90,
+    "top1": 100,
+    "top3": 100
+   }
+  },
+  "ge_parasit": {
+   "tipico": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 180,
+    "top1": 0,
+    "top3": 41.7
+   },
+   "ruido": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 360,
+    "top1": 20,
+    "top3": 66.7
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   }
+  },
+  "giardia": {
+   "tipico": {
+    "n": 180,
+    "top1": 91.7,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 180,
+    "top1": 0,
+    "top3": 25
+   },
+   "ruido": {
+    "n": 180,
+    "top1": 83.3,
+    "top3": 100
+   },
+   "llave": {
+    "n": 180,
+    "top1": 0,
+    "top3": 41.7
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 180,
+    "top1": 83.3,
+    "top3": 100
+   }
+  },
+  "coccidio": {
+   "tipico": {
+    "n": 180,
+    "top1": 8.3,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 180,
+    "top1": 8.3,
+    "top3": 50
+   },
+   "ruido": {
+    "n": 180,
+    "top1": 8.3,
+    "top3": 100
+   },
+   "llave": {
+    "n": 360,
+    "top1": 4.2,
+    "top3": 54.2
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 180,
+    "top1": 33.3,
+    "top3": 100
+   }
+  },
+  "ge_aguda": {
+   "tipico": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 180,
+    "top1": 66.7,
+    "top3": 83.3
+   },
+   "ruido": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 360,
+    "top1": 0,
+    "top3": 50.8
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   }
+  },
+  "shga": {
+   "tipico": {
+    "n": 90,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 90,
+    "top1": 66.7,
+    "top3": 83.3
+   },
+   "ruido": {
+    "n": 90,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 90,
+    "top1": 66.7,
+    "top3": 83.3
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 90,
+    "top1": 83.3,
+    "top3": 100
+   }
+  },
+  "obstruc": {
+   "tipico": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "ruido": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 900,
+    "top1": 48,
+    "top3": 79
+   },
+   "decisivo": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "minimo": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   }
+  },
+  "dvg": {
+   "tipico": {
+    "n": 90,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 90,
+    "top1": 100,
+    "top3": 100
+   },
+   "ruido": {
+    "n": 90,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 180,
+    "top1": 50,
+    "top3": 50
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 90,
+    "top1": 100,
+    "top3": 100
+   }
+  },
+  "pancreatitis": {
+   "tipico": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "ruido": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 540,
+    "top1": 22.2,
+    "top3": 80.6
+   },
+   "decisivo": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "minimo": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   }
+  },
+  "eii": {
+   "tipico": {
+    "n": 180,
+    "top1": 83.3,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 180,
+    "top1": 15,
+    "top3": 58.3
+   },
+   "ruido": {
+    "n": 180,
+    "top1": 83.3,
+    "top3": 100
+   },
+   "llave": {
+    "n": 540,
+    "top1": 5.6,
+    "top3": 19.4
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 180,
+    "top1": 41.7,
+    "top3": 83.3
+   }
+  },
+  "linfoma_gi": {
+   "tipico": {
+    "n": 150,
+    "top1": 60,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 150,
+    "top1": 68,
+    "top3": 80
+   },
+   "ruido": {
+    "n": 150,
+    "top1": 60,
+    "top3": 100
+   },
+   "llave": {
+    "n": 450,
+    "top1": 36,
+    "top3": 53.3
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 150,
+    "top1": 30,
+    "top3": 100
+   }
+  },
+  "peritonitis": {
+   "tipico": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 180,
+    "top1": 93.3,
+    "top3": 100
+   },
+   "ruido": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 720,
+    "top1": 20.8,
+    "top3": 69.2
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   }
+  },
+  "intusus": {
+   "tipico": {
+    "n": 180,
+    "top1": 66.7,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 180,
+    "top1": 0,
+    "top3": 16.7
+   },
+   "ruido": {
+    "n": 180,
+    "top1": 66.7,
+    "top3": 100
+   },
+   "llave": {
+    "n": 540,
+    "top1": 5.6,
+    "top3": 11.1
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 180,
+    "top1": 16.7,
+    "top3": 100
+   }
+  },
+  "hepatopatia": {
+   "tipico": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "ruido": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 900,
+    "top1": 21.1,
+    "top3": 40.6
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   }
+  },
+  "lipidosis": {
+   "tipico": {
+    "n": 90,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 90,
+    "top1": 100,
+    "top3": 100
+   },
+   "ruido": {
+    "n": 90,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 270,
+    "top1": 0,
+    "top3": 16.7
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 90,
+    "top1": 100,
+    "top3": 100
+   }
+  },
+  "colangitis": {
+   "tipico": {
+    "n": 90,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 90,
+    "top1": 100,
+    "top3": 100
+   },
+   "ruido": {
+    "n": 90,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 360,
+    "top1": 0,
+    "top3": 24.2
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 90,
+    "top1": 100,
+    "top3": 100
+   }
+  },
+  "enc_hep": {
+   "tipico": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 180,
+    "top1": 42.2,
+    "top3": 95.6
+   },
+   "ruido": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 720,
+    "top1": 15.6,
+    "top3": 31
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 180,
+    "top1": 55.6,
+    "top3": 100
+   }
+  },
+  "cad": {
+   "tipico": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "ruido": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 1080,
+    "top1": 19.5,
+    "top3": 40
+   },
+   "decisivo": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "minimo": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   }
+  },
+  "hipoglucemia": {
+   "tipico": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 180,
+    "top1": 84.4,
+    "top3": 100
+   },
+   "ruido": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 1440,
+    "top1": 24.2,
+    "top3": 65.1
+   },
+   "decisivo": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "minimo": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   }
+  },
+  "addison": {
+   "tipico": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 180,
+    "top1": 58.3,
+    "top3": 91.7
+   },
+   "ruido": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 1440,
+    "top1": 9,
+    "top3": 18.4
+   },
+   "decisivo": {
+    "n": 180,
+    "top1": 50,
+    "top3": 58.3
+   },
+   "minimo": {
+    "n": 180,
+    "top1": 83.3,
+    "top3": 91.7
+   }
+  },
+  "hipotir": {
+   "tipico": {
+    "n": 90,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 90,
+    "top1": 50,
+    "top3": 100
+   },
+   "ruido": {
+    "n": 90,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 450,
+    "top1": 33.8,
+    "top3": 66.7
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 90,
+    "top1": 100,
+    "top3": 100
+   }
+  },
+  "hipertir": {
+   "tipico": {
+    "n": 45,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 45,
+    "top1": 100,
+    "top3": 100
+   },
+   "ruido": {
+    "n": 45,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 180,
+    "top1": 25,
+    "top3": 83.3
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 45,
+    "top1": 100,
+    "top3": 100
+   }
+  },
+  "eclampsia": {
+   "tipico": {
+    "n": 36,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 36,
+    "top1": 100,
+    "top3": 100
+   },
+   "ruido": {
+    "n": 36,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 36,
+    "top1": 100,
+    "top3": 100
+   }
+  },
+  "ira": {
+   "tipico": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 180,
+    "top1": 50,
+    "top3": 100
+   },
+   "ruido": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 900,
+    "top1": 16,
+    "top3": 40
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   }
+  },
+  "erc": {
+   "tipico": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 180,
+    "top1": 75,
+    "top3": 100
+   },
+   "ruido": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 900,
+    "top1": 49,
+    "top3": 77.7
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   }
+  },
+  "lepto": {
+   "tipico": {
+    "n": 90,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 90,
+    "top1": 100,
+    "top3": 100
+   },
+   "ruido": {
+    "n": 90,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 450,
+    "top1": 0,
+    "top3": 46.7
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 90,
+    "top1": 83.3,
+    "top3": 100
+   }
+  },
+  "obs_uret_f": {
+   "tipico": {
+    "n": 90,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 90,
+    "top1": 40,
+    "top3": 70
+   },
+   "ruido": {
+    "n": 90,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 450,
+    "top1": 16,
+    "top3": 28
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 90,
+    "top1": 100,
+    "top3": 100
+   }
+  },
+  "urolit_c": {
+   "tipico": {
+    "n": 90,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 90,
+    "top1": 63.3,
+    "top3": 100
+   },
+   "ruido": {
+    "n": 90,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 270,
+    "top1": 33.3,
+    "top3": 74.4
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 90,
+    "top1": 100,
+    "top3": 100
+   }
+  },
+  "itu": {
+   "tipico": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 180,
+    "top1": 20,
+    "top3": 100
+   },
+   "ruido": {
+    "n": 180,
+    "top1": 91.7,
+    "top3": 100
+   },
+   "llave": {
+    "n": 720,
+    "top1": 13.3,
+    "top3": 80
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 180,
+    "top1": 0,
+    "top3": 83.3
+   }
+  },
+  "cif": {
+   "tipico": {
+    "n": 90,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 90,
+    "top1": 40,
+    "top3": 100
+   },
+   "ruido": {
+    "n": 90,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 180,
+    "top1": 45,
+    "top3": 100
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 90,
+    "top1": 100,
+    "top3": 100
+   }
+  },
+  "piometra": {
+   "tipico": {
+    "n": 72,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 72,
+    "top1": 100,
+    "top3": 100
+   },
+   "ruido": {
+    "n": 72,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 648,
+    "top1": 48.8,
+    "top3": 66.7
+   },
+   "decisivo": {
+    "n": 72,
+    "top1": 100,
+    "top3": 100
+   },
+   "minimo": {
+    "n": 72,
+    "top1": 100,
+    "top3": 100
+   }
+  },
+  "uroabd": {
+   "tipico": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "ruido": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 900,
+    "top1": 0,
+    "top3": 50.7
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   }
+  },
+  "icc": {
+   "tipico": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 180,
+    "top1": 50,
+    "top3": 100
+   },
+   "ruido": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 1080,
+    "top1": 35.9,
+    "top3": 44.3
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   }
+  },
+  "derrame": {
+   "tipico": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 180,
+    "top1": 31.7,
+    "top3": 100
+   },
+   "ruido": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 360,
+    "top1": 10,
+    "top3": 98.3
+   },
+   "decisivo": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "minimo": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   }
+  },
+  "neumotorax": {
+   "tipico": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 180,
+    "top1": 0,
+    "top3": 100
+   },
+   "ruido": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 540,
+    "top1": 0,
+    "top3": 42.8
+   },
+   "decisivo": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "minimo": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   }
+  },
+  "neumonia": {
+   "tipico": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "ruido": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 1080,
+    "top1": 6.3,
+    "top3": 49.9
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 180,
+    "top1": 16.7,
+    "top3": 58.3
+   }
+  },
+  "asma": {
+   "tipico": {
+    "n": 90,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 90,
+    "top1": 100,
+    "top3": 100
+   },
+   "ruido": {
+    "n": 90,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 270,
+    "top1": 22.2,
+    "top3": 83.3
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 90,
+    "top1": 100,
+    "top3": 100
+   }
+  },
+  "vas": {
+   "tipico": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "ruido": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 540,
+    "top1": 38.9,
+    "top3": 66.7
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   }
+  },
+  "colap_traq": {
+   "tipico": {
+    "n": 90,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 90,
+    "top1": 83.3,
+    "top3": 100
+   },
+   "ruido": {
+    "n": 90,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 360,
+    "top1": 8.3,
+    "top3": 48.6
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 90,
+    "top1": 100,
+    "top3": 100
+   }
+  },
+  "contusion": {
+   "tipico": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "ruido": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 360,
+    "top1": 0,
+    "top3": 50
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   }
+  },
+  "cirdc": {
+   "tipico": {
+    "n": 90,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 90,
+    "top1": 100,
+    "top3": 100
+   },
+   "ruido": {
+    "n": 90,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 180,
+    "top1": 25,
+    "top3": 100
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 90,
+    "top1": 100,
+    "top3": 100
+   }
+  },
+  "pif": {
+   "tipico": {
+    "n": 90,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 90,
+    "top1": 100,
+    "top3": 100
+   },
+   "ruido": {
+    "n": 90,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 450,
+    "top1": 28,
+    "top3": 51.3
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 90,
+    "top1": 100,
+    "top3": 100
+   }
+  },
+  "hernia_diaf": {
+   "tipico": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 180,
+    "top1": 0,
+    "top3": 0
+   },
+   "ruido": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 360,
+    "top1": 0,
+    "top3": 0
+   },
+   "decisivo": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "minimo": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   }
+  },
+  "dolor_pseudo": {
+   "tipico": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "ruido": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 360,
+    "top1": 0,
+    "top3": 0
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   }
+  },
+  "shock_hipo": {
+   "tipico": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "ruido": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 720,
+    "top1": 0,
+    "top3": 0
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 180,
+    "top1": 0,
+    "top3": 31.1
+   }
+  },
+  "sepsis": {
+   "tipico": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "ruido": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 900,
+    "top1": 23.3,
+    "top3": 33.9
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   }
+  },
+  "anafilaxia": {
+   "tipico": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "ruido": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 720,
+    "top1": 25,
+    "top3": 25
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   }
+  },
+  "taponamiento": {
+   "tipico": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 180,
+    "top1": 83.3,
+    "top3": 100
+   },
+   "ruido": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 900,
+    "top1": 11.1,
+    "top3": 60.1
+   },
+   "decisivo": {
+    "n": 180,
+    "top1": 22.2,
+    "top3": 77.8
+   },
+   "minimo": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   }
+  },
+  "hemoabd": {
+   "tipico": {
+    "n": 90,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 90,
+    "top1": 100,
+    "top3": 100
+   },
+   "ruido": {
+    "n": 90,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 540,
+    "top1": 8.9,
+    "top3": 38.9
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 90,
+    "top1": 33.3,
+    "top3": 100
+   }
+  },
+  "tea": {
+   "tipico": {
+    "n": 90,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 90,
+    "top1": 100,
+    "top3": 100
+   },
+   "ruido": {
+    "n": 90,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 180,
+    "top1": 50,
+    "top3": 50
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 90,
+    "top1": 100,
+    "top3": 100
+   }
+  },
+  "arritmia": {
+   "tipico": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "ruido": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 900,
+    "top1": 38.3,
+    "top3": 78.9
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   }
+  },
+  "ahim": {
+   "tipico": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 180,
+    "top1": 65,
+    "top3": 100
+   },
+   "ruido": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 900,
+    "top1": 6.7,
+    "top3": 24.3
+   },
+   "decisivo": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "minimo": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   }
+  },
+  "hemopar": {
+   "tipico": {
+    "n": 90,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 90,
+    "top1": 100,
+    "top3": 100
+   },
+   "ruido": {
+    "n": 90,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 810,
+    "top1": 11.1,
+    "top3": 33.3
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 90,
+    "top1": 100,
+    "top3": 100
+   }
+  },
+  "myco_f": {
+   "tipico": {
+    "n": 90,
+    "top1": 0,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 90,
+    "top1": 0,
+    "top3": 20
+   },
+   "ruido": {
+    "n": 90,
+    "top1": 0,
+    "top3": 100
+   },
+   "llave": {
+    "n": 360,
+    "top1": 0,
+    "top3": 23.3
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 90,
+    "top1": 0,
+    "top3": 100
+   }
+  },
+  "rodent": {
+   "tipico": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "ruido": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 1260,
+    "top1": 16.7,
+    "top3": 42.9
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   }
+  },
+  "epilepsia": {
+   "tipico": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 180,
+    "top1": 26.7,
+    "top3": 44.4
+   },
+   "ruido": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 360,
+    "top1": 25.6,
+    "top3": 41.1
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 180,
+    "top1": 78.9,
+    "top3": 100
+   }
+  },
+  "estructural": {
+   "tipico": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 180,
+    "top1": 81.1,
+    "top3": 100
+   },
+   "ruido": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 900,
+    "top1": 29.3,
+    "top3": 68.7
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 180,
+    "top1": 31.1,
+    "top3": 54.4
+   }
+  },
+  "moquillo": {
+   "tipico": {
+    "n": 90,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 90,
+    "top1": 86.7,
+    "top3": 100
+   },
+   "ruido": {
+    "n": 90,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 720,
+    "top1": 31.5,
+    "top3": 49.7
+   },
+   "decisivo": {
+    "n": 90,
+    "top1": 82.2,
+    "top3": 100
+   },
+   "minimo": {
+    "n": 90,
+    "top1": 82.2,
+    "top3": 100
+   }
+  },
+  "rabia": {
+   "tipico": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 180,
+    "top1": 0,
+    "top3": 66.7
+   },
+   "ruido": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 900,
+    "top1": 11.1,
+    "top3": 42.2
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   }
+  },
+  "vestib": {
+   "tipico": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 180,
+    "top1": 60,
+    "top3": 98.9
+   },
+   "ruido": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 540,
+    "top1": 33.3,
+    "top3": 57.4
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   }
+  },
+  "ivdd": {
+   "tipico": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "ruido": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 720,
+    "top1": 37.5,
+    "top3": 53.3
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   }
+  },
+  "tce": {
+   "tipico": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 180,
+    "top1": 73.3,
+    "top3": 100
+   },
+   "ruido": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 720,
+    "top1": 11.1,
+    "top3": 43.3
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   }
+  },
+  "anticolin": {
+   "tipico": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 180,
+    "top1": 93.3,
+    "top3": 100
+   },
+   "ruido": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 1800,
+    "top1": 21.1,
+    "top3": 40.3
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   }
+  },
+  "metilx": {
+   "tipico": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 180,
+    "top1": 0,
+    "top3": 100
+   },
+   "ruido": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 1080,
+    "top1": 0,
+    "top3": 0
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 180,
+    "top1": 83.3,
+    "top3": 100
+   }
+  },
+  "aine_tox": {
+   "tipico": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 180,
+    "top1": 0,
+    "top3": 100
+   },
+   "ruido": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 1080,
+    "top1": 0,
+    "top3": 0
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 180,
+    "top1": 83.3,
+    "top3": 100
+   }
+  },
+  "paracet": {
+   "tipico": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "ruido": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 1080,
+    "top1": 16.7,
+    "top3": 22.2
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   }
+  },
+  "permetrina": {
+   "tipico": {
+    "n": 90,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 90,
+    "top1": 80,
+    "top3": 100
+   },
+   "ruido": {
+    "n": 90,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 540,
+    "top1": 0,
+    "top3": 0
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 90,
+    "top1": 100,
+    "top3": 100
+   }
+  },
+  "xilitol": {
+   "tipico": {
+    "n": 90,
+    "top1": 16.7,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 90,
+    "top1": 0,
+    "top3": 35.6
+   },
+   "ruido": {
+    "n": 90,
+    "top1": 16.7,
+    "top3": 100
+   },
+   "llave": {
+    "n": 540,
+    "top1": 0,
+    "top3": 5.6
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 90,
+    "top1": 33.3,
+    "top3": 100
+   }
+  },
+  "uvas": {
+   "tipico": {
+    "n": 90,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 90,
+    "top1": 0,
+    "top3": 38.9
+   },
+   "ruido": {
+    "n": 90,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 360,
+    "top1": 0,
+    "top3": 0
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 90,
+    "top1": 100,
+    "top3": 100
+   }
+  },
+  "sapo": {
+   "tipico": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "ruido": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 1260,
+    "top1": 0,
+    "top3": 0
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   }
+  },
+  "ofidismo": {
+   "tipico": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "ruido": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 720,
+    "top1": 0,
+    "top3": 0
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   }
+  },
+  "tox_desc": {
+   "tipico": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "ruido": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 540,
+    "top1": 55.6,
+    "top3": 100
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   }
+  },
+  "politrauma": {
+   "tipico": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "ruido": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 180,
+    "top1": 66.7,
+    "top3": 100
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   }
+  },
+  "mordedura": {
+   "tipico": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "ruido": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   }
+  },
+  "fractura": {
+   "tipico": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 180,
+    "top1": 0,
+    "top3": 100
+   },
+   "ruido": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 360,
+    "top1": 25,
+    "top3": 50
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   }
+  },
+  "golpe_calor": {
+   "tipico": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "ruido": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 1080,
+    "top1": 23.3,
+    "top3": 37.7
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   }
+  },
+  "ulcera_gi": {
+   "tipico": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "ruido": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 360,
+    "top1": 100,
+    "top3": 100
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   }
+  },
+  "temblor": {
+   "tipico": {
+    "n": 180,
+    "top1": 80,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 180,
+    "top1": 23.3,
+    "top3": 81.1
+   },
+   "ruido": {
+    "n": 180,
+    "top1": 40,
+    "top3": 80
+   },
+   "llave": {
+    "n": 180,
+    "top1": 40,
+    "top3": 97.8
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 180,
+    "top1": 23.3,
+    "top3": 81.1
+   }
+  },
+  "atresia_anal": {
+   "tipico": {
+    "n": 60,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 60,
+    "top1": 0,
+    "top3": 70
+   },
+   "ruido": {
+    "n": 60,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 60,
+    "top1": 50,
+    "top3": 95
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 60,
+    "top1": 100,
+    "top3": 100
+   }
+  },
+  "estrenimiento": {
+   "tipico": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 180,
+    "top1": 30,
+    "top3": 71.7
+   },
+   "ruido": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 180,
+    "top1": 55,
+    "top3": 98.3
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   }
+  },
+  "hernia_perineal": {
+   "tipico": {
+    "n": 90,
+    "top1": 73.3,
+    "top3": 86.7
+   },
+   "sinPreg": {
+    "n": 90,
+    "top1": 0,
+    "top3": 30
+   },
+   "ruido": {
+    "n": 90,
+    "top1": 46.7,
+    "top3": 76.7
+   },
+   "llave": {
+    "n": 90,
+    "top1": 10,
+    "top3": 33.3
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 90,
+    "top1": 53.3,
+    "top3": 80
+   }
+  },
+  "miastenia": {
+   "tipico": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "ruido": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 900,
+    "top1": 0,
+    "top3": 20
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   }
+  },
+  "megaesof": {
+   "tipico": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "ruido": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 360,
+    "top1": 50,
+    "top3": 50
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   }
+  },
+  "esofagitis": {
+   "tipico": {
+    "n": 180,
+    "top1": 0,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 180,
+    "top1": 0,
+    "top3": 100
+   },
+   "ruido": {
+    "n": 180,
+    "top1": 0,
+    "top3": 100
+   },
+   "llave": {
+    "n": 360,
+    "top1": 0,
+    "top3": 16.7
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 180,
+    "top1": 0,
+    "top3": 83.3
+   }
+  },
+  "prostatitis": {
+   "tipico": {
+    "n": 36,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 36,
+    "top1": 50,
+    "top3": 91.7
+   },
+   "ruido": {
+    "n": 36,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 216,
+    "top1": 13.9,
+    "top3": 30.6
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 36,
+    "top1": 50,
+    "top3": 91.7
+   }
+  },
+  "hpb": {
+   "tipico": {
+    "n": 24,
+    "top1": 87.5,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 24,
+    "top1": 50,
+    "top3": 50
+   },
+   "ruido": {
+    "n": 24,
+    "top1": 87.5,
+    "top3": 100
+   },
+   "llave": {
+    "n": 96,
+    "top1": 15.6,
+    "top3": 50
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 24,
+    "top1": 50,
+    "top3": 100
+   }
+  },
+  "neo_esplen": {
+   "tipico": {
+    "n": 180,
+    "top1": 83.3,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 180,
+    "top1": 83.3,
+    "top3": 100
+   },
+   "ruido": {
+    "n": 180,
+    "top1": 41.7,
+    "top3": 100
+   },
+   "llave": {
+    "n": 1080,
+    "top1": 11.1,
+    "top3": 16.7
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 180,
+    "top1": 83.3,
+    "top3": 100
+   }
+  },
+  "linfoma_multi": {
+   "tipico": {
+    "n": 180,
+    "top1": 83.3,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 180,
+    "top1": 83.3,
+    "top3": 100
+   },
+   "ruido": {
+    "n": 180,
+    "top1": 76.7,
+    "top3": 96.7
+   },
+   "llave": {
+    "n": 180,
+    "top1": 91.7,
+    "top3": 100
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 180,
+    "top1": 83.3,
+    "top3": 100
+   }
+  },
+  "neo_mam": {
+   "tipico": {
+    "n": 108,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 108,
+    "top1": 100,
+    "top3": 100
+   },
+   "ruido": {
+    "n": 108,
+    "top1": 69.4,
+    "top3": 100
+   },
+   "llave": {
+    "n": 108,
+    "top1": 100,
+    "top3": 100
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 108,
+    "top1": 100,
+    "top3": 100
+   }
+  },
+  "retro": {
+   "tipico": {
+    "n": 90,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 90,
+    "top1": 100,
+    "top3": 100
+   },
+   "ruido": {
+    "n": 90,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 810,
+    "top1": 21,
+    "top3": 47.4
+   },
+   "decisivo": {
+    "n": 90,
+    "top1": 100,
+    "top3": 100
+   },
+   "minimo": {
+    "n": 90,
+    "top1": 100,
+    "top3": 100
+   }
+  },
+  "ge_bact": {
+   "tipico": {
+    "n": 180,
+    "top1": 0,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 180,
+    "top1": 25,
+    "top3": 83.3
+   },
+   "ruido": {
+    "n": 180,
+    "top1": 0,
+    "top3": 100
+   },
+   "llave": {
+    "n": 360,
+    "top1": 0,
+    "top3": 33.3
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 180,
+    "top1": 40,
+    "top3": 75
+   }
+  },
+  "helico": {
+   "tipico": {
+    "n": 180,
+    "top1": 25,
+    "top3": 75
+   },
+   "sinPreg": {
+    "n": 180,
+    "top1": 0,
+    "top3": 0
+   },
+   "ruido": {
+    "n": 180,
+    "top1": 25,
+    "top3": 75
+   },
+   "llave": {
+    "n": 180,
+    "top1": 0,
+    "top3": 0
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 180,
+    "top1": 0,
+    "top3": 46.7
+   }
+  },
+  "crf": {
+   "tipico": {
+    "n": 90,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 90,
+    "top1": 100,
+    "top3": 100
+   },
+   "ruido": {
+    "n": 90,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 270,
+    "top1": 66.7,
+    "top3": 77.8
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 90,
+    "top1": 100,
+    "top3": 100
+   }
+  },
+  "distocia": {
+   "tipico": {
+    "n": 72,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 72,
+    "top1": 50,
+    "top3": 100
+   },
+   "ruido": {
+    "n": 72,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 72,
+    "top1": 100,
+    "top3": 100
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 72,
+    "top1": 100,
+    "top3": 100
+   }
+  },
+  "mastitis": {
+   "tipico": {
+    "n": 108,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 108,
+    "top1": 100,
+    "top3": 100
+   },
+   "ruido": {
+    "n": 108,
+    "top1": 88.9,
+    "top3": 100
+   },
+   "llave": {
+    "n": 108,
+    "top1": 100,
+    "top3": 100
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 108,
+    "top1": 100,
+    "top3": 100
+   }
+  },
+  "proptosis": {
+   "tipico": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "ruido": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   }
+  },
+  "ulcera_corneal": {
+   "tipico": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "ruido": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 180,
+    "top1": 0,
+    "top3": 100
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   }
+  },
+  "glaucoma": {
+   "tipico": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 180,
+    "top1": 0,
+    "top3": 100
+   },
+   "ruido": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 180,
+    "top1": 0,
+    "top3": 100
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   }
+  },
+  "uveitis": {
+   "tipico": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "ruido": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 180,
+    "top1": 0,
+    "top3": 0
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   }
+  },
+  "tetanos": {
+   "tipico": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "ruido": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   }
+  },
+  "prn": {
+   "tipico": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "ruido": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   }
+  },
+  "ce_esof": {
+   "tipico": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 180,
+    "top1": 83.3,
+    "top3": 100
+   },
+   "ruido": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 540,
+    "top1": 0,
+    "top3": 87
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   }
+  },
+  "torsion_esp": {
+   "tipico": {
+    "n": 180,
+    "top1": 75,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 180,
+    "top1": 83.3,
+    "top3": 100
+   },
+   "ruido": {
+    "n": 180,
+    "top1": 70,
+    "top3": 100
+   },
+   "llave": {
+    "n": 540,
+    "top1": 11.1,
+    "top3": 33.3
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 180,
+    "top1": 25,
+    "top3": 96.7
+   }
+  },
+  "enpc": {
+   "tipico": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 180,
+    "top1": 0,
+    "top3": 0
+   },
+   "ruido": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 540,
+    "top1": 0,
+    "top3": 33.3
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   }
+  },
+  "ivermectina": {
+   "tipico": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 180,
+    "top1": 86.7,
+    "top3": 100
+   },
+   "ruido": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 900,
+    "top1": 0,
+    "top3": 6.7
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   }
+  },
+  "thc": {
+   "tipico": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "ruido": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 1080,
+    "top1": 0,
+    "top3": 0
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   }
+  },
+  "etilenglicol": {
+   "tipico": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 180,
+    "top1": 97.8,
+    "top3": 100
+   },
+   "ruido": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 900,
+    "top1": 0,
+    "top3": 0
+   },
+   "decisivo": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "minimo": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   }
+  },
+  "micotox": {
+   "tipico": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 180,
+    "top1": 80,
+    "top3": 100
+   },
+   "ruido": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 720,
+    "top1": 0,
+    "top3": 0
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   }
+  },
+  "metaldehido": {
+   "tipico": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 180,
+    "top1": 60,
+    "top3": 100
+   },
+   "ruido": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 900,
+    "top1": 0,
+    "top3": 0
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   }
+  },
+  "retencion": {
+   "tipico": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 180,
+    "top1": 90,
+    "top3": 100
+   },
+   "ruido": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 1080,
+    "top1": 16.7,
+    "top3": 25.3
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 180,
+    "top1": 60,
+    "top3": 100
+   }
+  },
+  "neo_uri": {
+   "tipico": {
+    "n": 180,
+    "top1": 30,
+    "top3": 83.3
+   },
+   "sinPreg": {
+    "n": 180,
+    "top1": 25,
+    "top3": 66.7
+   },
+   "ruido": {
+    "n": 180,
+    "top1": 20,
+    "top3": 60
+   },
+   "llave": {
+    "n": 360,
+    "top1": 28.3,
+    "top3": 52.5
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 180,
+    "top1": 55,
+    "top3": 98.3
+   }
+  },
+  "linfoma_med": {
+   "tipico": {
+    "n": 180,
+    "top1": 33.3,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 180,
+    "top1": 0,
+    "top3": 0
+   },
+   "ruido": {
+    "n": 180,
+    "top1": 33.3,
+    "top3": 100
+   },
+   "llave": {
+    "n": 720,
+    "top1": 0,
+    "top3": 0
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   }
+  },
+  "lyme": {
+   "tipico": {
+    "n": 90,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 90,
+    "top1": 0,
+    "top3": 0
+   },
+   "ruido": {
+    "n": 90,
+    "top1": 80,
+    "top3": 100
+   },
+   "llave": {
+    "n": 720,
+    "top1": 0,
+    "top3": 0
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 90,
+    "top1": 100,
+    "top3": 100
+   }
+  },
+  "dirofil": {
+   "tipico": {
+    "n": 90,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 90,
+    "top1": 0,
+    "top3": 0
+   },
+   "ruido": {
+    "n": 90,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 630,
+    "top1": 0,
+    "top3": 0
+   },
+   "decisivo": {
+    "n": 90,
+    "top1": 100,
+    "top3": 100
+   },
+   "minimo": {
+    "n": 90,
+    "top1": 100,
+    "top3": 100
+   }
+  },
+  "periodontal": {
+   "tipico": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 180,
+    "top1": 66.7,
+    "top3": 100
+   },
+   "ruido": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 720,
+    "top1": 58.3,
+    "top3": 75
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   }
+  },
+  "estom_urem": {
+   "tipico": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 180,
+    "top1": 75,
+    "top3": 100
+   },
+   "ruido": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 180,
+    "top1": 83.3,
+    "top3": 100
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   }
+  },
+  "ce_oral": {
+   "tipico": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 180,
+    "top1": 50,
+    "top3": 100
+   },
+   "ruido": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 720,
+    "top1": 0,
+    "top3": 25
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 180,
+    "top1": 0,
+    "top3": 100
+   }
+  },
+  "quem_oral": {
+   "tipico": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 180,
+    "top1": 0,
+    "top3": 0
+   },
+   "ruido": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 720,
+    "top1": 0,
+    "top3": 0
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   }
+  },
+  "calici": {
+   "tipico": {
+    "n": 90,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 90,
+    "top1": 100,
+    "top3": 100
+   },
+   "ruido": {
+    "n": 90,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 90,
+    "top1": 33.3,
+    "top3": 100
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 90,
+    "top1": 100,
+    "top3": 100
+   }
+  },
+  "gecf": {
+   "tipico": {
+    "n": 90,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 90,
+    "top1": 33.3,
+    "top3": 100
+   },
+   "ruido": {
+    "n": 90,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 450,
+    "top1": 0,
+    "top3": 0
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 90,
+    "top1": 83.3,
+    "top3": 100
+   }
+  },
+  "neo_oral": {
+   "tipico": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "ruido": {
+    "n": 180,
+    "top1": 0,
+    "top3": 100
+   },
+   "llave": {
+    "n": 540,
+    "top1": 33.3,
+    "top3": 55.6
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 180,
+    "top1": 83.3,
+    "top3": 100
+   }
+  },
+  "absceso": {
+   "tipico": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "ruido": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 360,
+    "top1": 100,
+    "top3": 100
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   }
+  },
+  "saco_anal": {
+   "tipico": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 180,
+    "top1": 50,
+    "top3": 100
+   },
+   "ruido": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 540,
+    "top1": 33.3,
+    "top3": 33.3
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   }
+  },
+  "dapp": {
+   "tipico": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 180,
+    "top1": 33.3,
+    "top3": 100
+   },
+   "ruido": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 540,
+    "top1": 11.1,
+    "top3": 86.1
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   }
+  },
+  "sarna": {
+   "tipico": {
+    "n": 90,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 90,
+    "top1": 100,
+    "top3": 100
+   },
+   "ruido": {
+    "n": 90,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 270,
+    "top1": 33.3,
+    "top3": 100
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 90,
+    "top1": 100,
+    "top3": 100
+   }
+  },
+  "pioderma": {
+   "tipico": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "ruido": {
+    "n": 180,
+    "top1": 0,
+    "top3": 100
+   },
+   "llave": {
+    "n": 360,
+    "top1": 41.7,
+    "top3": 100
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   }
+  },
+  "alergia_piel": {
+   "tipico": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 180,
+    "top1": 0,
+    "top3": 25
+   },
+   "ruido": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 360,
+    "top1": 8.3,
+    "top3": 62.5
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   }
+  },
+  "tina": {
+   "tipico": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 180,
+    "top1": 16.7,
+    "top3": 66.7
+   },
+   "ruido": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 360,
+    "top1": 58.3,
+    "top3": 83.3
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   }
+  },
+  "miasis": {
+   "tipico": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "ruido": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   }
+  },
+  "cruzado": {
+   "tipico": {
+    "n": 90,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 90,
+    "top1": 50,
+    "top3": 100
+   },
+   "ruido": {
+    "n": 90,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 180,
+    "top1": 0,
+    "top3": 0
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 90,
+    "top1": 100,
+    "top3": 100
+   }
+  },
+  "artrosis": {
+   "tipico": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 180,
+    "top1": 50,
+    "top3": 100
+   },
+   "ruido": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 360,
+    "top1": 50,
+    "top3": 75
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   }
+  },
+  "osteosarcoma": {
+   "tipico": {
+    "n": 90,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 90,
+    "top1": 83.3,
+    "top3": 100
+   },
+   "ruido": {
+    "n": 90,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 180,
+    "top1": 25,
+    "top3": 50
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 90,
+    "top1": 100,
+    "top3": 100
+   }
+  },
+  "poliartritis": {
+   "tipico": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "ruido": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 360,
+    "top1": 0,
+    "top3": 87.5
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   }
+  },
+  "artritis_sep": {
+   "tipico": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "ruido": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   }
+  },
+  "muerte_fetal": {
+   "tipico": {
+    "n": 72,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 72,
+    "top1": 0,
+    "top3": 0
+   },
+   "ruido": {
+    "n": 72,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 360,
+    "top1": 0,
+    "top3": 0
+   },
+   "decisivo": {
+    "n": 72,
+    "top1": 66.7,
+    "top3": 100
+   },
+   "minimo": {
+    "n": 72,
+    "top1": 100,
+    "top3": 100
+   }
+  },
+  "maceracion": {
+   "tipico": {
+    "n": 72,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 72,
+    "top1": 0,
+    "top3": 0
+   },
+   "ruido": {
+    "n": 72,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 360,
+    "top1": 0,
+    "top3": 0
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 72,
+    "top1": 0,
+    "top3": 100
+   }
+  },
+  "metritis": {
+   "tipico": {
+    "n": 72,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 72,
+    "top1": 0,
+    "top3": 0
+   },
+   "ruido": {
+    "n": 72,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 288,
+    "top1": 0,
+    "top3": 0
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 72,
+    "top1": 100,
+    "top3": 100
+   }
+  },
+  "abs_carn": {
+   "tipico": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "ruido": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 360,
+    "top1": 100,
+    "top3": 100
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   }
+  },
+  "bronq_cron": {
+   "tipico": {
+    "n": 90,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 90,
+    "top1": 16.7,
+    "top3": 50
+   },
+   "ruido": {
+    "n": 90,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 90,
+    "top1": 16.7,
+    "top3": 66.7
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 90,
+    "top1": 100,
+    "top3": 100
+   }
+  },
+  "barro_biliar": {
+   "tipico": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 180,
+    "top1": 8.3,
+    "top3": 50
+   },
+   "ruido": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 720,
+    "top1": 0,
+    "top3": 9.6
+   },
+   "decisivo": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "minimo": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   }
+  },
+  "urolit_f": {
+   "tipico": {
+    "n": 90,
+    "top1": 60,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 90,
+    "top1": 10,
+    "top3": 60
+   },
+   "ruido": {
+    "n": 90,
+    "top1": 60,
+    "top3": 100
+   },
+   "llave": {
+    "n": 180,
+    "top1": 0,
+    "top3": 5
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 90,
+    "top1": 60,
+    "top3": 100
+   }
+  },
+  "isq": {
+   "tipico": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "ruido": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 360,
+    "top1": 100,
+    "top3": 100
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   }
+  },
+  "dehisc": {
+   "tipico": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "ruido": {
+    "n": 180,
+    "top1": 0,
+    "top3": 100
+   },
+   "llave": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   }
+  },
+  "evisc": {
+   "tipico": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "ruido": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   }
+  },
+  "seroma": {
+   "tipico": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "ruido": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 360,
+    "top1": 100,
+    "top3": 100
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   }
+  },
+  "hernia_inc": {
+   "tipico": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 180,
+    "top1": 0,
+    "top3": 0
+   },
+   "ruido": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 180,
+    "top1": 0,
+    "top3": 0
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   }
+  },
+  "hem_posq": {
+   "tipico": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "ruido": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 360,
+    "top1": 50,
+    "top3": 50
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   }
+  },
+  "vendaje": {
+   "tipico": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "ruido": {
+    "n": 180,
+    "top1": 0,
+    "top3": 100
+   },
+   "llave": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   }
+  },
+  "ovrem": {
+   "tipico": {
+    "n": 36,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 36,
+    "top1": 50,
+    "top3": 100
+   },
+   "ruido": {
+    "n": 36,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 36,
+    "top1": 100,
+    "top3": 100
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 36,
+    "top1": 100,
+    "top3": 100
+   }
+  },
+  "piom_munon": {
+   "tipico": {
+    "n": 36,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 36,
+    "top1": 100,
+    "top3": 100
+   },
+   "ruido": {
+    "n": 36,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 252,
+    "top1": 14.3,
+    "top3": 28.6
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 36,
+    "top1": 100,
+    "top3": 100
+   }
+  },
+  "lig_ureter": {
+   "tipico": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "ruido": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 900,
+    "top1": 0,
+    "top3": 0
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 180,
+    "top1": 0,
+    "top3": 0
+   }
+  },
+  "tvt": {
+   "tipico": {
+    "n": 90,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 90,
+    "top1": 100,
+    "top3": 100
+   },
+   "ruido": {
+    "n": 90,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 234,
+    "top1": 38.5,
+    "top3": 41
+   },
+   "decisivo": {
+    "n": 90,
+    "top1": 100,
+    "top3": 100
+   },
+   "minimo": {
+    "n": 90,
+    "top1": 100,
+    "top3": 100
+   }
+  }
+ },
+ "estres": {
+  "casos": 2000,
+  "sinNumero": 0,
+  "soapVacia": 0,
+  "excepciones": 0,
+  "ejemplos": []
+ },
+ "erroresPagina": []
+}
