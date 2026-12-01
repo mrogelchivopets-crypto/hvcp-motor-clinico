@@ -1,5 +1,14 @@
 # Historial de cambios del Motor Clínico
 
+## Tablero · 01/12/2026 · filtro por día o rango de días y gráfica «¿Dónde quedó el diagnóstico que indicó el médico?» (pedido por Melvyn)
+
+- **Filtro de fechas (`scripts/tablero/generar_tablero_html.py`):** barra fija arriba con «Desde» y «Hasta» y atajos «Último día», «Ayer», «7 días», «30 días», «Este mes» y «Todo». Todas las secciones (indicadores, casos por día, acierto con IC 95 %, casos en que no acertó, por sistema y diagnóstico, fuera del catálogo, por médico, turnos, campos que faltaron, grupos aparte, triaje y cerrados por tiempo) se recalculan para el rango. Las propuestas no dependen del filtro. Los datos van dentro de la página (sin recursos externos, sin datos del propietario): hay que abrir el archivo en un navegador; la vista previa de OneDrive no ejecuta la página. «Casos por día» pasa a semanas si el rango supera 45 días y a meses si supera 180, siempre en orden cronológico.
+- **Gráfica nueva:** todos los diagnósticos definitivos que registraron los médicos (codificados o escritos a mano, estén o no en el catálogo; sin contar RCP ni «sin diagnóstico definitivo») según el lugar que les dio el motor: 1.er lugar, 2.º o 3.er, 4.º o más abajo, «el motor no lo propuso (está en su catálogo)» y «no está en el catálogo». Barra de 100 %, tabla con totales y columnas por día (o semana/mes). Indicador nuevo «Diagnóstico del médico en el top-3».
+- **`scripts/tablero/generar_tablero.py`:** el puesto en el motor usa las mismas equivalencias de códigos que el motor (`DX_EQUIV`) y los códigos compuestos «A / B»; campo nuevo `dx_medico`.
+- Con el registro del 01/12 11:41 (todo el periodo): 174 diagnósticos del médico → 105 en 1.er lugar (60,3 %), 28 en 2.º–3.º (16,1 %), 11 en 4.º o más abajo (6,3 %), 21 no propuestos (12,1 %) y 9 fuera del catálogo (5,2 %); top-3 76,4 %.
+- **Sin cambios en el motor ni en la lógica clínica** (no cambia la compilación).
+- **Verificación:** tablero generado con el registro real; Playwright en escritorio y celular (390 px, modo oscuro): atajos y rango manual recalculan, los segmentos suman el total, sin errores de JavaScript ni desplazamiento horizontal.
+
 ## v8.0 — compilación 2026-12-01d · 01/12/2026 · todos los médicos en el tablero y tablas de mayor a menor (pedido por Melvyn)
 
 - **Tablero (`scripts/tablero/generar_tablero.py` y `generar_tablero_html.py`):** la sección «Por médico» muestra **todos los perfiles de médico**, también los que aún no tienen casos (desde `medicos` de `registro.json`, migración 11), con columnas nuevas «Estado» y «Perfil creado». Orden: de mayor a menor número de casos (empates por cerrados y nombre); los perfiles sin casos después; los dispositivos sin perfil (antes de la v8.0) al final. Con el registro del 01/12 11:41: 26 perfiles, 10 sin casos.

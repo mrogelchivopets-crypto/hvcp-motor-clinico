@@ -16,6 +16,16 @@ for m in re.finditer(r'\{id:"([^"]+)",([^\n]{0,500})', html):
         for cod in c.group(1).split(' / '):
             catalogo[cod.strip()] = s.group(1)
 
+# Equivalencias de códigos del motor (DX_EQUIV): un definitivo equivalente cuenta como acierto, igual que en los indicadores del motor.
+EQUIV = {}
+for bloque in re.findall(r'(?:const DX_EQUIV=|Object\.assign\(DX_EQUIV,)\{([^}]*)\}', html):
+    for a, b in re.findall(r'"([A-Z]{3}-[^"]+)"\s*:\s*"([^"]+)"', bloque):
+        EQUIV[a] = b
+eq = lambda x: EQUIV.get(x, x)
+def codigos(cad):  # «A / B» → {A, B} y sus equivalentes
+    s = set(x.strip() for x in cad.split(' / '))
+    return s | {eq(x) for x in s}
+
 SISTEMAS = {'dig': 'Digestivo', 'uro': 'Urogenital', 'res': 'Respiratorio', 'cv': 'Cardiovascular / hemoparásitos',
             'tra': 'Traumatismo', 'neu': 'Neurológico', 'hep': 'Hepatobiliar', 'tox': 'Toxicología',
             'end': 'Endocrino', 'der': 'Dermatología', 'oft': 'Oftalmología', 'rep': 'Reproductivo'}
@@ -44,8 +54,8 @@ for c in d['casos']:
     codigo = None if rcp else codigo_cierre
     rango = None
     if codigo:
-        tops = [set(x.strip() for x in t['c'].split(' / ')) for t in s.get('top', [])]
-        rango = next((i + 1 for i, t in enumerate(tops) if codigo in t), None)
+        tops = [codigos(t['c']) for t in s.get('top', [])]
+        rango = next((i + 1 for i, t in enumerate(tops) if codigo in t or eq(codigo) in t), None)
     conf = (k or {}).get('conf') or None
     conf2 = (k or {}).get('conf2') or None  # segunda base (opcional, desde v7.9.7)
     hemo_ef = e.get('hemoEf')
@@ -79,7 +89,9 @@ for c in d['casos']:
         'dx_codigo': codigo,
         'dx_nombre': (k or {}).get('dx') and k['dx'].get('n') or None,
         'evaluable': bool(codigo),
-        'dx_en_motor': (codigo in catalogo) if codigo else None,
+        'dx_en_motor': (codigo in catalogo or eq(codigo) in catalogo) if codigo else None,
+        # Diagnóstico que indicó el médico (codificado o escrito a mano, dentro o fuera del catálogo), sin contar el paro (RCP)
+        'dx_medico': bool(cerrado and not rcp and (k or {}).get('dx') and not (k or {}).get('sinDx')),
         'sistema': SISTEMAS.get(catalogo.get(codigo), catalogo.get(codigo)) if codigo in catalogo else ('Fuera del motor' if codigo else None),
         'rango_motor': rango,
         'top1': (rango == 1) if codigo else None,
