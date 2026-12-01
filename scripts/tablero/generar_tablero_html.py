@@ -75,7 +75,7 @@ for c in ev:
 por_dia = OrderedDict()
 for c in sorted(casos, key=lambda c: c['dia']):
     r = por_dia.setdefault(c['dia'], [0, 0]); r[0 if c['cerrado'] else 1] += 1
-turnos = [(t, sum(1 for c in casos if c['turno'] == t)) for t in ('Diurno', 'Nocturno')]
+turnos = sorted([(t, sum(1 for c in casos if c['turno'] == t)) for t in ('Diurno', 'Nocturno')], key=lambda x: -x[1])
 faltan = Counter(f for c in casos for f in (c['faltan'] or '').split('; ') if f).most_common()
 def agrupar(s, clave):
     g = OrderedDict()
@@ -89,7 +89,13 @@ disp = OrderedDict()
 for c in casos:
     nom = c.get('medico') or f"Sin perfil · disp. {c['dispositivo']}"
     r = disp.setdefault(nom, [0, 0, 0, 0, 0]); r[0] += 1; r[1] += c.get('estado') == 'Pendiente'; r[2] += c['cerrado']; r[3] += bool(c.get('cerrado_por_tiempo')); r[4] += bool(c['hemo_discordante'])
-disp = sorted(disp.items(), key=lambda x: (x[0].startswith('Sin perfil'), -x[1][0], x[0]))
+# Todos los perfiles de médico, también los que aún no tienen casos (desde la exportación, si la cuenta puede leerlos).
+perfiles = {m['nombre']: m for m in cj.get('medicos', [])}
+for nom in perfiles: disp.setdefault(nom, [0, 0, 0, 0, 0])
+disp = sorted(disp.items(), key=lambda x: (x[0].startswith('Sin perfil'), -x[1][0], -x[1][2], x[0].lower()))
+def estado_perfil(nom):
+    m = perfiles.get(nom)
+    return ('Activo' if m['activo'] else 'Inactivo', f"{m['creado'][8:10]}/{m['creado'][5:7]}/{m['creado'][:4]}" if m.get('creado') else '—') if m else ('—', '—')
 # Grupos que se reportan aparte: RCP (fuera del acierto), Crítico ER, estado de conciencia y estado hemodinámico.
 def grupo(nom, s):
     E = [c for c in s if c['evaluable']]
@@ -100,8 +106,9 @@ rcp_c = [c for c in casos if c.get('rcp')]
 crit_c = [c for c in norcp if c.get('critico')]
 crit_comp = sum(1 for c in crit_c if c.get('critico_completo'))
 CONC_ORD = ['Alerta', 'Deprimido u obnubilado', 'Estupor', 'Coma', 'Crítico ER']
-por_conc = [grupo(x, [c for c in norcp if c.get('conciencia') == x]) for x in CONC_ORD] + [grupo('Sin marcar (antes de la v8.0)', [c for c in norcp if not c.get('conciencia')])]
-por_hemo = [grupo(x, [c for c in norcp if c['hemo_marcado'] == x]) for x in ('Estable', 'Compensado', 'Descompensado')] + [grupo('Sin marcar', [c for c in norcp if c['hemo_marcado'] not in ('Estable', 'Compensado', 'Descompensado')])]
+mayor_a_menor = lambda filas: sorted(filas, key=lambda f: (-f[1], -f[2]))  # de mayor a menor; «Sin marcar» va al final
+por_conc = mayor_a_menor([grupo(x, [c for c in norcp if c.get('conciencia') == x]) for x in CONC_ORD]) + [grupo('Sin marcar (antes de la v8.0)', [c for c in norcp if not c.get('conciencia')])]
+por_hemo = mayor_a_menor([grupo(x, [c for c in norcp if c['hemo_marcado'] == x]) for x in ('Estable', 'Compensado', 'Descompensado')]) + [grupo('Sin marcar', [c for c in norcp if c['hemo_marcado'] not in ('Estable', 'Compensado', 'Descompensado')])]
 
 # ---------- Gráficos SVG ----------
 C1, C2, C3, CR, CM = 'var(--c1)', 'var(--c2)', 'var(--c3)', 'var(--bad)', 'var(--muted-bar)'
@@ -283,7 +290,7 @@ tr.tot td{{font-weight:700;border-top:2px solid var(--line)}} .frase{{margin:10p
 <section><h2>Diagnósticos definitivos que el motor no tiene</h2><p class="note">Se propone agregar uno cuando aparece 3 veces o más.</p>{tabla(['Caso', 'Código', 'Diagnóstico', 'Confirmación'], [(c['id'], c['dx_codigo'], c['dx_nombre'], conf_txt(c)) for c in ev if not c['dx_en_motor']])}</section>
 <section><h2>Propuestas pendientes de aprobación</h2><p class="note">Redactadas por el análisis diario. Ninguna está aplicada al motor.</p><div class="props">{props_html}</div></section>
 <div class="g2">
-<section><h2>Por médico</h2><p class="note">Casos generados por cada perfil (v8.0). Pendientes: menos de 30 h sin cierre. Los casos anteriores a la v8.0 se agrupan por dispositivo.</p>{tabla(['Médico', 'Generados', 'Pendientes', 'Cerrados', 'Cerrados por tiempo', '% cerrado', 'Triaje discordante'], [(k, v[0], v[1], v[2], v[3], pct(p(v[2], v[0])), v[4]) for k, v in disp], num=(1, 2, 3, 4, 5, 6))}</section>
+<section><h2>Por médico</h2><p class="note">Todos los perfiles de médico (v8.0), también los que aún no tienen casos ({sum(1 for k, v in disp if k in perfiles and not v[0])} de {len(perfiles)} perfiles), de mayor a menor número de casos. Pendientes: menos de 30 h sin cierre. Los casos anteriores a la v8.0 se agrupan por dispositivo al final.</p>{tabla(['Médico', 'Estado', 'Perfil creado', 'Generados', 'Pendientes', 'Cerrados', 'Cerrados por tiempo', '% cerrado', 'Triaje discordante'], [(k, *estado_perfil(k), v[0], v[1], v[2], v[3], pct(p(v[2], v[0])) if v[0] else '—', v[4]) for k, v in disp], num=(3, 4, 5, 6, 7, 8))}</section>
 <section><h2>Triaje que no concuerda con las constantes</h2><p class="note">Estado hemodinámico marcado distinto del analizado por el motor: {kpi['disc']} de {kpi['con_hemo']} casos ({pct(kpi['pct_disc'])}).</p>{tabla(['Caso', 'Disp.', 'Marcado', 'Analizado'], [(c['id'], c['dispositivo'], c['hemo_marcado'], c['hemo_analizado']) for c in casos if c.get('hemo_discordante')])}</section>
 </div>
 <section><h2>Grupos que se reportan aparte</h2><p class="note">Los casos sin signos vitales (RCP) no cuentan para el acierto: el motor no calcula presuntivos en el paro. RCP: {len(rcp_c)} casos, {sum(1 for c in rcp_c if c['cerrado'])} cerrados, {sum(1 for c in rcp_c if c.get('rcp_dx_codigo'))} con diagnóstico definitivo codificado. Crítico ER: {len(crit_c)} pacientes; {crit_comp} completaron el examen físico después.</p><div class="g2"><div>{tabla(['Estado de conciencia', 'Casos', 'Evaluables', 'Top-1', 'Top-3'], [grupo('Crítico ER (marcado alguna vez)', crit_c)] + por_conc, num=(1, 2, 3, 4))}</div><div>{tabla(['Estado hemodinámico', 'Casos', 'Evaluables', 'Top-1', 'Top-3'], por_hemo, num=(1, 2, 3, 4))}</div></div></section>

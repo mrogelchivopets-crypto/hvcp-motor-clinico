@@ -3461,7 +3461,7 @@ const VCAP={"14":"Enfermedades de la Piel y Tejido Subcutáneo","01":"Enfermedad
 // ═══════════════════════════════════════════════════════════════
 // V6 (v8.0): única fuente de la versión. Se usa en el título, el encabezado, la nota SOAP, el pie y el registro.
 // version.json (raíz del repositorio) debe tener los mismos valores: «Nuevo paciente» lo compara para actualizar.
-const MC_VERSION="8.0", MC_BUILD="2026-12-01c";
+const MC_VERSION="8.0", MC_BUILD="2026-12-01d";
 const MOTOR_VER=MC_VERSION; // nombre anterior (registro, scripts de catálogo, exportación y retroalimentación)
 document.title="HVCP ER Motor Clínico v"+MC_VERSION+" · registro en línea";
 {const h=document.getElementById("htitle");if(h)h.textContent="Motor Clínico de Urgencias v"+MC_VERSION+" · registro en línea";}
@@ -3983,7 +3983,8 @@ function regStats(){
   const critC=noRcp.filter(c=>c.ent.critico);
   st.crit={...grupo("Crítico ER",critC),completo:critC.filter(c=>c.ent.conc&&c.ent.conc!=="crit").length};
   st.porConc=[...P_CONC.filter(p=>p[0]!=="ssv").map(p=>grupo(p[1],noRcp.filter(c=>c.ent.conc===p[0]))),grupo("Sin marcar (casos anteriores a la v8.0)",noRcp.filter(c=>!c.ent.conc))];
-  st.porHemo=[...P_HEMO.filter(p=>p[0]!=="pcr").map(p=>grupo(p[1],noRcp.filter(c=>c.ent.hemo===p[0]))),grupo("Sin marcar",noRcp.filter(c=>!c.ent.hemo||c.ent.hemo==="pcr"))];
+  const mayorAMenor=a=>[...a.slice(0,-1).sort((x,y)=>y.n-x.n||y.nEv-x.nEv),a[a.length-1]];st.porConc=mayorAMenor(st.porConc);
+  st.porHemo=[...P_HEMO.filter(p=>p[0]!=="pcr").map(p=>grupo(p[1],noRcp.filter(c=>c.ent.hemo===p[0]))),grupo("Sin marcar",noRcp.filter(c=>!c.ent.hemo||c.ent.hemo==="pcr"))];st.porHemo=mayorAMenor(st.porHemo);
   const pm=new Map();REG.casos.forEach(c=>{const m=c.medico||"Sin perfil (anterior a la v8.0)";if(!pm.has(m))pm.set(m,[]);pm.get(m).push(c)});
   st.porMed=[...pm.entries()].map(([m,C])=>({...grupo(m,C.filter(c=>!esRCP(c))),gen:C.length,pend:C.filter(c=>est(c)==="pend").length,cerr:C.filter(c=>est(c)==="cerr").length,venc:C.filter(c=>est(c)==="venc").length}))
     .sort((a,b)=>(a.l.startsWith("Sin perfil")-b.l.startsWith("Sin perfil"))||b.gen-a.gen||a.l.localeCompare(b.l,"es"));
@@ -4045,7 +4046,7 @@ function regUso(){
   const turnos=cuenta(c=>turnoSV(c.f)),sem=cuenta(c=>DIAS_SEM[(new Date(diaSV(c.f)+"T12:00:00").getDay()+6)%7]);
   const esp=cuenta(c=>(P_ESP.find(x=>x[0]===c.ent.esp)||[0,"Sin especie"])[1]);
   const mot=Object.entries(cuenta(c=>c.ent.motivo?nombreMotivo(c.ent.motivo):"Sin motivo")).sort((a,b)=>b[1]-a[1]);
-  const ver=Object.entries(cuenta(c=>"v"+(c.v||"?"))).sort((a,b)=>b[0].localeCompare(a[0],"es",{numeric:true}));
+  const ver=Object.entries(cuenta(c=>"v"+(c.v||"?"))).sort((a,b)=>b[1]-a[1]||b[0].localeCompare(a[0],"es",{numeric:true}));
   // Por veterinario o dispositivo
   const pv=new Map();
   C.forEach(c=>{const r=pv.get(c.por)||{n:c.vet||"—",casos:0,cerr:0,min:[],ses:0,uso:0};r.casos++;if(cerrado(REG.cierres.get(c.id)))r.cerr++;r.min.push(c.min);pv.set(c.por,r)});
@@ -4063,7 +4064,7 @@ function regUso(){
   <div class="uso-grid">
     ${card(semanal?"Casos por semana":"Casos por día",`<div class="uso-cols" role="img" aria-label="Casos ${semanal?"por semana":"por día"}: máximo ${maxC}"><em class="uso-max">${maxC}</em>${barras}</div>
       <div class="uso-ejex"><span>${fLbl(cols[0].k)}</span><span>${fLbl(cols[cols.length-1].k)}</span></div>`,"Pase el cursor sobre una barra para ver la fecha y el número de casos.")}
-    ${card("Por turno",usoBarrasH(TURNOS.map(t=>[t,turnos[t]||0]),"casos"),"Hora de El Salvador, según la hora en que se generó la nota SOAP.")}
+    ${card("Por turno",usoBarrasH(TURNOS.map(t=>[t,turnos[t]||0]).sort((a,b)=>b[1]-a[1]),"casos"),"Hora de El Salvador, según la hora en que se generó la nota SOAP.")}
     ${card("Por día de la semana",usoBarrasH(DIAS_SEM.map(x=>[x,sem[x]||0]),"casos"))}
     ${card("Especie",usoBarrasH(Object.entries(esp).sort((a,b)=>b[1]-a[1]),"casos"))}
     ${card("Motivos de consulta más frecuentes",usoBarrasH(mot.slice(0,8),"casos"),mot.length>8?`Y ${mot.length-8} motivos más.`:"")}

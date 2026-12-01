@@ -1,5 +1,15 @@
 # Historial de cambios del Motor Clínico
 
+## v8.0 — compilación 2026-12-01d · 01/12/2026 · todos los médicos en el tablero y tablas de mayor a menor (pedido por Melvyn)
+
+- **Tablero (`scripts/tablero/generar_tablero.py` y `generar_tablero_html.py`):** la sección «Por médico» muestra **todos los perfiles de médico**, también los que aún no tienen casos (desde `medicos` de `registro.json`, migración 11), con columnas nuevas «Estado» y «Perfil creado». Orden: de mayor a menor número de casos (empates por cerrados y nombre); los perfiles sin casos después; los dispositivos sin perfil (antes de la v8.0) al final. Con el registro del 01/12 11:41: 26 perfiles, 10 sin casos.
+- **Orden de mayor a menor en números** (los días, semanas y meses siguen en orden cronológico):
+  - Tablero: «Casos por turno», «Estado de conciencia» y «Estado hemodinámico» de mayor a menor («Sin marcar» al final). Ya lo estaban «Acierto por diagnóstico», «Por sistema», «Campos que faltaron» y «Cerrados por tiempo»; «Casos por día» sigue cronológico.
+  - Motor (panel del administrador): pestaña «Uso», «Por turno» y «Versión del motor» de mayor a menor (antes en orden fijo y por versión); «Indicadores» y Excel, estado de conciencia y estado hemodinámico de mayor a menor («Sin marcar» al final). «Usuarios», «Por veterinario o dispositivo», «Especie», «Motivos», «Por sistema», «Por diagnóstico» y «Fuera del motor» ya iban de mayor a menor; «Por día de la semana» (lun → dom) y «Casos por día o semana» siguen en orden.
+- **Sin cambios en la lógica clínica.**
+- **Verificación:** `node --check` y compilación de los scripts de Python, OK. Tablero generado con el registro real del 01/12 (313 casos, 26 perfiles): «Por médico» con los 26 perfiles en orden. `tests/v8.spec.js` 31/31 OK; equivalencia (80 casos) idénticos.
+- Observación: hay un perfil «María de los angeles cahaco piche» (0 casos) que parece un duplicado con error de escritura de «María de los angeles Chacón piche» (4 casos); se puede desactivar desde Supabase si se confirma.
+
 ## Pruebas · 01/12/2026 · las capturas de las pruebas ya no bloquean la actualización automática del motor
 
 - **Problema:** `tests/v8.spec.js`, `tests/v8_capturas.spec.js` y `tests/v8_medicos.spec.js` guardaban capturas en `docs/v8/capturas` (imágenes versionadas) cada vez que corrían. La copia del repositorio quedaba con cambios locales y la exportación automática dejaba de actualizar el motor («motor sin actualizar (hay cambios locales sin guardar)»), como pasó el 30/11 con `docs/v8/capturas/v7-recuperar-celular.png`.

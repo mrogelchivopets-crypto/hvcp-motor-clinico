@@ -94,7 +94,11 @@ for c in d['casos']:
 
 filas.sort(key=lambda r: r['fecha'], reverse=True)
 codigo_fuente = open(__file__, encoding='utf-8').read()
-json.dump({'rows': filas, 'meta': [
+# Perfiles de médico (también sin casos) desde la exportación; vacío si la cuenta no puede leerlos.
+medicos = [{'nombre': m.get('nombre'), 'activo': bool(m.get('activo')),
+            'creado': D.datetime.fromisoformat(m['creado'].replace('Z', '+00:00')).astimezone(TZ).strftime('%Y-%m-%d') if m.get('creado') else None}
+           for m in (d.get('medicos') or []) if m.get('nombre')]
+json.dump({'rows': filas, 'medicos': medicos, 'meta': [
     {'label': 'generar_tablero.py', 'value': codigo_fuente, 'type': 'code', 'lang': 'python'},
     {'label': 'Entrada', 'value': 'Registro del motor › datos › registro.json'},
     {'label': 'Corte del registro (hora de El Salvador)', 'value': corte.strftime('%Y-%m-%d %H:%M')},
