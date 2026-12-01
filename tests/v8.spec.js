@@ -685,3 +685,31 @@ test("M27–M28 · recordatorio de resultados y tumor venéreo transmisible", as
   expect(errores).toEqual([]);
   await ctx.close();
 });
+
+test("M30–M32 · lógica clínica, exámenes que diferencian y pregunta que más ayuda a diferenciar", async ({ browser }) => {
+  const { ctx, page, errores } = await abrir(browser);
+  const r = await page.evaluate(() => {
+    const correr = (esp, sexo, edad, mot, signs, ans) => { resetAll(); setEsp(esp); setSexo(sexo); setEdad(edad); setConc("alerta"); setMotivo(mot); signs.forEach((s) => { if (!ST.signs.has(s)) toggleSign(s); }); Object.entries(ans).forEach(([q, v]) => answer(q, v)); renderAll();
+      const a = (ST._al || []).find((x) => /diferenciar/.test(x[1])); return { ids: scoreDx().map((x) => x.d.id), dif: a ? a[2] : "" }; };
+    return {
+      cachorra: correr("c", "he", "e0", "uro", ["desv", "vom", "fieb"], {}).ids.slice(0, 3),
+      castrado: correr("c", "mc", "e4", "uro", ["estr", "hemu"], {}).ids.slice(0, 3),
+      masaVej: correr("c", "mc", "e4", "uro", ["hemu", "estr"], { eco: "masavej" }).ids[0],
+      diana: correr("c", "me", "e0", "dig", ["vom", "hemq", "dabd"], { eco: "diana" }).ids[0],
+      mediast: correr("f", "me", "e2", "res", ["disn", "taqp"], { tfast: "masamed" }).ids[0],
+      myco: correr("f", "me", "e2", "hem", ["pali", "letar"], { frotisq: "myco" }).ids[0],
+      xil: correr("c", "me", "e2", "tox", ["expt", "vom", "temb"], { toxt: "xil", gluc: "lo" }).ids[0],
+      dif: correr("f", "me", "e2", "hem", ["pali", "letar"], {}).dif,
+    };
+  });
+  expect(r.cachorra).not.toContain("piometra");
+  expect(r.castrado).not.toContain("hpb");
+  expect(r.masaVej).toBe("neo_uri");
+  expect(r.diana).toBe("intusus");
+  expect(r.mediast).toBe("linfoma_med");
+  expect(r.myco).toBe("myco_f");
+  expect(r.xil).toBe("xilitol");
+  expect(r.dif).toContain("frotis");
+  expect(errores).toEqual([]);
+  await ctx.close();
+});
