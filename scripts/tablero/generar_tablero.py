@@ -1,8 +1,15 @@
 # Genera los datos del tablero del Motor Clínico HVCP: una fila por caso, sin texto libre ni datos del propietario.
-# Uso: python -I generar_tablero.py <registro.json> <index.html> <salida.json>
+# Uso: python -I generar_tablero.py <registro.json> <index.html> <salida.json> [omisiones.json]
+#   omisiones.json (opcional, de scripts/tablero/omisiones.mjs): datos que faltaron para que el motor pusiera el diagnóstico en 1.er lugar.
 import json, re, sys, statistics, datetime as D
 
 registro, index_html, salida = sys.argv[1:4]
+try:
+    # Sin 4.º argumento se usa omisiones.json junto a la salida (Reportes/tablero), que deja la exportación.
+    import os
+    OMIS = json.load(open(sys.argv[4] if len(sys.argv) > 4 else os.path.join(os.path.dirname(os.path.abspath(salida)), 'omisiones.json'), encoding='utf-8')).get('casos', {})
+except (FileNotFoundError, ValueError):
+    OMIS = {}
 d = json.load(open(registro, encoding='utf-8'))
 html = open(index_html, encoding='utf-8').read()
 
@@ -114,6 +121,7 @@ for c in d['casos']:
         'hemo_marcado': HEMO.get(e.get('hemo'), e.get('hemo')),
         'hemo_analizado': HEMO.get(hemo_ef, hemo_ef) if hemo_ef else None,
         'hemo_discordante': (hemo_ef != e.get('hemo')) if hemo_ef else None,
+        'omis': OMIS.get(c['id']) if (cerrado and not rcp) else None,
     })
 
 filas.sort(key=lambda r: r['fecha'], reverse=True)

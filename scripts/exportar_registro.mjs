@@ -11,16 +11,16 @@ import { chromium } from "@playwright/test";
 import { readFile, writeFile, mkdir, rename, rm, mkdtemp, appendFile, stat } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import { execFileSync } from "node:child_process";
-import { homedir } from "node:os";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const RAIZ = resolve(fileURLToPath(new URL("..", import.meta.url)));
 const NOMBRE = "Registro_Motor_Clinico_HVCP";
-// Scripts del tablero (los aprobados de la tarea de análisis). Con cada exportación se regeneran
+// Scripts del tablero: los del repositorio (scripts/tablero), que se actualizan con el motor. Con cada exportación se regeneran
 // Reportes/tablero/casos.json y Tablero_Motor_Clinico.html, así el tablero queda al día junto con el Excel.
-const DIR_TABLERO = process.env.TABLERO_SCRIPTS || join(homedir(), ".claude", "scheduled-tasks", "hvcp-analisis-diario-motor");
+// (Hasta el 01/12/2026 se usaba una copia en ~/.claude/scheduled-tasks/hvcp-analisis-diario-motor; TABLERO_SCRIPTS la sigue permitiendo.)
+const DIR_TABLERO = process.env.TABLERO_SCRIPTS || join(RAIZ, "scripts", "tablero");
 
 // GitHub (rama main) es la fuente única del motor y la nube puede publicar cambios: antes de exportar
 // se trae la última versión, solo si la carpeta está en main y sin cambios locales (nunca se descarta nada).
@@ -42,7 +42,11 @@ function generarTablero(carpeta) {
   if (!existsSync(g1) || !existsSync(g2)) return "tablero: no se encontraron los scripts";
   const dt = join(carpeta, "Reportes", "tablero");
   const py = (args) => execFileSync(process.env.PYTHON || "python", ["-I", ...args], { stdio: "pipe", timeout: 120000 });
-  py([g1, join(carpeta, "datos", "registro.json"), join(RAIZ, "index.html"), join(dt, "casos.json")]);
+  // Datos que faltaron para el 1.er lugar (simulación en el motor); si falla, el tablero se genera igual sin esa sección.
+  const om = join(dt, "omisiones.json"), gom = join(DIR_TABLERO, "omisiones.mjs");
+  try { if (existsSync(gom)) execFileSync(process.execPath, [gom, join(carpeta, "datos", "registro.json"), join(RAIZ, "index.html"), om], { cwd: RAIZ, stdio: "pipe", timeout: 300000 }); }
+  catch (e) { console.error("omisiones:", String(e.stderr || e.message).trim().split(/\r?\n/).pop()); }
+  py([g1, join(carpeta, "datos", "registro.json"), join(RAIZ, "index.html"), join(dt, "casos.json"), om]);
   py([g2, join(dt, "casos.json"), join(dt, "propuestas.json"), join(carpeta, "Tablero_Motor_Clinico.html")]);
   return "tablero actualizado";
 }

@@ -55,7 +55,7 @@ const rxNoIngresadas = (k, ent) => Object.entries(RX).filter(([id, r]) => (k.tes
 const CONF = { histo: "histopatología o necropsia", lab: "prueba de laboratorio específica", img: "imagen diagnóstica", qx: "hallazgo quirúrgico", resp: "respuesta al tratamiento", clin: "solo criterio clínico" };
 
 // ─── Dentro de la página: reproducir el caso en el motor y simular datos faltantes ───
-function analizarEnMotor(entrada) {
+export function analizarEnMotor(entrada) {
   const ORIG = { answers: window.answers, SG: window.SG };
   let OV = null; // datos simulados
   window.SG = function () { const u = ORIG.SG(); if (OV) OV.signs.forEach((s) => u.add(s)); return u; };
@@ -73,7 +73,7 @@ function analizarEnMotor(entrada) {
 
   function cargar(e) {
     resetAll();
-    Object.assign(ST, { esp: e.esp || null, peso: e.peso || null, edad: e.edad || null, sexo: e.sexo || null, hemo: e.hemo || null,
+    Object.assign(ST, { esp: e.esp || null, peso: e.peso || null, edad: e.edad || null, sexo: e.sexo || null, hemo: e.hemo || null, conc: e.conc || null,
       motivo: e.motivo || null, motivo2: e.motivo2 || null, ex: { ...(e.ex || {}) }, ans: { ...(e.ans || {}) } });
     ST.vac.clear(); (e.vac || []).forEach((x) => ST.vac.add(x));
     ST.hxs.clear(); (e.hxs || []).forEach((x) => ST.hxs.add(x));
@@ -268,4 +268,5 @@ table{border-collapse:collapse;width:100%;background:#fff}td,th{border-bottom:1p
   console.log(`Retroalimentación: ${nuevos.length} casos nuevos (${Object.entries(resumen.por_tipo_nuevos).map(([k, v]) => k + "=" + v).join(", ")}) · ${propuestas.length} propuestas · ${rutaHtml}`);
 }
 
-main().catch((e) => { console.error("Error:", e.message); process.exit(1); });
+// Solo corre al llamarlo directamente (scripts/tablero/omisiones.mjs importa analizarEnMotor).
+if (process.argv[1] && resolve(process.argv[1]).toLowerCase() === fileURLToPath(import.meta.url).toLowerCase()) main().catch((e) => { console.error("Error:", e.message); process.exit(1); });

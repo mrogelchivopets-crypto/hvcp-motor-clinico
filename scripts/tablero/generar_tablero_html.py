@@ -15,7 +15,7 @@ e = lambda s: html.escape('' if s is None else str(s))
 CAMPOS = ['id', 'fecha', 'dia', 'turno', 'dispositivo', 'especie', 'version', 'min_soap', 'min_cierre', 'min_total', 'medico', 'cerrado', 'cerrado_por_tiempo',
           'estado', 'conciencia', 'critico', 'critico_completo', 'rcp', 'rcp_dx_codigo', 'horas', 'confirmacion', 'confirmacion2',
           'objetiva', 'dx_codigo', 'dx_nombre', 'evaluable', 'dx_en_motor', 'dx_medico', 'sistema', 'rango_motor', 'top1', 'top3',
-          'primero_motor', 'insuficiente', 'faltan', 'hemo_marcado', 'hemo_analizado', 'hemo_discordante']
+          'primero_motor', 'insuficiente', 'hemo_marcado', 'hemo_analizado', 'hemo_discordante', 'omis']
 datos = {'casos': [{k: c.get(k) for k in CAMPOS} for c in casos], 'medicos': cj.get('medicos', []), 'corte': corte}
 datos_js = json.dumps(datos, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
 generado = D.datetime.now(D.timezone(D.timedelta(hours=-6))).strftime('%Y-%m-%d %H:%M')
@@ -42,6 +42,7 @@ function dur(m) { if (m == null) return "—"; m = Math.round(m); if (m < 60) re
 const TRAMOS_SOAP = [[5, "Menos de 5 min"], [10, "5 a 10 min"], [15, "10 a 15 min"], [30, "15 a 30 min"], [60, "30 a 60 min"], [Infinity, "Más de 1 h"]];
 const TRAMOS_CIERRE = [[30, "Menos de 30 min"], [60, "30 min a 1 h"], [240, "1 a 4 h"], [720, "4 a 12 h"], [1440, "12 a 24 h"], [Infinity, "Más de 24 h"]];
 function tramos(L, T) { const n = L.length, o = T.map(([, t]) => [t, 0]); L.forEach((v) => { o[T.findIndex(([lim]) => v < lim)][1]++; }); return o.map(([t, k]) => [t, k, `${t}: ${k} de ${n} casos (${pct(pctv(k, n))})`]); }
+const limpio = (s) => s.replace(/^¿(.*?)\?\s*→\s*«(.*)»$/, "$1: $2").replace(/\s*→\s*«(.*)»$/, ": $1");
 function tabla(cab, filas, num = []) {
   const th = cab.map((h, i) => `<th class="${num.includes(i) ? "n" : ""}">${esc(h)}</th>`).join("");
   const tb = filas.length ? filas.map((f) => "<tr" + (f.cls ? ` class="${f.cls}"` : "") + ">" + (f.v || f).map((v, i) => `<td class="${num.includes(i) ? "n" : ""}">${esc(v)}</td>`).join("") + "</tr>").join("")
@@ -144,7 +145,7 @@ function render() {
   const ver = (() => { const m = {}; S.forEach((c) => m[c.version] = (m[c.version] || 0) + 1); return Object.entries(m).sort((a, b) => b[1] - a[1])[0]?.[0]; })();
   const des = ev.filter((c) => !c.top3).sort((a, b) => (a.fecha < b.fecha ? 1 : -1)).map((c) => { const m = [];
     if (!c.dx_en_motor) m.push("El diagnóstico no está en el catálogo del motor, así que no podía proponerlo."); else if (c.rango_motor == null) m.push("El motor tiene este diagnóstico, pero no lo incluyó en su lista para este caso."); else m.push(`El motor lo tiene y lo puso en el puesto ${c.rango_motor}, fuera de los tres primeros.`);
-    if (c.insuficiente) m.push("El motor marcó la ficha con datos insuficientes" + (c.faltan ? ` (faltó: ${c.faltan.toLowerCase()}).` : ".")); else if (c.faltan) m.push(`Faltó: ${c.faltan.toLowerCase()}.`);
+    if (c.omis) { const u = [...c.omis.datos].sort((p, q) => p.pos - q.pos).slice(0, 3); if (u.length) m.push("No se registró: " + u.map((x) => `${limpio(x.dato)} (con ese dato quedaba ${x.pos}.º)`).join("; ") + "."); else if (c.dx_en_motor) m.push("Ningún dato no registrado de sus reglas lo subía: hay que revisar el motor."); }
     if (!c.objetiva) m.push("El diagnóstico definitivo no tiene confirmación objetiva."); if (c.version !== ver) m.push(`Se registró con la versión ${c.version} del motor.`);
     return [c.id, c.fecha.slice(8, 10) + "/" + c.fecha.slice(5, 7) + " " + c.fecha.slice(11), c.dx_nombre, confTxt(c), !c.dx_en_motor ? "No está en el motor" : c.rango_motor ? c.rango_motor + ".º" : "No apareció", c.primero_motor, m.join(" ")]; });
   $("#t-des").innerHTML = tabla(["Caso", "Fecha", "Diagnóstico definitivo", "Conf.", "Puesto en el motor", "Primer diagnóstico del motor", "Por qué no acertó"], des);
@@ -164,9 +165,17 @@ function render() {
   // Turnos y campos faltantes (de mayor a menor)
   const tur = ["Diurno", "Nocturno"].map((t) => [t, S.filter((c) => c.turno === t).length]).sort((a, b) => b[1] - a[1]);
   $("#g-turno").innerHTML = hbar(tur.map(([t, v]) => [t, v, `${t}: ${v} casos (${pct(pctv(v, n))})`]), String);
-  const fal = {}; S.forEach((c) => (c.faltan || "").split("; ").filter(Boolean).forEach((f) => fal[f] = (fal[f] || 0) + 1));
-  $("#n-faltan").textContent = `Porcentaje de casos en que el motor señaló el campo como faltante. Datos insuficientes en el ${pct(pctv(S.filter((c) => c.insuficiente).length, n))} de los casos.`;
-  $("#g-faltan").innerHTML = hbar(Object.entries(fal).sort((a, b) => b[1] - a[1]).map(([f, k]) => [f, pctv(k, n), `${f}: faltó en ${k} casos`]), pct, "var(--c2)");
+  // Qué faltó para que el motor pusiera el diagnóstico del médico en 1.er lugar (simulación con el motor actual; sin campos obligatorios)
+  const OM = S.filter((c) => c.omis), no1 = OM.filter((c) => c.omis.pos !== 1), uno = no1.filter((c) => c.omis.datos.some((x) => x.pos === 1));
+  const varios = no1.filter((c) => !uno.includes(c) && c.omis.con_todo === 1), nada = no1.length - uno.length - varios.length;
+  $("#n-omis").textContent = OM.length ? `${OM.length} casos cerrados con un diagnóstico que el motor tiene. Con los datos registrados, el motor actual pone ${OM.length - no1.length} en 1.er lugar (${pct(pctv(OM.length - no1.length, OM.length))}); en los otros ${no1.length}:` : "Sin casos cerrados con un diagnóstico del catálogo en este rango.";
+  const SO = [["uno", "Un solo dato que faltó lo ponía 1.º", "var(--c1)"], ["varios", "Necesitaba varios datos que faltaron", "var(--c3)"], ["nada", "Aun con los datos, no llega al 1.º (revisar el motor)", "var(--bad)"]];
+  $("#l-omis").innerHTML = no1.length ? leyenda(SO) : "";
+  $("#g-omis").innerHTML = no1.length ? barra100([[SO[0][1], uno.length, SO[0][2]], [SO[1][1], varios.length, SO[1][2]], [SO[2][1], nada, SO[2][2]]], no1.length) : "";
+  const ag = new Map(); no1.forEach((c) => c.omis.datos.forEach((x) => { const k = limpio(x.dato), r = ag.get(k) || { tipo: x.tipo, n: 0, a1: 0, casos: [] }; r.n++; r.a1 += x.pos === 1; r.casos.push(c.id); ag.set(k, r); }));
+  $("#t-omis").innerHTML = tabla(["Dato que faltó registrar", "Tipo", "Casos en que subía el diagnóstico", "Lo ponía 1.º"], [...ag.entries()].sort((a, b) => b[1].n - a[1].n || b[1].a1 - a[1].a1 || a[0].localeCompare(b[0], "es")).slice(0, 20).map(([k, r]) => [k, r.tipo, r.n, r.a1]), [2, 3]);
+  $("#t-omis-casos").innerHTML = tabla(["Caso", "Diagnóstico del médico", "Puesto con lo registrado", "Dato que más lo acercaba", "Puesto con ese dato"], no1.sort((a, b) => (a.fecha < b.fecha ? 1 : -1)).map((c) => { const x = [...c.omis.datos].sort((p, q) => p.pos - q.pos)[0];
+    return [c.id, c.dx_nombre, c.omis.pos ? c.omis.pos + ".º" : "No apareció", x ? limpio(x.dato) : "Ninguno de los datos que usan sus reglas lo sube", x ? x.pos + ".º" : "—"]; }), [2, 4]);
   // Grupos aparte: RCP, Crítico ER, conciencia y estado hemodinámico (de mayor a menor; «Sin marcar» al final)
   const norcp = S.filter((c) => !c.rcp), rcp = S.filter((c) => c.rcp), crit = norcp.filter((c) => c.critico);
   const grupo = (nom, L) => { const E = L.filter((c) => c.evaluable); return [nom, L.length, E.length, E.length ? pk(E.filter((c) => c.top1).length, E.length) : "—", E.length ? pk(E.filter((c) => c.top3).length, E.length) : "—"]; };
@@ -242,6 +251,11 @@ tr.tot td{{font-weight:700;border-top:2px solid var(--line)}} .frase{{margin:10p
 <div id="l-medico"></div><div id="g-medico"></div><p class="frase" id="f-medico"></p><div id="t-medico"></div>
 </section>
 <section class="card"><h2 id="t-medico-dia">¿Dónde quedó el diagnóstico del médico? · por día</h2><p class="note">Diagnósticos que registraron los médicos cada día, según el lugar que les dio el motor. Pase el cursor sobre una columna para ver el detalle.</p><div id="l-medico-dia"></div><div id="g-medico-dia"></div></section>
+<section class="card"><h2>¿Qué faltó para que el motor pusiera el diagnóstico del médico en 1.er lugar?</h2>
+<p class="note">Se vuelve a correr cada caso cerrado en el motor actual y se agregan, uno por uno, los signos, preguntas, antecedentes y exámenes que usan las reglas de ese diagnóstico y que no se registraron. Los campos obligatorios (datos del paciente, vacunación, constantes y examen físico) no aparecen: ya no pueden faltar. No incluye los diagnósticos que el motor no tiene ni los casos de RCP.</p>
+<p class="frase" id="n-omis"></p><div id="l-omis"></div><div id="g-omis"></div>
+<h3>Datos que más faltaron</h3><div id="t-omis"></div>
+<details><summary>Ver caso por caso</summary><div id="t-omis-casos"></div></details></section>
 <section><h2>Acierto del motor en los casos evaluables</h2><p class="note">Evaluables: cierre con diagnóstico codificado, sin contar el paro (RCP). Confirmación objetiva: histopatología o necropsia, laboratorio específico, imagen o cirugía. Con pocos casos el rango probable (IC 95 %) es amplio.</p><div id="t-acierto"></div></section>
 <section><h2>Casos en que el motor no acertó, y por qué</h2><p class="note">Cierres evaluables cuyo diagnóstico no quedó entre los tres primeros, del más reciente al más antiguo.</p><div class="des" id="t-des"></div></section>
 <div class="g2">
@@ -250,10 +264,7 @@ tr.tot td{{font-weight:700;border-top:2px solid var(--line)}} .frase{{margin:10p
 </div>
 <section><h2>Diagnósticos definitivos que el motor no tiene</h2><p class="note">Se propone agregar uno cuando aparece 3 veces o más.</p><div id="t-fuera"></div></section>
 <section><h2>Por médico</h2><p class="note" id="n-med"></p><div id="t-med"></div></section>
-<div class="g2">
 <section><h2>Casos por turno</h2><p class="note">Turno diurno 6:00 a. m.–6:00 p. m. · turno nocturno 6:00 p. m.–6:00 a. m. (hora de la nota SOAP).</p><div id="g-turno"></div></section>
-<section><h2>Campos que faltaron</h2><p class="note" id="n-faltan"></p><div id="g-faltan"></div></section>
-</div>
 <section><h2>Grupos que se reportan aparte</h2><p class="note" id="n-grupos"></p><div class="g2"><div id="t-conc"></div><div id="t-hemo"></div></div></section>
 <section><h2>Triaje que no concuerda con las constantes</h2><p class="note" id="n-triaje"></p><div id="t-triaje"></div></section>
 <section><h2>Cerrados por tiempo (más de 30 h sin cierre)</h2><div id="t-venc"></div></section>

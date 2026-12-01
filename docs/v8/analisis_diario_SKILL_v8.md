@@ -104,13 +104,13 @@ Eres el analista del Motor Clínico de Urgencias del Hospital Veterinario Chivo 
    - Tono formativo. Los nombres de médicos solo aparecen en la tabla «Resumen por médico» (conteos); nunca en la retroalimentación, los desaciertos ni las señales. El motor no distingue un dato ausente de uno no registrado.
 7. Actualiza el tablero «Motor Clínico de Urgencias» (Artifact de tipo Data): https://claude.ai/artifact/3ZVWfsaYDx358gAWwqkZEo. Se autoriza expresamente esta escritura, y solo esta.
    a. Genera los casos con el script aprobado. No lo modifiques; si falla, repórtalo y no actualices el tablero:
-      python -I "C:\Users\Melvyn Rogel\.claude\scheduled-tasks\hvcp-analisis-diario-motor\generar_tablero.py" "<carpeta del registro>\datos\registro.json" "<carpeta del motor>\index.html" "<carpeta del registro>\Reportes\tablero\casos.json"
+      python -I "<carpeta del motor>\scripts\tablero\generar_tablero.py" "<carpeta del registro>\datos\registro.json" "<carpeta del motor>\index.html" "<carpeta del registro>\Reportes\tablero\casos.json"
    b. Escribe "<carpeta del registro>\Reportes\tablero\propuestas.json".
       - Forma: {"rows":[{"id":"S1","estado":"Señal para la Dirección General","tipo":"…","titulo":"…","evidencia":"…","cambio":"…"}], "meta":[{"label":"Origen","value":"Reporte del AAAA-MM-DD (mañana o tarde). Son señales sin numerar; las propuestas M# las presenta el análisis de las 10:35/16:35 y solo se aplican con autorización."}]}.
       - Contenido: las señales de esta corrida (ids S1, S2…; si una corresponde a una M# pendiente, pon «M#» en el título). rows vacío si no hay ninguna.
       - Sin datos del propietario ni texto copiado de notas.
    b2. Regenera el tablero en HTML de la carpeta compartida (script aprobado; no lo modifiques):
-      python -I "C:\Users\Melvyn Rogel\.claude\scheduled-tasks\hvcp-analisis-diario-motor\generar_tablero_html.py" "<carpeta del registro>\Reportes\tablero\casos.json" "<carpeta del registro>\Reportes\tablero\propuestas.json" "<carpeta del registro>\Tablero_Motor_Clinico.html"
+      python -I "<carpeta del motor>\scripts\tablero\generar_tablero_html.py" "<carpeta del registro>\Reportes\tablero\casos.json" "<carpeta del registro>\Reportes\tablero\propuestas.json" "<carpeta del registro>\Tablero_Motor_Clinico.html"
    c. Sube ambos archivos al tablero con la herramienta Artifact (action publish, url del tablero, asset: true, file_path; un archivo por llamada). Anota el /_blob/<id> de cada uno.
    d. Con la herramienta ArtifactData:
       - lee los documentos datasets/casos y datasets/propuestas (action get);

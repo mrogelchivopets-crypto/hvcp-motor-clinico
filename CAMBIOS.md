@@ -1,5 +1,29 @@
 # Historial de cambios del Motor Clínico
 
+## Tablero · 01/12/2026 · «Campos que faltaron» se reemplaza por «¿Qué faltó para que el motor pusiera el diagnóstico del médico en 1.er lugar?» (pedido por Melvyn)
+
+- **Motivo:** los campos obligatorios (datos del paciente, vacunación, constantes y examen físico) ya no pueden faltar, así que esa sección no servía. Lo útil es saber qué signos, preguntas, antecedentes o exámenes no se registraron y habrían puesto el diagnóstico del médico en 1.er lugar.
+- **`scripts/tablero/omisiones.mjs` (nuevo):** vuelve a correr en el motor actual cada caso cerrado cuyo diagnóstico está en el catálogo (sin RCP). Agrega, uno por uno, los datos que usan las reglas de ese diagnóstico y que no se registraron; usa la misma función `analizarEnMotor` de `scripts/retroalimentacion.mjs`. Guarda los datos que suben el diagnóstico y si con ellos llega al 1.º. No cuenta los campos obligatorios; del examen físico solo cuenta la glucemia, que es opcional. Escribe `Reportes/tablero/omisiones.json`. Tarda unos segundos.
+- **Tablero:**
+  - Sección nueva con la barra «un solo dato lo ponía 1.º», «necesitaba varios datos» y «aun con los datos no llega al 1.º (revisar el motor)».
+  - Tabla «Datos que más faltaron», con los casos en que cada dato subía el diagnóstico y en cuántos lo ponía 1.º, y detalle caso por caso.
+  - «Casos en que el motor no acertó» ahora dice qué dato no registrado lo acercaba y en qué puesto quedaba, en lugar de los campos obligatorios.
+  - Se quitó «Campos que faltaron». Todo se recalcula con el filtro de fechas.
+- **`generar_tablero.py`:** 4.º argumento opcional `omisiones.json`; sin él, usa el que está junto a la salida.
+- **`exportar_registro.mjs`:**
+  - Corre `omisiones.mjs` antes de generar el tablero; si falla, el tablero se genera sin esa sección.
+  - Los scripts del tablero ahora se toman del repositorio (`scripts/tablero`). Antes se usaba una copia en `~/.claude/scheduled-tasks/hvcp-analisis-diario-motor`, que no recibía los cambios del tablero; la variable `TABLERO_SCRIPTS` permite seguir usándola.
+- **`retroalimentacion.mjs`:**
+  - Exporta `analizarEnMotor` y solo corre su análisis al llamarlo directamente.
+  - Al reproducir un caso carga también el estado de conciencia (`ST.conc`), que antes se omitía.
+- Con el registro del 01/12 11:41 hay 158 casos cerrados con diagnóstico del catálogo, y el motor actual pone 105 en 1.er lugar. De los 53 restantes:
+  - 31 llegaban al 1.º con un solo dato que no se registró.
+  - 9 necesitaban varios datos.
+  - 13 no llegan al 1.º aunque se agreguen los datos (revisar el motor).
+  - Los datos que más faltaron: petequias (7 casos, en los 7 lo ponía 1.º), frotis con Babesia (6/6), trombocitopenia (5/5), 4Dx positivo (5/5), anorexia (9/3) y hematocrito 15–25 % (7/2).
+- **Sin cambios en el motor.**
+- **Verificación:** `node --check` de los tres scripts. `retroalimentacion.mjs` sigue corriendo de forma directa. Tablero con el registro real en escritorio y celular, con «Todo», «7 días» y «Último día», sin errores.
+
 ## Tablero · 01/12/2026 · tiempos de la atención (pedido por Melvyn)
 
 - **Sección nueva «Tiempos de la atención»** (`generar_tablero.py` y `generar_tablero_html.py`), con mediana, rango intercuartil y n, y se recalcula con el filtro de fechas:
