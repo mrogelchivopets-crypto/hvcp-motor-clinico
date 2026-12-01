@@ -4,15 +4,11 @@
 # fechas que elija el usuario (un día, un rango o atajos). Funciona sin conexión; sin datos del propietario ni notas clínicas.
 import json, sys, html, datetime as D
 
-casos_p, props_p, salida = sys.argv[1:4]
+casos_p, _props_p, salida = sys.argv[1:4]  # el 2.º argumento (propuestas) ya no se usa: se conserva por compatibilidad con la exportación
 cj = json.load(open(casos_p, encoding='utf-8'))
 casos = cj['rows']
 meta = {m['label']: m['value'] for m in cj.get('meta', []) if m.get('type') != 'code'}
 corte = meta.get('Corte del registro (hora de El Salvador)', '—')
-try:
-    props = json.load(open(props_p, encoding='utf-8')).get('rows', [])
-except (FileNotFoundError, ValueError):
-    props = []
 e = lambda s: html.escape('' if s is None else str(s))
 
 # Datos por caso que necesita la página (solo lo necesario para los indicadores)
@@ -22,9 +18,6 @@ CAMPOS = ['id', 'fecha', 'dia', 'turno', 'dispositivo', 'especie', 'version', 'm
           'primero_motor', 'insuficiente', 'faltan', 'hemo_marcado', 'hemo_analizado', 'hemo_discordante']
 datos = {'casos': [{k: c.get(k) for k in CAMPOS} for c in casos], 'medicos': cj.get('medicos', []), 'corte': corte}
 datos_js = json.dumps(datos, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
-props_html = ''.join(f'<article class="prop"><p><span class="pill">{e(r.get("id"))} · {e(r.get("tipo"))}</span></p><h3>{e(r.get("titulo"))}</h3>'
-                     f'<p><span class="k">Evidencia:</span> {e(r.get("evidencia"))}</p><p><span class="k">Cambio propuesto:</span> {e(r.get("cambio"))}</p></article>' for r in props) \
-             or '<p class="note">No hay propuestas con evidencia suficiente.</p>'
 generado = D.datetime.now(D.timezone(D.timedelta(hours=-6))).strftime('%Y-%m-%d %H:%M')
 
 SCRIPT = r'''
@@ -66,21 +59,30 @@ function cubetas(desde, hasta) {
   const etq = (k) => (modo === "mes" ? `${MESES[+k.slice(5, 7) - 1]} ${k.slice(0, 4)}` : modo === "semana" ? `sem. ${k.slice(8, 10)}/${k.slice(5, 7)}` : `${k.slice(8, 10)}/${k.slice(5, 7)}`);
   return { modo, lista, clave, etq };
 }
-function columnas(cub, series, valores, W = 900, H = 240) {
-  // series: [[clave, etiqueta, color]]; valores: Map(cubeta -> {clave: n})
-  const m = { t: 16, r: 8, b: 30, l: 34 }, n = cub.lista.length, bw = (W - m.l - m.r) / Math.max(1, n);
+function columnas(cub, series, valores, W = 900, H = 260) {
+  // Columnas apiladas: series [[clave, etiqueta, color]]; valores Map(cubeta -> {clave: n}).
+  // Segmentos separados por una línea del color de fondo, número dentro si cabe y total arriba de cada columna.
+  const m = { t: 22, r: 8, b: 30, l: 34 }, n = cub.lista.length, paso_x = (W - m.l - m.r) / Math.max(1, n);
   const tot = (k) => series.reduce((a, s) => a + ((valores.get(k) || {})[s[0]] || 0), 0), mx = Math.max(1, ...cub.lista.map(tot));
-  const paso = mx > 40 ? 10 : mx > 15 ? 5 : mx > 6 ? 2 : 1, ys = (v) => m.t + (H - m.t - m.b) * (1 - v / (Math.ceil(mx / paso) * paso));
+  const paso = mx > 40 ? 10 : mx > 15 ? 5 : mx > 6 ? 2 : 1, tope = Math.ceil(mx / paso) * paso, ys = (v) => m.t + (H - m.t - m.b) * (1 - v / tope);
+  const w = Math.min(56, Math.max(4, paso_x * 0.62)), r = Math.min(4, w / 4);
   let o = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img">`;
-  for (let v = 0; v <= Math.ceil(mx / paso) * paso; v += paso) o += `<line class="grid" x1="${m.l}" x2="${W - m.r}" y1="${ys(v)}" y2="${ys(v)}"/><text x="${m.l - 6}" y="${ys(v)}" dy="0.35em" text-anchor="end">${v}</text>`;
+  for (let v = 0; v <= tope; v += paso) o += `<line class="grid" x1="${m.l}" x2="${W - m.r}" y1="${ys(v)}" y2="${ys(v)}"/><text x="${m.l - 6}" y="${ys(v)}" dy="0.35em" text-anchor="end">${v}</text>`;
   const cada = Math.max(1, Math.ceil(n / 16));
-  cub.lista.forEach((k, i) => { const x = m.l + i * bw + bw * 0.15, w = Math.max(1, bw * 0.7); let base = 0; const vals = valores.get(k) || {};
-    const tip = cub.etq(k) + ": " + series.map((s) => `${s[1]} ${vals[s[0]] || 0}`).join(" · ");
-    o += `<g><title>${esc(tip)}</title>`;
-    series.forEach(([cl, , col]) => { const v = vals[cl] || 0; if (!v) return; o += `<rect x="${x.toFixed(1)}" y="${ys(base + v).toFixed(1)}" width="${w.toFixed(1)}" height="${(ys(base) - ys(base + v)).toFixed(1)}" fill="${col}"/>`; base += v; });
-    o += "</g>"; if (i % cada === 0) o += `<text x="${(x + w / 2).toFixed(1)}" y="${H - 10}" text-anchor="middle">${esc(cub.etq(k))}</text>`; });
+  cub.lista.forEach((k, i) => { const cx = m.l + (i + 0.5) * paso_x, x = cx - w / 2, vals = valores.get(k) || {}, T = tot(k); let base = 0;
+    const tip = cub.etq(k) + " · total " + T + "\n" + series.filter((s) => vals[s[0]]).map((s) => `${s[1]}: ${vals[s[0]]} (${pct(pctv(vals[s[0]], T))})`).join("\n");
+    o += `<g class="col"><title>${esc(tip)}</title><rect x="${(cx - paso_x / 2).toFixed(1)}" y="${m.t}" width="${paso_x.toFixed(1)}" height="${H - m.t - m.b}" fill="transparent"/>`;
+    const vis = series.filter(([cl]) => vals[cl]), ult = vis.length - 1;
+    vis.forEach(([cl, , col], j) => { const v = vals[cl], y0 = ys(base), y1 = ys(base + v), h = y0 - y1; base += v;
+      const path = j === ult ? `M${x},${y0}V${y1 + r}Q${x},${y1} ${x + r},${y1}H${x + w - r}Q${x + w},${y1} ${x + w},${y1 + r}V${y0}Z` : `M${x},${y0}V${y1}H${x + w}V${y0}Z`;
+      o += `<path d="${path}" fill="${col}" stroke="var(--bg)" stroke-width="1.5"/>`;
+      if (h >= 15 && w >= 18) o += `<text class="inv" x="${cx.toFixed(1)}" y="${((y0 + y1) / 2).toFixed(1)}" dy="0.35em" text-anchor="middle">${v}</text>`; });
+    if (T) o += `<text class="tot" x="${cx.toFixed(1)}" y="${(ys(T) - 7).toFixed(1)}" text-anchor="middle">${T}</text>`;
+    o += "</g>"; if (i % cada === 0) o += `<text x="${cx.toFixed(1)}" y="${H - 10}" text-anchor="middle">${esc(cub.etq(k))}</text>`; });
   return o + "</svg>";
 }
+// Ancho real del contenedor: en el celular las columnas no se encogen hasta volverse ilegibles
+const ancho = (s) => Math.max(300, Math.min(1048, Math.round($(s).clientWidth || 900)));
 function barra100(segs, total, W = 760) {
   if (!total) return '<p class="note">Sin diagnósticos del médico en este rango.</p>';
   let o = `<svg viewBox="0 0 ${W} 34" width="100%" role="img">`, acc = 0;
@@ -113,13 +115,14 @@ function render() {
   const cub = cubetas(desde, hasta), porDia = new Map();
   S.forEach((c) => { const k = cub.clave(c.dia), o = porDia.get(k) || {}; o[c.cerrado ? "c" : "a"] = (o[c.cerrado ? "c" : "a"] || 0) + 1; porDia.set(k, o); });
   $("#t-dia").textContent = cub.modo === "dia" ? "Casos por día" : cub.modo === "semana" ? "Casos por semana" : "Casos por mes";
-  $("#g-dia").innerHTML = columnas(cub, [["c", "Cerrados", "var(--c1)"], ["a", "Abiertos", "var(--c2)"]], porDia);
+  $("#g-dia").innerHTML = columnas(cub, [["c", "Cerrados", "var(--c1)"], ["a", "Abiertos", "var(--c2)"]], porDia, ancho("#g-dia"));
   // Gráfica nueva: dónde quedó el diagnóstico que indicó el médico
   const SEG = [["p1", "1.er lugar", "var(--c1)"], ["p23", "2.º o 3.er lugar", "var(--c3)"], ["p4", "4.º lugar o más abajo", "var(--c2)"], ["nop", "El motor no lo propuso (está en su catálogo)", "var(--gray)"], ["fuera", "No está en el catálogo del motor", "var(--bad)"]];
   $("#l-medico").innerHTML = leyenda(SEG);
   $("#g-medico").innerHTML = barra100(SEG.map(([k, t, col]) => [t, cm[k] || 0, col]), MD.length);
   const porDiaMd = new Map(); MD.forEach((c) => { const k = cub.clave(c.dia), o = porDiaMd.get(k) || {}; o[cat(c)] = (o[cat(c)] || 0) + 1; porDiaMd.set(k, o); });
-  $("#g-medico-dia").innerHTML = MD.length ? columnas(cub, SEG, porDiaMd, 900, 220) : "";
+  $("#l-medico-dia").innerHTML = leyenda(SEG); $("#t-medico-dia").textContent = "¿Dónde quedó el diagnóstico del médico? · por " + (cub.modo === "dia" ? "día" : cub.modo);
+  $("#g-medico-dia").innerHTML = MD.length ? columnas(cub, SEG, porDiaMd, ancho("#g-medico-dia")) : '<p class="note">Sin diagnósticos del médico en este rango.</p>';
   $("#t-medico").innerHTML = tabla(["Dónde quedó el diagnóstico del médico", "Diagnósticos", "%"],
     [...SEG.map(([k, t]) => [t, cm[k] || 0, pct(pctv(cm[k] || 0, MD.length))]), { v: ["Total de diagnósticos que indicaron los médicos", MD.length, MD.length ? "100,0 %" : "—"], cls: "tot" }], [1, 2]);
   $("#f-medico").textContent = MD.length ? `De ${MD.length} diagnósticos definitivos que registraron los médicos en este rango, el motor puso ${cm.p1 || 0} en 1.er lugar (${pct(pctv(cm.p1 || 0, MD.length))}) y ${(cm.p1 || 0) + (cm.p23 || 0)} entre sus 3 primeras opciones (${pct(pctv((cm.p1 || 0) + (cm.p23 || 0), MD.length))}). Cuenta todos los diagnósticos registrados, codificados o escritos a mano, estén o no en el catálogo del motor; no cuenta los pacientes sin signos vitales (RCP).` : "";
@@ -172,6 +175,7 @@ $("#rapidos").innerHTML = rapidos.map(([t, d, h]) => `<button type="button" clas
 document.querySelectorAll(".rapido").forEach((b) => b.addEventListener("click", () => poner(b.dataset.d, b.dataset.h)));
 ["#desde", "#hasta"].forEach((s) => { const i = $(s); i.min = MIN; i.max = MAX; i.addEventListener("change", () => { if ($("#desde").value > $("#hasta").value) $(s === "#desde" ? "#hasta" : "#desde").value = i.value; render(); }); });
 poner(MIN, MAX);
+let _rz; addEventListener("resize", () => { clearTimeout(_rz); _rz = setTimeout(render, 200); });
 '''
 
 page = f'''<!doctype html>
@@ -196,13 +200,13 @@ h1{{font-size:1.6rem;margin:0;text-wrap:balance}} h2{{font-size:1.1rem;margin:0}
 section{{display:flex;flex-direction:column;gap:10px;min-width:0}}
 .g2{{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:32px}}
 svg{{display:block;overflow:visible;max-width:100%}} svg text{{fill:var(--mut);font-size:12px}} svg .lab{{fill:var(--fg)}} svg .inv{{fill:#fff;font-weight:600}}
-svg .grid{{stroke:var(--grid)}}
+svg .grid{{stroke:var(--grid)}} svg .tot{{fill:var(--fg);font-weight:600}} svg .col:hover path{{opacity:.85}}
+.card{{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 16px 10px;display:flex;flex-direction:column;gap:10px;min-width:0}}
 .legend{{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.8rem;color:var(--mut)}} .legend i{{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}}
 .tw{{overflow-x:auto;max-width:100%}}
 table{{border-collapse:collapse;width:100%;font-size:.85rem;font-variant-numeric:tabular-nums}}
 th,td{{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}} th{{color:var(--mut);font-weight:600}}
 td.n,th.n{{text-align:right;white-space:nowrap}}
-.props{{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:12px}} .prop p{{margin:0;font-size:.85rem}} .k{{color:var(--mut)}}
 .pill{{display:inline-block;padding:1px 8px;border-radius:10px;font-size:.8rem;border:1px solid var(--c2);color:var(--c2)}}
 .des td:last-child{{min-width:280px}}
 details{{font-size:.85rem;color:var(--mut)}}
@@ -218,11 +222,12 @@ tr.tot td{{font-weight:700;border-top:2px solid var(--line)}} .frase{{margin:10p
 <div id="rapidos" style="display:flex;flex-wrap:wrap;gap:6px"></div><span id="rango" aria-live="polite"></span>
 </div>
 <div class="tiles" id="tiles"></div>
-<section><h2 id="t-dia">Casos por día</h2><div class="legend"><span><i style="background:var(--c1)"></i>Cerrados</span><span><i style="background:var(--c2)"></i>Abiertos</span></div><div id="g-dia"></div></section>
+<section class="card"><h2 id="t-dia">Casos por día</h2><div class="legend"><span><i style="background:var(--c1)"></i>Cerrados</span><span><i style="background:var(--c2)"></i>Abiertos</span></div><div id="g-dia"></div></section>
 <section><h2>¿Dónde quedó el diagnóstico que indicó el médico?</h2>
 <p class="note">Todos los diagnósticos definitivos que registraron los médicos (codificados o escritos a mano, estén o no en el catálogo del motor) frente al lugar en que el motor los puso en su lista. Pase el cursor sobre una barra para ver el detalle.</p>
 <div id="l-medico"></div><div id="g-medico"></div><p class="frase" id="f-medico"></p><div id="t-medico"></div>
-<h3>Por día (o por semana o mes si el rango es largo)</h3><div id="g-medico-dia"></div></section>
+</section>
+<section class="card"><h2 id="t-medico-dia">¿Dónde quedó el diagnóstico del médico? · por día</h2><p class="note">Diagnósticos que registraron los médicos cada día, según el lugar que les dio el motor. Pase el cursor sobre una columna para ver el detalle.</p><div id="l-medico-dia"></div><div id="g-medico-dia"></div></section>
 <section><h2>Acierto del motor en los casos evaluables</h2><p class="note">Evaluables: cierre con diagnóstico codificado, sin contar el paro (RCP). Confirmación objetiva: histopatología o necropsia, laboratorio específico, imagen o cirugía. Con pocos casos el rango probable (IC 95 %) es amplio.</p><div id="t-acierto"></div></section>
 <section><h2>Casos en que el motor no acertó, y por qué</h2><p class="note">Cierres evaluables cuyo diagnóstico no quedó entre los tres primeros, del más reciente al más antiguo.</p><div class="des" id="t-des"></div></section>
 <div class="g2">
@@ -238,8 +243,7 @@ tr.tot td{{font-weight:700;border-top:2px solid var(--line)}} .frase{{margin:10p
 <section><h2>Grupos que se reportan aparte</h2><p class="note" id="n-grupos"></p><div class="g2"><div id="t-conc"></div><div id="t-hemo"></div></div></section>
 <section><h2>Triaje que no concuerda con las constantes</h2><p class="note" id="n-triaje"></p><div id="t-triaje"></div></section>
 <section><h2>Cerrados por tiempo (más de 30 h sin cierre)</h2><div id="t-venc"></div></section>
-<section><h2>Propuestas pendientes de aprobación</h2><p class="note">Redactadas por el análisis diario. Ninguna está aplicada al motor. No dependen del filtro de fechas.</p><div class="props">{props_html}</div></section>
-<details><summary>Cómo se calculan los indicadores</summary><p>Todas las secciones, salvo las propuestas, se recalculan con el rango de fechas elegido (fecha de la nota SOAP, hora de El Salvador). Se excluyen casos de prueba y anulados. Un caso es cerrado cuando el médico registró el diagnóstico definitivo con su confirmación o «sin diagnóstico definitivo»; sin eso y con más de 30 h desde el corte, es «cerrado por tiempo». Un caso es evaluable cuando su cierre tiene un diagnóstico codificado y el paciente no llegó sin signos vitales (RCP); el acierto compara ese código con la lista del motor, con las mismas equivalencias de códigos que el motor (los códigos compuestos «A / B» cuentan si coincide cualquiera). La gráfica «¿Dónde quedó el diagnóstico que indicó el médico?» cuenta todos los diagnósticos definitivos registrados, también los escritos a mano o fuera del catálogo, y el puesto en la lista que el motor dio al generar la nota (hasta 8 diagnósticos). Intervalos de confianza del 95 % de Wilson. Los días, semanas y meses van en orden cronológico; las tablas, de mayor a menor. Fuente: Registro del motor › datos › registro.json. El detalle por caso está en el Excel Registro_Motor_Clinico_HVCP.xlsx de esta carpeta.</p></details>
+<details><summary>Cómo se calculan los indicadores</summary><p>Todas las secciones se recalculan con el rango de fechas elegido (fecha de la nota SOAP, hora de El Salvador). Se excluyen casos de prueba y anulados. Un caso es cerrado cuando el médico registró el diagnóstico definitivo con su confirmación o «sin diagnóstico definitivo»; sin eso y con más de 30 h desde el corte, es «cerrado por tiempo». Un caso es evaluable cuando su cierre tiene un diagnóstico codificado y el paciente no llegó sin signos vitales (RCP); el acierto compara ese código con la lista del motor, con las mismas equivalencias de códigos que el motor (los códigos compuestos «A / B» cuentan si coincide cualquiera). La gráfica «¿Dónde quedó el diagnóstico que indicó el médico?» cuenta todos los diagnósticos definitivos registrados, también los escritos a mano o fuera del catálogo, y el puesto en la lista que el motor dio al generar la nota (hasta 8 diagnósticos). Intervalos de confianza del 95 % de Wilson. Los días, semanas y meses van en orden cronológico; las tablas, de mayor a menor. Fuente: Registro del motor › datos › registro.json. El detalle por caso está en el Excel Registro_Motor_Clinico_HVCP.xlsx de esta carpeta.</p></details>
 </main>
 <script type="application/json" id="datos">{datos_js}</script>
 <script>{SCRIPT}</script>

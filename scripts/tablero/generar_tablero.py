@@ -98,7 +98,8 @@ for c in d['casos']:
         'top3': (rango is not None and rango <= 3) if codigo else None,
         'primero_motor': s['top'][0]['n'] if s.get('top') else None,
         'insuficiente': bool(s.get('insuf')),
-        'faltan': '; '.join(s.get('faltan', [])),
+        # El estado hemodinámico es calculado desde el 26/11 (V3); antes de la compilación 2026-12-01e se registraba como faltante aunque estuviera calculado
+        'faltan': '; '.join(f for f in s.get('faltan', []) if not (f == 'Estado hemodinámico' and (e.get('hemo') or e.get('hemoEf')))),
         'hemo_marcado': HEMO.get(e.get('hemo'), e.get('hemo')),
         'hemo_analizado': HEMO.get(hemo_ef, hemo_ef) if hemo_ef else None,
         'hemo_discordante': (hemo_ef != e.get('hemo')) if hemo_ef else None,

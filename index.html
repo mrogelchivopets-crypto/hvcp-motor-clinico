@@ -3461,7 +3461,7 @@ const VCAP={"14":"Enfermedades de la Piel y Tejido Subcutáneo","01":"Enfermedad
 // ═══════════════════════════════════════════════════════════════
 // V6 (v8.0): única fuente de la versión. Se usa en el título, el encabezado, la nota SOAP, el pie y el registro.
 // version.json (raíz del repositorio) debe tener los mismos valores: «Nuevo paciente» lo compara para actualizar.
-const MC_VERSION="8.0", MC_BUILD="2026-12-01d";
+const MC_VERSION="8.0", MC_BUILD="2026-12-01e";
 const MOTOR_VER=MC_VERSION; // nombre anterior (registro, scripts de catálogo, exportación y retroalimentación)
 document.title="HVCP ER Motor Clínico v"+MC_VERSION+" · registro en línea";
 {const h=document.getElementById("htitle");if(h)h.textContent="Motor Clínico de Urgencias v"+MC_VERSION+" · registro en línea";}
@@ -3533,13 +3533,15 @@ function bucketsRango(){const out=[],d=new Date(regDesde()),fin=new Date();d.set
 function nuevoId(){const A="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",b=crypto.getRandomValues(new Uint8Array(6));return "MC-"+[...b].map(x=>A[x%32]).join("")}
 function numX(v){return v===""||v==null?"":isNaN(+v)?v:+v}
 function fIso(iso){const d=new Date(iso),z=n=>String(n).padStart(2,"0");return `${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())} ${z(d.getHours())}:${z(d.getMinutes())}`}
+// Campos faltantes de un caso: los registrados entre el 26/11 (V3, estado hemodinámico automático) y la compilación 2026-12-01e marcaban «Estado hemodinámico» aunque estuviera calculado
+function faltanDe(c){return (c.sal.faltan||[]).filter(f=>!(f==="Estado hemodinámico"&&(c.ent.hemo||c.ent.hemoEf)))}
 function fCorta(iso){try{return new Date(iso).toLocaleString("es-SV",{dateStyle:"short",timeStyle:"short"})}catch(e){return iso}}
 
 // ─── Captura del caso al generar la SOAP ───
 function regSnapshot(){
   const all=scoreDx(),alta=altaList(all),picked=all.filter(x=>ST.soapSel.has(x.d.id)),auto=!picked.length,soap=auto?activeList(all).slice(0,1):picked;
   const e=ST.ex||{},faltan=[];
-  [["esp","Especie"],["peso","Peso"],["edad","Edad"],["sexo","Sexo"],["hemo","Estado hemodinámico"]].forEach(([k,n])=>{if(ST[k]==null)faltan.push(n)});
+  [["esp","Especie"],["peso","Peso"],["edad","Edad"],["sexo","Sexo"],["hemo","Estado hemodinámico"]].forEach(([k,n])=>{if(k==="hemo"?!HEMO():ST[k]==null)faltan.push(n)}); // v8.0: el estado hemodinámico es calculado (V3); falta solo si quedó pendiente
   [["fc","FC"],["fr","FR"],["temp","Temperatura"],["muc","Mucosas"],["tllc","TLLC"],["dh","% deshidratación"],["cc","Condición corporal"]].forEach(([k,n])=>{if(!e[k])faltan.push(n)});
   const vq=visibleQs(),mini=x=>({id:x.d.id,c:x.d.c,n:x.d.n,sys:x.d.sys,sc:Math.round(x.sc)});
   return JSON.parse(JSON.stringify({
@@ -3877,7 +3879,7 @@ function regFicha(){
    ${sig.length?`<p><b>Signos:</b> ${esc(sig.join(", "))}</p>`:""}
    ${vencido(x.f,k)?`<div class="alert y" style="margin:4px 0 8px"><b>Cerrado por tiempo</b>Pasaron más de ${VENCE_H} h sin que el médico registrara el cierre. Si tiene el diagnóstico definitivo, todavía puede registrarlo.</div>`:""}
    <h4>Salida del motor</h4>
-   ${s.insuf?`<div class="alert y" style="margin:4px 0 8px"><b>Datos insuficientes</b>Faltaban: ${esc(s.faltan.join(", ")||"—")}; ${s.qPend.length} de ${s.qVis} preguntas sin responder.</div>`:""}
+   ${s.insuf?`<div class="alert y" style="margin:4px 0 8px"><b>Datos insuficientes</b>Faltaban: ${esc(faltanDe(x).join(", ")||"—")}; ${s.qPend.length} de ${s.qVis} preguntas sin responder.</div>`:""}
    <table class="kcl"><tr><th>#</th><th>Diagnóstico</th><th>Puntaje</th><th></th></tr>${s.top.slice(0,6).map((t,i)=>`<tr><td>${i+1}</td><td>${esc(t.n)} <span class="code">${esc(t.c)}</span></td><td class="code">${t.sc}</td><td>${s.alta.includes(t.c)?`<span class="lk a">Alta</span>`:""} ${s.soap.includes(t.c)?`<span class="lk s">SOAP</span>`:""}</td></tr>`).join("")}</table>
    <p class="muted" style="margin-top:6px">Nota SOAP con: ${esc(s.soap.map(dxNom).join(", ")||"—")}${s.soapAuto?" (automático: el médico no marcó ninguno)":" (elegido por el médico)"}</p>
   </div></div>
@@ -3993,7 +3995,7 @@ function regStats(){
   st.nDc=ev.filter(r=>r.dc).length;
   st.insuf=REG.casos.filter(c=>c.sal.insuf).length;
   st.sinDxMotor=REG.casos.filter(c=>c.sal.sinDx).length;
-  const fal={};REG.casos.filter(c=>c.sal.insuf).forEach(c=>c.sal.faltan.forEach(f=>fal[f]=(fal[f]||0)+1));st.faltan=Object.entries(fal).sort((a,b)=>b[1]-a[1]);
+  const fal={};REG.casos.filter(c=>c.sal.insuf).forEach(c=>faltanDe(c).forEach(f=>fal[f]=(fal[f]||0)+1));st.faltan=Object.entries(fal).sort((a,b)=>b[1]-a[1]);
   const evI=ev.filter(r=>r.insuf);st.accInsuf=g(evI,r=>r.h3);
   const cap={};ev.forEach(r=>{const key=r.cap||"—";(cap[key]=cap[key]||[]).push(r)});
   st.cap=Object.entries(cap).map(([c,a])=>({c,n:a.length,h1:a.filter(r=>r.h1).length,h3:a.filter(r=>r.h3).length})).sort((a,b)=>b.n-a.n);
@@ -4165,7 +4167,7 @@ function regLibro(etq){
       "Ausc. cardíaca":lab(EX_CARD,x.card),"Ausc. pulmonar":lab(EX_PULM,x.pulm),"Vejiga":lab(EX_VEJ,x.vej),
       "Motivo":nombreMotivo(e.motivo),"Motivo secundario":e.motivo2?nombreMotivo(e.motivo2):"",
       "Signos":(e.signsAll||[]).filter(z=>SIGNS[z]).map(z=>SIGNS[z][0]).join("; "),
-      "Datos insuficientes":s.insuf?"Sí":"No","Campos faltantes":s.faltan.join("; "),"Preguntas sin responder":`${s.qPend.length}/${s.qVis}`};
+      "Datos insuficientes":s.insuf?"Sí":"No","Campos faltantes":faltanDe(c).join("; "),"Preguntas sin responder":`${s.qPend.length}/${s.qVis}`};
       for(let i=0;i<3;i++){const t=s.top[i];o[`Motor ${i+1}`]=t?t.n:"";o[`Motor ${i+1} código`]=t?t.c:"";o[`Motor ${i+1} puntaje`]=t?t.sc:""}
       Object.assign(o,{"Alta probabilidad":s.alta.join("; "),"SOAP":s.soap.join("; "),"SOAP elegida por":s.soapAuto?"Automático":"Médico",
       "Dx definitivo":k.dx?k.dx.n:k.sinDx?"Sin diagnóstico definitivo":"","Dx definitivo código":k.dx?k.dx.c:"","Capítulo":k.dx&&k.dx.cap?VCAP[k.dx.cap]:"",
