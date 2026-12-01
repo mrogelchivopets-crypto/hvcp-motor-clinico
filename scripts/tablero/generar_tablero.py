@@ -59,6 +59,15 @@ for c in d['casos']:
     conf = (k or {}).get('conf') or None
     conf2 = (k or {}).get('conf2') or None  # segunda base (opcional, desde v7.9.7)
     hemo_ef = e.get('hemoEf')
+    # Tiempos (minutos): «min» = del inicio del llenado (primer dato del paciente) a la nota SOAP; «f» = hora de la primera nota SOAP;
+    # «fc» = hora del cierre. Solo se calculan para casos cerrados por el médico.
+    min_cierre = None
+    if cerrado and k.get('fc'):
+        try:
+            min_cierre = max(0, round((D.datetime.fromisoformat(k['fc'].replace('Z', '+00:00')) - f).total_seconds() / 60))
+        except ValueError:
+            min_cierre = None
+    min_total = (c['min'] + min_cierre) if (min_cierre is not None and c.get('min') is not None) else None
     filas.append({
         'id': c['id'],
         'fecha': f.strftime('%Y-%m-%d %H:%M'),
@@ -68,6 +77,8 @@ for c in d['casos']:
         'especie': {'c': 'Canino', 'f': 'Felino'}.get(e.get('esp'), e.get('esp')),
         'version': c.get('v'),
         'min_soap': c.get('min'),
+        'min_cierre': min_cierre,
+        'min_total': min_total,
         'ayer': f.date() == ayer,
         'ult7': horas <= 7 * 24,
         'ult30': horas <= 30 * 24,

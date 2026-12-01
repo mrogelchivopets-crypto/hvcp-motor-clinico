@@ -12,7 +12,7 @@ corte = meta.get('Corte del registro (hora de El Salvador)', '—')
 e = lambda s: html.escape('' if s is None else str(s))
 
 # Datos por caso que necesita la página (solo lo necesario para los indicadores)
-CAMPOS = ['id', 'fecha', 'dia', 'turno', 'dispositivo', 'especie', 'version', 'min_soap', 'medico', 'cerrado', 'cerrado_por_tiempo',
+CAMPOS = ['id', 'fecha', 'dia', 'turno', 'dispositivo', 'especie', 'version', 'min_soap', 'min_cierre', 'min_total', 'medico', 'cerrado', 'cerrado_por_tiempo',
           'estado', 'conciencia', 'critico', 'critico_completo', 'rcp', 'rcp_dx_codigo', 'horas', 'confirmacion', 'confirmacion2',
           'objetiva', 'dx_codigo', 'dx_nombre', 'evaluable', 'dx_en_motor', 'dx_medico', 'sistema', 'rango_motor', 'top1', 'top3',
           'primero_motor', 'insuficiente', 'faltan', 'hemo_marcado', 'hemo_analizado', 'hemo_discordante']
@@ -36,6 +36,12 @@ const confTxt = (c) => (CONF[c.confirmacion] || c.confirmacion || "sin indicar")
 const dias = [...new Set(C.map((c) => c.dia))].sort(), MIN = dias[0] || "", MAX = (DATOS.corte || "").slice(0, 10) || dias[dias.length - 1] || "";
 const addDias = (d, n) => { const x = new Date(d + "T12:00:00"); x.setDate(x.getDate() + n); return x.toISOString().slice(0, 10); };
 
+// Tiempos: cuantil con interpolación y formato «12 min», «3 h 20 min», «1 d 4 h»
+function cuantil(L, q) { const v = L.filter((x) => x != null).sort((a, b) => a - b); if (!v.length) return null; const i = (v.length - 1) * q, b = Math.floor(i); return v[b] + (v[Math.min(b + 1, v.length - 1)] - v[b]) * (i - b); }
+function dur(m) { if (m == null) return "—"; m = Math.round(m); if (m < 60) return m + " min"; if (m < 1440) { const h = Math.floor(m / 60), r = m % 60; return h + " h" + (r ? " " + r + " min" : ""); } const d = Math.floor(m / 1440), h = Math.round((m % 1440) / 60); return d + " d" + (h ? " " + h + " h" : ""); }
+const TRAMOS_SOAP = [[5, "Menos de 5 min"], [10, "5 a 10 min"], [15, "10 a 15 min"], [30, "15 a 30 min"], [60, "30 a 60 min"], [Infinity, "Más de 1 h"]];
+const TRAMOS_CIERRE = [[30, "Menos de 30 min"], [60, "30 min a 1 h"], [240, "1 a 4 h"], [720, "4 a 12 h"], [1440, "12 a 24 h"], [Infinity, "Más de 24 h"]];
+function tramos(L, T) { const n = L.length, o = T.map(([, t]) => [t, 0]); L.forEach((v) => { o[T.findIndex(([lim]) => v < lim)][1]++; }); return o.map(([t, k]) => [t, k, `${t}: ${k} de ${n} casos (${pct(pctv(k, n))})`]); }
 function tabla(cab, filas, num = []) {
   const th = cab.map((h, i) => `<th class="${num.includes(i) ? "n" : ""}">${esc(h)}</th>`).join("");
   const tb = filas.length ? filas.map((f) => "<tr" + (f.cls ? ` class="${f.cls}"` : "") + ">" + (f.v || f).map((v, i) => `<td class="${num.includes(i) ? "n" : ""}">${esc(v)}</td>`).join("") + "</tr>").join("")
@@ -100,17 +106,21 @@ function render() {
   $("#rango").textContent = desde === hasta ? `Viendo el ${fdia(desde)}` : `Viendo del ${fdia(desde)} al ${fdia(hasta)}`;
   // Indicadores
   const cerr = S.filter((c) => c.cerrado).length, venc = S.filter((c) => c.cerrado_por_tiempo).length, pend = n - cerr - venc;
-  const mins = S.map((c) => c.min_soap).filter((v) => v != null).sort((a, b) => a - b), med = mins.length ? (mins.length % 2 ? mins[(mins.length - 1) / 2] : (mins[mins.length / 2 - 1] + mins[mins.length / 2]) / 2) : null;
   const ev = S.filter((c) => c.evaluable), obj = ev.filter((c) => c.objetiva), t3o = obj.filter((c) => c.top3).length, ic3o = wilson(t3o, obj.length);
   const MD = S.filter((c) => c.dx_medico);
   const cat = (c) => (!c.dx_codigo || !c.dx_en_motor ? "fuera" : c.rango_motor == null ? "nop" : c.rango_motor === 1 ? "p1" : c.rango_motor <= 3 ? "p23" : "p4");
   const cuenta = (L) => L.reduce((o, c) => (o[cat(c)] = (o[cat(c)] || 0) + 1, o), {});
   const cm = cuenta(MD);
   $("#tiles").innerHTML = [["Casos", n, desde === hasta ? "en el día" : "en el rango"], ["Casos cerrados", pct(pctv(cerr, n)), `${cerr} de ${n}`], ["Pendientes", pend, "menos de 30 h sin cierre"],
-    ["Cerrados por tiempo", venc, "más de 30 h sin cierre"], ["Minutos hasta la nota SOAP", med == null ? "—" : String(med).replace(".", ","), "mediana"],
-    ["Diagnóstico del médico en el top-3", pct(pctv((cm.p1 || 0) + (cm.p23 || 0), MD.length)), `${(cm.p1 || 0) + (cm.p23 || 0)} de ${MD.length} diagnósticos`],
+    ["Cerrados por tiempo", venc, "más de 30 h sin cierre"], ["Diagnóstico del médico en el top-3", pct(pctv((cm.p1 || 0) + (cm.p23 || 0), MD.length)), `${(cm.p1 || 0) + (cm.p23 || 0)} de ${MD.length} diagnósticos`],
     ["Acierto top-3 (objetiva)", pct(pctv(t3o, obj.length)), obj.length ? `IC 95 % ${pct(ic3o[0])}–${pct(ic3o[1])} · n = ${obj.length}` : "sin casos"]]
     .map(([a, b, c]) => `<div class="tile"><span class="lbl">${esc(a)}</span><span class="val">${esc(b)}</span><span class="win">${esc(c)}</span></div>`).join("");
+  // Tiempos de la atención
+  const tS = S.map((c) => c.min_soap).filter((v) => v != null), tC = S.map((c) => c.min_cierre).filter((v) => v != null), tT = S.map((c) => c.min_total).filter((v) => v != null);
+  const ficha = (tit, L, sub) => `<div class="tile"><span class="lbl">${esc(tit)}</span><span class="val">${esc(dur(cuantil(L, 0.5)))}</span><span class="win">${L.length ? `mediana · la mitad de los casos entre ${esc(dur(cuantil(L, 0.25)))} y ${esc(dur(cuantil(L, 0.75)))} · n = ${L.length}` : "sin casos"}</span><span class="win">${esc(sub)}</span></div>`;
+  $("#tiempos").innerHTML = ficha("Llenado del motor hasta la nota SOAP", tS, "Del primer dato del paciente a la nota SOAP.") + ficha("De la nota SOAP al cierre del caso", tC, "Casos cerrados por el médico.") + ficha("Del inicio del llenado al cierre", tT, "Llenado + espera hasta el cierre.");
+  $("#g-t-soap").innerHTML = hbar(tramos(tS, TRAMOS_SOAP), String, "var(--c3)");
+  $("#g-t-cierre").innerHTML = hbar(tramos(tC, TRAMOS_CIERRE), String, "var(--c1)");
   // Casos por día / semana / mes
   const cub = cubetas(desde, hasta), porDia = new Map();
   S.forEach((c) => { const k = cub.clave(c.dia), o = porDia.get(k) || {}; o[c.cerrado ? "c" : "a"] = (o[c.cerrado ? "c" : "a"] || 0) + 1; porDia.set(k, o); });
@@ -145,12 +155,12 @@ function render() {
   $("#t-fuera").innerHTML = tabla(["Caso", "Código", "Diagnóstico", "Confirmación"], ev.filter((c) => !c.dx_en_motor).map((c) => [c.id, c.dx_codigo, c.dx_nombre, confTxt(c)]));
   // Por médico: todos los perfiles, de mayor a menor; dispositivos sin perfil al final
   const pm = new Map(), perf = new Map((DATOS.medicos || []).map((m) => [m.nombre, m]));
-  S.forEach((c) => { const k = c.medico || `Sin perfil · disp. ${c.dispositivo}`, r = pm.get(k) || [0, 0, 0, 0, 0]; r[0]++; r[1] += c.estado === "Pendiente"; r[2] += c.cerrado; r[3] += !!c.cerrado_por_tiempo; r[4] += !!c.hemo_discordante; pm.set(k, r); });
-  perf.forEach((m, k) => { if (!pm.has(k)) pm.set(k, [0, 0, 0, 0, 0]); });
+  S.forEach((c) => { const k = c.medico || `Sin perfil · disp. ${c.dispositivo}`, r = pm.get(k) || [0, 0, 0, 0, 0, [], []]; r[0]++; if (c.min_soap != null) r[5].push(c.min_soap); if (c.min_cierre != null) r[6].push(c.min_cierre); r[1] += c.estado === "Pendiente"; r[2] += c.cerrado; r[3] += !!c.cerrado_por_tiempo; r[4] += !!c.hemo_discordante; pm.set(k, r); });
+  perf.forEach((m, k) => { if (!pm.has(k)) pm.set(k, [0, 0, 0, 0, 0, [], []]); });
   const filasMed = [...pm.entries()].sort((a, b) => (a[0].startsWith("Sin perfil") - b[0].startsWith("Sin perfil")) || b[1][0] - a[1][0] || b[1][2] - a[1][2] || a[0].localeCompare(b[0], "es"))
-    .map(([k, v]) => { const m = perf.get(k); return [k, m ? (m.activo ? "Activo" : "Inactivo") : "—", m && m.creado ? fdia(m.creado) : "—", v[0], v[1], v[2], v[3], v[0] ? pct(pctv(v[2], v[0])) : "—", v[4]]; });
+    .map(([k, v]) => { const m = perf.get(k); return [k, m ? (m.activo ? "Activo" : "Inactivo") : "—", m && m.creado ? fdia(m.creado) : "—", v[0], v[1], v[2], v[3], v[0] ? pct(pctv(v[2], v[0])) : "—", dur(cuantil(v[5], 0.5)), dur(cuantil(v[6], 0.5)), v[4]]; });
   $("#n-med").textContent = perf.size ? `Todos los perfiles de médico (${perf.size}), también los que no tienen casos en este rango (${[...perf.keys()].filter((k) => !(pm.get(k) || [0])[0]).length}), de mayor a menor número de casos. Pendientes: menos de 30 h sin cierre. Los casos anteriores a la v8.0 se agrupan por dispositivo al final.` : "Casos por médico (v8.0), de mayor a menor. Los casos anteriores a la v8.0 se agrupan por dispositivo al final.";
-  $("#t-med").innerHTML = tabla(["Médico", "Estado", "Perfil creado", "Generados", "Pendientes", "Cerrados", "Cerrados por tiempo", "% cerrado", "Triaje discordante"], filasMed, [3, 4, 5, 6, 7, 8]);
+  $("#t-med").innerHTML = tabla(["Médico", "Estado", "Perfil creado", "Generados", "Pendientes", "Cerrados", "Cerrados por tiempo", "% cerrado", "Hasta la SOAP (mediana)", "SOAP → cierre (mediana)", "Triaje discordante"], filasMed, [3, 4, 5, 6, 7, 8, 9, 10]);
   // Turnos y campos faltantes (de mayor a menor)
   const tur = ["Diurno", "Nocturno"].map((t) => [t, S.filter((c) => c.turno === t).length]).sort((a, b) => b[1] - a[1]);
   $("#g-turno").innerHTML = hbar(tur.map(([t, v]) => [t, v, `${t}: ${v} casos (${pct(pctv(v, n))})`]), String);
@@ -222,6 +232,10 @@ tr.tot td{{font-weight:700;border-top:2px solid var(--line)}} .frase{{margin:10p
 <div id="rapidos" style="display:flex;flex-wrap:wrap;gap:6px"></div><span id="rango" aria-live="polite"></span>
 </div>
 <div class="tiles" id="tiles"></div>
+<section class="card"><h2>Tiempos de la atención</h2>
+<p class="note">Se mide en el dispositivo: el llenado empieza con el primer dato del paciente y termina al generar la nota SOAP; el cierre es cuando el médico registra el diagnóstico definitivo o «sin diagnóstico definitivo». Se usa la mediana porque unos pocos casos que se dejan abiertos alargan mucho el promedio. Los cerrados por tiempo no cuentan. Las tres medianas no se suman entre sí: cada una se calcula por separado.</p>
+<div class="tiles" id="tiempos"></div>
+<div class="g2"><div><h3>Llenado hasta la nota SOAP</h3><div id="g-t-soap"></div></div><div><h3>De la nota SOAP al cierre</h3><div id="g-t-cierre"></div></div></div></section>
 <section class="card"><h2 id="t-dia">Casos por día</h2><div class="legend"><span><i style="background:var(--c1)"></i>Cerrados</span><span><i style="background:var(--c2)"></i>Abiertos</span></div><div id="g-dia"></div></section>
 <section><h2>¿Dónde quedó el diagnóstico que indicó el médico?</h2>
 <p class="note">Todos los diagnósticos definitivos que registraron los médicos (codificados o escritos a mano, estén o no en el catálogo del motor) frente al lugar en que el motor los puso en su lista. Pase el cursor sobre una barra para ver el detalle.</p>

@@ -1,5 +1,18 @@
 # Historial de cambios del Motor Clínico
 
+## Tablero · 01/12/2026 · tiempos de la atención (pedido por Melvyn)
+
+- **Sección nueva «Tiempos de la atención»** (`generar_tablero.py` y `generar_tablero_html.py`), con mediana, rango intercuartil y n, y se recalcula con el filtro de fechas:
+  1. **Llenado del motor hasta la nota SOAP:** campo `min` del caso, medido en el dispositivo desde el primer dato del paciente.
+  2. **De la nota SOAP al cierre:** de la hora de la primera nota SOAP (`f`) a la del cierre (`fc`). Solo casos cerrados por el médico.
+  3. **Del inicio del llenado al cierre:** suma de los dos tiempos anteriores en cada caso.
+  - Gráficas de distribución por tramos para los tiempos 1 y 2.
+  - En «Por médico», columnas nuevas «Hasta la SOAP (mediana)» y «SOAP → cierre (mediana)».
+  - Se quitó el indicador «Minutos hasta la nota SOAP», que ahora está en la sección.
+- Con el registro del 01/12 11:41: llenado hasta la SOAP 7 min (la mitad entre 3 y 22 min, n = 313); SOAP → cierre 14 min (3 min–1 h 11 min, n = 176); inicio → cierre 36 min (8 min–1 h 58 min, n = 176).
+- **Sin cambios en el motor.**
+- **Verificación:** Playwright en escritorio y celular, con «Todo» y «Último día», sin errores ni desplazamiento horizontal.
+
 ## v8.0 — compilación 2026-12-01e · 01/12/2026 · «Estado hemodinámico» ya no aparece como campo faltante cuando está calculado; tablero más legible y sin propuestas (pedido por Melvyn)
 
 - **Motor (captura del caso, `regSnapshot`):** desde el 26/11 (V3) el estado hemodinámico se calcula solo con FC, TLLC, mucosas y pulso, pero la captura seguía revisando el campo manual, que ya no se llena. Por eso todos los casos registraban «Estado hemodinámico» como campo faltante (100 % en el tablero). Ahora solo falta si el cálculo quedó pendiente porque faltan esas constantes. Para los casos ya registrados, la ficha, la pestaña «Indicadores» y la columna «Campos faltantes» del Excel no lo cuentan cuando el caso tiene estado calculado (función `faltanDe`). Lo mismo en el tablero (`generar_tablero.py`). Con el registro del 01/12, los casos de los últimos 7 días con datos insuficientes bajan del 100 % con «Estado hemodinámico» a los que de verdad quedaron pendientes.
