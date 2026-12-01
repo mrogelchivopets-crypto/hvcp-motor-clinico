@@ -15,6 +15,7 @@
   - Pruebas rápidas: 85 casos (4Dx 33, FeLV/FIV 30).
   - Procedimientos: 20 casos.
 - Las barras de ancho completo («Casos por turno» y la nueva) se dibujan al ancho real de la pantalla.
+- **Por área** (mismo día, a pedido de Melvyn): la barra y las tablas se separan en Laboratorio, Imagen (radiografía y ecografía, con columna «Tipo»), Monitoreo, Pruebas rápidas y Procedimientos. Cada área muestra sus exámenes, casos e inmediatos, y van de mayor a menor. Con el registro del 01/12: Laboratorio 855 exámenes en 290 casos, Imagen 342 en 199, Monitoreo 130 en 91, Pruebas rápidas 102 en 85 y Procedimientos 23 en 20.
 - Sin cambios en el motor.
 
 ## Tablero · 01/12/2026 · el filtro de fechas se ve en todas las secciones (pedido por Melvyn)

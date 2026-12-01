@@ -124,9 +124,17 @@ function render() {
   const XC = DATOS.examenes_cat || {}, conX = S.filter((c) => c.examenes), conRec = conX.filter((c) => c.examenes.length), totX = conX.reduce((a, c) => a + c.examenes.length, 0), inmX = conX.reduce((a, c) => a + c.examenes.filter((x) => x[1]).length, 0);
   $("#x-tiles").innerHTML = conX.length ? [["Notas SOAP con exámenes recomendados", pct(pctv(conRec.length, conX.length)), `${conRec.length} de ${conX.length} notas`], ["Exámenes recomendados", totX, `${inmX} como inmediatos`], ["Promedio por caso", conRec.length ? (Math.round(10 * totX / conRec.length) / 10).toString().replace(".", ",") : "—", "en las notas con exámenes"]]
     .map(([a, b, c]) => `<div class="tile"><span class="lbl">${esc(a)}</span><span class="val">${esc(b)}</span><span class="win">${esc(c)}</span></div>`).join("") : "";
-  const porG = {}, porX = {}; conX.forEach((c) => { const gs = new Set(); c.examenes.forEach(([id, u]) => { const g = (XC[id] || {}).g || "Laboratorio", r = porX[id] || (porX[id] = { n: 0, u: 0 }); r.n++; r.u += u; gs.add(g); }); gs.forEach((g) => porG[g] = (porG[g] || 0) + 1); });
-  $("#g-x").innerHTML = conX.length ? hbar(Object.entries(porG).sort((a, b) => b[1] - a[1]).map(([g, k]) => [g, k, `${g}: recomendado en ${k} de ${conX.length} casos (${pct(pctv(k, conX.length))})`]), (v) => `${v} caso${v === 1 ? "" : "s"}`, "var(--c3)", ancho("#g-x")) : '<p class="note">Sin casos en este rango.</p>';
-  $("#t-x").innerHTML = tabla(["Examen", "Tipo", "Casos en que se recomendó", "% de los casos", "Como inmediato"], Object.entries(porX).sort((a, b) => b[1].n - a[1].n || b[1].u - a[1].u).map(([id, r]) => [(XC[id] || {}).n || id, (XC[id] || {}).g || "", r.n, pct(pctv(r.n, conX.length)), r.u]), [2, 3, 4]);
+  // Por área: Laboratorio, Imagen (radiografía y ecografía), Pruebas rápidas, Procedimientos y Monitoreo
+  const AREA = { "Laboratorio": "Laboratorio", "Radiografía": "Imagen", "Ecografía": "Imagen", "Prueba rápida": "Pruebas rápidas", "Procedimiento": "Procedimientos", "Monitoreo": "Monitoreo" };
+  const AREAS = ["Laboratorio", "Imagen", "Pruebas rápidas", "Procedimientos", "Monitoreo"];
+  const area = (id) => AREA[(XC[id] || {}).g] || "Laboratorio";
+  const porA = {}, porX = {}; conX.forEach((c) => { const as = new Set(); c.examenes.forEach(([id, u]) => { const r = porX[id] || (porX[id] = { n: 0, u: 0 }); r.n++; r.u += u; as.add(area(id)); }); as.forEach((a) => porA[a] = (porA[a] || 0) + 1); });
+  $("#g-x").innerHTML = conX.length ? hbar(AREAS.filter((a) => porA[a]).sort((a, b) => porA[b] - porA[a]).map((a) => [a, porA[a], `${a}: recomendado en ${porA[a]} de ${conX.length} casos (${pct(pctv(porA[a], conX.length))})`]), (v) => `${v} caso${v === 1 ? "" : "s"}`, "var(--c3)", ancho("#g-x")) : '<p class="note">Sin casos en este rango.</p>';
+  const pl = (k, s, p) => `${k} ${k === 1 ? s : p}`, totA = (a) => Object.entries(porX).filter(([id]) => area(id) === a).reduce((s, [, r]) => s + r.n, 0);
+  $("#t-x").innerHTML = [...AREAS].sort((a, b) => totA(b) - totA(a)).map((a) => { const L = Object.entries(porX).filter(([id]) => area(id) === a).sort((p, q) => q[1].n - p[1].n || q[1].u - p[1].u); if (!L.length) return "";
+    const tot = L.reduce((s, [, r]) => s + r.n, 0), inm = L.reduce((s, [, r]) => s + r.u, 0), img = a === "Imagen";
+    return `<div class="area"><h3>${esc(a)} <span class="rng">${pl(tot, "examen", "exámenes")} en ${pl(porA[a] || 0, "caso", "casos")} · ${pl(inm, "inmediato", "inmediatos")}</span></h3>` +
+      tabla(["Examen", ...(img ? ["Tipo"] : []), "Casos en que se recomendó", "% de los casos", "Como inmediato"], L.map(([id, r]) => [(XC[id] || {}).n || id, ...(img ? [(XC[id] || {}).g || ""] : []), r.n, pct(pctv(r.n, conX.length)), r.u]), img ? [2, 3, 4] : [1, 2, 3]) + "</div>"; }).join("") || '<p class="note">Sin exámenes en este rango.</p>';
   // Tiempos de la atención
   const tS = S.map((c) => c.min_soap).filter((v) => v != null), tC = S.map((c) => c.min_cierre).filter((v) => v != null), tT = S.map((c) => c.min_total).filter((v) => v != null);
   const ficha = (tit, L, sub) => `<div class="tile"><span class="lbl">${esc(tit)}</span><span class="val">${esc(dur(cuantil(L, 0.5)))}</span><span class="win">${L.length ? `mediana · la mitad de los casos entre ${esc(dur(cuantil(L, 0.25)))} y ${esc(dur(cuantil(L, 0.75)))} · n = ${L.length}` : "sin casos"}</span><span class="win">${esc(sub)}</span></div>`;
@@ -242,6 +250,7 @@ td.n,th.n{{text-align:right;white-space:nowrap}}
 .des td:last-child{{min-width:280px}}
 details{{font-size:.85rem;color:var(--mut)}}
 .rng{{font-size:.75rem;font-weight:500;color:var(--mut);border:1px solid var(--line);border-radius:10px;padding:1px 8px;margin-left:8px;white-space:nowrap;vertical-align:middle}}
+.area{{margin-top:6px}} .area h3{{margin:10px 0 4px}}
 tr.tot td{{font-weight:700;border-top:2px solid var(--line)}} .frase{{margin:10px 0 0;max-width:75ch}}
 </style></head><body><main>
 <header>
@@ -267,8 +276,8 @@ tr.tot td{{font-weight:700;border-top:2px solid var(--line)}} .frase{{margin:10p
 <section class="card"><h2>Exámenes recomendados por el motor</h2>
 <p class="note">«Exámenes por realizar» de la nota SOAP de cada caso: los de los diagnósticos que fueron a la nota (los que eligió el médico o, si no eligió, el más probable), ajustados a la especie, como los mostró el motor. «Inmediato»: el motor lo marcó como prioritario. Sin casos de RCP.</p>
 <div class="tiles" id="x-tiles"></div>
-<h3>Casos en que se recomendó cada tipo de examen</h3><p class="note">Ecografía: AFAST, TFAST, ecografía abdominal y ecocardiografía. Monitoreo: ECG, presión arterial y oximetría. Procedimiento: abdominocentesis, toracocentesis y citologías.</p><div id="g-x"></div>
-<h3>Cada examen (laboratorio, radiografía, AFAST, TFAST, ecografía, pruebas rápidas y monitoreo)</h3><div id="t-x"></div></section>
+<h3>Casos en que se recomendó cada área</h3><p class="note">Imagen: radiografías, AFAST, TFAST, ecografía abdominal y ecocardiografía. Pruebas rápidas: 4Dx, FeLV/FIV, parvovirus, panleucopenia, moquillo y leishmaniasis. Procedimientos: abdominocentesis, toracocentesis y citologías. Monitoreo: ECG, presión arterial y oximetría.</p><div id="g-x"></div>
+<h3>Cada examen, por área</h3><div id="t-x"></div></section>
 <section class="card"><h2>¿Qué faltó para que el motor pusiera el diagnóstico del médico en 1.er lugar?</h2>
 <p class="note">Se vuelve a correr cada caso cerrado en el motor actual y se agregan, uno por uno, los signos, preguntas, antecedentes y exámenes que usan las reglas de ese diagnóstico y que no se registraron. Los campos obligatorios (datos del paciente, vacunación, constantes y examen físico) no aparecen: ya no pueden faltar. No incluye los diagnósticos que el motor no tiene ni los casos de RCP.</p>
 <p class="frase" id="n-omis"></p><div id="l-omis"></div><div id="g-omis"></div>
