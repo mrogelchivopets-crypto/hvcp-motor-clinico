@@ -2359,9 +2359,9 @@ ADD({id:"urolit_f",n:"Urolitiasis vesical o sedimento urinario felino (cristalur
 // (MC-4EAY72, MC-CUTRND, MC-CFCABE, MC-PY3M3H, MC-PS4XJ2, MC-XVPFSA; MC-782BSM, MC-2TVB5F, MC-HJURA4, MC-DC4FQ4, MC-PWTG2Z).
 // No bloquea: se puede guardar sin el resultado. El texto de «Otros resultados» cuenta como resultado. No cambia puntajes.
 (function(){
-const IMG=["eco","rxt","rxa","rxcab","rxcad","tfast","afast"],PRU=["parvo","4dx","felv","frotis","autoag","uri"];
+const IMG=["eco","rxt","rxa","rxcab","rxcad","tfast","afast"],PRU=["parvo","4dx","felv","frotis","autoag","uri","heces"];
 const NOM={img:["Imagen diagnóstica","ningún examen de imagen (ecografía, radiografía, T-FAST o A-FAST)"],
-  lab:["Prueba de laboratorio específica","ningún valor de laboratorio ni prueba rápida (SNAP, FeLV/FIV, frotis, autoaglutinación o urianálisis)"]};
+  lab:["Prueba de laboratorio específica","ningún valor de laboratorio ni prueba rápida (SNAP, FeLV/FIV, frotis, autoaglutinación, urianálisis o examen de heces)"]};
 window.m10Faltan=function(E){
   if(!E||!E.dx)return [];
   const t=E.tests||{},L=E.labs||{},bases=[E.conf,E.conf2];
@@ -2674,6 +2674,22 @@ R("hemopar","frotisq",["neg"],-10,"Frotis negativo (baja sensibilidad: no lo des
 R("myco_f","frotisq",["neg"],-10,"");
 // M33 · Limpieza: reglas vacías de peso 0 que no hacían nada
 DX.forEach(d=>{d.r=d.r.filter(r=>!(r[1]&&r[1].length===0&&!r[2]))});
+})();
+// ═══ Examen de heces (M34 · 01/12/2026, autorizada por la Dirección General) ═══
+// El resultado del examen general de heces (directo + flotación) o del antígeno de Giardia solo cabía en «Otros resultados».
+// Casos: MC-QM5CCC (Giardia en heces, cerrado con el código general; giardiasis 5.ª), MC-U3Q5VV (Toxocara y uncinarias) y MC-8RLVLC.
+// El campo «Examen de heces» del cierre (LABT/LABT_H) usa las mismas opciones y pasa al motor con regDatosCierre.
+(function(){
+const D=id=>DX.find(x=>x.id===id), R=(id,q,v,dl,t)=>{const d=D(id); if(d) d.r.push([q,v,dl,t||""])};
+QS.push({id:"hecesq",lab:true,s:"dig",multi:true,ex:["neg"],t:"¿Resultado del examen de heces (coproparasitológico o antígeno de Giardia)?",
+ h:"Un examen negativo no descarta parásitos (eliminación intermitente): repetir en 3 muestras seriadas si la sospecha es alta",
+ w:["diar","hemq","vom","pesop"],o:[["giardia","Giardia (quistes, trofozoítos o antígeno)","r"],["coccid","Coccidios (Cystoisospora)","r"],["helm","Huevos de nematodos o cestodos","y"],["neg","Negativo","g"]]});
+R("giardia","hecesq",["giardia"],50,"Giardia en el examen de heces");
+R("coccidio","hecesq",["coccid"],50,"Coccidios en el examen de heces");
+R("ge_parasit","hecesq",["helm"],40,"Huevos de nematodos o cestodos en las heces");
+R("giardia","hecesq",["neg"],-10,"Heces negativas (eliminación intermitente: no lo descarta)");
+R("coccidio","hecesq",["neg"],-10,"");
+R("ge_parasit","hecesq",["neg"],-10,"");
 })();
 const ST = {hxs:new Set(),motivo2:null,soapSel:new Set(),openSys:new Set(),motivo:null,esp:null,peso:null,edad:null,sexo:null,hemo:null,vac:new Set(),signs:new Set(),ans:{},open:new Set(),
   fl:{tipo:"rl",desh:"0",horas:"24",perd:0,form:"b",ped:false,na:"",iris:{crea:"",sdma:"",upc:"",pas:""}}};
@@ -3461,7 +3477,7 @@ const VCAP={"14":"Enfermedades de la Piel y Tejido Subcutáneo","01":"Enfermedad
 // ═══════════════════════════════════════════════════════════════
 // V6 (v8.0): única fuente de la versión. Se usa en el título, el encabezado, la nota SOAP, el pie y el registro.
 // version.json (raíz del repositorio) debe tener los mismos valores: «Nuevo paciente» lo compara para actualizar.
-const MC_VERSION="8.0", MC_BUILD="2026-12-01c";
+const MC_VERSION="8.0", MC_BUILD="2026-12-01d";
 const MOTOR_VER=MC_VERSION; // nombre anterior (registro, scripts de catálogo, exportación y retroalimentación)
 document.title="HVCP ER Motor Clínico v"+MC_VERSION+" · registro en línea";
 {const h=document.getElementById("htitle");if(h)h.textContent="Motor Clínico de Urgencias v"+MC_VERSION+" · registro en línea";}
@@ -3478,18 +3494,28 @@ const REG_INICIO=new Date(2026,9,1);
 const CONF=[["histo","Histopatología o necropsia",1],["lab","Prueba de laboratorio específica",1],["img","Imagen diagnóstica",1],["qx","Hallazgo quirúrgico",1],["resp","Respuesta al tratamiento",0],["clin","Solo criterio clínico",0]];
 const CONF_OBJ=new Set(CONF.filter(x=>x[2]).map(x=>x[0]));
 const LABN=[["lact","Lactato","mmol/L"],["glu","Glucosa","mg/dL"],["hto","Hematocrito","%"],["st","Proteínas totales","g/dL"],["bun","BUN","mg/dL"],["crea","Creatinina","mg/dL"],["na","Sodio","mmol/L"],["k","Potasio","mmol/L"]];
-const LABT=[["parvo","SNAP parvovirus",["pos","neg"]],["4dx","SNAP 4Dx",["pos","neg"]],["felv","FeLV / FIV",["pos","neg"]],["frotis","Frotis de hemoparásitos",["pos","neg"]],["autoag","Autoaglutinación",["pos","neg"]],["afast","AFAST: líquido libre",["pos","neg"]],["tfast","TFAST",["anormal","normal"]],["rxt","Radiografía de tórax",["anormal","normal"]],["rxa","Radiografía de abdomen",["anormal","normal"]],["rxcab","Radiografía de cabeza",["anormal","normal"]],["rxcad","Radiografía de cadera",["anormal","normal"]],["eco","Ecografía abdominal",["anormal","normal"]],["uri","Urianálisis",["anormal","normal"]]];
+const LABT=[["parvo","SNAP parvovirus",["pos","neg"]],["4dx","SNAP 4Dx",["pos","neg"]],["felv","FeLV / FIV",["pos","neg"]],["frotis","Frotis de hemoparásitos",["pos","neg"]],["autoag","Autoaglutinación",["pos","neg"]],["afast","AFAST: líquido libre",["pos","neg"]],["tfast","TFAST",["anormal","normal"]],["rxt","Radiografía de tórax",["anormal","normal"]],["rxa","Radiografía de abdomen",["anormal","normal"]],["rxcab","Radiografía de cabeza",["anormal","normal"]],["rxcad","Radiografía de cadera",["anormal","normal"]],["eco","Ecografía abdominal",["anormal","normal"]],["uri","Urianálisis",["anormal","normal"]],["heces","Examen de heces",["pos","neg"]]];
 const TLBL={pos:"Positivo",neg:"Negativo",anormal:"Anormal",normal:"Normal"};
 // Hallazgo específico de los exámenes del cierre (24/11/2026). Usa las opciones de la pregunta equivalente del motor
 // y se guarda aparte en tests como «<id>_h» (p. ej., tests.eco="anormal" y tests.eco_h="utero"): el valor general no cambia.
 // [valor que abre la pregunta, pregunta del motor, opciones incluidas (null = todas), opciones excluidas]
 const LABT_H={"4dx":["pos","snap4",["pos","lyme","diro"]],eco:["anormal","eco",null,["n"]],rxa:["anormal","eco",["utero","vej","efus","ce","colon","feto"]],
-  tfast:["anormal","tfast",null,["n","nm"]],rxt:["anormal","tfast",null,["n","nm"]],uri:["anormal","crist",["oxal","estru"]]};
+  tfast:["anormal","tfast",null,["n","nm"]],rxt:["anormal","tfast",null,["n","nm"]],uri:["anormal","crist",["oxal","estru"]],heces:["pos","hecesq",null,["neg"]]};
 // M9 (24/11/2026): el hallazgo es obligatorio al guardar; «No determinado» (nd) existe para cuando no se pudo precisar y no se envía al motor.
 const LABT_ND=["nd","No determinado"];
 function labtOpts(id){const [,q,inc,exc]=LABT_H[id],Q=QS.find(x=>x.id===q);return (Q?Q.o.filter(([v])=>(!inc||inc.includes(v))&&!(exc||[]).includes(v)):[]).concat([LABT_ND])}
 function labtFaltan(t){return Object.keys(LABT_H).filter(id=>t&&t[id]===LABT_H[id][0]&&!t[id+"_h"])}
-function labtHTexto(t){return Object.keys(LABT_H).filter(id=>t&&t[id+"_h"]).map(id=>{const o=labtOpts(id).find(([v])=>v===t[id+"_h"]);return `${(LABT.find(x=>x[0]===id)||[,id])[1]}: ${o?o[1]:t[id+"_h"]}`}).join("; ")}
+function labtHTexto(t){return Object.keys(LABT_H).filter(id=>t&&t[id+"_h"]).map(id=>{const o=labtOpts(id).find(([v])=>v===t[id+"_h"]);return `${(LABT.find(x=>x[0]===id)||[,id])[1]}: ${o?o[1]:t[id+"_h"]}`}).concat(t&&ACT4DX[t["4dx_act"]]?[`4Dx: ${ACT4DX[t["4dx_act"]].toLowerCase()}`]:[]).join("; ")}
+// M35 (01/12/2026): 4Dx positivo a Ehrlichia o Anaplasma en el cierre sin hemoparásitos como definitivo ni concomitante: se pregunta si es
+// infección activa (se agrega Ehrlichiosis canina, PER-INF-HEM-003, como concomitante) o solo exposición previa. Se guarda en tests["4dx_act"].
+// Casos: MC-JZE8U8, MC-QVT8LE y MC-PVD84H (y unos 17 cierres anteriores con 4Dx positivo sin hemoparásitos).
+const ACT4DX={activa:"Infección activa",expo:"Exposición previa o antecedente"}, HEM4DX="PER-INF-HEM-003";
+function reg4dxHemo(E){return [E.dx,...(E.con||[])].some(x=>x&&x.c&&(DX_EQUIV[x.c]||x.c)===HEM4DX)}
+function reg4dxPide(E){const t=E.tests||{};return t["4dx"]==="pos"&&t["4dx_h"]==="pos"&&!(E.dx&&E.dx.c&&(DX_EQUIV[E.dx.c]||E.dx.c)===HEM4DX)}
+function reg4dxHtml(E){if(!reg4dxPide(E))return "";const v=E.tests["4dx_act"],falta=!v&&!reg4dxHemo(E);
+  return `<div class="reg-th${falta?" falta":""}"><span class="muted">Ehrlichia o Anaplasma: ¿infección activa o exposición previa?${falta?" <b>(obligatorio)</b>":""}</span>${Object.entries(ACT4DX).map(([k,l])=>`<button class="opt ${v===k?"on":""}" onclick="reg4dxAct('${k}')">${esc(l)}</button>`).join("")}</div>`}
+function reg4dxAct(v){const E=REG.ed,T=E.tests;if(T["4dx_act"]===v){delete T["4dx_act"];regRender();return}T["4dx_act"]=v;
+  if(v==="activa"&&!reg4dxHemo(E)){const r=VC.get(HEM4DX);if(r)E.con.push({c:r[0],n:r[1],cap:r[3]})}regRender()}
 // Respuestas que el motor habría recibido con los resultados del cierre (solo preguntas que el médico no respondió).
 function regDatosCierre(k,ent){
   const t0=k.tests||{},t={...t0},L=k.labs||{},A=(ent&&ent.ans)||{},f=ent&&ent.esp==="f",o={};
@@ -3502,6 +3528,7 @@ function regDatosCierre(k,ent){
   put("tfast",t.tfast_h||t.rxt_h||((t.tfast==="normal"||t.rxt==="normal")&&t.tfast!=="anormal"&&t.rxt!=="anormal"?"n":null));
   if(t.autoag)put("aglut",t.autoag);
   put("crist",t.uri_h||null);
+  if(t.heces)put("hecesq",t.heces==="neg"?["neg"]:t.heces_h?[t.heces_h]:null); // M34
   if(L.crea!=null){const c=L.crea;put("crea",c<(f?1.6:1.4)?"n":c<=2.8?"l":c<=5?"m":"s")}
   if(L.hto!=null){const h=L.hto;put("hto",h<15?"vlow":h<=25?"low":h>(f?45:55)?"high":"n")}
   if(L.glu!=null){const g=L.glu;put("gluc",g<60?"lo":g<=180?"n":g<=300?"hi":"vhi")}
@@ -3898,7 +3925,7 @@ function regFicha(){
      ${E.con.map((c,i)=>`<div class="reg-pick"><span>${esc(c.n)} <span class="code">${esc(c.c||"sin código")}</span></span><button class="mot2b" onclick="REG.ed.con.splice(${i},1);regRender()">Quitar</button></div>`).join("")}
      <input id="regvc2" class="reg-in" placeholder="Agregar concomitante (VetCIE-1)" oninput="regBuscaVC(this.value,'con')" autocomplete="off"><div id="regvcres2" class="reg-vcres"></div></div>`:""}
    <div class="field"><span class="flabel">Exámenes clave (valor al ingreso)</span><div class="fl-grid">${LABN.map(([id,n,u])=>`<label>${esc(n)} (${u})<input type="number" step="any" inputmode="decimal" value="${esc(E.labs[id]??"")}" onchange="regLab('${id}',this.value)"></label>`).join("")}</div>
-    <div class="reg-tests">${LABT.map(([id,n,vals])=>`<div class="reg-test"><span>${esc(n)}</span><span class="opts">${vals.map(v=>`<button class="opt ${E.tests[id]===v?"on "+(v==="pos"||v==="anormal"?"r":"g"):""}" onclick="regTest('${id}','${v}')">${TLBL[v]}</button>`).join("")}</span></div>${LABT_H[id]&&E.tests[id]===LABT_H[id][0]?`<div class="reg-th${E.tests[id+"_h"]?"":" falta"}"><span class="muted">Hallazgo principal${E.tests[id+"_h"]?"":" <b>(obligatorio)</b>"}:</span>${labtOpts(id).map(([v,l])=>`<button class="opt ${E.tests[id+"_h"]===v?"on":""}" onclick="regTestH('${id}','${v}')">${esc(l)}</button>`).join("")}</div>`:""}`).join("")}</div>
+    <div class="reg-tests">${LABT.map(([id,n,vals])=>`<div class="reg-test"><span>${esc(n)}</span><span class="opts">${vals.map(v=>`<button class="opt ${E.tests[id]===v?"on "+(v==="pos"||v==="anormal"?"r":"g"):""}" onclick="regTest('${id}','${v}')">${TLBL[v]}</button>`).join("")}</span></div>${LABT_H[id]&&E.tests[id]===LABT_H[id][0]?`<div class="reg-th${E.tests[id+"_h"]?"":" falta"}"><span class="muted">Hallazgo principal${E.tests[id+"_h"]?"":" <b>(obligatorio)</b>"}:</span>${labtOpts(id).map(([v,l])=>`<button class="opt ${E.tests[id+"_h"]===v?"on":""}" onclick="regTestH('${id}','${v}')">${esc(l)}</button>`).join("")}</div>`:""}${id==="4dx"?reg4dxHtml(E):""}`).join("")}</div>
     <input class="reg-in" style="margin-top:8px" maxlength="300" placeholder="Otros resultados relevantes (sin datos del propietario)" value="${esc(E.otros)}" onchange="REG.ed.otros=this.value"></div>
    <div class="field"><span class="flabel">Notas clínicas</span><textarea class="reg-in" rows="3" maxlength="600" placeholder="Sin nombres ni datos del propietario" onchange="REG.ed.notas=this.value">${esc(E.notas)}</textarea></div>
    <div class="opts"><button class="opt on" onclick="regGuardarCierre()">Guardar</button><span class="muted" id="regedmsg" style="align-self:center">${esc(REG.edMsg||"")}</span></div>
@@ -3907,8 +3934,8 @@ function regFicha(){
   </div></div></div>`;
 }
 function regLab(id,v){if(v===""||isNaN(parseFloat(v)))delete REG.ed.labs[id];else REG.ed.labs[id]=parseFloat(v)}
-function regTest(id,v){const T=REG.ed.tests;T[id]===v?delete T[id]:T[id]=v;if(LABT_H[id]&&T[id]!==LABT_H[id][0])delete T[id+"_h"];regRender()}
-function regTestH(id,v){const T=REG.ed.tests;T[id+"_h"]===v?delete T[id+"_h"]:T[id+"_h"]=v;regRender()}
+function regTest(id,v){const T=REG.ed.tests;T[id]===v?delete T[id]:T[id]=v;if(LABT_H[id]&&T[id]!==LABT_H[id][0])delete T[id+"_h"];if(T["4dx_h"]!=="pos")delete T["4dx_act"];regRender()}
+function regTestH(id,v){const T=REG.ed.tests;T[id+"_h"]===v?delete T[id+"_h"]:T[id+"_h"]=v;if(T["4dx_h"]!=="pos")delete T["4dx_act"];regRender()}
 function regBuscaVC(q,dest){
   const box=document.getElementById(dest==="con"?"regvcres2":"regvcres");if(!box)return;
   const t=String(q||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
@@ -3944,6 +3971,9 @@ async function regGuardarCierre(){
   // M9: examen anormal o 4Dx positivo sin hallazgo principal: no se guarda (puede elegir «No determinado»).
   const fh=labtFaltan(E.tests);
   if(fh.length){REG.edMsg="Indique el hallazgo principal de: "+fh.map(id=>(LABT.find(x=>x[0]===id)||[,id])[1]).join(", ")+" (o «No determinado»).";regRender();return}
+  // M35: 4Dx positivo a Ehrlichia o Anaplasma sin hemoparásitos en el cierre: indicar si es infección activa o exposición previa.
+  if(reg4dxPide(E)&&!E.tests["4dx_act"]&&!reg4dxHemo(E)){REG.edMsg="4Dx positivo a Ehrlichia o Anaplasma: indique si es infección activa (se agrega Ehrlichiosis como concomitante) o exposición previa.";regRender();return}
+  if(E.tests["4dx_act"]==="activa"&&reg4dxPide(E)&&!reg4dxHemo(E)){const r=VC.get(HEM4DX);if(r)E.con.push({c:r[0],n:r[1],cap:r[3]})}
   if(!E.dx&&!E.sinDx&&!conDatos){REG.edMsg="Registre el diagnóstico definitivo (o «Sin diagnóstico definitivo») antes de guardar.";regRender();return}
   if(!E.dx&&!E.sinDx&&!confirm("No registró el diagnóstico definitivo. Se guardarán los resultados y el caso seguirá pendiente. ¿Continuar?"))return;
   const doc=JSON.parse(JSON.stringify({...E,fc:new Date().toISOString(),por:REG.uid||null,medicoId:MED?MED.id:null}));

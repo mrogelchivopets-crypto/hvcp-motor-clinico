@@ -1,5 +1,26 @@
 # Historial de cambios del Motor Clínico
 
+## v8.0 — compilación 2026-12-01d · 01/12/2026 11:20 · examen de heces (M34) y 4Dx positivo en el cierre (M35)
+
+Autorizadas por la Dirección General el 01/12/2026 (análisis programado de las 10:35, casos desde el 30/11 16:35).
+
+- **M34 · Examen de heces.**
+  - Motor: pregunta nueva de laboratorio «¿Resultado del examen de heces (coproparasitológico o antígeno de Giardia)?». Opciones: Giardia, coccidios, huevos de nematodos o cestodos, negativo (exclusiva). Pesos: Giardia +50 a giardiasis; coccidios +50 a coccidiosis; nematodos o cestodos +40 a gastroenteritis parasitaria; negativo −10 a las tres.
+  - Cierre: examen nuevo «Examen de heces» (positivo o negativo) con hallazgo principal obligatorio. Pasa al motor con `regDatosCierre`, cuenta como prueba de laboratorio para la base «laboratorio» (M10) y sale como columna en el Excel.
+  - Casos: MC-QM5CCC (Giardia en heces, cerrado con el código general GEN-GAS-070; la giardiasis quedaba 5.ª y con el resultado queda 1.ª), MC-U3Q5VV (Toxocara y uncinarias) y MC-8RLVLC (base laboratorio sin resultado). En los tres el resultado solo cabía en «Otros resultados».
+- **M35 · 4Dx positivo en el cierre sin hemoparásitos.**
+  - Cuando el 4Dx es positivo a Ehrlichia o Anaplasma y ni el definitivo ni los concomitantes son hemoparásitos (PER-INF-HEM-003 o sus equivalentes), el cierre pregunta, como dato obligatorio, si es «Infección activa» o «Exposición previa o antecedente».
+  - «Infección activa» agrega Ehrlichiosis canina (PER-INF-HEM-003) como concomitante. La respuesta se guarda en `tests["4dx_act"]` y sale en «Hallazgos específicos» del Excel. No cambia puntajes.
+  - Casos: MC-JZE8U8, MC-QVT8LE y MC-PVD84H (y unos 17 cierres anteriores con 4Dx positivo sin hemoparásitos).
+
+### Verificación
+- `node --check` del script, OK. Auditoría del catálogo: 0 errores, 0 avisos (153 diagnósticos, 102 signos, 88 preguntas).
+- Registro (311 casos, 163 cierres con diagnóstico): sin cambios antes/después (104 y 134 en 1.er lugar y top-3 con los datos registrados; 112 y 139 con los del cierre). Es lo esperado: ningún caso registrado tiene todavía el examen de heces.
+- MC-QM5CCC con Giardia en el examen de heces (en el motor o en el cierre): giardiasis 5.ª → 1.ª.
+- `tests/equivalencia.spec.js` contra HEAD con `EQ_REPORTE=1` (800 casos): 623 idénticos y 177 distintos. En ninguno cambia el top-5 ni la lista de alta. Las diferencias son la pregunta nueva visible (177), el recordatorio de resultados (18) y la pregunta que más ayuda a diferenciar (3). Ninguna alerta desaparece.
+- Prueba funcional del cierre: sin la respuesta de M35 no se guarda; «Infección activa» agrega PER-INF-HEM-003; con hemoparásitos ya registrados o como definitivo no se pregunta; cambiar el hallazgo del 4Dx borra la respuesta.
+- `tests/v8.spec.js`: 30/31 OK. La prueba «Excel: columnas nuevas…» falla igual en HEAD porque en la nube no se puede descargar la librería xlsx (cdnjs); la hoja «Perfiles de médico» pasa con la librería local.
+
 ## v8.0 — compilación 2026-12-01c · 01/12/2026 · todos los perfiles de médico en el Excel (pedido por Melvyn)
 
 - **Motivo:** el listado de médicos salía solo del registro exportado, que trae casos; los perfiles creados sin casos no aparecían.
