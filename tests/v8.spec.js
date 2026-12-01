@@ -644,3 +644,27 @@ test("M20–M23 · FeLV/FIV, eclampsia en periparto, seroma con edema y equivale
   expect(errores).toEqual([]);
   await ctx.close();
 });
+
+test("M24–M26 · examen decisivo sin signos llave, torsión esplénica en gatos y ligadura del uréter tras laparotomía", async ({ browser }) => {
+  const { ctx, page, errores } = await abrir(browser);
+  const r = await page.evaluate(() => {
+    const correr = (esp, sexo, mot, signs, ans) => { resetAll(); setEsp(esp); if (sexo) setSexo(sexo); setConc("dep"); setMotivo(mot);
+      signs.forEach((s) => { if (!ST.signs.has(s)) toggleSign(s); }); Object.entries(ans).forEach(([q, v]) => answer(q, v)); renderAll();
+      return scoreDx().map((x) => x.d.id); };
+    return {
+      // Taponamiento: sin colapso, palidez, disnea ni distensión, pero con derrame pericárdico en la TFAST
+      tapSin: correr("c", "hc", "gen", ["letar", "anor", "tos"], {}),
+      tapCon: correr("c", "hc", "gen", ["letar", "anor", "tos"], { tfast: "peric" }),
+      torsionGato: correr("f", "hc", "abd", ["letar", "vom", "dist", "masaab"], { palp: "masa" }),
+      ureterLap: correr("c", "mc", "posq", ["letar", "vom", "olig"], { cxtipo: "lap", cxdias: "d5" }),
+      ureterSinCx: correr("c", "mc", "uro", ["vom", "olig"], {}),
+    };
+  });
+  expect(r.tapSin).not.toContain("taponamiento");
+  expect(r.tapCon[0]).toBe("taponamiento");
+  expect(r.torsionGato).toContain("torsion_esp");
+  expect(r.ureterLap.slice(0, 3)).toContain("lig_ureter");
+  expect(r.ureterSinCx).not.toContain("lig_ureter");
+  expect(errores).toEqual([]);
+  await ctx.close();
+});

@@ -2607,6 +2607,19 @@ R("hem_posq","cxdias",["d5"],-10,"3–5 días después: la hemorragia suele ser 
 // M23 · Indicadores: Edema pulmonar (PER-RES-CAR-021, capítulo cardiovascular) ≡ Edema pulmonar cardiogénico / ICC (GEN-CAR-324). Casos: MC-6GGUP4 y MC-BANPER.
 Object.assign(DX_EQUIV,{"PER-RES-CAR-021":"GEN-CAR-324"});
 })();
+// ═══ Validación del 30/11/2026 (3000 simulaciones, 34 casos reales publicados y registro) · M24–M26, autorizadas por la Dirección General ═══
+// M24 está en scoreDx: una respuesta de examen decisiva (regla de +40 o más en una pregunta de laboratorio o imagen) basta para considerar
+// el diagnóstico aunque falten sus signos llave (caso real PMC11256139: taponamiento con derrame pericárdico en la TFAST, sin signos llave).
+(function(){
+const D=id=>DX.find(x=>x.id===id), R=(id,q,v,dl,t)=>{const d=D(id); if(d) d.r.push([q,v,dl,t||""])};
+// M25 · Torsión esplénica también en gatos (rara, descrita). Caso real PMC10832429 (gata con bazo grande y firme, letargo, vómito y distensión).
+{const t=D("torsion_esp"); if(t&&!t.sp.includes("f")) t.sp.push("f");}
+R("torsion_esp","especie",["f"],-10,"Rara en gatos: confirmar con ecografía Doppler (flujo esplénico ausente)");
+// M26 · Ligadura o lesión del uréter también tras laparotomía (incluye la castración de un criptórquido abdominal). Caso real PMC9201503
+// (Weimaraner de 7 meses, ligadura bilateral de uréteres tras laparotomía por criptorquidia; Walton et al., Front Vet Sci 2022).
+R("lig_ureter","cxtipo",["lap"],10,"Laparotomía (incluye criptorquidia abdominal): el uréter puede quedar ligado");
+R("lig_ureter","cxtipo",["orq"],5,"Castración (si fue de un testículo abdominal, cuenta como laparotomía)");
+})();
 const ST = {hxs:new Set(),motivo2:null,soapSel:new Set(),openSys:new Set(),motivo:null,esp:null,peso:null,edad:null,sexo:null,hemo:null,vac:new Set(),signs:new Set(),ans:{},open:new Set(),
   fl:{tipo:"rl",desh:"0",horas:"24",perd:0,form:"b",ped:false,na:"",iris:{crea:"",sdma:"",upc:"",pas:""}}};
 
@@ -2655,7 +2668,7 @@ function scoreDx(){
     if(d.id==="eclampsia" && ST.sexo && ST.sexo!=="hl" && !(ST.sexo==="he" && ([ST.motivo,ST.motivo2].includes("rep")||(ST.ex||{}).mam==="si"||SGX.has("parto")||SGX.has("mastit")))) return; // M21: periparto registrado como hembra entera
     if(d.id==="piometra" && ST.sexo && !["he","hl"].includes(ST.sexo)) return;
     const toxOk = A.toxt!==undefined && A.toxt!=="otro";          // tóxico concreto ya identificado
-    if(!d.k.some(k=>SGX.has(k)) && !(toxOk && d.k.includes("expt"))) return;
+    if(!d.k.some(k=>SGX.has(k)) && !(toxOk && d.k.includes("expt")) && !d.r.some(([q,vals,dl])=>dl>=40&&q!=="ant"&&LABQ.has(q)&&ruleMatch(vals,A[q]))) return; // M24: un examen decisivo basta para considerar el diagnóstico
     // Toxíndrome: sin exposición reportada, el tóxico entra si el cuadro clínico es característico (con penalización)
     let toxSin=false;
     if(d.req && !SGX.has(d.req) && !(d.req==="expt" && toxOk)){
@@ -3384,7 +3397,7 @@ const VCAP={"14":"Enfermedades de la Piel y Tejido Subcutáneo","01":"Enfermedad
 // ═══════════════════════════════════════════════════════════════
 // V6 (v8.0): única fuente de la versión. Se usa en el título, el encabezado, la nota SOAP, el pie y el registro.
 // version.json (raíz del repositorio) debe tener los mismos valores: «Nuevo paciente» lo compara para actualizar.
-const MC_VERSION="8.0", MC_BUILD="2026-11-30b";
+const MC_VERSION="8.0", MC_BUILD="2026-11-30c";
 const MOTOR_VER=MC_VERSION; // nombre anterior (registro, scripts de catálogo, exportación y retroalimentación)
 document.title="HVCP ER Motor Clínico v"+MC_VERSION+" · registro en línea";
 {const h=document.getElementById("htitle");if(h)h.textContent="Motor Clínico de Urgencias v"+MC_VERSION+" · registro en línea";}

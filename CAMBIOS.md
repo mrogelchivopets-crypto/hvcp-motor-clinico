@@ -1,5 +1,22 @@
 # Historial de cambios del Motor Clínico
 
+## v8.0 — compilación 2026-11-30c · 30/11/2026 18:00 · examen decisivo, torsión esplénica en gatos y ligadura del uréter tras laparotomía (M24–M26)
+
+Autorizadas por la Dirección General el 30/11/2026, tras la validación con 3000 simulaciones, 34 casos reales publicados y el registro (sección siguiente).
+
+- **M24 · Un examen decisivo basta para considerar el diagnóstico.** Antes un diagnóstico solo entraba si había alguno de sus signos llave. Ahora también entra si una respuesta de laboratorio o imagen le suma +40 o más (por ejemplo, derrame pericárdico en la TFAST → taponamiento; vísceras abdominales en el tórax → hernia diafragmática; 4Dx positivo a Dirofilaria; páncreas alterado en la ecografía). Los antecedentes no cuentan para esto. Cambio en `scoreDx`. Caso real: PMC11256139 (taponamiento con derrame pericárdico en la TFAST, sin colapso, palidez, disnea ni distensión): de no aparecer a 1.º.
+- **M25 · Torsión esplénica también en gatos** (rara, descrita), con −10 y el texto «confirmar con ecografía Doppler». Caso real: PMC10832429: de no aparecer a 4.º.
+- **M26 · Ligadura o lesión del uréter:** +10 con laparotomía (incluye la castración de un criptórquido abdominal) y +5 con castración. Caso real: PMC9201503 (ligadura bilateral de uréteres tras laparotomía por criptorquidia): de 5.º a 2.º.
+- Implementación: M24 en la condición de entrada de `scoreDx`; M25 y M26 en un bloque IIFE antes de `const ST = {`.
+
+### Verificación
+- `node --check` del script, OK.
+- **Registro (152 cierres evaluables):** sin cambios en el 1.er lugar ni en el top-3 (97 y 125 con los datos registrados; 105 y 130 con los del cierre). Solo MC-6GGUP4, que ya estaba fuera, pasa de 22.º a 23.º.
+- **Casos reales publicados (34):** 1.er lugar 19 → 20, top-3 21 → **23**. Mejoran el taponamiento (1.º), la ligadura del uréter (2.º) y la torsión esplénica felina (4.º). La pancreatitis grave en shock pasa de 9.º a 10.º (sube la hipoglucemia por su glucosa baja; ya estaba fuera del top-3).
+- **Simulación (3000 casos, contra 2026-11-30b):** top-3 90,7 % → **91,0 %**; torsión esplénica 45 → 85 %; ninguno empeora (`docs/v8/simulacion_motor.json`).
+- `tests/equivalencia.spec.js` contra HEAD con `EQ_REPORTE=1` (800 casos al azar): 236 distintos, **todos explicados** por una respuesta de examen decisiva presente en el caso (hernia diafragmática ← TFAST con vísceras, 30; taponamiento ← derrame pericárdico, 23; dirofilariosis ← 4Dx, 9; pancreatitis ← ecografía, 8; hipoglucemia ← glucosa baja, 7; neumotórax, 7; derrame pleural, 6; moquillo ← prueba positiva, 6; y otros) o por la torsión esplénica en gatos (4). Cambia el 1.º en 20 y la lista de alta en 64; ninguna alerta cambia.
+- `tests/v8.spec.js`: prueba nueva de M24–M26; 28/28 OK.
+
 ## Validación · 30/11/2026 · 3000 simulaciones, 34 casos reales publicados y el registro (pedido por Melvyn)
 
 Motor evaluado: compilación 2026-11-30b (con M20–M23). Sin cambios en el motor en esta sección.
@@ -13,8 +30,8 @@ Motor evaluado: compilación 2026-11-30b (con M20–M23). Sin cambios en el moto
 
 - **Simulación** (`node tests/simulacion_motor.mjs 3000 71faf82`): un perfil por diagnóstico con especie y sexo compatibles (incluye exclusiones fuertes por sexo), conciencia, signo clave, signos de apoyo, respuestas y antecedentes que suman, el requisito del diagnóstico y ruido (un signo ajeno en la mitad de los casos). Mejoran eclampsia (55 → 65 % en el top-3), micoplasmosis (70 → 85 %) y seroma (84 → 100 %); ninguno empeora. Más débiles: intoxicación por chocolate (40 %), Helicobacter (40 %) y uvas (45 %), sobre todo cuando no se responde qué tóxico fue («exposición tóxica no identificada» queda 1.ª, que es lo correcto sin ese dato). Confusiones más frecuentes: micoplasmosis → retrovirosis, esofagitis → megaesófago, linfoma mediastínico → derrame pleural, xilitol → hipoglucemia, torsión esplénica → neoplasia esplénica. Resultado completo en `docs/v8/simulacion_motor.json`.
 - **Casos reales publicados:** 34 reportes de caso de acceso abierto (Europe PMC), codificados solo con los datos de cada fuente (PMCID y cita en el archivo). Fuera del top-3: Addison atípico en perra diabética con hipoglucemia (5.º), gastroenteritis parasitaria (6.º), colangitis con lipidosis concomitante (5.º), parálisis por garrapata con neumonía (5.º), **taponamiento con derrame pericárdico en la TFAST que no aparece** (el perro no tenía ningún signo llave), absceso cerebral (5.º), pancreatitis grave en shock (9.º), **torsión esplénica en gato** (el diagnóstico está definido solo para perros), miastenia sin regurgitación registrada, neoplasia urinaria felina (4.º), **ligadura de uréter tras laparotomía por criptorquidia** (5.º; las reglas solo suman con OVH o cirugía urinaria), metaldehído en gato sin exposición conocida (9.º) y uroabdomen tras sondaje uretral (no aparece).
-- **Prueba sin publicar (M24, propuesta):** que una respuesta de examen decisiva (regla de +40 o más en una pregunta de laboratorio o imagen) baste para considerar el diagnóstico aunque falten sus signos llave. Efecto medido: casos reales 19 → 20 en 1.er lugar (el taponamiento pasa a 1.º); registro sin cambios en el top-3; simulación 91,0 % → 91,0 %. Pendiente de autorización.
-- Propuestas de 1 caso (señales): torsión esplénica también en gatos; ligadura de uréter +10 con laparotomía (criptorquidia abdominal).
+- **M24 (aplicada en la compilación 2026-11-30c):** que una respuesta de examen decisiva (regla de +40 o más en una pregunta de laboratorio o imagen) baste para considerar el diagnóstico aunque falten sus signos llave. Efecto medido: casos reales 19 → 20 en 1.er lugar (el taponamiento pasa a 1.º); registro sin cambios en el top-3; simulación 91,0 % → 91,0 %. Autorizada y aplicada.
+- Torsión esplénica en gatos (M25) y ligadura de uréter con laparotomía (M26): autorizadas y aplicadas en la compilación 2026-11-30c.
 
 ## v8.0 — compilación 2026-11-30b · 30/11/2026 · casos en que el motor no llegó al diagnóstico (M20–M23, pedido de la Dirección General)
 

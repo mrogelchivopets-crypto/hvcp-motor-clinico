@@ -1,23 +1,21 @@
 {
- "fecha": "2026-11-30T23:41:09.447Z",
+ "fecha": "2026-12-01T00:04:06.386Z",
  "casos": 3000,
  "perfiles": 152,
- "base": "71faf82",
+ "base": "HEAD",
  "actual": {
-  "top1": 73.3,
+  "top1": 73.2,
   "top3": 91
  },
  "comparable": {
   "casos": 3000,
-  "actual_top1": 73.3,
+  "actual_top1": 73.2,
   "actual_top3": 91,
-  "base_top1": 73.3,
+  "base_top1": 73.2,
   "base_top3": 90.7
  },
  "mejoran": [
-  "eclampsia 55→65",
-  "myco_f 70→85",
-  "seroma 84.2→100"
+  "torsion_esp 45→85"
  ],
  "empeoran": [],
  "debiles": [
@@ -59,15 +57,15 @@
    "casos": 13
   },
   {
+   "par": "torsion_esp→neo_esplen",
+   "casos": 11
+  },
+  {
    "par": "linfoma_med→derrame",
-   "casos": 10
+   "casos": 11
   },
   {
    "par": "xilitol→hipoglucemia",
-   "casos": 9
-  },
-  {
-   "par": "torsion_esp→neo_esplen",
    "casos": 9
   },
   {
@@ -194,8 +192,8 @@
    "casos": 20,
    "top1": 65,
    "top3": 65,
-   "top1_base": 55,
-   "top3_base": 55
+   "top1_base": 65,
+   "top3_base": 65
   },
   {
    "id": "rabia",
@@ -246,9 +244,9 @@
    "id": "lig_ureter",
    "n": "Ligadura o lesión del uréter durante la cirugía",
    "casos": 19,
-   "top1": 63.2,
+   "top1": 73.7,
    "top3": 73.7,
-   "top1_base": 63.2,
+   "top1_base": 68.4,
    "top3_base": 73.7
   },
   {
@@ -446,8 +444,8 @@
    "casos": 20,
    "top1": 15,
    "top3": 85,
-   "top1_base": 50,
-   "top3_base": 70
+   "top1_base": 15,
+   "top3_base": 85
   },
   {
    "id": "ivdd",
@@ -491,7 +489,7 @@
    "casos": 20,
    "top1": 20,
    "top3": 85,
-   "top1_base": 25,
+   "top1_base": 20,
    "top3_base": 85
   },
   {
@@ -513,10 +511,19 @@
    "top3_base": 85
   },
   {
+   "id": "torsion_esp",
+   "n": "Torsión esplénica",
+   "casos": 20,
+   "top1": 15,
+   "top3": 85,
+   "top1_base": 10,
+   "top3_base": 45
+  },
+  {
    "id": "linfoma_med",
    "n": "Linfoma mediastínico / neoplasia torácica",
    "casos": 19,
-   "top1": 47.4,
+   "top1": 42.1,
    "top3": 89.5,
    "top1_base": 47.4,
    "top3_base": 89.5
@@ -606,7 +613,7 @@
    "id": "hernia_diaf",
    "n": "Hernia diafragmática",
    "casos": 20,
-   "top1": 85,
+   "top1": 80,
    "top3": 90,
    "top1_base": 85,
    "top3_base": 90
@@ -663,15 +670,6 @@
    "top1": 45,
    "top3": 90,
    "top1_base": 45,
-   "top3_base": 90
-  },
-  {
-   "id": "torsion_esp",
-   "n": "Torsión esplénica",
-   "casos": 20,
-   "top1": 30,
-   "top3": 90,
-   "top1_base": 30,
    "top3_base": 90
   },
   {
@@ -1481,8 +1479,8 @@
    "casos": 19,
    "top1": 94.7,
    "top3": 100,
-   "top1_base": 73.7,
-   "top3_base": 84.2
+   "top1_base": 94.7,
+   "top3_base": 100
   },
   {
    "id": "hernia_inc",
