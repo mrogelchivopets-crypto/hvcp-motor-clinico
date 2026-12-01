@@ -1,21 +1,28 @@
 {
- "fecha": "2026-12-01T06:30:58.319Z",
+ "fecha": "2026-12-01T13:47:35.599Z",
  "casos": 3000,
  "perfiles": 153,
- "base": "HEAD",
+ "base": "000c6b0",
  "actual": {
-  "top1": 71.9,
-  "top3": 89.5
+  "top1": 72.5,
+  "top3": 89.7
  },
  "comparable": {
-  "casos": 2981,
-  "actual_top1": 71.8,
-  "actual_top3": 89.4,
-  "base_top1": 71.7,
-  "base_top3": 89.4
+  "casos": 3000,
+  "actual_top1": 72.5,
+  "actual_top3": 89.7,
+  "base_top1": 72,
+  "base_top3": 89.5
  },
- "mejoran": [],
- "empeoran": [],
+ "mejoran": [
+  "ahim 85→90",
+  "myco_f 95→100",
+  "esofagitis 60→75",
+  "neo_uri 89.5→100"
+ ],
+ "empeoran": [
+  "hpb 80→75"
+ ],
  "debiles": [
   {
    "id": "helico",
@@ -65,20 +72,12 @@
  ],
  "confusiones": [
   {
-   "par": "myco_f→retro",
-   "casos": 14
-  },
-  {
    "par": "esofagitis→megaesof",
    "casos": 12
   },
   {
    "par": "maceracion→muerte_fetal",
    "casos": 11
-  },
-  {
-   "par": "xilitol→hipoglucemia",
-   "casos": 10
   },
   {
    "par": "torsion_esp→neo_esplen",
@@ -97,11 +96,11 @@
    "casos": 8
   },
   {
-   "par": "temblor→eclampsia",
+   "par": "myco_f→retro",
    "casos": 8
   },
   {
-   "par": "neo_uri→urolit_c",
+   "par": "temblor→eclampsia",
    "casos": 8
   },
   {
@@ -109,23 +108,23 @@
    "casos": 8
   },
   {
-   "par": "linfoma_med→derrame",
+   "par": "anafilaxia→tox_desc",
    "casos": 8
   },
   {
-   "par": "anafilaxia→tox_desc",
-   "casos": 8
+   "par": "xilitol→hipoglucemia",
+   "casos": 7
   },
   {
    "par": "itu→cif",
    "casos": 7
   },
   {
-   "par": "colangitis→pancreatitis",
+   "par": "linfoma_med→derrame",
    "casos": 7
   },
   {
-   "par": "intusus→obstruc",
+   "par": "colangitis→pancreatitis",
    "casos": 7
   },
   {
@@ -163,6 +162,14 @@
   {
    "par": "helico→pancreatitis",
    "casos": 6
+  },
+  {
+   "par": "coccidio→panleuco",
+   "casos": 5
+  },
+  {
+   "par": "eii→linfoma_gi",
+   "casos": 5
   }
  ],
  "porDiagnostico": [
@@ -257,15 +264,6 @@
    "top3_base": 65
   },
   {
-   "id": "esofagitis",
-   "n": "Esofagitis (reflujo, fármacos o cáusticos)",
-   "casos": 20,
-   "top1": 5,
-   "top3": 65,
-   "top1_base": 5,
-   "top3_base": 65
-  },
-  {
    "id": "glaucoma",
    "n": "Glaucoma agudo",
    "casos": 19,
@@ -356,15 +354,6 @@
    "top3_base": 73.7
   },
   {
-   "id": "neo_uri",
-   "n": "Neoplasia de vías urinarias (carcinoma urotelial, linfoma)",
-   "casos": 19,
-   "top1": 36.8,
-   "top3": 73.7,
-   "top1_base": 36.8,
-   "top3_base": 73.7
-  },
-  {
    "id": "metritis",
    "n": "Metritis posparto",
    "casos": 19,
@@ -372,6 +361,24 @@
    "top3": 73.7,
    "top1_base": 68.4,
    "top3_base": 73.7
+  },
+  {
+   "id": "esofagitis",
+   "n": "Esofagitis (reflujo, fármacos o cáusticos)",
+   "casos": 20,
+   "top1": 15,
+   "top3": 75,
+   "top1_base": 10,
+   "top3_base": 60
+  },
+  {
+   "id": "hpb",
+   "n": "Hiperplasia prostática benigna",
+   "casos": 20,
+   "top1": 55,
+   "top3": 75,
+   "top1_base": 60,
+   "top3_base": 80
   },
   {
    "id": "thc",
@@ -446,6 +453,15 @@
    "top3_base": 80
   },
   {
+   "id": "intusus",
+   "n": "Intususcepción intestinal",
+   "casos": 20,
+   "top1": 40,
+   "top3": 80,
+   "top1_base": 30,
+   "top3_base": 80
+  },
+  {
    "id": "tea",
    "n": "Tromboembolismo arterial felino",
    "casos": 20,
@@ -473,15 +489,6 @@
    "top3_base": 80
   },
   {
-   "id": "hpb",
-   "n": "Hiperplasia prostática benigna",
-   "casos": 20,
-   "top1": 60,
-   "top3": 80,
-   "top1_base": 60,
-   "top3_base": 80
-  },
-  {
    "id": "neo_esplen",
    "n": "Neoplasia esplénica / masa abdominal (hemangiosarcoma, linfoma, otros)",
    "casos": 20,
@@ -497,15 +504,6 @@
    "top1": 68.4,
    "top3": 84.2,
    "top1_base": 68.4,
-   "top3_base": 84.2
-  },
-  {
-   "id": "linfoma_med",
-   "n": "Linfoma mediastínico / neoplasia torácica",
-   "casos": 19,
-   "top1": 52.6,
-   "top3": 84.2,
-   "top1_base": 52.6,
    "top3_base": 84.2
   },
   {
@@ -551,15 +549,6 @@
    "top1": 60,
    "top3": 85,
    "top1_base": 60,
-   "top3_base": 85
-  },
-  {
-   "id": "ahim",
-   "n": "Anemia hemolítica inmunomediada (AHIM)",
-   "casos": 20,
-   "top1": 70,
-   "top3": 85,
-   "top1_base": 70,
    "top3_base": 85
   },
   {
@@ -632,6 +621,15 @@
    "top1": 68.4,
    "top3": 89.5,
    "top1_base": 68.4,
+   "top3_base": 89.5
+  },
+  {
+   "id": "linfoma_med",
+   "n": "Linfoma mediastínico / neoplasia torácica",
+   "casos": 19,
+   "top1": 57.9,
+   "top3": 89.5,
+   "top1_base": 52.6,
    "top3_base": 89.5
   },
   {
@@ -725,6 +723,15 @@
    "top3_base": 90
   },
   {
+   "id": "ahim",
+   "n": "Anemia hemolítica inmunomediada (AHIM)",
+   "casos": 20,
+   "top1": 85,
+   "top3": 90,
+   "top1_base": 80,
+   "top3_base": 85
+  },
+  {
    "id": "permetrina",
    "n": "Intoxicación por permetrina en gatos",
    "casos": 20,
@@ -737,7 +744,7 @@
    "id": "xilitol",
    "n": "Intoxicación por xilitol",
    "casos": 20,
-   "top1": 40,
+   "top1": 55,
    "top3": 90,
    "top1_base": 40,
    "top3_base": 90
@@ -811,7 +818,7 @@
    "casos": 19,
    "top1": 73.7,
    "top3": 94.7,
-   "top1_base": 63.2,
+   "top1_base": 73.7,
    "top3_base": 94.7
   },
   {
@@ -860,15 +867,6 @@
    "top3_base": 95
   },
   {
-   "id": "intusus",
-   "n": "Intususcepción intestinal",
-   "casos": 20,
-   "top1": 40,
-   "top3": 95,
-   "top1_base": 40,
-   "top3_base": 95
-  },
-  {
    "id": "addison",
    "n": "Crisis addisoniana (hipoadrenocorticismo)",
    "casos": 20,
@@ -887,15 +885,6 @@
    "top3_base": 95
   },
   {
-   "id": "derrame",
-   "n": "Derrame pleural",
-   "casos": 20,
-   "top1": 85,
-   "top3": 95,
-   "top1_base": 85,
-   "top3_base": 95
-  },
-  {
    "id": "contusion",
    "n": "Contusión pulmonar",
    "casos": 20,
@@ -911,15 +900,6 @@
    "top1": 75,
    "top3": 95,
    "top1_base": 75,
-   "top3_base": 95
-  },
-  {
-   "id": "myco_f",
-   "n": "Micoplasmosis hemotrópica felina",
-   "casos": 20,
-   "top1": 25,
-   "top3": 95,
-   "top1_base": 25,
    "top3_base": 95
   },
   {
@@ -1007,7 +987,7 @@
    "id": "hepatopatia",
    "n": "Hepatopatía aguda / insuficiencia hepática",
    "casos": 20,
-   "top1": 80,
+   "top1": 85,
    "top3": 100,
    "top1_base": 80,
    "top3_base": 100
@@ -1025,7 +1005,7 @@
    "id": "hipoglucemia",
    "n": "Hipoglucemia (sobredosis de insulina, insulinoma, juvenil, sepsis, xilitol)",
    "casos": 20,
-   "top1": 95,
+   "top1": 90,
    "top3": 100,
    "top1_base": 95,
    "top3_base": 100
@@ -1100,6 +1080,15 @@
    "top1": 100,
    "top3": 100,
    "top1_base": 100,
+   "top3_base": 100
+  },
+  {
+   "id": "derrame",
+   "n": "Derrame pleural",
+   "casos": 20,
+   "top1": 70,
+   "top3": 100,
+   "top1_base": 90,
    "top3_base": 100
   },
   {
@@ -1200,6 +1189,15 @@
    "top3": 100,
    "top1_base": 95,
    "top3_base": 100
+  },
+  {
+   "id": "myco_f",
+   "n": "Micoplasmosis hemotrópica felina",
+   "casos": 20,
+   "top1": 55,
+   "top3": 100,
+   "top1_base": 20,
+   "top3_base": 95
   },
   {
    "id": "anticolin",
@@ -1353,6 +1351,15 @@
    "top3": 100,
    "top1_base": 63.2,
    "top3_base": 100
+  },
+  {
+   "id": "neo_uri",
+   "n": "Neoplasia de vías urinarias (carcinoma urotelial, linfoma)",
+   "casos": 19,
+   "top1": 73.7,
+   "top3": 100,
+   "top1_base": 36.8,
+   "top3_base": 89.5
   },
   {
    "id": "estom_urem",
@@ -1540,7 +1547,8 @@
    "casos": 19,
    "top1": 100,
    "top3": 100,
-   "nuevo": true
+   "top1_base": 100,
+   "top3_base": 100
   }
  ],
  "errores": {
