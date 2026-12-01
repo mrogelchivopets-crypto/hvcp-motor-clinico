@@ -1,5 +1,12 @@
 # Historial de cambios del Motor Clínico
 
+## Tablero · 01/12/2026 · el filtro de fechas se ve en todas las secciones (pedido por Melvyn)
+
+- Se comprobó que todas las secciones se recalculan con las fechas elegidas (comparación «Todo» frente a «Último día»: solo los títulos quedan iguales).
+- **Corrección:** al pulsar «Todo» también se marcaba «30 días», porque el registro empieza el 19/11 y los dos rangos coinciden; parecía que se veía otro rango. Ahora solo se marca el atajo pulsado, y ninguno si las fechas se eligen a mano.
+- La línea del filtro dice el atajo, el rango y el número de casos («Todo · Viendo del 19/11/2026 al 01/12/2026 · 313 casos»), y cada sección muestra en su título el rango que usa (p. ej. «22/11 – 30/11»).
+- Sin cambios en el motor.
+
 ## Tablero · 01/12/2026 · «Campos que faltaron» se reemplaza por «¿Qué faltó para que el motor pusiera el diagnóstico del médico en 1.er lugar?» (pedido por Melvyn)
 
 - **Motivo:** los campos obligatorios (datos del paciente, vacunación, constantes y examen físico) ya no pueden faltar, así que esa sección no servía. Lo útil es saber qué signos, preguntas, antecedentes o exámenes no se registraron y habrían puesto el diagnóstico del médico en 1.er lugar.

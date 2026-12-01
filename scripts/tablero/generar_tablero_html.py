@@ -103,8 +103,12 @@ const leyenda = (segs) => `<div class="legend">${segs.map((s) => `<span><i style
 function render() {
   const desde = $("#desde").value || MIN, hasta = $("#hasta").value || MAX;
   const S = C.filter((c) => c.dia >= desde && c.dia <= hasta), n = S.length;
-  document.querySelectorAll(".rapido").forEach((b) => b.classList.toggle("on", b.dataset.d === desde && b.dataset.h === hasta));
-  $("#rango").textContent = desde === hasta ? `Viendo el ${fdia(desde)}` : `Viendo del ${fdia(desde)} al ${fdia(hasta)}`;
+  // Solo se marca el atajo que se pulsó (si dos atajos dan el mismo rango, p. ej. «30 días» y «Todo», no se marcan ambos)
+  document.querySelectorAll(".rapido").forEach((b) => b.classList.toggle("on", b.textContent === ATAJO));
+  const txtR = desde === hasta ? `el ${fdia(desde)}` : `del ${fdia(desde)} al ${fdia(hasta)}`;
+  $("#rango").textContent = `${ATAJO ? ATAJO + " · " : ""}Viendo ${txtR} · ${n} casos`;
+  // Cada sección muestra el rango que está usando: todos los valores corresponden a las fechas elegidas
+  document.querySelectorAll("main section > h2").forEach((h) => { let s = h.querySelector(".rng"); if (!s) { s = document.createElement("span"); s.className = "rng"; h.appendChild(s); } s.textContent = desde === hasta ? fdia(desde).slice(0, 5) : `${fdia(desde).slice(0, 5)} – ${fdia(hasta).slice(0, 5)}`; });
   // Indicadores
   const cerr = S.filter((c) => c.cerrado).length, venc = S.filter((c) => c.cerrado_por_tiempo).length, pend = n - cerr - venc;
   const ev = S.filter((c) => c.evaluable), obj = ev.filter((c) => c.objetiva), t3o = obj.filter((c) => c.top3).length, ic3o = wilson(t3o, obj.length);
@@ -188,12 +192,13 @@ function render() {
   $("#t-triaje").innerHTML = tabla(["Caso", "Disp.", "Marcado", "Analizado"], disc.map((c) => [c.id, c.dispositivo, c.hemo_marcado, c.hemo_analizado]));
   $("#t-venc").innerHTML = tabla(["Caso", "Registro", "Horas", "Médico o dispositivo", "Especie"], S.filter((c) => c.cerrado_por_tiempo).sort((a, b) => b.horas - a.horas).map((c) => [c.id, c.fecha, c.horas, c.medico || c.dispositivo, c.especie]), [2]);
 }
-function poner(d, h) { $("#desde").value = d < MIN ? MIN : d; $("#hasta").value = h > MAX ? MAX : h; render(); }
+let ATAJO = "Todo";
+function poner(d, h, atajo) { ATAJO = atajo || null; $("#desde").value = d < MIN ? MIN : d; $("#hasta").value = h > MAX ? MAX : h; render(); }
 const ultimo = MAX, rapidos = [["Último día", ultimo, ultimo], ["Ayer", addDias(ultimo, -1), addDias(ultimo, -1)], ["7 días", addDias(ultimo, -6), ultimo], ["30 días", addDias(ultimo, -29), ultimo], ["Este mes", ultimo.slice(0, 8) + "01", ultimo], ["Todo", MIN, MAX]];
 $("#rapidos").innerHTML = rapidos.map(([t, d, h]) => `<button type="button" class="rapido" data-d="${d < MIN ? MIN : d}" data-h="${h}">${t}</button>`).join("");
-document.querySelectorAll(".rapido").forEach((b) => b.addEventListener("click", () => poner(b.dataset.d, b.dataset.h)));
-["#desde", "#hasta"].forEach((s) => { const i = $(s); i.min = MIN; i.max = MAX; i.addEventListener("change", () => { if ($("#desde").value > $("#hasta").value) $(s === "#desde" ? "#hasta" : "#desde").value = i.value; render(); }); });
-poner(MIN, MAX);
+document.querySelectorAll(".rapido").forEach((b) => b.addEventListener("click", () => poner(b.dataset.d, b.dataset.h, b.textContent)));
+["#desde", "#hasta"].forEach((s) => { const i = $(s); i.min = MIN; i.max = MAX; i.addEventListener("change", () => { if ($("#desde").value > $("#hasta").value) $(s === "#desde" ? "#hasta" : "#desde").value = i.value; ATAJO = null; render(); }); });
+poner(MIN, MAX, "Todo");
 let _rz; addEventListener("resize", () => { clearTimeout(_rz); _rz = setTimeout(render, 200); });
 '''
 
@@ -229,6 +234,7 @@ td.n,th.n{{text-align:right;white-space:nowrap}}
 .pill{{display:inline-block;padding:1px 8px;border-radius:10px;font-size:.8rem;border:1px solid var(--c2);color:var(--c2)}}
 .des td:last-child{{min-width:280px}}
 details{{font-size:.85rem;color:var(--mut)}}
+.rng{{font-size:.75rem;font-weight:500;color:var(--mut);border:1px solid var(--line);border-radius:10px;padding:1px 8px;margin-left:8px;white-space:nowrap;vertical-align:middle}}
 tr.tot td{{font-weight:700;border-top:2px solid var(--line)}} .frase{{margin:10px 0 0;max-width:75ch}}
 </style></head><body><main>
 <header>
