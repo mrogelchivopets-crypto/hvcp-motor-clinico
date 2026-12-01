@@ -15,8 +15,8 @@ e = lambda s: html.escape('' if s is None else str(s))
 CAMPOS = ['id', 'fecha', 'dia', 'turno', 'dispositivo', 'especie', 'version', 'min_soap', 'min_cierre', 'min_total', 'medico', 'cerrado', 'cerrado_por_tiempo',
           'estado', 'conciencia', 'critico', 'critico_completo', 'rcp', 'rcp_dx_codigo', 'horas', 'confirmacion', 'confirmacion2',
           'objetiva', 'dx_codigo', 'dx_nombre', 'evaluable', 'dx_en_motor', 'dx_medico', 'sistema', 'rango_motor', 'top1', 'top3',
-          'primero_motor', 'insuficiente', 'hemo_marcado', 'hemo_analizado', 'hemo_discordante', 'omis']
-datos = {'casos': [{k: c.get(k) for k in CAMPOS} for c in casos], 'medicos': cj.get('medicos', []), 'corte': corte}
+          'primero_motor', 'insuficiente', 'hemo_marcado', 'hemo_analizado', 'hemo_discordante', 'omis', 'examenes']
+datos = {'casos': [{k: c.get(k) for k in CAMPOS} for c in casos], 'medicos': cj.get('medicos', []), 'corte': corte, 'examenes_cat': cj.get('examenes_cat', {})}
 datos_js = json.dumps(datos, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
 generado = D.datetime.now(D.timezone(D.timedelta(hours=-6))).strftime('%Y-%m-%d %H:%M')
 
@@ -52,7 +52,7 @@ function tabla(cab, filas, num = []) {
 function hbar(filas, fmt, color = "var(--c1)", W = 560) {
   if (!filas.length) return '<p class="note">Sin datos en este rango.</p>';
   const lw = Math.min(Math.max(40, ...filas.map((r) => 7 * String(r[0]).length)) + 10, W * 0.45), bh = 20, gap = 8, H = filas.length * (bh + gap);
-  const mx = Math.max(1, ...filas.map((r) => r[1])), sc = (W - lw - 60) / mx;
+  const mx = Math.max(1, ...filas.map((r) => r[1])), sc = (W - lw - 80) / mx;
   return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img">` + filas.map(([lab, v, tip], i) => { const y = i * (bh + gap), w = Math.max(1, v * sc);
     return `<g><title>${esc(tip)}</title><text class="lab" x="${lw - 8}" y="${y + bh / 2}" dy="0.35em" text-anchor="end">${esc(lab)}</text><rect x="${lw}" y="${y}" width="${w.toFixed(1)}" height="${bh}" rx="3" fill="${color}"/><text x="${(lw + w + 6).toFixed(1)}" y="${y + bh / 2}" dy="0.35em">${esc(fmt(v))}</text></g>`; }).join("") + "</svg>";
 }
@@ -120,6 +120,13 @@ function render() {
     ["Cerrados por tiempo", venc, "más de 30 h sin cierre"], ["Diagnóstico del médico en el top-3", pct(pctv((cm.p1 || 0) + (cm.p23 || 0), MD.length)), `${(cm.p1 || 0) + (cm.p23 || 0)} de ${MD.length} diagnósticos`],
     ["Acierto top-3 (objetiva)", pct(pctv(t3o, obj.length)), obj.length ? `IC 95 % ${pct(ic3o[0])}–${pct(ic3o[1])} · n = ${obj.length}` : "sin casos"]]
     .map(([a, b, c]) => `<div class="tile"><span class="lbl">${esc(a)}</span><span class="val">${esc(b)}</span><span class="win">${esc(c)}</span></div>`).join("");
+  // Exámenes recomendados por el motor en la nota SOAP («Exámenes por realizar»)
+  const XC = DATOS.examenes_cat || {}, conX = S.filter((c) => c.examenes), conRec = conX.filter((c) => c.examenes.length), totX = conX.reduce((a, c) => a + c.examenes.length, 0), inmX = conX.reduce((a, c) => a + c.examenes.filter((x) => x[1]).length, 0);
+  $("#x-tiles").innerHTML = conX.length ? [["Notas SOAP con exámenes recomendados", pct(pctv(conRec.length, conX.length)), `${conRec.length} de ${conX.length} notas`], ["Exámenes recomendados", totX, `${inmX} como inmediatos`], ["Promedio por caso", conRec.length ? (Math.round(10 * totX / conRec.length) / 10).toString().replace(".", ",") : "—", "en las notas con exámenes"]]
+    .map(([a, b, c]) => `<div class="tile"><span class="lbl">${esc(a)}</span><span class="val">${esc(b)}</span><span class="win">${esc(c)}</span></div>`).join("") : "";
+  const porG = {}, porX = {}; conX.forEach((c) => { const gs = new Set(); c.examenes.forEach(([id, u]) => { const g = (XC[id] || {}).g || "Laboratorio", r = porX[id] || (porX[id] = { n: 0, u: 0 }); r.n++; r.u += u; gs.add(g); }); gs.forEach((g) => porG[g] = (porG[g] || 0) + 1); });
+  $("#g-x").innerHTML = conX.length ? hbar(Object.entries(porG).sort((a, b) => b[1] - a[1]).map(([g, k]) => [g, k, `${g}: recomendado en ${k} de ${conX.length} casos (${pct(pctv(k, conX.length))})`]), (v) => `${v} caso${v === 1 ? "" : "s"}`, "var(--c3)", ancho("#g-x")) : '<p class="note">Sin casos en este rango.</p>';
+  $("#t-x").innerHTML = tabla(["Examen", "Tipo", "Casos en que se recomendó", "% de los casos", "Como inmediato"], Object.entries(porX).sort((a, b) => b[1].n - a[1].n || b[1].u - a[1].u).map(([id, r]) => [(XC[id] || {}).n || id, (XC[id] || {}).g || "", r.n, pct(pctv(r.n, conX.length)), r.u]), [2, 3, 4]);
   // Tiempos de la atención
   const tS = S.map((c) => c.min_soap).filter((v) => v != null), tC = S.map((c) => c.min_cierre).filter((v) => v != null), tT = S.map((c) => c.min_total).filter((v) => v != null);
   const ficha = (tit, L, sub) => `<div class="tile"><span class="lbl">${esc(tit)}</span><span class="val">${esc(dur(cuantil(L, 0.5)))}</span><span class="win">${L.length ? `mediana · la mitad de los casos entre ${esc(dur(cuantil(L, 0.25)))} y ${esc(dur(cuantil(L, 0.75)))} · n = ${L.length}` : "sin casos"}</span><span class="win">${esc(sub)}</span></div>`;
@@ -168,7 +175,7 @@ function render() {
   $("#t-med").innerHTML = tabla(["Médico", "Estado", "Perfil creado", "Generados", "Pendientes", "Cerrados", "Cerrados por tiempo", "% cerrado", "Hasta la SOAP (mediana)", "SOAP → cierre (mediana)", "Triaje discordante"], filasMed, [3, 4, 5, 6, 7, 8, 9, 10]);
   // Turnos y campos faltantes (de mayor a menor)
   const tur = ["Diurno", "Nocturno"].map((t) => [t, S.filter((c) => c.turno === t).length]).sort((a, b) => b[1] - a[1]);
-  $("#g-turno").innerHTML = hbar(tur.map(([t, v]) => [t, v, `${t}: ${v} casos (${pct(pctv(v, n))})`]), String);
+  $("#g-turno").innerHTML = hbar(tur.map(([t, v]) => [t, v, `${t}: ${v} casos (${pct(pctv(v, n))})`]), String, "var(--c1)", ancho("#g-turno"));
   // Qué faltó para que el motor pusiera el diagnóstico del médico en 1.er lugar (simulación con el motor actual; sin campos obligatorios)
   const OM = S.filter((c) => c.omis), no1 = OM.filter((c) => c.omis.pos !== 1), uno = no1.filter((c) => c.omis.datos.some((x) => x.pos === 1));
   const varios = no1.filter((c) => !uno.includes(c) && c.omis.con_todo === 1), nada = no1.length - uno.length - varios.length;
@@ -257,6 +264,11 @@ tr.tot td{{font-weight:700;border-top:2px solid var(--line)}} .frase{{margin:10p
 <div id="l-medico"></div><div id="g-medico"></div><p class="frase" id="f-medico"></p><div id="t-medico"></div>
 </section>
 <section class="card"><h2 id="t-medico-dia">¿Dónde quedó el diagnóstico del médico? · por día</h2><p class="note">Diagnósticos que registraron los médicos cada día, según el lugar que les dio el motor. Pase el cursor sobre una columna para ver el detalle.</p><div id="l-medico-dia"></div><div id="g-medico-dia"></div></section>
+<section class="card"><h2>Exámenes recomendados por el motor</h2>
+<p class="note">«Exámenes por realizar» de la nota SOAP de cada caso: los de los diagnósticos que fueron a la nota (los que eligió el médico o, si no eligió, el más probable), ajustados a la especie, como los mostró el motor. «Inmediato»: el motor lo marcó como prioritario. Sin casos de RCP.</p>
+<div class="tiles" id="x-tiles"></div>
+<h3>Casos en que se recomendó cada tipo de examen</h3><p class="note">Ecografía: AFAST, TFAST, ecografía abdominal y ecocardiografía. Monitoreo: ECG, presión arterial y oximetría. Procedimiento: abdominocentesis, toracocentesis y citologías.</p><div id="g-x"></div>
+<h3>Cada examen (laboratorio, radiografía, AFAST, TFAST, ecografía, pruebas rápidas y monitoreo)</h3><div id="t-x"></div></section>
 <section class="card"><h2>¿Qué faltó para que el motor pusiera el diagnóstico del médico en 1.er lugar?</h2>
 <p class="note">Se vuelve a correr cada caso cerrado en el motor actual y se agregan, uno por uno, los signos, preguntas, antecedentes y exámenes que usan las reglas de ese diagnóstico y que no se registraron. Los campos obligatorios (datos del paciente, vacunación, constantes y examen físico) no aparecen: ya no pueden faltar. No incluye los diagnósticos que el motor no tiene ni los casos de RCP.</p>
 <p class="frase" id="n-omis"></p><div id="l-omis"></div><div id="g-omis"></div>

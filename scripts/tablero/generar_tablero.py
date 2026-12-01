@@ -7,9 +7,12 @@ registro, index_html, salida = sys.argv[1:4]
 try:
     # Sin 4.º argumento se usa omisiones.json junto a la salida (Reportes/tablero), que deja la exportación.
     import os
-    OMIS = json.load(open(sys.argv[4] if len(sys.argv) > 4 else os.path.join(os.path.dirname(os.path.abspath(salida)), 'omisiones.json'), encoding='utf-8')).get('casos', {})
+    _om = json.load(open(sys.argv[4] if len(sys.argv) > 4 else os.path.join(os.path.dirname(os.path.abspath(salida)), 'omisiones.json'), encoding='utf-8'))
 except (FileNotFoundError, ValueError):
-    OMIS = {}
+    _om = {}
+OMIS = _om.get('casos', {})
+EXAM = _om.get('examenes', {})  # exámenes por realizar de la nota SOAP: [[id, inmediato], …]
+EXAM_CAT = _om.get('examenes_cat', {})
 d = json.load(open(registro, encoding='utf-8'))
 html = open(index_html, encoding='utf-8').read()
 
@@ -122,6 +125,7 @@ for c in d['casos']:
         'hemo_analizado': HEMO.get(hemo_ef, hemo_ef) if hemo_ef else None,
         'hemo_discordante': (hemo_ef != e.get('hemo')) if hemo_ef else None,
         'omis': OMIS.get(c['id']) if (cerrado and not rcp) else None,
+        'examenes': EXAM.get(c['id']),
     })
 
 filas.sort(key=lambda r: r['fecha'], reverse=True)
@@ -130,7 +134,7 @@ codigo_fuente = open(__file__, encoding='utf-8').read()
 medicos = [{'nombre': m.get('nombre'), 'activo': bool(m.get('activo')),
             'creado': D.datetime.fromisoformat(m['creado'].replace('Z', '+00:00')).astimezone(TZ).strftime('%Y-%m-%d') if m.get('creado') else None}
            for m in (d.get('medicos') or []) if m.get('nombre')]
-json.dump({'rows': filas, 'medicos': medicos, 'meta': [
+json.dump({'rows': filas, 'medicos': medicos, 'examenes_cat': EXAM_CAT, 'meta': [
     {'label': 'generar_tablero.py', 'value': codigo_fuente, 'type': 'code', 'lang': 'python'},
     {'label': 'Entrada', 'value': 'Registro del motor › datos › registro.json'},
     {'label': 'Corte del registro (hora de El Salvador)', 'value': corte.strftime('%Y-%m-%d %H:%M')},

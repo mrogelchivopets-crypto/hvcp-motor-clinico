@@ -1,5 +1,22 @@
 # Historial de cambios del Motor Clínico
 
+## Tablero · 01/12/2026 · exámenes recomendados por el motor (pedido por Melvyn)
+
+- **`scripts/tablero/omisiones.mjs`:** además de las omisiones, reconstruye los «Exámenes por realizar» de la nota SOAP de cada caso (sin RCP). Son los exámenes de los diagnósticos que fueron a la nota (los elegidos por el médico o, si no eligió, el más probable), con la misma regla del motor: sustitutos de exámenes no disponibles, ajuste por especie, glucosa ya medida e ictericia. Guarda el examen y si fue «inmediato», más el catálogo con nombre y tipo (laboratorio, radiografía, ecografía, prueba rápida, procedimiento, monitoreo).
+- **Tablero:** sección nueva «Exámenes recomendados por el motor», que se recalcula con el filtro de fechas:
+  - indicadores: notas con exámenes, total de exámenes, inmediatos y promedio por caso;
+  - barra con los casos en que se recomendó cada tipo;
+  - tabla de cada examen con casos, % de los casos y cuántas veces fue inmediato.
+- Con el registro del 01/12 11:41 hay 312 notas SOAP; en 306 se recomendaron exámenes. En total fueron 1452 (708 inmediatos), 4,7 por caso. Por tipo de examen:
+  - Laboratorio: 290 casos.
+  - Ecografía: 167 casos (abdominal 98, AFAST 51, TFAST 35, ecocardiografía 28).
+  - Radiografía: 121 casos (tórax 83).
+  - Monitoreo: 91 casos.
+  - Pruebas rápidas: 85 casos (4Dx 33, FeLV/FIV 30).
+  - Procedimientos: 20 casos.
+- Las barras de ancho completo («Casos por turno» y la nueva) se dibujan al ancho real de la pantalla.
+- Sin cambios en el motor.
+
 ## Tablero · 01/12/2026 · el filtro de fechas se ve en todas las secciones (pedido por Melvyn)
 
 - Se comprobó que todas las secciones se recalculan con las fechas elegidas (comparación «Todo» frente a «Último día»: solo los títulos quedan iguales).
