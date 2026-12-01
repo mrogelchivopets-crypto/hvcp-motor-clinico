@@ -1,11 +1,19 @@
 # Historial de cambios del Motor Clínico
 
+## Pruebas · 01/12/2026 · las capturas de las pruebas ya no bloquean la actualización automática del motor
+
+- **Problema:** `tests/v8.spec.js`, `tests/v8_capturas.spec.js` y `tests/v8_medicos.spec.js` guardaban capturas en `docs/v8/capturas` (imágenes versionadas) cada vez que corrían. La copia del repositorio quedaba con cambios locales y la exportación automática dejaba de actualizar el motor («motor sin actualizar (hay cambios locales sin guardar)»), como pasó el 30/11 con `docs/v8/capturas/v7-recuperar-celular.png`.
+- **Cambio 1 (pruebas):** función `rutaCaptura(nombre)` en `tests/v8_util.mjs`. Por defecto guarda en `test-results/capturas/` (ignorado por git). Para actualizar a propósito las capturas de la documentación: `CAPTURAS=1` (en PowerShell, `$env:CAPTURAS="1"`) y hacer commit de las imágenes. Se cambiaron las 11 rutas de las tres pruebas.
+- **Cambio 2 (exportación):** `scripts/exportar_registro.mjs` ya no cuenta como «cambios locales» los de `docs/v8/capturas`, así que una captura regenerada por una copia vieja de las pruebas no frena la actualización del motor (solo fallaría si esa misma imagen también cambió en GitHub).
+- **Sin cambios en el motor ni en la lógica clínica** (no cambia la compilación).
+- **Verificación:** `tests/v8.spec.js` y `tests/v8_capturas.spec.js`: 33/33 OK y `git status` sin cambios en `docs/v8/capturas` (17 capturas en `test-results/capturas`). Con una captura modificada a mano, la comprobación de la exportación no la cuenta.
+
 ## v8.0 — compilación 2026-12-01c · 01/12/2026 · todos los perfiles de médico en el Excel (pedido por Melvyn)
 
 - **Motivo:** el listado de médicos salía solo del registro exportado, que trae casos; los perfiles creados sin casos no aparecían.
 - **Excel (`regLibro`, lo usan «Exportar a Excel» y la exportación automática):** hoja nueva **«Perfiles de médico»** con todos los perfiles, también los que tienen 0 casos: estado (activo, inactivo o bloqueado), fecha de creación, casos, pendientes, cerrados, cerrados por tiempo, % cerrados, cierres hechos, último caso y dispositivos con sesión. Solo aparece cuando la cuenta puede leer los perfiles.
 - **`scripts/exportar_registro.mjs`:** `datos/registro.json` incluye `medicos` (id, nombre, activo, creado); `null` si la cuenta no puede leerlos.
-- **Migración 11** (`supabase/migrations/20261201001100_lector_perfiles.sql`): la cuenta lectora de la exportación automática también lee `medicos` y `medico_dispositivo` (antes solo el administrador). El hash del PIN sigue sin concederse. **Pendiente: aplicarla en producción.**
+- **Migración 11** (`supabase/migrations/20261201001100_lector_perfiles.sql`): la cuenta lectora de la exportación automática también lee `medicos` y `medico_dispositivo` (antes solo el administrador). El hash del PIN sigue sin concederse. **Aplicada en prueba y producción el 01/12/2026** (desde la sesión de Claude Code en la computadora de la Dirección General): en el proyecto de prueba (hvcp-prueba) y en producción (editor SQL) se crearon las políticas `medicos_leer_lector` y `medico_dispositivo_leer_lector`, ambas SELECT con `puede_leer()`; `npm run test:rls` en prueba: 11/11 OK. Exportación automática con producción: «1/12/2026, 11:41:10 a. m. · OK · 313 casos (176 cerrados) · motor al día (2271030) · tablero actualizado»; `datos/registro.json` ya trae `medicos` con 26 perfiles (solo id, nombre, activo y creado; sin el PIN).
 - **Verificación:** `node --check`, OK. Migraciones 01–11 en un Postgres 16 local: un veterinario no ve perfiles; la cuenta lectora ve el perfil sin casos y sus dispositivos; leer el PIN da «permission denied». `tests/v8.spec.js`: prueba nueva de la hoja; 31/31 OK. Equivalencia (80 casos): idénticos (sin cambios clínicos).
 
 ## v8.0 — compilación 2026-12-01b · 01/12/2026 · auditoría, barrido por escenarios y motor más inteligente (M30–M33)

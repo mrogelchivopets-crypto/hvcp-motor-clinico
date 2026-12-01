@@ -1,5 +1,15 @@
 // Utilidades compartidas por las pruebas de la v8.0 (no es un archivo de pruebas).
 import { expect } from "@playwright/test";
+import { mkdirSync } from "node:fs";
+
+// Capturas: por defecto en test-results/capturas (lo ignora git), para que correr las pruebas no deje cambios locales
+// que bloqueen la actualización automática del motor. Para actualizar a propósito las capturas de la documentación
+// (docs/v8/capturas), correr con CAPTURAS=1 y hacer commit de las imágenes.
+export function rutaCaptura(nombre) {
+  const dir = process.env.CAPTURAS === "1" ? "docs/v8/capturas" : "test-results/capturas";
+  mkdirSync(dir, { recursive: true });
+  return `${dir}/${nombre}`;
+}
 export const SIN_CONFIG = 'window.HVCP_CONFIG={supabaseUrl:"https://TU-PROYECTO.supabase.co",supabaseAnonKey:"PEGUE-AQUI-LA-ANON-KEY"};';
 export async function abrir(browser, opts = {}, { medico = true } = {}) {
   const ctx = await browser.newContext(opts);

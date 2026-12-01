@@ -28,7 +28,8 @@ function actualizarMotor() {
   const git = (...a) => execFileSync("git", a, { cwd: RAIZ, stdio: "pipe", timeout: 60000 }).toString().trim();
   try {
     if (git("rev-parse", "--abbrev-ref", "HEAD") !== "main") return "motor sin actualizar (la carpeta no está en main)";
-    if (git("status", "--porcelain", "--untracked-files=no")) return "motor sin actualizar (hay cambios locales sin guardar)";
+    // Las capturas de docs/v8/capturas no cuentan: son imágenes de documentación que una prueba vieja pudo regenerar.
+    if (git("status", "--porcelain", "--untracked-files=no", "--", ".", ":(exclude)docs/v8/capturas")) return "motor sin actualizar (hay cambios locales sin guardar)";
     const antes = git("rev-parse", "--short", "HEAD");
     git("pull", "--ff-only", "--quiet", "origin", "main");
     const despues = git("rev-parse", "--short", "HEAD");

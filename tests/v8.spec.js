@@ -2,7 +2,7 @@
 // del dispositivo (localStorage «mc_cola_registro»), que sirve para comprobar si se registró un caso.
 import { test, expect } from "@playwright/test";
 
-import { SIN_CONFIG, abrir, COMPLETO, llenar, generar } from "./v8_util.mjs";
+import { SIN_CONFIG, abrir, COMPLETO, llenar, generar, rutaCaptura } from "./v8_util.mjs";
 
 test("V1: sin condición corporal no se genera la nota ni se registra el caso, y no hay botón para saltarla", async ({ browser }) => {
   const { ctx, page, errores } = await abrir(browser);
@@ -112,7 +112,7 @@ test("V3: capturas de los tres colores en modo claro y oscuro", async ({ browser
     if (tema === "claro") await page.evaluate(() => toggleTheme());
     for (const [nombre, ex] of [["estable", N], ["compensado", { ...N, fc: "170" }], ["descompensado", { ...N, pulso: "fil" }]]) {
       await page.evaluate((ex) => { resetAll(); setEsp("c"); setPeso("20"); setEdad("e2"); for (const [c, x] of Object.entries(ex)) setEx(c, x); }, ex);
-      await page.locator(".hemobox").screenshot({ path: `docs/v8/capturas/v3-${nombre}-${tema}.png` });
+      await page.locator(".hemobox").screenshot({ path: rutaCaptura(`v3-${nombre}-${tema}.png`) });
     }
   }
   await ctx.close();
@@ -245,7 +245,7 @@ test("V7: medio caso, recarga y «Recuperar» con todos los campos, signos y res
   await page.waitForTimeout(2600);
   await page.reload();
   await expect(page.locator("#borrador")).toContainText(/Recuperar paciente en curso \(\d\d:\d\d/);
-  await page.screenshot({ path: "docs/v8/capturas/v7-recuperar-celular.png" });
+  await page.screenshot({ path: rutaCaptura("v7-recuperar-celular.png") });
   await page.locator("#borrador").getByRole("button", { name: "Recuperar" }).click();
   expect(await estadoST(page)).toBe(antes);
   await expect(page.locator("#borrador")).toBeHidden();
