@@ -1,5 +1,51 @@
 # Historial de cambios del Motor Clínico
 
+## v8.0 — compilación 2026-12-02a · 02/12/2026 12:20 · retrovirosis en el cierre (M34), fractura mandibular ≡ fractura o luxación (M35) y cuerpo extraño gastrointestinal sin obstrucción (M36)
+
+Autorizadas por la Dirección General el 02/12/2026: M34 y M35, del análisis de las 10:35, y M36, pedida en la misma respuesta («cuerpo extraño sin patrón obstructivo»).
+
+- **M34 · Aviso de retrovirosis en el cierre (solo interfaz).**
+  - **Cuándo aparece:** en un gato con FeLV / FIV = positivo en el cierre, si la retrovirosis no es ni el diagnóstico ni un concomitante.
+  - **Qué hace:** ofrece con un botón agregar «Leucemia viral felina (FEL-INF-065)» o «Inmunodeficiencia felina (FEL-INF-IMM-031)», como concomitante o, si todavía no hay diagnóstico, como principal (función `regAvisoFelv`).
+  - **Casos:** MC-XJ67UF, MC-AV78VR, MC-E67HN3 y MC-WERBAV, más MC-LDLQE4, MC-7HTDG2, MC-PRZL26 y MC-EXQNV6.
+  - No cambia puntajes.
+- **M35 · Equivalencia en los indicadores:** `DX_EQUIV` GEN-TRA-195 (fractura mandibular) ≡ GEN-TRA-480 (fractura o luxación), como la de cadera. Caso: MC-XJ67UF.
+- **M36 · Cuerpo extraño gastrointestinal sin obstrucción (`ce_gi`, código nuevo GEN-GAS-518 en VetCIE-1).**
+  - **Por qué:** el motor solo tenía «Cuerpo extraño / obstrucción intestinal» (GEN-GAS-408), además del esofágico y del oral.
+  - **Casos:**
+    - MC-SUVFDS: nota «ecografía con cuerpo extraño sin obstrucción», cerrado como obstrucción intestinal.
+    - MC-RUL7EA: «cuerpo extraño confirmado», cierre sin diagnóstico.
+  - **Agregados nuevos:**
+    - Signo «Ingirió o pudo ingerir un objeto» (`ingobj`), en los motivos digestivo, abdomen, tóxico y decaimiento. Activa la pregunta «¿Ingestión de objeto observada?».
+    - Opción «Cuerpo extraño sin obstrucción (sin asas dilatadas)» (`cesin`) en la ecografía abdominal y en el hallazgo de la Rx de abdomen del cierre.
+  - **Reglas de `ce_gi`:**
+    - A favor: ingestión observada +30 (posible +10), `cesin` +60, vómito ocasional +15 e ingestión en < 24 h +10.
+    - En contra: asa obstruida −30, imagen en diana −20, vómito incoercible −20, masa o asas plegadas −10, hipokalemia −10, distensión −15 y colapso −10.
+    - Sin ingestión ni imagen compatible: −40.
+  - **`cesin` en los demás diagnósticos:** obstrucción −35, intususcepción −15, gastroenteritis aguda −25 y pancreatitis −25.
+  - **Tratamiento en la nota:**
+    - Emesis solo en perros, con ingestión de menos de 2 h y un objeto romo (no si es cortante, lineal, una pila o un cáustico).
+    - Endoscopía o gastrotomía si el objeto está en el estómago.
+    - Radiografías seriadas cada 6–12 h si está en el intestino, y cirugía si no avanza.
+    - Retiro temprano de pilas, imanes o cuerpos extraños lineales.
+    - No dar metoclopramida.
+  - **Comportamiento:**
+    - Sin imagen, el vómito con ingestión observada sigue poniendo primero la obstrucción (la urgencia) y `ce_gi` 2.º.
+    - Con `cesin`, `ce_gi` queda 1.º (MC-SUVFDS y MC-RUL7EA simulados: 1.º, con la obstrucción 2.ª).
+    - Con asa obstruida, vómito incoercible o dolor, la obstrucción sigue 1.ª.
+    - Un paciente sin signos que solo ingirió un objeto queda con `ce_gi` 1.º.
+- **Verificación (antes del commit):**
+  - `node --check` del script: OK.
+  - Auditoría del catálogo: 0 errores y 0 avisos (154 diagnósticos, 103 signos, 87 preguntas).
+  - Registro completo, 340 casos reproducidos antes y después: listas idénticas en todos (ningún caso usó `ingobj` ni `cesin`); acierto actual sin cambio (113 en 1.er lugar y 150 en el top-3 de 180).
+  - Equivalencia, 800 casos con `EQ_REPORTE=1`: 368 distintos, todos esperados.
+    - 179 solo muestran el botón del signo nuevo en el paso 2.
+    - Los demás muestran la opción nueva oculta en la ecografía, o `ce_gi` más abajo en la lista cuando se respondió «ingestión observada».
+    - En 1 caso, `ce_gi` (35) entra 5.º en lugar de «dolor como causa» (20).
+    - Ningún cambio en la lista de alta probabilidad, las alertas ni la nota SOAP.
+  - `tests/v8.spec.js`: 31/31 OK (la prueba del Excel, con la librería xlsx local; en la nube el CDN está bloqueado).
+  - Aviso M34 probado en la ficha del cierre con MC-E67HN3.
+
 ## Tablero · 01/12/2026 · exámenes recomendados por el motor (pedido por Melvyn)
 
 - **`scripts/tablero/omisiones.mjs`:** además de las omisiones, reconstruye los «Exámenes por realizar» de la nota SOAP de cada caso (sin RCP). Son los exámenes de los diagnósticos que fueron a la nota (los elegidos por el médico o, si no eligió, el más probable), con la misma regla del motor: sustitutos de exámenes no disponibles, ajuste por especie, glucosa ya medida e ictericia. Guarda el examen y si fue «inmediato», más el catálogo con nombre y tipo (laboratorio, radiografía, ecografía, prueba rápida, procedimiento, monitoreo).
