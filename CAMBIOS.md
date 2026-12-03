@@ -1,5 +1,27 @@
 # Historial de cambios del Motor Clínico
 
+## v8.0 — compilación 2026-12-02c · 02/12/2026 18:27 · aviso de 4Dx positivo en el cierre (M38)
+
+Autorizada por la Dirección General el 02/12/2026, del análisis de las 16:35 (propuesta presentada como «M37» y renumerada M38, porque M37 ya era el motivo de animales venenosos).
+
+- **M38 · Aviso de 4Dx positivo en el cierre (solo interfaz, como M34).**
+  - **Por qué:** desde que el hallazgo del 4Dx es obligatorio (M9), 16 de 41 cierres con «Positivo a Ehrlichia o Anaplasma» no registraron ehrlichiosis, anaplasmosis ni hemoparásitos como diagnóstico ni como concomitante.
+  - **Casos:** MC-QUMZU9 y MC-J4HWWB (nuevos), más MC-JZE8U8, MC-QVT8LE, MC-PVD84H, MC-5PAQ55, MC-38CNT2, MC-E36RTU, MC-LSAGX5, MC-R6XRUD, MC-64XDU5, MC-6VPVW7, MC-FELAS4, MC-GVPEEA, MC-4BALLL y MC-R9S6JG.
+  - **Cuándo aparece:** en un perro con 4Dx = Positivo en el cierre, con el hallazgo elegido y sin la enfermedad que ese hallazgo indica (función `regAviso4dx`, tabla `AVISO_4DX`):
+    - Ehrlichia o Anaplasma: si no están Ehrlichiosis canina (PER-INF-HEM-003), Anaplasmosis canina (PER-INF-HEM-004) ni Hemoparásitos (GEN-HEM-085). La babesiosis (GEN-HEM-020) no lo apaga, porque el 4Dx no detecta Babesia: se compara el código exacto, sin DX_EQUIV.
+    - Dirofilaria: si no está Dirofilariasis (GEN-PAR-190).
+    - Borrelia (Lyme): si no está Borreliosis (GEN-INF-024).
+    - Sin hallazgo o con «No determinado» no aparece (primero va el hallazgo obligatorio de M9).
+  - **Qué ofrece:** agregar la enfermedad con un toque, como concomitante o, si todavía no hay diagnóstico, como principal; o «Solo exposición (seropositivo)», que guarda `tests["4dx_exp"] = "si"` (se puede deshacer) y sale en el Excel como «SNAP 4Dx: … (solo exposición)» en «Hallazgos específicos».
+  - Al quitar el 4Dx o cambiar su hallazgo se borra la marca de exposición. No requiere cambios en Supabase (`tests` es un objeto libre).
+  - No cambia puntajes, listas, alertas ni la nota SOAP.
+- **Verificación (antes del commit):**
+  - `node --check` del script: OK.
+  - Registro completo, 346 casos reproducidos antes (HEAD, 2026-12-02b) y después: listas idénticas en todos.
+  - Equivalencia, 800 casos con `EQ_REPORTE=1`: 800 idénticos, 0 distintos.
+  - `tests/v8.spec.js`: 31/31 OK (la prueba del Excel, con la librería xlsx local; en la nube el CDN está bloqueado).
+  - Aviso probado en la ficha del cierre con 13 escenarios: aparece con Ehrlichia, Dirofilaria y Lyme; no aparece en gatos, sin hallazgo, con «No determinado» ni con la enfermedad ya registrada; la babesiosis no lo apaga; «Solo exposición» lo oculta y se borra al cambiar el 4Dx.
+
 ## v8.0 — compilación 2026-12-02b · 02/12/2026 18:10 · accidentes por animales venenosos en un motivo propio (M37)
 
 Pedido y autorizado por la Dirección General el 02/12/2026 («publica M37»). Objetivo: que los accidentes por animales venenosos sean más prácticos de encontrar y que quede registrado qué animal fue y si el propietario lo identificó. Antes, la serpiente y el sapo solo aparecían como opciones de «¿Tóxico sospechado?», dentro de «Intoxicación», y no existían la coral, el alacrán, las abejas ni las arañas. Casos del registro: MC-QE3W73 (ofídico) y MC-ZXPEFC (sapo).

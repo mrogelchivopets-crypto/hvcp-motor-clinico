@@ -3569,7 +3569,7 @@ const VCAP={"14":"Enfermedades de la Piel y Tejido Subcutáneo","01":"Enfermedad
 // ═══════════════════════════════════════════════════════════════
 // V6 (v8.0): única fuente de la versión. Se usa en el título, el encabezado, la nota SOAP, el pie y el registro.
 // version.json (raíz del repositorio) debe tener los mismos valores: «Nuevo paciente» lo compara para actualizar.
-const MC_VERSION="8.0", MC_BUILD="2026-12-02b";
+const MC_VERSION="8.0", MC_BUILD="2026-12-02c";
 const MOTOR_VER=MC_VERSION; // nombre anterior (registro, scripts de catálogo, exportación y retroalimentación)
 document.title="HVCP ER Motor Clínico v"+MC_VERSION+" · registro en línea";
 {const h=document.getElementById("htitle");if(h)h.textContent="Motor Clínico de Urgencias v"+MC_VERSION+" · registro en línea";}
@@ -3597,7 +3597,7 @@ const LABT_H={"4dx":["pos","snap4",["pos","lyme","diro"]],eco:["anormal","eco",n
 const LABT_ND=["nd","No determinado"];
 function labtOpts(id){const [,q,inc,exc]=LABT_H[id],Q=QS.find(x=>x.id===q);return (Q?Q.o.filter(([v])=>(!inc||inc.includes(v))&&!(exc||[]).includes(v)):[]).concat([LABT_ND])}
 function labtFaltan(t){return Object.keys(LABT_H).filter(id=>t&&t[id]===LABT_H[id][0]&&!t[id+"_h"])}
-function labtHTexto(t){return Object.keys(LABT_H).filter(id=>t&&t[id+"_h"]).map(id=>{const o=labtOpts(id).find(([v])=>v===t[id+"_h"]);return `${(LABT.find(x=>x[0]===id)||[,id])[1]}: ${o?o[1]:t[id+"_h"]}`}).join("; ")}
+function labtHTexto(t){return Object.keys(LABT_H).filter(id=>t&&t[id+"_h"]).map(id=>{const o=labtOpts(id).find(([v])=>v===t[id+"_h"]);return `${(LABT.find(x=>x[0]===id)||[,id])[1]}: ${o?o[1]:t[id+"_h"]}${id==="4dx"&&t["4dx_exp"]?" (solo exposición)":""}`}).join("; ")}
 // Respuestas que el motor habría recibido con los resultados del cierre (solo preguntas que el médico no respondió).
 function regDatosCierre(k,ent){
   const t0=k.tests||{},t={...t0},L=k.labs||{},A=(ent&&ent.ans)||{},f=ent&&ent.esp==="f",o={};
@@ -4009,7 +4009,7 @@ function regFicha(){
      <input id="regvc2" class="reg-in" placeholder="Agregar concomitante (VetCIE-1)" oninput="regBuscaVC(this.value,'con')" autocomplete="off"><div id="regvcres2" class="reg-vcres"></div></div>`:""}
    <div class="field"><span class="flabel">Exámenes clave (valor al ingreso)</span><div class="fl-grid">${LABN.map(([id,n,u])=>`<label>${esc(n)} (${u})<input type="number" step="any" inputmode="decimal" value="${esc(E.labs[id]??"")}" onchange="regLab('${id}',this.value)"></label>`).join("")}</div>
     <div class="reg-tests">${LABT.map(([id,n,vals])=>`<div class="reg-test"><span>${esc(n)}</span><span class="opts">${vals.map(v=>`<button class="opt ${E.tests[id]===v?"on "+(v==="pos"||v==="anormal"?"r":"g"):""}" onclick="regTest('${id}','${v}')">${TLBL[v]}</button>`).join("")}</span></div>${LABT_H[id]&&E.tests[id]===LABT_H[id][0]?`<div class="reg-th${E.tests[id+"_h"]?"":" falta"}"><span class="muted">Hallazgo principal${E.tests[id+"_h"]?"":" <b>(obligatorio)</b>"}:</span>${labtOpts(id).map(([v,l])=>`<button class="opt ${E.tests[id+"_h"]===v?"on":""}" onclick="regTestH('${id}','${v}')">${esc(l)}</button>`).join("")}</div>`:""}`).join("")}</div>
-    ${regAvisoFelv(x,E)}
+    ${regAvisoFelv(x,E)}${regAviso4dx(x,E)}${E.tests&&E.tests["4dx_exp"]?`<div class="muted" style="margin:6px 0">4Dx registrado como solo exposición (seropositivo, sin enfermedad activa). <button class="mot2b" onclick="delete REG.ed.tests['4dx_exp'];regRender()">Deshacer</button></div>`:""}
     <input class="reg-in" style="margin-top:8px" maxlength="300" placeholder="Otros resultados relevantes (sin datos del propietario)" value="${esc(E.otros)}" onchange="REG.ed.otros=this.value"></div>
    <div class="field"><span class="flabel">Notas clínicas</span><textarea class="reg-in" rows="3" maxlength="600" placeholder="Sin nombres ni datos del propietario" onchange="REG.ed.notas=this.value">${esc(E.notas)}</textarea></div>
    <div class="opts"><button class="opt on" onclick="regGuardarCierre()">Guardar</button><span class="muted" id="regedmsg" style="align-self:center">${esc(REG.edMsg||"")}</span></div>
@@ -4027,9 +4027,25 @@ function regAvisoFelv(x,E){
     <div class="opts" style="margin-top:6px">${E.dx?`<button class="mot2b" onclick="regPick('FEL-INF-065','con')">Agregar Leucemia viral felina (FeLV) como concomitante</button><button class="mot2b" onclick="regPick('FEL-INF-IMM-031','con')">Agregar Inmunodeficiencia felina (FIV) como concomitante</button>`
     :`<button class="mot2b" onclick="regPick('FEL-INF-065','dx')">Usar Leucemia viral felina (FeLV) como diagnóstico principal</button><button class="mot2b" onclick="regPick('FEL-INF-IMM-031','dx')">Usar Inmunodeficiencia felina (FIV) como diagnóstico principal</button>`}</div></div>`;
 }
+// M38 (02/12/2026): perro con 4Dx positivo en el cierre sin la enfermedad que el hallazgo indica, ni como diagnóstico ni como concomitante
+// (16 de 41 cierres con «Positivo a Ehrlichia o Anaplasma» desde M9; nuevos MC-QUMZU9 y MC-J4HWWB). Ofrece agregarla con un toque o marcar
+// «solo exposición» (seropositivo sin enfermedad activa), que queda en tests["4dx_exp"] y en el Excel. No cambia puntajes ni la nota SOAP.
+// Por hallazgo: [título, códigos que ya lo cubren, diagnósticos que ofrece]. GEN-HEM-020 (babesiosis) no cubre: el 4Dx no detecta Babesia.
+const AVISO_4DX={
+  pos:["4Dx positivo a Ehrlichia o Anaplasma",["PER-INF-HEM-003","PER-INF-HEM-004","GEN-HEM-085"],[["PER-INF-HEM-003","Ehrlichiosis canina"],["PER-INF-HEM-004","Anaplasmosis canina"]]],
+  diro:["4Dx positivo a Dirofilaria",["GEN-PAR-190"],[["GEN-PAR-190","Dirofilariasis"]]],
+  lyme:["4Dx positivo a Borrelia (Lyme)",["GEN-INF-024"],[["GEN-INF-024","Borreliosis"]]]};
+function regAviso4dx(x,E){
+  const T=E&&E.tests;if(!(x&&x.ent&&x.ent.esp==="c"&&T&&T["4dx"]==="pos"&&!T["4dx_exp"]))return "";
+  const A=AVISO_4DX[T["4dx_h"]];if(!A)return ""; // sin hallazgo o «No determinado»: el hallazgo obligatorio (M9) va primero
+  if([E.dx,...(E.con||[])].some(d=>d&&A[1].includes(d.c)))return ""; // códigos exactos: DX_EQUIV agrupa la babesiosis con la ehrlichiosis
+  const dest=E.dx?"con":"dx",opc=A[2].filter(([c])=>VC.has(c));
+  return `<div class="alert y" style="margin:8px 0"><b>${esc(A[0])}</b>Registre la enfermedad como diagnóstico ${E.dx?"concomitante":"principal o concomitante"} si considera que hay infección activa, o márquelo como solo exposición si el paciente es seropositivo sin enfermedad.
+    <div class="opts" style="margin-top:6px">${opc.map(([c,n])=>`<button class="mot2b" onclick="regPick('${c}','${dest}')">${E.dx?`Agregar ${esc(n)} como concomitante`:`Usar ${esc(n)} como diagnóstico principal`}</button>`).join("")}<button class="mot2b" onclick="REG.ed.tests['4dx_exp']='si';regRender()">Solo exposición (seropositivo)</button></div></div>`;
+}
 function regLab(id,v){if(v===""||isNaN(parseFloat(v)))delete REG.ed.labs[id];else REG.ed.labs[id]=parseFloat(v)}
-function regTest(id,v){const T=REG.ed.tests;T[id]===v?delete T[id]:T[id]=v;if(LABT_H[id]&&T[id]!==LABT_H[id][0])delete T[id+"_h"];regRender()}
-function regTestH(id,v){const T=REG.ed.tests;T[id+"_h"]===v?delete T[id+"_h"]:T[id+"_h"]=v;regRender()}
+function regTest(id,v){const T=REG.ed.tests;T[id]===v?delete T[id]:T[id]=v;if(LABT_H[id]&&T[id]!==LABT_H[id][0])delete T[id+"_h"];if(id==="4dx"&&T[id]!=="pos")delete T["4dx_exp"];regRender()}
+function regTestH(id,v){const T=REG.ed.tests;T[id+"_h"]===v?delete T[id+"_h"]:T[id+"_h"]=v;if(id==="4dx")delete T["4dx_exp"];regRender()}
 function regBuscaVC(q,dest){
   const box=document.getElementById(dest==="con"?"regvcres2":"regvcres");if(!box)return;
   const t=String(q||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
