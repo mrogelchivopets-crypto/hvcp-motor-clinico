@@ -222,7 +222,7 @@ textarea,input,select{font-size:16px}
 .reg-no{display:flex;align-items:center;gap:6px;cursor:pointer}
 .reg-no input{accent-color:var(--accent)}
 .regmsg{font-size:12px;color:var(--sub);margin-top:6px;min-height:1em}
-.regmsg.ok{color:#86EFAC}.regmsg.warn{color:#FCD28A}.regmsg.err{color:#FCA5A5}
+#regbody .opt.on{font-weight:600}#regbody .opt.on::before{content:"✓ ";font-weight:700}:root[data-theme="light"] #regbody .opt.on{background:#BCD3FF;border-color:#1F5FD6;border-width:2px}.regmsg.ok{color:#86EFAC}.regmsg.warn{color:#FCD28A}.regmsg.err{color:#FCA5A5}
 .reg-wrap{max-width:1100px;margin:0 auto;padding:20px}
 .reg-head{margin-bottom:12px}.reg-head .muted{margin-top:4px}
 .reg-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
@@ -3965,7 +3965,10 @@ function regFiltrarVet(){const t=REG.todos||[],sel=document.getElementById("regv
 function regSet(k,v){REG[k]=v;if(k==="rango")regCargar();else{if(k==="vet")regFiltrarVet();regRender()}}
 function nombreMotivo(id){const m=MOTIVOS.find(x=>x.id===id);return m?m.n:"—"}
 function dxNom(c){const r=VC.get(c);return r?r[1]:c||"—"}
-function regConf(v){const E=REG.ed;if(!E)return;
+// Toque duplicado (videos de las médicas, 03/12/2026): en algunas tabletas un toque llegaba dos veces y marcaba y desmarcaba
+// al instante, sin cambio visible. Se ignora el mismo botón repetido en menos de 450 ms.
+function tapRepetido(k){const t=Date.now(),r=tapRepetido.k===k&&t-tapRepetido.t<450;tapRepetido.k=k;tapRepetido.t=t;return r}
+function regConf(v){const E=REG.ed;if(!E||tapRepetido("conf:"+v))return;
   if(E.conf===v){E.conf=E.conf2||"";E.conf2=""}else if(E.conf2===v){E.conf2=""}else if(!E.conf){E.conf=v}else{E.conf2=v}
   regRender()}
 function cerrado(k){return !!(k&&(k.sinDx||(k.dx&&k.conf)))}
@@ -4039,7 +4042,7 @@ function regFicha(){
       <input id="regvc" class="reg-in" placeholder="Buscar en VetCIE-1 por nombre o código" oninput="regBuscaVC(this.value)" autocomplete="off"><div id="regvcres" class="reg-vcres"></div>
       <div class="opts" style="margin-top:6px"><button class="mot2b" onclick="regNuevoDx()">No está en VetCIE-1</button><button class="mot2b" onclick="REG.ed.sinDx=true;REG.ed.conf='';REG.ed.conf2='';regRender()">Sin diagnóstico definitivo</button></div>`}
    </div>
-   ${E.dx?`<div class="field"><span class="flabel">Base de la confirmación <span class="muted">(puede marcar hasta 2)</span></span><div class="opts">${CONF.map(([v,n,o])=>`<button class="opt ${E.conf===v||E.conf2===v?"on":""} ${o?"":"y"}" aria-pressed="${E.conf===v||E.conf2===v}" onclick="regConf('${v}')">${esc(n)}</button>`).join("")}</div>
+   ${E.dx?`<div class="field"><span class="flabel">Base de la confirmación <span class="muted">(puede marcar hasta 2)</span></span><div class="opts">${CONF.map(([v,n,o])=>`<button class="opt ${E.conf===v||E.conf2===v?"on":""} ${o?"":"y"}" aria-pressed="${E.conf===v||E.conf2===v}" onclick="regConf('${v}')">${esc(n)}</button>`).join("")}</div><div class="muted" style="margin-top:4px;font-size:12.5px">${E.conf?"Marcada: <b>"+[E.conf,E.conf2].filter(Boolean).map(c=>esc((CONF.find(x=>x[0]===c)||[,c])[1])).join("</b> y <b>")+"</b>":"<span style=\"color:var(--red)\">Ninguna marcada: toque una opción</span>"}</div>
      <div class="muted" style="margin-top:4px">Solo las cuatro primeras cuentan como confirmación objetiva en los indicadores.</div></div>
      <div class="field"><span class="flabel">Diagnósticos concomitantes</span>
      ${E.con.map((c,i)=>`<div class="reg-pick"><span>${esc(c.n)} <span class="code">${esc(c.c||"sin código")}</span></span><button class="mot2b" onclick="REG.ed.con.splice(${i},1);regRender()">Quitar</button></div>`).join("")}
@@ -4081,8 +4084,8 @@ function regAviso4dx(x,E){
     <div class="opts" style="margin-top:6px">${opc.map(([c,n])=>`<button class="mot2b" onclick="regPick('${c}','${dest}')">${E.dx?`Agregar ${esc(n)} como concomitante`:`Usar ${esc(n)} como diagnóstico principal`}</button>`).join("")}<button class="mot2b" onclick="REG.ed.tests['4dx_exp']='si';regRender()">Solo exposición (seropositivo)</button></div></div>`;
 }
 function regLab(id,v){if(v===""||isNaN(parseFloat(v)))delete REG.ed.labs[id];else REG.ed.labs[id]=parseFloat(v)}
-function regTest(id,v){const T=REG.ed.tests;T[id]===v?delete T[id]:T[id]=v;if(LABT_H[id]&&T[id]!==LABT_H[id][0])delete T[id+"_h"];if(id==="4dx"&&T[id]!=="pos")delete T["4dx_exp"];regRender()}
-function regTestH(id,v){const T=REG.ed.tests;T[id+"_h"]===v?delete T[id+"_h"]:T[id+"_h"]=v;if(id==="4dx")delete T["4dx_exp"];regRender()}
+function regTest(id,v){if(tapRepetido("t:"+id+v))return;const T=REG.ed.tests;T[id]===v?delete T[id]:T[id]=v;if(LABT_H[id]&&T[id]!==LABT_H[id][0])delete T[id+"_h"];if(id==="4dx"&&T[id]!=="pos")delete T["4dx_exp"];regRender()}
+function regTestH(id,v){if(tapRepetido("h:"+id+v))return;const T=REG.ed.tests;T[id+"_h"]===v?delete T[id+"_h"]:T[id+"_h"]=v;if(id==="4dx")delete T["4dx_exp"];regRender()}
 function regBuscaVC(q,dest){
   const box=document.getElementById(dest==="con"?"regvcres2":"regvcres");if(!box)return;
   const t=String(q||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();

@@ -9,6 +9,11 @@ Pedido de la Dirección General el 03/12/2026 a partir del reporte de dos médic
   - **Sesión vencida o rechazada** (teléfono bloqueado o la app en segundo plano mucho tiempo): el cierre no verificaba la sesión antes de enviar. Ahora la verifica; si el servidor rechaza el token (JWT vencido, `sin_sesion`), la renueva y reintenta una vez (`regRenovar`). La cola hace lo mismo.
   - **Cierre sin conexión:** antes se perdía (solo el mensaje de error). Ahora queda guardado en el dispositivo y se envía solo, como ya pasaba con los casos. El indicador de arriba muestra «1 cierre pendiente».
   - **Cola:** un caso o cierre rechazado por el servidor ya no detiene a los demás. Ya no se descarta en silencio a los 5 intentos: los rechazos definitivos, o tras 10 intentos, se guardan en el dispositivo (`mc_cola_rechazados`) y se avisa con el código del error.
+  - **Base de la confirmación que «no se marca» (videos de las médicas: MC-DVJXCN, un gato con FIV en tableta, y un perro con ehrlichiosis).**
+    - En la tableta, la médica tocaba la base de la confirmación y no cambiaba. «Imagen diagnóstica» no se marcaba, «Prueba de laboratorio» no se quitaba y «Histopatología» se quedó marcada sin poder quitarla. Al guardar salía «Indique la base de la confirmación».
+    - Es el patrón de un toque que llega dos veces: marca y desmarca al instante. Ahora se ignora el mismo botón repetido en menos de 450 ms (`tapRepetido`). Vale para la base, los resultados de las pruebas y su hallazgo.
+    - Lo marcado se ve mejor en la ficha del cierre: ✓, negrita y borde más fuerte en el tema claro.
+    - Debajo de los botones se lee qué base quedó: «Marcada: …». Si no hay ninguna, sale en rojo «Ninguna marcada: toque una opción».
   - **Mensajes:** los errores del cierre (falta la base de confirmación, falta el hallazgo principal de M9, error del servidor) salen en rojo junto a «Guardar», con un aviso flotante y desplazamiento hasta el mensaje (en el teléfono quedaban fuera de la vista y en gris). Un error del servidor muestra su código para reportarlo.
 - **M39 · Metritis fuera del posparto (GEN-REP-343).**
   - El diagnóstico pasa a llamarse «Metritis (posparto, posaborto o tras la monta)».
@@ -34,6 +39,7 @@ Pedido de la Dirección General el 03/12/2026 a partir del reporte de dos médic
     - Esterilizada con descarga y lamido: vaginitis 1.ª y piometra del muñón 2.ª.
     - Entera con descarga purulenta sin celo reciente: piometra 60 y vaginitis 55, ambas en alta.
     - Piometra clásica, aun con lamido: piometra 1.ª y sin vaginitis en el top-5.
+  - Toques en tableta simulada (1280×800, táctil, tema claro): marcar, marcar la segunda base y quitarla funcionan; un toque duplicado en 60 ms ya no desmarca.
   - Guardado probado con un Supabase simulado en el teléfono: 9/9.
     - La biblioteca bloqueada al abrir pone el cierre en la cola. Al volver la conexión, la cola se envía sin recargar.
     - Con JWT vencido, renueva la sesión y guarda.
