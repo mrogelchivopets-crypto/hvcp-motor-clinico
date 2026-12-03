@@ -1,5 +1,47 @@
 # Historial de cambios del Motor Clínico
 
+## v8.0 — compilación 2026-12-03a · 03/12/2026 09:50 · guardado más robusto; metritis fuera del posparto y vaginitis (M39)
+
+Pedido de la Dirección General el 03/12/2026 a partir del reporte de dos médicas del hospital: «el motor no les permite guardar» (varios médicos lo reportan de forma intermitente) y «no aparece el diagnóstico de metritis que no sea posparto, ni vulvovaginitis».
+
+- **Guardado: por qué fallaba y qué cambia (solo registro; no cambia puntajes).**
+  - **Causa principal:** si la biblioteca del registro (supabase-js, desde cdn.jsdelivr.net) no cargaba al abrir la página (red débil o lenta), el registro quedaba sin conexión hasta recargar. Los cierres daban «No se pudo guardar. Revise la conexión», los casos se quedaban en la cola y no se podía entrar con el PIN. Ahora la conexión se reintenta sola: al guardar, al volver la conexión, al volver a la pestaña y cada minuto (`regConectar`).
+  - **Sesión vencida o rechazada** (teléfono bloqueado o la app en segundo plano mucho tiempo): el cierre no verificaba la sesión antes de enviar. Ahora la verifica; si el servidor rechaza el token (JWT vencido, `sin_sesion`), la renueva y reintenta una vez (`regRenovar`). La cola hace lo mismo.
+  - **Cierre sin conexión:** antes se perdía (solo el mensaje de error). Ahora queda guardado en el dispositivo y se envía solo, como ya pasaba con los casos. El indicador de arriba muestra «1 cierre pendiente».
+  - **Cola:** un caso o cierre rechazado por el servidor ya no detiene a los demás. Ya no se descarta en silencio a los 5 intentos: los rechazos definitivos, o tras 10 intentos, se guardan en el dispositivo (`mc_cola_rechazados`) y se avisa con el código del error.
+  - **Mensajes:** los errores del cierre (falta la base de confirmación, falta el hallazgo principal de M9, error del servidor) salen en rojo junto a «Guardar», con un aviso flotante y desplazamiento hasta el mensaje (en el teléfono quedaban fuera de la vista y en gris). Un error del servidor muestra su código para reportarlo.
+- **M39 · Metritis fuera del posparto (GEN-REP-343).**
+  - El diagnóstico pasa a llamarse «Metritis (posparto, posaborto o tras la monta)».
+  - Pregunta nueva «¿Antecedente reproductivo en las últimas 4 semanas?» (`antrep`: aborto, monta o inseminación, ninguno), en hembra entera o en lactancia con descarga vulvar.
+  - Reglas: aborto +35, monta o inseminación +25. Esas respuestas también cumplen el requisito («Sin parto, aborto ni monta recientes»: −40).
+  - Tratamiento: se agrega descartar Brucella canis tras un aborto.
+  - Sin la respuesta nueva los puntajes no cambian.
+- **M39 · Vaginitis / vulvovaginitis (código VetCIE-1 nuevo GEN-REP-523).**
+  - Signo nuevo «Se lame la vulva o vulva irritada o enrojecida» (`lamv`), en los motivos urinario/reproductivo y parto/posparto.
+  - Requiere descarga vulvar o lamido de la vulva (−40 sin ellos).
+  - Se aleja con fiebre, decaimiento, anorexia, vómito, PU/PD, dolor o distensión abdominal, en machos, con celo reciente, tras el parto o el aborto, y con descarga verde, marrón, sangre o loquios. Así, en la hembra entera con signos sistémicos va primero la piometra o la metritis.
+  - Suma en cachorras (vaginitis juvenil) y con descarga purulenta.
+  - Exámenes: citología vaginal, urianálisis, urocultivo y ecografía abdominal.
+- **Verificación (antes del commit):**
+  - `node --check` del script: OK.
+  - Registro del 01/12: 313 casos reproducidos antes (HEAD, 2026-12-02c) y después, con el top-3 y la posición de la metritis. 0 diferencias.
+  - Equivalencia, 800 casos (`EQ_REPORTE=1 EQ_MODO=diagnostico`): 16 distintos, todos esperados.
+    - 15 casos tienen los mismos puntajes, la misma lista de alta y las mismas alertas. Cambian el nombre nuevo de la metritis, la vaginitis entre los «otros diferenciales» o la pregunta que más ayuda a diferenciar.
+    - 1 caso (346) cambia el top-5: la vaginitis entra 5.ª con 10 puntos en una lista que tenía 3 diagnósticos.
+  - Escenarios clínicos:
+    - Aborto o monta reciente con descarga y fiebre: metritis 1.ª.
+    - Cachorra con descarga mucoide y lamido: vaginitis 1.ª.
+    - Esterilizada con descarga y lamido: vaginitis 1.ª y piometra del muñón 2.ª.
+    - Entera con descarga purulenta sin celo reciente: piometra 60 y vaginitis 55, ambas en alta.
+    - Piometra clásica, aun con lamido: piometra 1.ª y sin vaginitis en el top-5.
+  - Guardado probado con un Supabase simulado en el teléfono: 9/9.
+    - La biblioteca bloqueada al abrir pone el cierre en la cola. Al volver la conexión, la cola se envía sin recargar.
+    - Con JWT vencido, renueva la sesión y guarda.
+    - Un fallo de red pone el cierre en la cola.
+    - Un rechazo definitivo no bloquea la cola.
+    - Los mensajes salen en rojo, con el código del error.
+  - `tests/v8.spec.js`, `flujo.spec.js` y `sesion.spec.js`: OK. La prueba del Excel pasó con la librería xlsx local, porque en la nube el CDN está bloqueado. Las pruebas de WebKit no corren porque WebKit no está instalado en la nube.
+
 ## v8.0 — compilación 2026-12-02c · 02/12/2026 18:27 · aviso de 4Dx positivo en el cierre (M38)
 
 Autorizada por la Dirección General el 02/12/2026, del análisis de las 16:35 (propuesta presentada como «M37» y renumerada M38, porque M37 ya era el motivo de animales venenosos).
