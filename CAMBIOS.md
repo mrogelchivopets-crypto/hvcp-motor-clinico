@@ -1,5 +1,25 @@
 # Historial de cambios del Motor Clínico
 
+## v8.0 — compilación 2026-12-03b · 03/12/2026 14:05 · la pregunta de defecación admite varias respuestas (M40)
+
+Autorizada y pedida su publicación por la Dirección General el 03/12/2026 («aprueba y publica M39»), del análisis de las 10:35. Se presentó como «M39» y se renumeró M40, porque M39 ya era la metritis fuera del posparto y la vaginitis (compilación 2026-12-03a).
+
+- **M40 · «¿Cómo es el problema para defecar?» (`defq`) admite varias respuestas (solo interfaz, como M34 y M38).**
+  - **Por qué:** la pregunta aceptaba una sola respuesta. En MC-H3MAUW (perro macho entero adulto, sin defecar) se eligió «Heces duras y escasas» y el bulto perineal quedó solo en el texto del cierre («hernia perianal con compromiso de lóbulo prostático»). El motor dejó empatados con 65 puntos el estreñimiento, la hernia perineal (definitivo) y la HPB, y la hernia quedó 2.ª por el orden de la lista.
+  - **Caso:** MC-H3MAUW. Referencia: MC-LSAGX5 (hernia perineal con «bulto», 1.er lugar).
+  - **Qué cambia:** la pregunta pasa a «¿Cómo es el problema para defecar? (puede marcar varios)» (`multi`).
+    - «Sin orificio anal…» y «Salen heces por la vulva» son respuestas únicas (`ex`): al elegirlas se borran las demás.
+    - «Heces duras y escasas» y «Esfuerzo sin heces; recto lleno de heces duras» se excluyen entre sí (`pairs`), para no sumar dos veces el estreñimiento.
+    - «Aumento de volumen a un lado del ano» se combina con cualquiera de las dos.
+  - **No cambia pesos ni reglas:** `ruleMatch` ya puntuaba respuestas múltiples. Con heces duras + bulto, MC-H3MAUW queda 1.º (hernia perineal 105, HPB 65, estreñimiento 50). Una sola respuesta se guarda igual que antes (texto, no lista), así que los casos registrados no cambian.
+- **Verificación (antes del commit):**
+  - `node --check` del script: OK.
+  - Registro completo, 360 casos reproducidos antes (HEAD, 2026-12-03a) y después: listas idénticas en todos (también con los datos del cierre).
+  - Equivalencia, 800 casos con `EQ_REPORTE=1`: 730 idénticos y 70 distintos, todos solo en las vistas y la nota SOAP (texto nuevo de la pregunta); top-5, puntajes, lista de alta y alertas idénticos en los 800. Repetida con una copia sin el texto nuevo: 800 idénticos.
+  - `tests/v8.spec.js`: 31/31 OK (la prueba del Excel, con la librería xlsx local).
+  - Interfaz probada: duras + bulto se guardan juntos; «recto» reemplaza a «duras»; «sin orificio anal» borra las demás; sin errores en la consola.
+  - Escenarios: perro macho entero con recto lleno + bulto → hernia perineal 1.º (105); perra entera con duras + bulto → estreñimiento 1.º; cachorro sin orificio anal → atresia anal 1.º (sin cambio).
+
 ## v8.0 — compilación 2026-12-03a · 03/12/2026 09:50 · guardado más robusto; metritis fuera del posparto y vaginitis (M39)
 
 Pedido de la Dirección General el 03/12/2026 a partir del reporte de dos médicas del hospital: «el motor no les permite guardar» (varios médicos lo reportan de forma intermitente) y «no aparece el diagnóstico de metritis que no sea posparto, ni vulvovaginitis».

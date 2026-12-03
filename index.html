@@ -2818,6 +2818,10 @@ DX.push(Object.assign({b:0,fl:"mant",z:false,r:[],lab:[]},{id:"vaginitis",n:"Vag
    ["_","Adulta: tratar la causa (ITU, anomalía de la vulva o la vagina, cuerpo extraño); antibiótico según cultivo de vagina craneal u orina"],["_","Pliegue perivulvar profundo: valorar vulvoplastia"]],
  ref:"Johnston, Root Kustritz & Olson, Canine and Feline Theriogenology; Root Kustritz, Vet Clin North Am Small Anim Pract 2012"}));
 })();
+// M40 · «¿Cómo es el problema para defecar?» admite varias respuestas (solo interfaz; las reglas ya puntúan respuestas múltiples).
+// Heces duras o recto lleno + aumento de volumen perineal (MC-H3MAUW). «Sin orificio anal» y «Heces por la vulva» son únicas;
+// «Heces duras» y «Recto lleno» se excluyen entre sí para no sumar dos veces el estreñimiento.
+(()=>{const q=QS.find(x=>x.id==="defq");if(q){q.multi=true;q.ex=["ano","vulva"];q.pairs=[["duras","recto"]];q.t="¿Cómo es el problema para defecar? (puede marcar varios)"}})();
 const ST = {hxs:new Set(),motivo2:null,soapSel:new Set(),openSys:new Set(),motivo:null,esp:null,peso:null,edad:null,sexo:null,hemo:null,vac:new Set(),signs:new Set(),ans:{},open:new Set(),
   fl:{tipo:"rl",desh:"0",horas:"24",perd:0,form:"b",ped:false,na:"",iris:{crea:"",sdma:"",upc:"",pas:""}}};
 
@@ -3604,7 +3608,7 @@ const VCAP={"14":"Enfermedades de la Piel y Tejido Subcutáneo","01":"Enfermedad
 // ═══════════════════════════════════════════════════════════════
 // V6 (v8.0): única fuente de la versión. Se usa en el título, el encabezado, la nota SOAP, el pie y el registro.
 // version.json (raíz del repositorio) debe tener los mismos valores: «Nuevo paciente» lo compara para actualizar.
-const MC_VERSION="8.0", MC_BUILD="2026-12-03a";
+const MC_VERSION="8.0", MC_BUILD="2026-12-03b";
 const MOTOR_VER=MC_VERSION; // nombre anterior (registro, scripts de catálogo, exportación y retroalimentación)
 document.title="HVCP ER Motor Clínico v"+MC_VERSION+" · registro en línea";
 {const h=document.getElementById("htitle");if(h)h.textContent="Motor Clínico de Urgencias v"+MC_VERSION+" · registro en línea";}
