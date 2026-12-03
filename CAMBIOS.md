@@ -1,5 +1,43 @@
 # Historial de cambios del Motor Clínico
 
+## v8.0 — compilación 2026-12-02b · 02/12/2026 18:10 · accidentes por animales venenosos en un motivo propio (M37)
+
+Pedido y autorizado por la Dirección General el 02/12/2026 («publica M37»). Objetivo: que los accidentes por animales venenosos sean más prácticos de encontrar y que quede registrado qué animal fue y si el propietario lo identificó. Antes, la serpiente y el sapo solo aparecían como opciones de «¿Tóxico sospechado?», dentro de «Intoxicación», y no existían la coral, el alacrán, las abejas ni las arañas. Casos del registro: MC-QE3W73 (ofídico) y MC-ZXPEFC (sapo).
+
+- **Motivo nuevo «Mordedura o picadura de animal venenoso (serpiente, escorpión, abejas, araña, sapo)»** (`venen`), justo debajo de «Intoxicación».
+  - Marca «Mordedura o picadura de animal venenoso» (`picad`, signo nuevo) y «Exposición o sospecha de tóxico».
+  - Signo nuevo «Edema o dolor intenso en el sitio de la mordedura o picadura» (`edloc`).
+  - `picad` también está en los motivos tóxico, trauma, piel, neurológico y colapso.
+- **Preguntas nuevas, en la parte subjetiva de la nota SOAP:**
+  - «¿Qué animal fue y lo identificó el propietario?» (`venanim`): vipérida, coral, serpiente sin identificar, alacrán, abejas/avispas/hormigas, araña, sapo o «no lo vio».
+  - «¿Cómo se identificó el animal?» (`venid`): foto o el animal, visto y reconocido, o no lo vio.
+  - «¿Dónde fue la mordedura o picadura?» (`vensitio`): cara, cuello o boca dan el aviso de la vía aérea.
+  - «¿Cuántas picaduras?» (`vennum`).
+  - «¿Tiempo desde la exposición?» también aparece con `picad`.
+  - Con `picad`, se ocultan «¿Tóxico sospechado?» y «¿Exposición posible no presenciada?», salvo si ya se respondieron.
+- **Diagnósticos nuevos (códigos VetCIE-1 nuevos):**
+  - Envenenamiento por serpiente coral (GEN-TOX-519).
+  - Escorpionismo (GEN-TOX-520).
+  - Picaduras de himenópteros (GEN-TOX-521).
+  - Araneísmo, viuda negra o reclusa (GEN-TOX-522).
+  - Cada uno suma +60 cuando se identifica su animal y −40 cuando el animal es otro.
+- **Diagnósticos existentes:**
+  - Ofídico: `venanim` vipérida +60 y serpiente sin identificar +40; signos `edloc` +25 y `picad` +15.
+  - Sapo: `venanim` sapo +60.
+  - Anafilaxia: abejas +20.
+  - Heridas por mordedura: −25 si fue un animal venenoso.
+  - Tóxicos químicos: `picad` −40; exposición tóxica no identificada: −40 si se identificó el animal.
+  - El flujo anterior (Intoxicación → «¿Tóxico sospechado?» serpiente o sapo) no cambia.
+- **Verificación (antes del commit):**
+  - `node --check`: OK.
+  - Auditoría del catálogo: 0 errores y 0 avisos (158 diagnósticos, 105 signos, 91 preguntas, 19 motivos).
+  - Registro completo (340 casos) antes y después: listas idénticas; acierto sin cambio (113 en 1.er lugar y 150 en el top-3 de 180).
+  - Equivalencia (800 casos, `EQ_REPORTE=1`): 800 idénticos (el generador no usa el motivo nuevo).
+  - `tests/v8.spec.js`: 31/31.
+  - Escenarios simulados, todos con el diagnóstico esperado en 1.er lugar: vipérido, coral sin signos y con parálisis, alacrán, abejas (con colapso y disnea, anafilaxia 2.ª), viuda negra, sapo, «no vio el animal», flujo anterior, MC-QE3W73 y MC-ZXPEFC.
+  - Vista en celular revisada.
+- **Nota:** el formulario marca el antiveneno como «No disponible en HVCP»; la nota SOAP lo indica.
+
 ## v8.0 — compilación 2026-12-02a · 02/12/2026 12:20 · retrovirosis en el cierre (M34), fractura mandibular ≡ fractura o luxación (M35) y cuerpo extraño gastrointestinal sin obstrucción (M36)
 
 Autorizadas por la Dirección General el 02/12/2026: M34 y M35, del análisis de las 10:35, y M36, pedida en la misma respuesta («cuerpo extraño sin patrón obstructivo»).
