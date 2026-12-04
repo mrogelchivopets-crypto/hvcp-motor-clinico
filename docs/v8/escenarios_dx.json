@@ -1,36 +1,36 @@
 {
- "fecha": "2026-12-01T14:38:24.354Z",
- "diagnosticos": 153,
+ "fecha": "2026-12-04T13:45:37.375Z",
+ "diagnosticos": 160,
  "totales": {
   "tipico": {
-   "evaluaciones": 22587,
-   "top1": 95.5,
-   "top3": 99.7
+   "evaluaciones": 23775,
+   "top1": 94.8,
+   "top3": 99.8
   },
   "sinPreg": {
-   "evaluaciones": 22587,
-   "top1": 66.2,
-   "top3": 86.1
+   "evaluaciones": 23775,
+   "top1": 65.2,
+   "top3": 86.2
   },
   "ruido": {
-   "evaluaciones": 22587,
-   "top1": 91.1,
+   "evaluaciones": 23775,
+   "top1": 91.2,
    "top3": 99.5
   },
   "llave": {
-   "evaluaciones": 78330,
-   "top1": 20.4,
-   "top3": 40.9
+   "evaluaciones": 81606,
+   "top1": 20.2,
+   "top3": 40
   },
   "decisivo": {
-   "evaluaciones": 3462,
-   "top1": 92.2,
-   "top3": 96.7
+   "evaluaciones": 3642,
+   "top1": 92.6,
+   "top3": 96.8
   },
   "minimo": {
-   "evaluaciones": 22587,
-   "top1": 87.7,
-   "top3": 95.9
+   "evaluaciones": 23775,
+   "top1": 88.2,
+   "top3": 96.1
   }
  },
  "fallosEnTipico": [
@@ -190,6 +190,86 @@
       "parvo",
       "ge_aguda",
       "ge_bact"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "alergia_piel",
+   "n": "Dermatitis alérgica (atópica o alimentaria)",
+   "tipico_top1": 0,
+   "tipico_top3": 100,
+   "ejemplos": [
+    {
+     "esp": "c",
+     "sx": "he",
+     "ed": "e0",
+     "cn": "alerta",
+     "pos": 2,
+     "top": [
+      "malassezia",
+      "alergia_piel",
+      "sarna"
+     ]
+    },
+    {
+     "esp": "c",
+     "sx": "he",
+     "ed": "e0",
+     "cn": "dep",
+     "pos": 2,
+     "top": [
+      "malassezia",
+      "alergia_piel",
+      "sarna"
+     ]
+    },
+    {
+     "esp": "c",
+     "sx": "he",
+     "ed": "e0",
+     "cn": "estupor",
+     "pos": 2,
+     "top": [
+      "malassezia",
+      "alergia_piel",
+      "sarna"
+     ]
+    },
+    {
+     "esp": "c",
+     "sx": "he",
+     "ed": "e1",
+     "cn": "alerta",
+     "pos": 2,
+     "top": [
+      "malassezia",
+      "alergia_piel",
+      "sarna"
+     ]
+    },
+    {
+     "esp": "c",
+     "sx": "he",
+     "ed": "e1",
+     "cn": "dep",
+     "pos": 2,
+     "top": [
+      "malassezia",
+      "alergia_piel",
+      "sarna"
+     ]
+    },
+    {
+     "esp": "c",
+     "sx": "he",
+     "ed": "e1",
+     "cn": "estupor",
+     "pos": 2,
+     "top": [
+      "malassezia",
+      "alergia_piel",
+      "sarna"
      ]
     }
    ]
@@ -430,6 +510,86 @@
       "urolit_c",
       "hpb",
       "neo_uri"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "vaginitis",
+   "n": "Vaginitis / vulvovaginitis",
+   "tipico_top1": 55.6,
+   "tipico_top3": 100,
+   "ejemplos": [
+    {
+     "esp": "c",
+     "sx": "he",
+     "ed": "e2",
+     "cn": "alerta",
+     "pos": 2,
+     "top": [
+      "piometra",
+      "vaginitis",
+      "retencion"
+     ]
+    },
+    {
+     "esp": "c",
+     "sx": "he",
+     "ed": "e2",
+     "cn": "dep",
+     "pos": 2,
+     "top": [
+      "piometra",
+      "vaginitis",
+      "retencion"
+     ]
+    },
+    {
+     "esp": "c",
+     "sx": "he",
+     "ed": "e2",
+     "cn": "estupor",
+     "pos": 2,
+     "top": [
+      "piometra",
+      "vaginitis",
+      "retencion"
+     ]
+    },
+    {
+     "esp": "c",
+     "sx": "he",
+     "ed": "e3",
+     "cn": "alerta",
+     "pos": 2,
+     "top": [
+      "piometra",
+      "vaginitis",
+      "retencion"
+     ]
+    },
+    {
+     "esp": "c",
+     "sx": "he",
+     "ed": "e3",
+     "cn": "dep",
+     "pos": 2,
+     "top": [
+      "piometra",
+      "vaginitis",
+      "retencion"
+     ]
+    },
+    {
+     "esp": "c",
+     "sx": "he",
+     "ed": "e3",
+     "cn": "estupor",
+     "pos": 2,
+     "top": [
+      "piometra",
+      "vaginitis",
+      "retencion"
      ]
     }
    ]
@@ -3573,7 +3733,7 @@
     "top3": 100
    },
    "llave": {
-    "n": 1260,
+    "n": 1440,
     "top1": 0,
     "top3": 0
    },
@@ -3605,7 +3765,7 @@
     "top3": 100
    },
    "llave": {
-    "n": 720,
+    "n": 1080,
     "top1": 0,
     "top3": 0
    },
@@ -3825,7 +3985,7 @@
    },
    "ruido": {
     "n": 180,
-    "top1": 40,
+    "top1": 33.3,
     "top3": 83.3
    },
    "llave": {
@@ -4177,7 +4337,7 @@
    },
    "ruido": {
     "n": 108,
-    "top1": 69.4,
+    "top1": 58.3,
     "top3": 100
    },
    "llave": {
@@ -5361,7 +5521,7 @@
    },
    "ruido": {
     "n": 180,
-    "top1": 0,
+    "top1": 100,
     "top3": 100
    },
    "llave": {
@@ -5383,17 +5543,17 @@
   "alergia_piel": {
    "tipico": {
     "n": 180,
-    "top1": 100,
+    "top1": 0,
     "top3": 100
    },
    "sinPreg": {
     "n": 180,
     "top1": 0,
-    "top3": 25
+    "top3": 33.3
    },
    "ruido": {
     "n": 180,
-    "top1": 100,
+    "top1": 0,
     "top3": 100
    },
    "llave": {
@@ -6134,7 +6294,7 @@
    },
    "llave": {
     "n": 252,
-    "top1": 14.3,
+    "top1": 9.5,
     "top3": 28.6
    },
    "decisivo": {
@@ -6211,10 +6371,234 @@
     "top1": 100,
     "top3": 100
    }
+  },
+  "ce_gi": {
+   "tipico": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 180,
+    "top1": 0,
+    "top3": 8.3
+   },
+   "ruido": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 540,
+    "top1": 33.3,
+    "top3": 33.3
+   },
+   "decisivo": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "minimo": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   }
+  },
+  "coral": {
+   "tipico": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "ruido": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 180,
+    "top1": 0,
+    "top3": 0
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   }
+  },
+  "escorp": {
+   "tipico": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 180,
+    "top1": 66.7,
+    "top3": 100
+   },
+   "ruido": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 360,
+    "top1": 0,
+    "top3": 0
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   }
+  },
+  "himen": {
+   "tipico": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 180,
+    "top1": 0,
+    "top3": 100
+   },
+   "ruido": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 540,
+    "top1": 0,
+    "top3": 0
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   }
+  },
+  "arana": {
+   "tipico": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 180,
+    "top1": 0,
+    "top3": 100
+   },
+   "ruido": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 540,
+    "top1": 0,
+    "top3": 0
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   }
+  },
+  "vaginitis": {
+   "tipico": {
+    "n": 108,
+    "top1": 55.6,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 108,
+    "top1": 66.7,
+    "top3": 100
+   },
+   "ruido": {
+    "n": 108,
+    "top1": 55.6,
+    "top3": 100
+   },
+   "llave": {
+    "n": 216,
+    "top1": 61.1,
+    "top3": 100
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 108,
+    "top1": 55.6,
+    "top3": 100
+   }
+  },
+  "malassezia": {
+   "tipico": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "sinPreg": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "ruido": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   },
+   "llave": {
+    "n": 360,
+    "top1": 50,
+    "top3": 50
+   },
+   "decisivo": {
+    "n": 0,
+    "top1": null,
+    "top3": null
+   },
+   "minimo": {
+    "n": 180,
+    "top1": 100,
+    "top3": 100
+   }
   }
  },
  "estres": {
-  "casos": 20000,
+  "casos": 0,
   "sinNumero": 0,
   "soapVacia": 0,
   "excepciones": 0,
