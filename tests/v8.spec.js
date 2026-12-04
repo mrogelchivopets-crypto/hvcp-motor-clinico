@@ -734,3 +734,25 @@ test("Excel: hoja «Perfiles de médico» con todos los perfiles, también sin c
   expect(errores).toEqual([]);
   await ctx.close();
 });
+
+test("M41 · Dermatitis por Malassezia: escenarios a–d (canino, hembra, 5–10 años, 12.7 kg, alerta, motivo piel)", async ({ browser }) => {
+  const { ctx, page, errores } = await abrir(browser);
+  const top = (signos, resp) => page.evaluate(([signos, resp]) => {
+    resetAll(); setEsp("c"); setSexo("he"); setEdad("e3"); setPeso("12.7"); setConc("alerta"); setMotivo("piel");
+    signos.forEach((s) => toggleSign(s)); Object.entries(resp).forEach(([q, v]) => answer(q, v));
+    return scoreDx().map((x) => x.d.id);
+  }, [signos, resp]);
+  // a) pliegues + seborrea → Malassezia 1.º
+  expect((await top(["prur", "erup", "seb"], { zonap: "plieg" }))[0]).toBe("malassezia");
+  // b) levaduras en la citología de piel → Malassezia entre los 3 primeros
+  expect((await top(["prur", "erup"], { citop: "levad" })).slice(0, 3)).toContain("malassezia");
+  // c) cara, patas, axilas e ingles, sin seborrea ni levaduras → la dermatitis alérgica sigue 1.ª
+  expect((await top(["prur", "erup"], { zonap: "cara" }))[0]).toBe("alergia_piel");
+  // d) zonas circulares sin pelo → tiña por encima de Malassezia
+  const d = await top(["alop", "erup"], { zonap: "circ" }), it = d.indexOf("tina"), im = d.indexOf("malassezia");
+  expect(it).toBeGreaterThanOrEqual(0); expect(im < 0 || it < im).toBe(true);
+  // La citología de masas (citoq) no cambia: sigue sin la opción de levaduras
+  expect(await page.evaluate(() => QS.find((q) => q.id === "citoq").o.map((o) => o[0]))).toEqual(["tvt", "inflam", "tumoral"]);
+  expect(errores).toEqual([]);
+  await ctx.close();
+});

@@ -2822,6 +2822,41 @@ DX.push(Object.assign({b:0,fl:"mant",z:false,r:[],lab:[]},{id:"vaginitis",n:"Vag
 // Heces duras o recto lleno + aumento de volumen perineal (MC-H3MAUW). «Sin orificio anal» y «Heces por la vulva» son únicas;
 // «Heces duras» y «Recto lleno» se excluyen entre sí para no sumar dos veces el estreñimiento.
 (()=>{const q=QS.find(x=>x.id==="defq");if(q){q.multi=true;q.ex=["ano","vulva"];q.pairs=[["duras","recto"]];q.t="¿Cómo es el problema para defecar? (puede marcar varios)"}})();
+// ═══ 04/12/2026 · M41 · Dermatitis por Malassezia (GEN-DER-334, ya en VetCIE-1) · autorizada por la Dirección General ═══
+// Origen: consulta del 03/12/2026, Cocker hembra de 6 años, 12.7 kg, prurito y sospecha clínica de Malassezia (caso no registrado).
+// El motor no la podía proponer (estaba en VetCIE-1 pero no en el catálogo): dio dermatitis alérgica (60), sarna y pioderma.
+// Signo nuevo «seb», pregunta nueva de citología de piel u oído «citop» (no se toca «citoq», la citología de masas que decide TVT,
+// absceso y pioderma) y pregunta de raza predispuesta «razapiel» (el motor no tiene campo de raza).
+// Literatura: Bond et al., Vet Dermatol 2020;31:28-e4 (WAVD Clinical Consensus Guidelines, Malassezia); Muller & Kirk's Small Animal Dermatology 7.ª ed.
+(function(){
+const D=id=>DX.find(x=>x.id===id), R=(id,q,v,dl,t)=>{const d=D(id); if(d) d.r.push([q,v,dl,t||""])};
+const Qx=id=>QS.find(q=>q.id===id);
+Object.assign(SIGNS,{seb:["Piel grasosa, seborrea o olor rancio","Piel y tejido subcutáneo",{piel:4}]});
+{const m=MOTIVOS.find(x=>x.id==="piel"); if(m&&!m.signs.includes("seb")){const i=m.signs.indexOf("alop"); m.signs.splice(i<0?m.signs.length:i+1,0,"seb")}}
+{const q=Qx("zonap"); if(q){ if(!q.o.some(o=>o[0]==="plieg")){const i=q.o.findIndex(o=>o[0]==="cara"); q.o.splice(i<0?q.o.length:i+1,0,["plieg","Pliegues, espacios interdigitales y conductos auditivos","y"])}
+  if(!q.w.includes("seb")) q.w.push("seb"); }}
+const PIEL=["prur","erup","alop","seb"];
+QS.push(
+ {id:"citop",lab:true,s:"piel",t:"¿Citología de piel u oído (cinta adhesiva o impronta)?",h:"Levaduras abundantes en pliegues, entre los dedos o en el oído: Malassezia. Cocos y neutrófilos: pioderma",w:PIEL,o:[
+   ["levad","Levaduras abundantes (Malassezia)","y"],["cocos","Cocos y neutrófilos (pioderma)","y"],["neg","Sin hallazgos","g"]]},
+ {id:"razapiel",sp:["c"],s:"piel",t:"¿Raza predispuesta a Malassezia (Cocker, Basset, West Highland, Shih Tzu)?",h:"Estas razas tienen más dermatitis por Malassezia, casi siempre sobre una atopia",w:PIEL,o:[
+   ["si","Sí","y"],["no","No / mestizo","g"]]}
+);
+DX.push(Object.assign({b:0,fl:"mant",z:false,r:[],lab:[]},{id:"malassezia",n:"Dermatitis por Malassezia",c:"GEN-DER-334",sys:"piel",sp:["c","f"],
+ k:["seb","prur"],s:{seb:30,prur:20,erup:15,alop:5},
+ r:[["zonap",["plieg"],30,"Pliegues, espacios interdigitales y oídos"],["zonap",["cara"],15,"Cara, patas, axilas e ingles"],
+   ["zonap",["circ"],-15,""],["zonap",["perianal"],-10,""],["citop",["levad"],35,"Levaduras abundantes en la citología"],["citop",["neg"],-20,""],
+   ["razapiel",["si"],10,"Raza predispuesta"]],
+ need:{s:["seb"],a:[["citop",["levad"]]],pen:-25,txt:"Sin piel grasosa ni levaduras en la citología"},
+ why:"Eritema, seborrea grasosa y olor rancio con prurito, en pliegues, entre los dedos, en la cara y en los oídos. Casi siempre es secundaria (atopia, alergia alimentaria, endocrinopatía). Razas predispuestas: Cocker, Basset, West Highland, Shih Tzu. Se confirma con citología (cinta adhesiva o impronta).",
+ lab:["citologia"],
+ tx:[["_","Champú con clorhexidina 2–4 % + miconazol 2 %, 2–3 veces por semana con 10 minutos de contacto, durante 3–4 semanas; luego mantenimiento semanal"],
+   ["_","Antifúngico sistémico solo si es generalizada o no responde al tratamiento tópico, según el formulario HVCP"],
+   ["_","Buscar y controlar la causa primaria (alergia, hipotiroidismo); revisar los oídos"]],
+ ref:"WAVD: Biology, diagnosis and treatment of Malassezia dermatitis in dogs and cats — Clinical Consensus Guidelines (Bond et al., Vet Dermatol 2020)"}));
+{const a=D("alergia_piel"); if(a) a.s.seb=5;}
+R("pioderma","citop",["cocos"],15,"Cocos en la citología de piel");
+})();
 const ST = {hxs:new Set(),motivo2:null,soapSel:new Set(),openSys:new Set(),motivo:null,esp:null,peso:null,edad:null,sexo:null,hemo:null,vac:new Set(),signs:new Set(),ans:{},open:new Set(),
   fl:{tipo:"rl",desh:"0",horas:"24",perd:0,form:"b",ped:false,na:"",iris:{crea:"",sdma:"",upc:"",pas:""}}};
 
@@ -3608,7 +3643,7 @@ const VCAP={"14":"Enfermedades de la Piel y Tejido Subcutáneo","01":"Enfermedad
 // ═══════════════════════════════════════════════════════════════
 // V6 (v8.0): única fuente de la versión. Se usa en el título, el encabezado, la nota SOAP, el pie y el registro.
 // version.json (raíz del repositorio) debe tener los mismos valores: «Nuevo paciente» lo compara para actualizar.
-const MC_VERSION="8.0", MC_BUILD="2026-12-03b";
+const MC_VERSION="8.0", MC_BUILD="2026-12-04a";
 const MOTOR_VER=MC_VERSION; // nombre anterior (registro, scripts de catálogo, exportación y retroalimentación)
 document.title="HVCP ER Motor Clínico v"+MC_VERSION+" · registro en línea";
 {const h=document.getElementById("htitle");if(h)h.textContent="Motor Clínico de Urgencias v"+MC_VERSION+" · registro en línea";}
