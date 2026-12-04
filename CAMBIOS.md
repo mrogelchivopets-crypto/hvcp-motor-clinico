@@ -1,5 +1,25 @@
 # Historial de cambios del Motor Clínico
 
+## v8.0 — compilación 2026-12-04a · 04/12/2026 11:03 · hemoparásitos con 4Dx positivo entran en la lista sin signos clave (M41)
+
+Autorizada («apruebo M41») y publicada («publica el cambio») por la Dirección General el 04/12/2026, del análisis de las 10:35.
+
+- **M41 · Hemoparásitos (PER-INF-HEM-003) con 4Dx positivo y sin signos clave.**
+  - **Por qué:** en un perro con 4Dx positivo pero sin anemia, petequias, fiebre, letargo, anorexia, epistaxis, linfadenopatía ni signos digestivos, «Hemoparásitos» no entraba en la lista. La regla del 4Dx valía 30, y M24 solo deja entrar un diagnóstico por un examen que valga 40 o más.
+  - **Casos:** MC-YMDNZK (tos y secreción nasal, con garrapatas; cerrado como ehrlichiosis, quedó fuera de la lista) y MC-ZPGVZD (convulsiones; el 4Dx solo está en el cierre).
+  - **Qué cambia (bloque antes de `const ST = {`):** la regla `snap4 = pos` de «Hemoparásitos» pasa de 30 a 40 y se agrega `snap4 = pos` −10. El puntaje no cambia (+30 como antes), pero el 4Dx positivo ya cuenta como examen decisivo (M24) y el diagnóstico entra en la lista.
+- **Verificación (antes del commit):**
+  - `node --check` del script: OK.
+  - Registro completo, 381 casos reproducidos antes (HEAD, 2026-12-03b) y después: cambian 3 listas, sin cambios de puntaje en otros diagnósticos.
+    - MC-YMDNZK: ehrlichiosis (definitivo) de fuera de la lista a 1.º.
+    - MC-PVD84H: los hemoparásitos entran 2.º; el definitivo sigue 1.º.
+    - MC-E36RTU: los hemoparásitos entran 3.º.
+    - Con los datos del cierre: MC-RLMR43 pasa de 11.º a 12.º (fuera del top-8 en ambos); MC-5YQTH8 y MC-E36RTU sin cambio de posición.
+  - Equivalencia, 800 casos con `EQ_REPORTE=1`: 789 idénticos y 11 distintos. Top-5, puntajes y lista de alta idénticos en los 800.
+    - 3 casos de perro con 4Dx positivo: los hemoparásitos entran al final de la lista (puestos 11.º, 16.º y 24.º, con 20–30 puntos). En uno, el diagnóstico vecino queda marcado como empate.
+    - 8 casos: en el aviso «Resultados que pueden cambiar el diagnóstico», «Resultado de la prueba 4Dx» pasa delante de «Plaquetas» (la regla ahora vale 40). Solo el orden del texto.
+  - `tests/v8.spec.js`: 31/31 OK (la prueba del Excel con la librería xlsx local, porque en la nube el CDN está bloqueado).
+
 ## v8.0 — compilación 2026-12-03b · 03/12/2026 14:05 · la pregunta de defecación admite varias respuestas (M40)
 
 Autorizada y pedida su publicación por la Dirección General el 03/12/2026 («aprueba y publica M39»), del análisis de las 10:35. Se presentó como «M39» y se renumeró M40, porque M39 ya era la metritis fuera del posparto y la vaginitis (compilación 2026-12-03a).
