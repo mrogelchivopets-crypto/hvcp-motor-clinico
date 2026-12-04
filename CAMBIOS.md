@@ -1,5 +1,36 @@
 # Historial de cambios del Motor Clínico
 
+## v8.0 — compilación 2026-12-04b · 04/12/2026 17:30 · neoplasia mamaria incidental (M42), opciones nuevas de la ecografía (M43) y dermatitis por Malassezia (M44)
+
+Autorizadas por la Dirección General el 04/12/2026 («apruebo M42 y M43, aplica la de malassezia»), del análisis de las 16:35. La propuesta de Malassezia estaba en la rama `propuesta/m41-malassezia` como «M41»; se renumeró M44 porque M41 ya era la regla del 4Dx de los hemoparásitos.
+
+- **M42 · Neoplasia mamaria (GEN-NEO-071) como hallazgo incidental.**
+  - **Por qué:** la masa mamaria (casi siempre del examen físico, «mam = sí») le daba 80 puntos en la hembra entera adulta y la ponía 1.ª por encima del problema agudo. Desde el 28/11 quedó 1.ª en 4 casos y no se confirmó en ninguno.
+  - **Casos:** MC-8V5B33 y MC-E9FCYJ (piometra), MC-RCEX9N (linfoma multicéntrico) y MC-8EYNFA (hipocalcemia, ya atendido en M21). Referencia: MC-GGBYCR.
+  - **Qué cambia (bloque antes de `const ST = {`):** si el motivo de consulta no es «Parto, posparto o glándula mamaria» (`rep`), Neoplasia mamaria baja 35 puntos, con el texto «Masa mamaria como hallazgo incidental: atender primero el motivo de consulta». Sigue en la lista. Se envuelve `scoreDx()` (como el bloque del paro, `ssv`), se reordena y se recalculan los empates.
+- **M43 · Opciones nuevas en «¿Hallazgo principal en la ecografía abdominal?» (solo registro, sin puntaje).**
+  - **Por qué:** cierres con ecografía anormal y hallazgo «No determinado» por falta de opción: MC-XFY2LC (nefropatía), MC-APGS6E (uretritis), MC-T769JC (cistitis y masa esplénica).
+  - **Qué cambia:** antes de «Sin hallazgos relevantes» se agregan «Riñones alterados (pielectasia, nefropatía o urolitos renales)» (`renal`), «Pared vesical engrosada o uretra alterada, sin masa» (`pared`) y «Masa en bazo, hígado u otro órgano» (`masaorg`). Salen también en el hallazgo del cierre (`LABT_H` usa las opciones de la pregunta). Sin reglas: no cambian puntajes.
+- **M44 · Dermatitis por Malassezia (GEN-DER-334, ya en VetCIE-1).**
+  - **Por qué:** consulta del 03/12/2026 (Cocker hembra de 6 años, prurito y sospecha de Malassezia; caso no registrado): el motor no la podía proponer.
+  - **Qué cambia:** diagnóstico nuevo `malassezia` (claves `seb` y `prur`; requiere piel grasosa o levaduras en la citología, −25 sin ellas); signo nuevo «Piel grasosa, seborrea o olor rancio» (`seb`) en el motivo de piel; opción «Pliegues, espacios interdigitales y conductos auditivos» en `zonap`; preguntas nuevas «¿Citología de piel u oído?» (`citop`) y «¿Raza predispuesta a Malassezia?» (`razapiel`, solo perros); pioderma +15 con cocos en la citología de piel; dermatitis alérgica +5 con seborrea. La citología de masas (`citoq`) no cambia. Referencia: Bond et al., Vet Dermatol 2020 (WAVD).
+- **Verificación (antes del commit):**
+  - `node --check` del script: OK.
+  - Registro desde el 28/11, 152 casos reproducidos antes (HEAD, 2026-12-04a) y después: cambian 6 listas, todas por M42; M43 y M44 no cambian ningún caso registrado.
+    - MC-E9FCYJ: piometra (definitivo) 2.º → 1.º.
+    - MC-8V5B33: piometra 4.º → 3.º (con el dato del cierre, 1.º sin cambio).
+    - MC-GGBYCR: neoplasia torácica (definitivo) 3.º → 2.º.
+    - MC-RCEX9N: Neoplasia mamaria 65 → 30, empatada con el linfoma (definitivo, 2.º sin cambio); la lista de alta queda vacía.
+    - MC-6GGUP4 y MC-GVPEEA: Neoplasia mamaria sale del top-4; el definitivo no cambia de posición.
+    - Ningún definitivo empeora.
+  - Equivalencia, 800 casos con `EQ_REPORTE=1`: 353 idénticos y 447 distintos.
+    - 380 sin cambio en el top-5, la lista de alta ni las alertas:
+      - 336 solo en las vistas: el signo nuevo «Piel grasosa, seborrea o olor rancio», el conteo de diagnósticos (159 → 160) y las opciones nuevas de la ecografía.
+      - 40 con masa mamaria: Neoplasia mamaria −35 por debajo del top-5 (M42).
+      - 4 con prurito: cambia la lista completa por debajo del top-5 (M44).
+    - 67 con cambio en el top-5 o en la lista de alta: en todos baja Neoplasia mamaria 35 puntos (M42); ningún otro diagnóstico cambia de puntaje. En 8 de ellos se agrega un aviso informativo («Pregunta que más ayuda a diferenciar» o «Resultados que pueden cambiar el diagnóstico») porque cambió el diagnóstico que compite. Malassezia no aparece en ningún top-5.
+  - `tests/v8.spec.js`: 33/33 OK, con dos pruebas nuevas (M44: escenarios de Malassezia; M42/M43). La prueba del Excel, con la librería xlsx local, porque en la nube el CDN está bloqueado.
+
 ## v8.0 — compilación 2026-12-04a · 04/12/2026 11:03 · hemoparásitos con 4Dx positivo entran en la lista sin signos clave (M41)
 
 Autorizada («apruebo M41») y publicada («publica el cambio») por la Dirección General el 04/12/2026, del análisis de las 10:35.
