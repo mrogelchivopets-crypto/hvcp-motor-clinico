@@ -2,7 +2,7 @@
 
 ## v8.0 — compilación 2026-12-06c · 06/12/2026 · se publican M42, M43 y M44 (compilación 2026-12-04b de la PC) junto con los cambios del 06/12
 
-La Dirección General pidió subirlas el 06/12/2026 («Ok, actualiza»). Las aprobó el 04/12; el detalle está en la sección 2026-12-04b. Esa compilación quedó en la rama `propuesta/m42-m44` y nunca llegó a `main`. Ahora se integra sobre la 2026-12-06b. Se conserva el gráfico «Versión del motor» de un solo total por versión. Se borra la rama `propuesta/m41-malassezia`, una versión anterior de la propuesta de Malassezia que M44 reemplaza.
+La Dirección General pidió subirlas el 06/12/2026 («Ok, actualiza»). Las aprobó el 04/12; el detalle está en la sección 2026-12-04b. Esa compilación quedó en la rama `propuesta/m42-m44` y nunca llegó a `main`. Ahora se integra sobre la 2026-12-06b. Se conserva el gráfico «Versión del motor» de un solo total por versión. La rama `propuesta/m41-malassezia` es una versión anterior de la propuesta de Malassezia y M44 la reemplaza: no debe integrarse. Desde la nube no se pudo borrar; se puede borrar en GitHub.
 
 - **Verificación contra la 2026-12-06b (`HEAD`):**
   - `node --check` del script: OK.
