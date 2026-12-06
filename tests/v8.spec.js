@@ -734,3 +734,49 @@ test("Excel: hoja «Perfiles de médico» con todos los perfiles, también sin c
   expect(errores).toEqual([]);
   await ctx.close();
 });
+
+test("M44 · Dermatitis por Malassezia: escenarios a–d (canino, hembra, 5–10 años, 12.7 kg, alerta, motivo piel)", async ({ browser }) => {
+  const { ctx, page, errores } = await abrir(browser);
+  const top = (signos, resp) => page.evaluate(([signos, resp]) => {
+    resetAll(); setEsp("c"); setSexo("he"); setEdad("e3"); setPeso("12.7"); setConc("alerta"); setMotivo("piel");
+    signos.forEach((s) => toggleSign(s)); Object.entries(resp).forEach(([q, v]) => answer(q, v));
+    return scoreDx().map((x) => x.d.id);
+  }, [signos, resp]);
+  // a) pliegues + seborrea → Malassezia 1.º
+  expect((await top(["prur", "erup", "seb"], { zonap: "plieg" }))[0]).toBe("malassezia");
+  // b) levaduras en la citología de piel → Malassezia entre los 3 primeros
+  expect((await top(["prur", "erup"], { citop: "levad" })).slice(0, 3)).toContain("malassezia");
+  // c) cara, patas, axilas e ingles, sin seborrea ni levaduras → la dermatitis alérgica sigue 1.ª
+  expect((await top(["prur", "erup"], { zonap: "cara" }))[0]).toBe("alergia_piel");
+  // d) zonas circulares sin pelo → tiña por encima de Malassezia
+  const d = await top(["alop", "erup"], { zonap: "circ" }), it = d.indexOf("tina"), im = d.indexOf("malassezia");
+  expect(it).toBeGreaterThanOrEqual(0); expect(im < 0 || it < im).toBe(true);
+  // La citología de masas (citoq) no cambia: sigue sin la opción de levaduras
+  expect(await page.evaluate(() => QS.find((q) => q.id === "citoq").o.map((o) => o[0]))).toEqual(["tvt", "inflam", "tumoral"]);
+  expect(errores).toEqual([]);
+  await ctx.close();
+});
+
+test("M42 · Neoplasia mamaria incidental y M43 · opciones nuevas de la ecografía", async ({ browser }) => {
+  const { ctx, page, errores } = await abrir(browser);
+  const caso = (motivo, signos) => page.evaluate(([motivo, signos]) => {
+    resetAll(); setEsp("c"); setSexo("he"); setEdad("e4"); setPeso("12"); setConc("alerta"); setMotivo(motivo);
+    signos.forEach((s) => toggleSign(s)); setEx("mam", "si");
+    const l = scoreDx(); const x = l.find((y) => y.d.id === "neo_mam");
+    return { top: l.map((y) => y.d.id), sc: x ? x.sc : null, neg: x ? x.neg : [] };
+  }, [motivo, signos]);
+  // Motivo digestivo: la masa mamaria del examen es un hallazgo incidental (−35)
+  const dig = await caso("dig", ["vom", "diar", "dabd"]);
+  expect(dig.top[0]).not.toBe("neo_mam");
+  expect(dig.neg.join(" ")).toContain("hallazgo incidental");
+  // Motivo «Parto, posparto o glándula mamaria»: sin cambio
+  const rep = await caso("rep", []);
+  expect(rep.top[0]).toBe("neo_mam");
+  expect(rep.neg.join(" ")).not.toContain("hallazgo incidental");
+  // M43: opciones nuevas antes de «Sin hallazgos», también en el hallazgo del cierre
+  const o = await page.evaluate(() => ({ q: QS.find((q) => q.id === "eco").o.map((x) => x[0]), c: labtOpts("eco").map((x) => x[0]) }));
+  for (const v of ["renal", "pared", "masaorg"]) { expect(o.q).toContain(v); expect(o.c).toContain(v); }
+  expect(o.q.indexOf("masaorg")).toBeLessThan(o.q.indexOf("n"));
+  expect(errores).toEqual([]);
+  await ctx.close();
+});
