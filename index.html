@@ -262,7 +262,7 @@ textarea,input,select{font-size:16px}
 .uso-max{position:absolute;top:0;left:0;font-size:11px;font-style:normal;color:var(--sub);font-family:var(--mono)}
 .uso-ejex{display:flex;justify-content:space-between;font-size:11px;color:var(--sub);margin-top:4px}
 .uso-h{display:grid;grid-template-columns:minmax(80px,38%) minmax(0,1fr) 44px;gap:8px;align-items:center;font-size:12.5px;padding:3px 0}
-.uso-h>span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.uso-h>span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.uso-ver>summary{list-style:none;cursor:pointer}.uso-ver>summary::-webkit-details-marker{display:none}.uso-ver>summary .uso-h>span:first-child::before{content:"▸ ";color:var(--sub)}.uso-ver[open]>summary .uso-h>span:first-child::before{content:"▾ "}.uso-sub{margin:0 0 6px 14px;padding-left:8px;border-left:2px solid var(--border)}.uso-sub .uso-h{font-size:12px}.uso-sub .uso-h i{opacity:.75}
 .uso-h>div{height:12px;background:var(--surface2);border-radius:0 4px 4px 0}
 .uso-h i{display:block;height:100%;background:var(--accent);border-radius:0 4px 4px 0;min-width:2px}
 .uso-h b{font-family:var(--mono);font-weight:500;text-align:right}
@@ -3611,7 +3611,7 @@ const VCAP={"14":"Enfermedades de la Piel y Tejido Subcutáneo","01":"Enfermedad
 // ═══════════════════════════════════════════════════════════════
 // V6 (v8.0): única fuente de la versión. Se usa en el título, el encabezado, la nota SOAP, el pie y el registro.
 // version.json (raíz del repositorio) debe tener los mismos valores: «Nuevo paciente» lo compara para actualizar.
-const MC_VERSION="8.0", MC_BUILD="2026-12-04a";
+const MC_VERSION="8.0", MC_BUILD="2026-12-06a";
 const MOTOR_VER=MC_VERSION; // nombre anterior (registro, scripts de catálogo, exportación y retroalimentación)
 document.title="HVCP ER Motor Clínico v"+MC_VERSION+" · registro en línea";
 {const h=document.getElementById("htitle");if(h)h.textContent="Motor Clínico de Urgencias v"+MC_VERSION+" · registro en línea";}
@@ -4229,6 +4229,21 @@ function fDur(min){if(min==null)return "—";if(min<60)return `${Math.round(min)
 function usoBarrasH(pares,unidad){
   const max=Math.max(1,...pares.map(p=>p[1]));
   return pares.length?pares.map(([n,v])=>`<div class="uso-h"><span title="${esc(n)}">${esc(n)}</span><div><i style="width:${v/max*100}%" title="${esc(n)}: ${v} ${unidad}"></i></div><b>${v}</b></div>`).join(""):`<p class="muted">Sin datos.</p>`}
+// Versión del motor agrupada (06/12/2026, pedido de la Dirección General): antes, cada compilación era una barra suelta
+// (v8.0+2026-12-04a, v8.0+2026-12-03b…). Ahora una barra por versión (v8.0, v7.9.7…) y, dentro, sus compilaciones de la más nueva a la más antigua.
+function usoVersiones(C){
+  const G=new Map();
+  C.forEach(c=>{const [v,b]=String(c.v||"?").split("+");const g=G.get(v)||{n:0,b:new Map()};g.n++;const k=b||"";g.b.set(k,(g.b.get(k)||0)+1);G.set(v,g)});
+  if(!G.size)return `<p class="muted">Sin datos.</p>`;
+  const vs=[...G.entries()].sort((a,b)=>b[0].localeCompare(a[0],"es",{numeric:true}));
+  const maxV=Math.max(1,...vs.map(([,g])=>g.n)),maxB=Math.max(1,...vs.flatMap(([,g])=>[...g.b.values()]));
+  const etq=b=>{const m=/^(\d{4})-(\d{2})-(\d{2})([a-z]?)$/.exec(b);return !b?"Sin compilación":m?`${m[3]}/${m[2]}/${m[1].slice(2)}${m[4]?" · "+m[4]:""}`:b};
+  const fila=(n,v,max,u,t)=>`<div class="uso-h"><span title="${esc(t||n)}">${n}</span><div><i style="width:${v/max*100}%" title="${esc(t||n)}: ${v} ${u}"></i></div><b>${v}</b></div>`;
+  return vs.map(([v,g],i)=>{const bs=[...g.b.entries()].sort((a,b)=>b[0].localeCompare(a[0]));
+    const sub=bs.length>1||bs[0][0]?bs.map(([b,n])=>fila(esc(etq(b))+(v===MC_VERSION&&b===MC_BUILD?' <em class="muted">· actual</em>':""),n,maxB,"casos","v"+v+(b?"+"+b:""))).join(""):"";
+    const cab=fila(`<b>v${esc(v)}</b> <span class="muted">(${bs.length})</span>`,g.n,maxV,"casos","v"+v+" · "+bs.length+" compilaci"+(bs.length>1?"ones":"ón"));
+    return sub?`<details class="uso-ver"${i===0?" open":""}><summary>${cab}</summary><div class="uso-sub">${sub}</div></details>`:cab}).join("");
+}
 function regUso(){
   const C=REG.casos;
   if(!C.length)return `<div class="empty">Sin casos en el período elegido.</div>`;
@@ -4255,7 +4270,6 @@ function regUso(){
   const turnos=cuenta(c=>turnoSV(c.f)),sem=cuenta(c=>DIAS_SEM[(new Date(diaSV(c.f)+"T12:00:00").getDay()+6)%7]);
   const esp=cuenta(c=>(P_ESP.find(x=>x[0]===c.ent.esp)||[0,"Sin especie"])[1]);
   const mot=Object.entries(cuenta(c=>c.ent.motivo?nombreMotivo(c.ent.motivo):"Sin motivo")).sort((a,b)=>b[1]-a[1]);
-  const ver=Object.entries(cuenta(c=>"v"+(c.v||"?"))).sort((a,b)=>b[1]-a[1]||b[0].localeCompare(a[0],"es",{numeric:true}));
   // Por veterinario o dispositivo
   const pv=new Map();
   C.forEach(c=>{const r=pv.get(c.por)||{n:c.vet||"—",casos:0,cerr:0,min:[],ses:0,uso:0};r.casos++;if(cerrado(REG.cierres.get(c.id)))r.cerr++;r.min.push(c.min);pv.set(c.por,r)});
@@ -4277,7 +4291,7 @@ function regUso(){
     ${card("Por día de la semana",usoBarrasH(DIAS_SEM.map(x=>[x,sem[x]||0]),"casos"))}
     ${card("Especie",usoBarrasH(Object.entries(esp).sort((a,b)=>b[1]-a[1]),"casos"))}
     ${card("Motivos de consulta más frecuentes",usoBarrasH(mot.slice(0,8),"casos"),mot.length>8?`Y ${mot.length-8} motivos más.`:"")}
-    ${card("Versión del motor",usoBarrasH(ver,"casos"),"Sirve para comparar indicadores antes y después de una actualización del catálogo.")}
+    ${card("Versión del motor",usoVersiones(C),"Agrupado por versión; entre paréntesis, cuántas compilaciones tiene. Toque una versión para ver sus compilaciones (una por cada cambio o análisis publicado), de la más nueva a la más antigua. Sirve para comparar indicadores antes y después de una actualización del catálogo.")}
   </div>
   ${card("Por veterinario o dispositivo",`<div class="uso-tabla"><table class="kcl"><tr><th>Veterinario o dispositivo</th><th class="n">Casos</th><th class="n">Cerrados</th><th class="n">Mediana hasta SOAP</th><th class="n">Sesiones</th><th class="n">Tiempo de uso</th></tr>
     ${filasV.map(r=>`<tr><td>${esc(r.n)}</td><td class="n">${r.casos}</td><td class="n">${r.casos?pct(r.cerr,r.casos):"—"}</td><td class="n">${fDur(mediana(r.min))}</td><td class="n">${REG.ses?r.ses:"—"}</td><td class="n">${REG.ses?fDur(r.uso):"—"}</td></tr>`).join("")}

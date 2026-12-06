@@ -1,5 +1,20 @@
 # Historial de cambios del Motor Clínico
 
+## v8.0 — compilación 2026-12-06a · 06/12/2026 07:35 · «Versión del motor» agrupada por versión en el panel de uso
+
+Pedido de la Dirección General el 06/12/2026: en el panel «Uso», cada compilación salía como una barra suelta (v7.9.7, v7.9.7+2026-11-25a, v8.0+2026-12-04a…), mezcladas y ordenadas por número de casos.
+
+- **Qué cambia (solo el panel de uso del registro; no cambia puntajes, listas, alertas, la nota SOAP ni el Excel):**
+  - Una barra por versión (v8.0, v7.9.7, v7.9.6), de la más nueva a la más antigua, con el total de casos. Entre paréntesis, el número de compilaciones.
+  - Al tocar una versión se despliegan sus compilaciones, una por cada cambio o análisis publicado, de la más nueva a la más antigua. Se muestran con fecha y letra (p. ej. «04/12/26 · a») y la que está en uso lleva «· actual».
+  - La versión más nueva aparece abierta. Una versión sin compilaciones (v7.9.6) queda como una sola barra.
+  - Función nueva `usoVersiones`.
+- **Verificación (antes del commit):**
+  - `node --check` del script: OK.
+  - Equivalencia, 800 casos con `EQ_REPORTE=1`: 800 idénticos.
+  - `tests/v8.spec.js`, `flujo.spec.js` y `sesion.spec.js`: OK. La prueba del Excel pasó con la librería xlsx local, porque en la nube el CDN está bloqueado.
+  - Vista probada en el teléfono (430 px) con las cifras de la captura de la Dirección: sin cortes de texto ni errores.
+
 ## v8.0 — compilación 2026-12-04a · 04/12/2026 11:03 · hemoparásitos con 4Dx positivo entran en la lista sin signos clave (M41)
 
 Autorizada («apruebo M41») y publicada («publica el cambio») por la Dirección General el 04/12/2026, del análisis de las 10:35.
