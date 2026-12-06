@@ -1,5 +1,17 @@
 # Historial de cambios del Motor Clínico
 
+## v8.0 — compilación 2026-12-06b · 06/12/2026 07:43 · «Versión del motor»: solo el total por versión
+
+Pedido de la Dirección General el 06/12/2026, después de ver la 2026-12-06a: no mostrar las compilaciones, solo el valor agrupado.
+
+- El gráfico muestra una sola barra por versión (v8.0, v7.9.7, v7.9.6), que suma todas sus compilaciones, de la versión más nueva a la más antigua. Se quita el detalle desplegable por compilación de la 2026-12-06a.
+- Solo el panel de uso: no cambia puntajes, listas, alertas, la nota SOAP ni el Excel.
+- **Verificación:**
+  - `node --check`: OK.
+  - Equivalencia, 800 casos: 800 idénticos.
+  - `tests/v8.spec.js`, `flujo.spec.js` y `sesion.spec.js`: OK. El Excel pasó con la librería xlsx local.
+  - Vista en el teléfono con las cifras de la captura: v8.0 180, v7.9.7 236, v7.9.6 1.
+
 ## v8.0 — compilación 2026-12-06a · 06/12/2026 07:35 · «Versión del motor» agrupada por versión en el panel de uso
 
 Pedido de la Dirección General el 06/12/2026: en el panel «Uso», cada compilación salía como una barra suelta (v7.9.7, v7.9.7+2026-11-25a, v8.0+2026-12-04a…), mezcladas y ordenadas por número de casos.
