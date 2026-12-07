@@ -1,5 +1,23 @@
 # Historial de cambios del Motor Clínico
 
+## v8.0 — compilación 2026-12-07a · 07/12/2026 11:53 · shock hipovolémico en paciente alerta con pulso normal (M45)
+
+Autorizada y publicada por la Dirección General el 07/12/2026 («aprobado y publica»), del análisis de las 10:35 sobre la exportación de las 10:44. Casos desde el 04/12 a las 16:00, porque el fin de semana no hubo exportación.
+
+- **M45 · Shock hipovolémico / hemorrágico (GEN-SIS-217).**
+  - **Por qué:** desde el 28/11 quedó 1.º en 6 casos y no se confirmó en ninguno: MC-LB266U, MC-GKGCKK, MC-AN5R8V, MC-XLASH9, MC-CAP4V6 y MC-PSB3AV. En 3 el paciente estaba alerta y con pulso femoral normal (MC-LB266U, MC-XLASH9 y MC-PSB3AV). La palidez, el TLLC prolongado o la deshidratación venían de la causa: panleucopenia, EII y ehrlichiosis.
+  - **Qué cambia (bloque antes de `const ST = {`):** con conciencia «Alerta» y pulso normal, baja 15 puntos, con el texto «Alerta y con pulso normal: buscar la causa de la palidez o del TLLC prolongado». Sigue en la lista. Se envuelve `scoreDx()` (como M42), se reordena y se recalculan los empates. Las alertas de triaje («Shock descompensado» y otras) no cambian.
+- **Verificación contra la 2026-12-06c (`HEAD`), antes del commit:**
+  - `node --check` del script: OK.
+  - **Registro desde el 28/11 (195 casos, exportación del 07/12 10:42):** cambian 15 listas, en todas solo el puntaje de Shock hipovolémico.
+    - Cambia el 1.er lugar en 3. MC-LB266U: panleucopenia (definitivo) 2.º → 1.º. MC-PSB3AV: ehrlichiosis (definitivo) 3.º → 2.º. MC-XLASH9: EII sigue 4.ª.
+    - Ningún definitivo empeora. No hay ningún shock hipovolémico confirmado entre los afectados.
+  - **Equivalencia, 800 casos con `EQ_REPORTE=1`:** 785 idénticos y 15 distintos, todos por Shock hipovolémico (−15 o fuera de la lista).
+    - 5 cambian el top-5 y 3 la lista de alta. En todos, la única diferencia es que baja Shock hipovolémico.
+    - 1 agrega el aviso informativo «Pregunta que más ayuda a diferenciar» porque cambió el diagnóstico que compite.
+    - Los otros 10 cambian solo por debajo del top-5 o en las vistas.
+  - `tests/v8.spec.js`, `flujo.spec.js` y `sesion.spec.js`: OK, con una prueba nueva de M45. Se omiten 5 que necesitan Supabase. La prueba del Excel pasó con la librería xlsx local, porque en la nube el CDN está bloqueado.
+
 ## v8.0 — compilación 2026-12-06c · 06/12/2026 · se publican M42, M43 y M44 (compilación 2026-12-04b de la PC) junto con los cambios del 06/12
 
 La Dirección General pidió subirlas el 06/12/2026 («Ok, actualiza»). Las aprobó el 04/12; el detalle está en la sección 2026-12-04b. Esa compilación quedó en la rama `propuesta/m42-m44` y nunca llegó a `main`. Ahora se integra sobre la 2026-12-06b. Se conserva el gráfico «Versión del motor» de un solo total por versión. La rama `propuesta/m41-malassezia` es una versión anterior de la propuesta de Malassezia y M44 la reemplaza: no debe integrarse. Desde la nube no se pudo borrar; se puede borrar en GitHub.

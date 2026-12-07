@@ -2880,6 +2880,19 @@ DX.push(Object.assign({b:0,fl:"mant",z:false,r:[],lab:[]},{id:"malassezia",n:"De
 {const a=D("alergia_piel"); if(a) a.s.seb=5;}
 R("pioderma","citop",["cocos"],15,"Cocos en la citología de piel");
 })();
+// ═══ 07/12/2026 · M45 · Shock hipovolémico en paciente alerta con pulso normal · autorizada por la Dirección General ═══
+// Origen: desde el 28/11, «Shock hipovolémico / hemorrágico» quedó 1.º en 6 casos y no se confirmó en ninguno (MC-LB266U, MC-GKGCKK,
+// MC-AN5R8V, MC-XLASH9, MC-CAP4V6, MC-PSB3AV). En 3 de ellos el paciente estaba alerta y con pulso femoral normal (MC-LB266U,
+// MC-XLASH9, MC-PSB3AV): la palidez, el TLLC prolongado o la deshidratación venían de la causa (panleucopenia, EII, ehrlichiosis).
+// Con conciencia «Alerta» y pulso normal, baja 15 puntos y se indica; sigue en la lista. Las alertas de triaje no cambian.
+{const _sdh=scoreDx; scoreDx=function(){const l=_sdh.apply(this,arguments);
+  if(ST.conc!=="alerta"||!ST.ex||ST.ex.pulso!=="n") return l;
+  const x=l.find(y=>y.d.id==="shock_hipo"); if(!x) return l;
+  x.sc-=15; x.neg.push("Alerta y con pulso normal: buscar la causa de la palidez o del TLLC prolongado");
+  const out=l.filter(y=>y.sc>=8);
+  out.sort((a,b)=>(b.sc-a.sc)||(b.nr-a.nr)||((b.d.prio||1)-(a.d.prio||1)));
+  out.forEach((y,i)=>{y.tie=(out[i-1]&&out[i-1].sc===y.sc)||(out[i+1]&&out[i+1].sc===y.sc)});
+  return out;};}
 const ST = {hxs:new Set(),motivo2:null,soapSel:new Set(),openSys:new Set(),motivo:null,esp:null,peso:null,edad:null,sexo:null,hemo:null,vac:new Set(),signs:new Set(),ans:{},open:new Set(),
   fl:{tipo:"rl",desh:"0",horas:"24",perd:0,form:"b",ped:false,na:"",iris:{crea:"",sdma:"",upc:"",pas:""}}};
 
@@ -3666,7 +3679,7 @@ const VCAP={"14":"Enfermedades de la Piel y Tejido Subcutáneo","01":"Enfermedad
 // ═══════════════════════════════════════════════════════════════
 // V6 (v8.0): única fuente de la versión. Se usa en el título, el encabezado, la nota SOAP, el pie y el registro.
 // version.json (raíz del repositorio) debe tener los mismos valores: «Nuevo paciente» lo compara para actualizar.
-const MC_VERSION="8.0", MC_BUILD="2026-12-06c";
+const MC_VERSION="8.0", MC_BUILD="2026-12-07a";
 const MOTOR_VER=MC_VERSION; // nombre anterior (registro, scripts de catálogo, exportación y retroalimentación)
 document.title="HVCP ER Motor Clínico v"+MC_VERSION+" · registro en línea";
 {const h=document.getElementById("htitle");if(h)h.textContent="Motor Clínico de Urgencias v"+MC_VERSION+" · registro en línea";}

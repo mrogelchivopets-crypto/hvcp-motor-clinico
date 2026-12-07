@@ -780,3 +780,22 @@ test("M42 · Neoplasia mamaria incidental y M43 · opciones nuevas de la ecograf
   expect(errores).toEqual([]);
   await ctx.close();
 });
+
+test("M45 · Shock hipovolémico baja 15 con paciente alerta y pulso normal", async ({ browser }) => {
+  const { ctx, page, errores } = await abrir(browser);
+  const caso = (conc, pulso) => page.evaluate(([conc, pulso]) => {
+    resetAll(); setEsp("f"); setSexo("mc"); setEdad("e1"); setPeso("4"); setConc(conc); setMotivo("dig");
+    ["diar", "vom"].forEach((s) => toggleSign(s));
+    setEx("muc", "pali"); setEx("tllc", "l"); setEx("pulso", pulso); setEx("dh", "7");
+    const l = scoreDx(); const x = l.find((y) => y.d.id === "shock_hipo");
+    return { sc: x ? x.sc : null, neg: x ? x.neg : [] };
+  }, [conc, pulso]);
+  const alerta = await caso("alerta", "n"), debil = await caso("alerta", "deb"), dep = await caso("dep", "n");
+  // Solo con conciencia «Alerta» y pulso normal: −15 y el aviso; con pulso débil o deprimido, sin cambio
+  expect(alerta.neg.join(" ")).toContain("Alerta y con pulso normal");
+  expect(debil.neg.join(" ")).not.toContain("Alerta y con pulso normal");
+  expect(dep.neg.join(" ")).not.toContain("Alerta y con pulso normal");
+  if (alerta.sc !== null && dep.sc !== null) expect(dep.sc - alerta.sc).toBe(15);
+  expect(errores).toEqual([]);
+  await ctx.close();
+});
