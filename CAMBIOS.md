@@ -1,5 +1,21 @@
 # Historial de cambios del Motor Clínico
 
+## v8.0 — compilación 2026-12-08a · 08/12/2026 11:18 · aviso de valor improbable en los laboratorios del cierre (M46)
+
+Autorizada y publicada por la Dirección General el 08/12/2026 («apruebo M46 y publica»), del análisis de las 10:35 sobre la exportación de las 10:00 (casos desde el 07/12 a las 16:35).
+
+- **M46 · Aviso de valor improbable en los laboratorios del cierre (solo interfaz; no cambia puntajes).**
+  - **Por qué:** 3 cierres con sodio de 110–112 mmol/L en pacientes alerta, sin signos de hiponatremia: MC-25RLKT, MC-YVERYQ y MC-PVCZGQ. Además, los dos últimos tienen el mismo K (4,2) y el mismo BUN (13). Es probable que sea un error de captura o de unidad. Estos valores le dicen al motor «hiponatremia y Na/K bajo» (`regDatosCierre`) y pasan al Excel.
+  - **Qué cambia:** función nueva `labsImprobables` y rangos `LAB_RANGO`, junto a `LABN`. Al guardar el cierre, si Na < 120 o > 180 mmol/L, K < 2 o > 9 mmol/L, glucosa < 20 o > 800 mg/dL, Hto < 5 o > 80 % o creatinina > 20 mg/dL, se pide confirmar: «Valor fuera del rango habitual: … Revise el valor y la unidad. ¿Confirmar y guardar?». Si el médico confirma, se guarda igual; si no, vuelve al formulario. Es una edición puntual en `regGuardarCierre()`, después del aviso M9 del hallazgo.
+- **Verificación contra la 2026-12-07a (`HEAD`), antes del commit:**
+  - `node --check` del script: OK.
+  - **Registro desde el 28/11 (206 casos, exportación del 08/12 10:00):** 206 listas idénticas antes y después, con y sin los resultados del cierre.
+  - **Equivalencia, 800 casos con `EQ_REPORTE=1`:** 800 idénticos.
+  - `tests/v8.spec.js`: 34 OK. La prueba del Excel pasó con la librería xlsx local, porque en la nube el CDN está bloqueado. `flujo.spec.js` y `sesion.spec.js`: OK; se omiten 5 que necesitan Supabase.
+  - **Prueba del aviso en la página:**
+    - Na 110: pide confirmar. Si el médico cancela, no se guarda; si confirma, se guarda.
+    - Na 144: se guarda sin aviso.
+
 ## v8.0 — compilación 2026-12-07a · 07/12/2026 11:53 · shock hipovolémico en paciente alerta con pulso normal (M45)
 
 Autorizada y publicada por la Dirección General el 07/12/2026 («aprobado y publica»), del análisis de las 10:35 sobre la exportación de las 10:44. Casos desde el 04/12 a las 16:00, porque el fin de semana no hubo exportación.

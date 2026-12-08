@@ -3679,7 +3679,7 @@ const VCAP={"14":"Enfermedades de la Piel y Tejido Subcutáneo","01":"Enfermedad
 // ═══════════════════════════════════════════════════════════════
 // V6 (v8.0): única fuente de la versión. Se usa en el título, el encabezado, la nota SOAP, el pie y el registro.
 // version.json (raíz del repositorio) debe tener los mismos valores: «Nuevo paciente» lo compara para actualizar.
-const MC_VERSION="8.0", MC_BUILD="2026-12-07a";
+const MC_VERSION="8.0", MC_BUILD="2026-12-08a";
 const MOTOR_VER=MC_VERSION; // nombre anterior (registro, scripts de catálogo, exportación y retroalimentación)
 document.title="HVCP ER Motor Clínico v"+MC_VERSION+" · registro en línea";
 {const h=document.getElementById("htitle");if(h)h.textContent="Motor Clínico de Urgencias v"+MC_VERSION+" · registro en línea";}
@@ -3696,6 +3696,9 @@ const REG_INICIO=new Date(2026,9,1);
 const CONF=[["histo","Histopatología o necropsia",1],["lab","Prueba de laboratorio específica",1],["img","Imagen diagnóstica",1],["qx","Hallazgo quirúrgico",1],["resp","Respuesta al tratamiento",0],["clin","Solo criterio clínico",0]];
 const CONF_OBJ=new Set(CONF.filter(x=>x[2]).map(x=>x[0]));
 const LABN=[["lact","Lactato","mmol/L"],["glu","Glucosa","mg/dL"],["hto","Hematocrito","%"],["st","Proteínas totales","g/dL"],["bun","BUN","mg/dL"],["crea","Creatinina","mg/dL"],["na","Sodio","mmol/L"],["k","Potasio","mmol/L"]];
+// M46 (08/12/2026): valores improbables en los laboratorios del cierre. Solo pide confirmar antes de guardar; no cambia el motor.
+const LAB_RANGO={na:[120,180],k:[2,9],glu:[20,800],hto:[5,80],crea:[null,20]};
+function labsImprobables(L){return Object.entries(LAB_RANGO).filter(([id,[lo,hi]])=>L&&L[id]!=null&&((lo!=null&&L[id]<lo)||(hi!=null&&L[id]>hi))).map(([id])=>{const r=LABN.find(x=>x[0]===id);return `${r[1]} ${L[id]} ${r[2]}`})}
 const LABT=[["parvo","SNAP parvovirus",["pos","neg"]],["4dx","SNAP 4Dx",["pos","neg"]],["felv","FeLV / FIV",["pos","neg"]],["frotis","Frotis de hemoparásitos",["pos","neg"]],["autoag","Autoaglutinación",["pos","neg"]],["afast","AFAST: líquido libre",["pos","neg"]],["tfast","TFAST",["anormal","normal"]],["rxt","Radiografía de tórax",["anormal","normal"]],["rxa","Radiografía de abdomen",["anormal","normal"]],["rxcab","Radiografía de cabeza",["anormal","normal"]],["rxcad","Radiografía de cadera",["anormal","normal"]],["eco","Ecografía abdominal",["anormal","normal"]],["uri","Urianálisis",["anormal","normal"]]];
 const TLBL={pos:"Positivo",neg:"Negativo",anormal:"Anormal",normal:"Normal"};
 // Hallazgo específico de los exámenes del cierre (24/11/2026). Usa las opciones de la pregunta equivalente del motor
@@ -4197,6 +4200,7 @@ async function regGuardarCierre(){
   const fh=labtFaltan(E.tests);
   if(fh.length){regEdAviso("No se guardó: indique el hallazgo principal de "+fh.map(id=>(LABT.find(x=>x[0]===id)||[,id])[1]).join(", ")+" (o «No determinado»).",true);return}
   if(!E.dx&&!E.sinDx&&!conDatos){regEdAviso("Registre el diagnóstico definitivo (o «Sin diagnóstico definitivo») antes de guardar.",true);return}
+  {const li=labsImprobables(E.labs);if(li.length&&!confirm("Valor fuera del rango habitual: "+li.join(", ")+". Revise el valor y la unidad. ¿Confirmar y guardar?"))return}
   if(!E.dx&&!E.sinDx&&!confirm("No registró el diagnóstico definitivo. Se guardarán los resultados y el caso seguirá pendiente. ¿Continuar?"))return;
   const doc=JSON.parse(JSON.stringify({...E,fc:new Date().toISOString(),por:REG.uid||null,medicoId:MED?MED.id:null}));
   if(String(doc.notas||"").length>600)doc.notas=String(doc.notas).slice(0,600);
