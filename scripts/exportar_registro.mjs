@@ -41,7 +41,17 @@ function generarTablero(carpeta) {
   const g1 = join(DIR_TABLERO, "generar_tablero.py"), g2 = join(DIR_TABLERO, "generar_tablero_html.py");
   if (!existsSync(g1) || !existsSync(g2)) return "tablero: no se encontraron los scripts";
   const dt = join(carpeta, "Reportes", "tablero");
-  const py = (args) => execFileSync(process.env.PYTHON || "python", ["-I", ...args], { stdio: "pipe", timeout: 120000 });
+  // En Windows «python» puede ser el acceso directo de la Microsoft Store (WindowsApps), que no ejecuta nada:
+  // se usa el lanzador «py» y, si no existe, «python». La variable PYTHON tiene prioridad.
+  const pyCmds = process.env.PYTHON ? [process.env.PYTHON] : (process.platform === "win32" ? ["py", "python"] : ["python3", "python"]);
+  const py = (args) => {
+    let err;
+    for (const cmd of pyCmds) {
+      try { return execFileSync(cmd, ["-I", ...args], { stdio: "pipe", timeout: 120000 }); }
+      catch (e) { if (e.code !== "ENOENT") throw e; err = e; }
+    }
+    throw err;
+  };
   // Datos que faltaron para el 1.er lugar (simulación en el motor); si falla, el tablero se genera igual sin esa sección.
   const om = join(dt, "omisiones.json"), gom = join(DIR_TABLERO, "omisiones.mjs");
   try { if (existsSync(gom)) execFileSync(process.execPath, [gom, join(carpeta, "datos", "registro.json"), join(RAIZ, "index.html"), om], { cwd: RAIZ, stdio: "pipe", timeout: 300000 }); }

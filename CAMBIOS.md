@@ -1,5 +1,14 @@
 # Historial de cambios del Motor Clínico
 
+## Script de exportación · 11/12/2026 · el tablero usa el lanzador `py` en Windows (no cambia el motor)
+
+Autorizado por la Dirección General el 11/12/2026 («si»). Desde el 09/12 cada exportación terminaba con «tablero: ERROR no se encontró Python»: en cp-admin01 el comando `python` apunta al acceso directo de la Microsoft Store.
+
+- **Qué cambia (`scripts/exportar_registro.mjs`, `generarTablero`):** en Windows se usa `py` y, si no existe, `python`; en otros sistemas, `python3` y luego `python`. La variable `PYTHON` sigue teniendo prioridad.
+- No cambia `index.html`, `MC_BUILD` ni `version.json`: puntajes, listas, alertas y nota SOAP quedan iguales.
+- **Verificación:** `node --check` del script: OK. Prueba del respaldo: si el primer comando no existe, usa el siguiente.
+- Para que surta efecto, cp-admin01 debe tener el repositorio al día (`git pull`), lo que la exportación hace sola al empezar si no hay cambios locales.
+
 ## v8.0 — compilación 2026-12-08a · 08/12/2026 11:18 · aviso de valor improbable en los laboratorios del cierre (M46)
 
 Autorizada y publicada por la Dirección General el 08/12/2026 («apruebo M46 y publica»), del análisis de las 10:35 sobre la exportación de las 10:00 (casos desde el 07/12 a las 16:35).
