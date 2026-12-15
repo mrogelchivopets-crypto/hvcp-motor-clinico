@@ -227,7 +227,15 @@ function render() {
   $("#t-venc").innerHTML = tabla(["Caso", "Registro", "Horas", "Médico o dispositivo", "Especie"], S.filter((c) => c.cerrado_por_tiempo).sort((a, b) => b.horas - a.horas).map((c) => [c.id, c.fecha, c.horas, c.medico || c.dispositivo, c.especie]), [2]);
 }
 let ATAJO = "Todo";
-document.querySelectorAll(".ordbtn").forEach((b) => b.addEventListener("click", () => { ORDEN = b.dataset.o; try { localStorage.setItem("tablero_orden", ORDEN); } catch (e) { /* sin almacenamiento: solo esta vista */ } render(); }));
+// El selector también va debajo del título de cada sección que se puede ordenar (todos los botones quedan sincronizados)
+const ORD_SEL = `<button type="button" class="ordbtn" data-o="num">Mayor a menor</button><button type="button" class="ordbtn" data-o="az">A–Z</button>`;
+[...new Set(["t-x", "t-omis", "t-sis", "t-dx", "t-med", "g-turno", "t-conc"].map((i) => document.getElementById(i).closest("section")))].forEach((sec) => {
+  const d = document.createElement("div"); d.className = "orden ordsec"; d.setAttribute("role", "group"); d.setAttribute("aria-label", "Ordenar esta lista");
+  d.innerHTML = "<span>Ordenar:</span>" + ORD_SEL; sec.querySelector("h2").after(d); });
+document.querySelectorAll(".ordbtn").forEach((b) => b.addEventListener("click", () => {
+  ORDEN = b.dataset.o; try { localStorage.setItem("tablero_orden", ORDEN); } catch (e) { /* sin almacenamiento: solo esta vista */ }
+  // El botón pulsado se queda en el mismo lugar de la pantalla aunque cambie el alto de las listas de arriba
+  const y0 = b.getBoundingClientRect().top; render(); const dy = b.getBoundingClientRect().top - y0; if (dy) scrollBy(0, dy); }));
 function poner(d, h, atajo) { ATAJO = atajo || null; $("#desde").value = d < MIN ? MIN : d; $("#hasta").value = h > MAX ? MAX : h; render(); }
 const ultimo = MAX, rapidos = [["Último día", ultimo, ultimo], ["Ayer", addDias(ultimo, -1), addDias(ultimo, -1)], ["7 días", addDias(ultimo, -6), ultimo], ["30 días", addDias(ultimo, -29), ultimo], ["Este mes", ultimo.slice(0, 8) + "01", ultimo], ["Todo", MIN, MAX]];
 $("#rapidos").innerHTML = rapidos.map(([t, d, h]) => `<button type="button" class="rapido" data-d="${d < MIN ? MIN : d}" data-h="${h}">${t}</button>`).join("");
@@ -251,7 +259,7 @@ h1{{font-size:1.6rem;margin:0;text-wrap:balance}} h2{{font-size:1.1rem;margin:0}
 .filtro{{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 0;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}}
 .filtro label{{font-size:.85rem;color:var(--mut);display:flex;gap:6px;align-items:center}}
 .filtro input{{font:inherit;padding:5px 8px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--fg)}}
-.orden{{display:flex;flex-wrap:wrap;gap:6px;align-items:center}} .orden span{{font-size:.85rem;color:var(--mut)}}
+.orden{{display:flex;flex-wrap:wrap;gap:6px;align-items:center}} .orden span{{font-size:.85rem;color:var(--mut)}} .ordsec .ordbtn{{font-size:.8rem;padding:3px 10px}}
 .rapido,.ordbtn{{font:inherit;font-size:.85rem;padding:5px 10px;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--fg);cursor:pointer}}
 .rapido.on,.ordbtn.on{{background:var(--c1);border-color:var(--c1);color:#fff}} #rango{{font-weight:600;font-size:.9rem}}
 .tiles{{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:12px}}

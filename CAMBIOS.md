@@ -4,6 +4,7 @@
 
 - **Qué cambia (`scripts/tablero/generar_tablero_html.py`):** en la barra del filtro de fechas hay un grupo nuevo, «Ordenar listas», con los botones «Mayor a menor» (predeterminado) y «A–Z».
   - Todas las listas de abajo se reordenan al momento.
+  - El mismo selector («Ordenar: Mayor a menor | A–Z») está también debajo del título de cada sección que se puede ordenar: exámenes recomendados, «¿Qué faltó…?», acierto por sistema, acierto por diagnóstico, por médico, casos por turno y grupos aparte. Melvyn no lo encontraba en la barra de arriba. Todos los botones están sincronizados, y el botón pulsado se queda en el mismo lugar de la pantalla.
   - La elección se guarda en el navegador (`tablero_orden`). Si el navegador no deja guardar, se usa «Mayor a menor» y no da error.
   - El orden se hace con una sola función, `ordenarLista`. En «Mayor a menor» conserva los desempates de antes. En «A–Z» ordena en español: las tildes no separan (Á junto a A) y la Ñ va después de la N; con el mismo nombre, va primero el número mayor.
   - La nota de «Por médico» y la de «Cómo se calculan los indicadores» dicen «en orden alfabético» cuando se elige A–Z.
