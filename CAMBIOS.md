@@ -1,5 +1,38 @@
 # Historial de cambios del Motor Clínico
 
+## Tablero · 15/12/2026 · orden alfabético o de mayor a menor en las listas (pedido por Melvyn)
+
+- **Qué cambia (`scripts/tablero/generar_tablero_html.py`):** en la barra del filtro de fechas hay un grupo nuevo, «Ordenar listas», con los botones «Mayor a menor» (predeterminado) y «A–Z».
+  - Todas las listas de abajo se reordenan al momento.
+  - La elección se guarda en el navegador (`tablero_orden`). Si el navegador no deja guardar, se usa «Mayor a menor» y no da error.
+  - El orden se hace con una sola función, `ordenarLista`. En «Mayor a menor» conserva los desempates de antes. En «A–Z» ordena en español: las tildes no separan (Á junto a A) y la Ñ va después de la N; con el mismo nombre, va primero el número mayor.
+  - La nota de «Por médico» y la de «Cómo se calculan los indicadores» dicen «en orden alfabético» cuando se elige A–Z.
+- **Listas que obedecen al selector:**
+  - Exámenes recomendados: «Casos en que se recomendó cada área» y «Cada examen, por área», tanto las áreas como los exámenes dentro de cada una.
+  - «Datos que más faltaron»: primero se eligen los 20 más frecuentes y después se ordenan, así que en A–Z aparecen los mismos 20 datos.
+  - Acierto por sistema y acierto por diagnóstico.
+  - Por médico: los «Sin perfil · disp. …» van siempre al final, en los dos modos.
+  - Casos por turno.
+  - Grupos aparte (estado de conciencia y estado hemodinámico): «Crítico ER (marcado alguna vez)» sigue primero y «Sin marcar» sigue al final.
+- **Listas que no cambian:**
+  - Los tramos de tiempo siguen de menor a mayor.
+  - Casos por día y las columnas por día siguen en orden cronológico.
+  - «Casos en que el motor no acertó» y el detalle caso por caso de «¿Qué faltó…?» siguen del más reciente al más antiguo.
+  - «Cerrados por tiempo» sigue de más a menos horas.
+  - «Diagnósticos definitivos que el motor no tiene» es una lista de casos.
+  - Su orden tiene un sentido temporal o clínico.
+- No cambia el motor (`index.html`, `MC_BUILD` ni `version.json`).
+- **Verificación:**
+  - `py_compile` de los dos scripts del tablero y `node --check` del script generado: OK.
+  - Se generó con la exportación del 15/12 (541 casos) y se comparó con el tablero anterior en «Mayor a menor». En 22 listas y en los rangos «Todo», «7 días», «Último día», «Ayer», «30 días» y «Este mes», el orden y el contenido son idénticos.
+  - En A–Z, en todos esos rangos:
+    - todas las listas del selector quedan en orden alfabético;
+    - los «Sin perfil» quedan al final y las filas fijas de los grupos no se mueven;
+    - «Datos que más faltaron» muestra los mismos 20 datos;
+    - las listas que no cambian quedan iguales.
+  - Al recargar, recuerda el modo. Con el almacenamiento bloqueado funciona sin error.
+  - Escritorio y celular (390 × 844), en claro y oscuro: sin desplazamiento horizontal ni errores en la consola.
+
 ## Script de exportación · 11/12/2026 · el tablero usa el lanzador `py` en Windows (no cambia el motor)
 
 Autorizado por la Dirección General el 11/12/2026 («si»). Desde el 09/12 cada exportación terminaba con «tablero: ERROR no se encontró Python»: en cp-admin01 el comando `python` apunta al acceso directo de la Microsoft Store.
