@@ -1,5 +1,36 @@
 # Historial de cambios del Motor Clínico
 
+## Tablero · 15/12/2026 · flechas para ordenar cada tabla por cualquier columna (pedido por Melvyn; reemplaza el selector «Ordenar listas»)
+
+Melvyn prefirió, en lugar de un solo botón para todo el tablero, una flecha en cada indicador para ordenar cada tabla como quiera. Se quita el selector «Ordenar listas» de la entrada anterior (mismo día), y la página vuelve al orden de siempre más las flechas.
+
+- **Qué cambia (`scripts/tablero/generar_tablero_html.py`):** el título de cada columna de todas las tablas lleva una flecha (⇅). Las tablas siguen mostrando por defecto su orden de siempre.
+  - 1.er toque: de mayor a menor si la columna es de números, porcentajes, tiempos o fechas (la más reciente primero); A–Z si es de texto. Se ordena en español: las tildes no separan y la Ñ va después de la N.
+  - 2.º toque: al revés (▲).
+  - 3.er toque: vuelve al orden original (⇅).
+  - Los empates conservan el orden original, y las celdas vacías («—») van siempre al final.
+  - Cada tabla recuerda su orden en el navegador (`tablero_orden_cols`), también al cambiar las fechas y al recargar. Si el navegador no deja guardar, funciona igual sin recordar.
+  - **Filas que no se mueven:**
+    - «Crítico ER (marcado alguna vez)» va siempre primero.
+    - «Sin marcar» va siempre al final.
+    - La fila de total va siempre al final.
+    - En «Por médico», los «Sin perfil · disp. …» se ordenan entre ellos y van siempre al final.
+  - Las gráficas de barras («Casos en que se recomendó cada área», «Casos por turno», tramos de tiempo) y las columnas por día no cambian.
+  - Un aviso bajo el encabezado y la nota «Cómo se calculan los indicadores» explican cómo usar las flechas.
+- No cambia el motor (`index.html`, `MC_BUILD` ni `version.json`).
+- **Verificación:**
+  - `py_compile` de los dos scripts del tablero y `node --check` del script generado: OK.
+  - Se generó con la exportación del 15/12 (541 casos). Sin tocar las flechas, el contenido y el orden de todas las tablas y gráficas son idénticos al tablero anterior en «Todo», «7 días», «Último día», «Ayer», «30 días» y «Este mes».
+  - **Se probaron:**
+    - A–Z, Z–A y regreso al orden original («Acierto por diagnóstico»);
+    - números («Top-3» y «% cerrado», con las celdas «—» al final);
+    - tiempos (medianas) y fechas («Perfil creado», «Cerrados por tiempo» y «Casos en que el motor no acertó», la más reciente primero);
+    - las filas fijas de los grupos y del total;
+    - los «Sin perfil» al final;
+    - una tabla de «Cada examen, por área».
+  - El orden se conserva al cambiar las fechas y al recargar. Con el almacenamiento bloqueado no da error.
+  - Escritorio y celular (390 × 844), en claro y oscuro: sin desplazamiento horizontal de la página ni errores en la consola.
+
 ## Tablero · 15/12/2026 · orden alfabético o de mayor a menor en las listas (pedido por Melvyn)
 
 - **Qué cambia (`scripts/tablero/generar_tablero_html.py`):** en la barra del filtro de fechas hay un grupo nuevo, «Ordenar listas», con los botones «Mayor a menor» (predeterminado) y «A–Z».

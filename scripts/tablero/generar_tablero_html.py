@@ -43,9 +43,13 @@ const TRAMOS_SOAP = [[5, "Menos de 5 min"], [10, "5 a 10 min"], [15, "10 a 15 mi
 const TRAMOS_CIERRE = [[30, "Menos de 30 min"], [60, "30 min a 1 h"], [240, "1 a 4 h"], [720, "4 a 12 h"], [1440, "12 a 24 h"], [Infinity, "Más de 24 h"]];
 function tramos(L, T) { const n = L.length, o = T.map(([, t]) => [t, 0]); L.forEach((v) => { o[T.findIndex(([lim]) => v < lim)][1]++; }); return o.map(([t, k]) => [t, k, `${t}: ${k} de ${n} casos (${pct(pctv(k, n))})`]); }
 const limpio = (s) => s.replace(/^¿(.*?)\?\s*→\s*«(.*)»$/, "$1: $2").replace(/\s*→\s*«(.*)»$/, ": $1");
+// Cada título de columna lleva una flecha (⇅) para ordenar la tabla por esa columna (ver ordenarTabla).
+// Fila: arreglo de valores o {v, cls, fijo}; fijo = "arriba" | "abajo" (no se mueven) | "grupo" (se ordenan aparte, al final).
+// Un valor puede ser {t, k}: t se muestra y k se usa para ordenar (p. ej. la fecha completa).
 function tabla(cab, filas, num = []) {
-  const th = cab.map((h, i) => `<th class="${num.includes(i) ? "n" : ""}">${esc(h)}</th>`).join("");
-  const tb = filas.length ? filas.map((f) => "<tr" + (f.cls ? ` class="${f.cls}"` : "") + ">" + (f.v || f).map((v, i) => `<td class="${num.includes(i) ? "n" : ""}">${esc(v)}</td>`).join("") + "</tr>").join("")
+  const th = cab.map((h, i) => `<th class="${num.includes(i) ? "n" : ""}" aria-sort="none"><button type="button" class="ocol" data-c="${i}" title="Ordenar por «${esc(h)}»">${esc(h)}<span class="fl" aria-hidden="true">⇅</span></button></th>`).join("");
+  const celda = (v, i) => { const o = v != null && typeof v === "object"; return `<td class="${num.includes(i) ? "n" : ""}"${o ? ` data-k="${esc(v.k)}"` : ""}>${esc(o ? v.t : v)}</td>`; };
+  const tb = filas.length ? filas.map((f, j) => `<tr data-i="${j}"` + (f.cls ? ` class="${f.cls}"` : "") + ((f.fijo || (f.cls === "tot" && "abajo")) ? ` data-fijo="${f.fijo || "abajo"}"` : "") + ">" + (f.v || f).map(celda).join("") + "</tr>").join("")
     : `<tr><td colspan="${cab.length}">Ninguno en este rango.</td></tr>`;
   return `<div class="tw"><table><thead><tr>${th}</tr></thead><tbody>${tb}</tbody></table></div>`;
 }
@@ -98,25 +102,43 @@ function barra100(segs, total, W = 760) {
     if (x1 - x0 > 24) o += `<text class="inv" x="${((x0 + x1) / 2).toFixed(1)}" y="17" dy="0.35em" text-anchor="middle">${v}</text>`; o += "</g>"; });
   return o + "</svg>";
 }
-// Orden de las listas: «num» (mayor a menor, predeterminado) o «az» (alfabético). Se recuerda en el navegador.
-let ORDEN = "num";
-try { if (localStorage.getItem("tablero_orden") === "az") ORDEN = "az"; } catch (e) { ORDEN = "num"; }
-// L: arreglo; nom(x): texto; num(x): número principal; extra(x): desempate numérico opcional (un número o una lista de números,
-// de mayor a menor). Una lista permite conservar el orden de hoy cuando el desempate es la posición original (-índice).
-const cmpExtra = (x, y) => { if (!Array.isArray(x)) return y - x; for (let i = 0; i < x.length; i++) if (y[i] !== x[i]) return y[i] - x[i]; return 0; };
-function ordenarLista(L, nom, num, extra = () => 0) {
-  return L.sort(ORDEN === "az"
-    ? (a, b) => String(nom(a)).localeCompare(String(nom(b)), "es", { sensitivity: "base" }) || num(b) - num(a)
-    : (a, b) => num(b) - num(a) || cmpExtra(extra(a), extra(b)) || String(nom(a)).localeCompare(String(nom(b)), "es"));
+// Orden por columna: 1.er toque, de mayor a menor (números) o A–Z (texto); 2.º, al revés; 3.º, vuelve al orden original.
+// Se recuerda por tabla en este navegador (tablero_orden_cols). Las celdas vacías («—») van siempre al final.
+let ORDC = {};
+try { ORDC = JSON.parse(localStorage.getItem("tablero_orden_cols") || "{}") || {}; } catch (e) { ORDC = {}; }
+const claveTabla = (t) => { const c = t.closest("[id]"), a = t.closest(".area"); return (c ? c.id : "") + (a ? ":" + a.querySelector("h3").firstChild.textContent.trim() : ""); };
+function claveCelda(td) {
+  const s = (td.dataset.k != null ? td.dataset.k : td.textContent).trim(); if (!s || s === "—") return null;
+  // Fechas: «2026-12-15 10:50» y «28/11/2026» se ordenan como números (primer toque: la más reciente)
+  let m = s.match(/^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{2}):(\d{2}))?$/); if (m) return +(m[1] + m[2] + m[3] + (m[4] || "00") + (m[5] || "00"));
+  m = s.match(/^(\d{2})\/(\d{2})\/(\d{4})$/); if (m) return +(m[3] + m[2] + m[1] + "0000");
+  m = s.match(/^(?:(\d+) d)?\s*(?:(\d+) h)?\s*(?:(\d+) min)?$/); if (m && (m[1] || m[2] || m[3])) return (+m[1] || 0) * 1440 + (+m[2] || 0) * 60 + (+m[3] || 0);
+  m = s.match(/^(-?\d+(?:,\d+)?)(?:\s*%|\.º)?(?:\s*[(–].*)?$/); if (m) return +m[1].replace(",", ".");
+  return s;
 }
-// Posición original de cada elemento, para desempatar como el orden estable de hoy
-const posiciones = (L) => { const m = new Map(); L.forEach((x, i) => m.set(x, i)); return (x) => -m.get(x); };
+const filasDatos = (t) => [...t.tBodies[0].rows].filter((r) => r.dataset.i != null);
+function esNumerica(t, c) { const v = filasDatos(t).map((r) => r.cells[c] ? claveCelda(r.cells[c]) : null).filter((x) => x != null), n = v.filter((x) => typeof x === "number").length; return n > 0 && n >= v.length - n; }
+function ordenarTabla(t) {
+  const k = claveTabla(t), F = filasDatos(t), nc = t.tHead.rows[0].cells.length; let st = ORDC[k]; if (st && !(st[0] < nc)) st = null;
+  [...t.tHead.rows[0].cells].forEach((th, i) => { const on = !!st && st[0] === i; th.classList.toggle("on", on); th.setAttribute("aria-sort", on ? (st[1] === "asc" ? "ascending" : "descending") : "none"); th.querySelector(".fl").textContent = on ? (st[1] === "asc" ? "▲" : "▼") : "⇅"; });
+  if (!F.length) return;
+  const orig = (a, b) => a.dataset.i - b.dataset.i, G = { arriba: 0, "": 1, grupo: 2, abajo: 3 }, g = (r) => r.dataset.fijo || "";
+  let cmp = orig;
+  if (st) { const c = st[0], num = esNumerica(t, c), sg = st[1] === "asc" ? 1 : -1, K = new Map(F.map((r) => { const v = r.cells[c] ? claveCelda(r.cells[c]) : null; return [r, v == null ? null : num ? (typeof v === "number" ? v : null) : String(v)]; }));
+    cmp = (a, b) => { const x = K.get(a), y = K.get(b); if (x == null || y == null) return (x == null) - (y == null) || orig(a, b); return (num ? x - y : x.localeCompare(y, "es", { sensitivity: "base", numeric: true })) * sg || orig(a, b); }; }
+  F.sort((a, b) => G[g(a)] - G[g(b)] || (g(a) === "arriba" || g(a) === "abajo" ? orig(a, b) : cmp(a, b))).forEach((r) => t.tBodies[0].appendChild(r));
+}
+document.addEventListener("click", (ev) => {
+  const b = ev.target.closest(".ocol"); if (!b) return;
+  const t = b.closest("table"), k = claveTabla(t), c = +b.dataset.c, st = ORDC[k], p1 = esNumerica(t, c) ? "desc" : "asc", p2 = p1 === "desc" ? "asc" : "desc";
+  if (!st || st[0] !== c) ORDC[k] = [c, p1]; else if (st[1] === p1) ORDC[k] = [c, p2]; else delete ORDC[k];
+  try { localStorage.setItem("tablero_orden_cols", JSON.stringify(ORDC)); } catch (e) { /* sin almacenamiento: solo esta vista */ }
+  ordenarTabla(t);
+});
 const leyenda = (segs) => `<div class="legend">${segs.map((s) => `<span><i style="background:${s[2]}"></i>${esc(s[1])}</span>`).join("")}</div>`;
 
 function render() {
   const desde = $("#desde").value || MIN, hasta = $("#hasta").value || MAX;
-  document.querySelectorAll(".ordbtn").forEach((b) => { const on = b.dataset.o === ORDEN; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
-  $("#n-orden").textContent = ORDEN === "az" ? "las tablas y barras, en orden alfabético (selector «Ordenar listas»)" : "las tablas y barras, de mayor a menor (selector «Ordenar listas»)";
   const S = C.filter((c) => c.dia >= desde && c.dia <= hasta), n = S.length;
   // Solo se marca el atajo que se pulsó (si dos atajos dan el mismo rango, p. ej. «30 días» y «Todo», no se marcan ambos)
   document.querySelectorAll(".rapido").forEach((b) => b.classList.toggle("on", b.textContent === ATAJO));
@@ -144,14 +166,12 @@ function render() {
   const AREAS = ["Laboratorio", "Imagen", "Pruebas rápidas", "Procedimientos", "Monitoreo"];
   const area = (id) => AREA[(XC[id] || {}).g] || "Laboratorio";
   const porA = {}, porX = {}; conX.forEach((c) => { const as = new Set(); c.examenes.forEach(([id, u]) => { const r = porX[id] || (porX[id] = { n: 0, u: 0 }); r.n++; r.u += u; as.add(area(id)); }); as.forEach((a) => porA[a] = (porA[a] || 0) + 1); });
-  $("#g-x").innerHTML = conX.length ? hbar(ordenarLista(AREAS.filter((a) => porA[a]), (a) => a, (a) => porA[a], posiciones(AREAS)).map((a) => [a, porA[a], `${a}: recomendado en ${porA[a]} de ${conX.length} casos (${pct(pctv(porA[a], conX.length))})`]), (v) => `${v} caso${v === 1 ? "" : "s"}`, "var(--c3)", ancho("#g-x")) : '<p class="note">Sin casos en este rango.</p>';
+  $("#g-x").innerHTML = conX.length ? hbar(AREAS.filter((a) => porA[a]).sort((a, b) => porA[b] - porA[a]).map((a) => [a, porA[a], `${a}: recomendado en ${porA[a]} de ${conX.length} casos (${pct(pctv(porA[a], conX.length))})`]), (v) => `${v} caso${v === 1 ? "" : "s"}`, "var(--c3)", ancho("#g-x")) : '<p class="note">Sin casos en este rango.</p>';
   const pl = (k, s, p) => `${k} ${k === 1 ? s : p}`, totA = (a) => Object.entries(porX).filter(([id]) => area(id) === a).reduce((s, [, r]) => s + r.n, 0);
-  const nomX = (id) => (XC[id] || {}).n || id;
-  $("#t-x").innerHTML = ordenarLista([...AREAS], (a) => a, totA, posiciones(AREAS)).map((a) => { const L0 = Object.entries(porX).filter(([id]) => area(id) === a), pX = posiciones(L0);
-    const L = ordenarLista(L0, ([id]) => nomX(id), (p) => p[1].n, (p) => [p[1].u, pX(p)]); if (!L.length) return "";
+  $("#t-x").innerHTML = [...AREAS].sort((a, b) => totA(b) - totA(a)).map((a) => { const L = Object.entries(porX).filter(([id]) => area(id) === a).sort((p, q) => q[1].n - p[1].n || q[1].u - p[1].u); if (!L.length) return "";
     const tot = L.reduce((s, [, r]) => s + r.n, 0), inm = L.reduce((s, [, r]) => s + r.u, 0), img = a === "Imagen";
     return `<div class="area"><h3>${esc(a)} <span class="rng">${pl(tot, "examen", "exámenes")} en ${pl(porA[a] || 0, "caso", "casos")} · ${pl(inm, "inmediato", "inmediatos")}</span></h3>` +
-      tabla(["Examen", ...(img ? ["Tipo"] : []), "Casos en que se recomendó", "% de los casos", "Como inmediato"], L.map(([id, r]) => [nomX(id), ...(img ? [(XC[id] || {}).g || ""] : []), r.n, pct(pctv(r.n, conX.length)), r.u]), img ? [2, 3, 4] : [1, 2, 3]) + "</div>"; }).join("") || '<p class="note">Sin exámenes en este rango.</p>';
+      tabla(["Examen", ...(img ? ["Tipo"] : []), "Casos en que se recomendó", "% de los casos", "Como inmediato"], L.map(([id, r]) => [(XC[id] || {}).n || id, ...(img ? [(XC[id] || {}).g || ""] : []), r.n, pct(pctv(r.n, conX.length)), r.u]), img ? [2, 3, 4] : [1, 2, 3]) + "</div>"; }).join("") || '<p class="note">Sin exámenes en este rango.</p>';
   // Tiempos de la atención
   const tS = S.map((c) => c.min_soap).filter((v) => v != null), tC = S.map((c) => c.min_cierre).filter((v) => v != null), tT = S.map((c) => c.min_total).filter((v) => v != null);
   const ficha = (tit, L, sub) => `<div class="tile"><span class="lbl">${esc(tit)}</span><span class="val">${esc(dur(cuantil(L, 0.5)))}</span><span class="win">${L.length ? `mediana · la mitad de los casos entre ${esc(dur(cuantil(L, 0.25)))} y ${esc(dur(cuantil(L, 0.75)))} · n = ${L.length}` : "sin casos"}</span><span class="win">${esc(sub)}</span></div>`;
@@ -183,25 +203,23 @@ function render() {
     if (!c.dx_en_motor) m.push("El diagnóstico no está en el catálogo del motor, así que no podía proponerlo."); else if (c.rango_motor == null) m.push("El motor tiene este diagnóstico, pero no lo incluyó en su lista para este caso."); else m.push(`El motor lo tiene y lo puso en el puesto ${c.rango_motor}, fuera de los tres primeros.`);
     if (c.omis) { const u = [...c.omis.datos].sort((p, q) => p.pos - q.pos).slice(0, 3); if (u.length) m.push("No se registró: " + u.map((x) => `${limpio(x.dato)} (con ese dato quedaba ${x.pos}.º)`).join("; ") + "."); else if (c.dx_en_motor) m.push("Ningún dato no registrado de sus reglas lo subía: hay que revisar el motor."); }
     if (!c.objetiva) m.push("El diagnóstico definitivo no tiene confirmación objetiva."); if (c.version !== ver) m.push(`Se registró con la versión ${c.version} del motor.`);
-    return [c.id, c.fecha.slice(8, 10) + "/" + c.fecha.slice(5, 7) + " " + c.fecha.slice(11), c.dx_nombre, confTxt(c), !c.dx_en_motor ? "No está en el motor" : c.rango_motor ? c.rango_motor + ".º" : "No apareció", c.primero_motor, m.join(" ")]; });
+    return [c.id, { t: c.fecha.slice(8, 10) + "/" + c.fecha.slice(5, 7) + " " + c.fecha.slice(11), k: c.fecha }, c.dx_nombre, confTxt(c), !c.dx_en_motor ? "No está en el motor" : c.rango_motor ? c.rango_motor + ".º" : "No apareció", c.primero_motor, m.join(" ")]; });
   $("#t-des").innerHTML = tabla(["Caso", "Fecha", "Diagnóstico definitivo", "Conf.", "Puesto en el motor", "Primer diagnóstico del motor", "Por qué no acertó"], des);
-  // Acierto por sistema y por diagnóstico (según ORDEN)
-  const agrupar = (clave, nom) => { const g = new Map(); ev.forEach((c) => { const k = c[clave] || "—", r = g.get(k) || { n: nom(c), en: c.dx_en_motor, k: 0, o: 0, t1: 0, t3: 0 }; r.k++; r.o += c.objetiva; r.t1 += !!c.top1; r.t3 += !!c.top3; g.set(k, r); }); return ordenarLista([...g.values()], (r) => r.n, (r) => r.k, (r) => r.t3); };
+  // Acierto por sistema y por diagnóstico (de mayor a menor)
+  const agrupar = (clave, nom) => { const g = new Map(); ev.forEach((c) => { const k = c[clave] || "—", r = g.get(k) || { n: nom(c), en: c.dx_en_motor, k: 0, o: 0, t1: 0, t3: 0 }; r.k++; r.o += c.objetiva; r.t1 += !!c.top1; r.t3 += !!c.top3; g.set(k, r); }); return [...g.values()].sort((a, b) => b.k - a.k || b.t3 - a.t3 || String(a.n).localeCompare(String(b.n), "es")); };
   $("#t-sis").innerHTML = tabla(["Sistema", "n", "Top-1", "Top-3", "Objetivos"], agrupar("sistema", (c) => c.sistema || "—").map((r) => [r.n, r.k, r.t1, r.t3, r.o]), [1, 2, 3, 4]);
   $("#t-dx").innerHTML = tabla(["Diagnóstico", "n", "Obj.", "Top-1", "Top-3"], agrupar("dx_codigo", (c) => c.dx_nombre).map((r) => [r.n + (r.en ? "" : " (fuera del motor)"), r.k, r.o, r.t1, r.t3]), [1, 2, 3, 4]);
   $("#t-fuera").innerHTML = tabla(["Caso", "Código", "Diagnóstico", "Confirmación"], ev.filter((c) => !c.dx_en_motor).map((c) => [c.id, c.dx_codigo, c.dx_nombre, confTxt(c)]));
-  // Por médico: todos los perfiles, según ORDEN; dispositivos sin perfil al final
+  // Por médico: todos los perfiles, de mayor a menor; dispositivos sin perfil al final
   const pm = new Map(), perf = new Map((DATOS.medicos || []).map((m) => [m.nombre, m]));
   S.forEach((c) => { const k = c.medico || `Sin perfil · disp. ${c.dispositivo}`, r = pm.get(k) || [0, 0, 0, 0, 0, [], []]; r[0]++; if (c.min_soap != null) r[5].push(c.min_soap); if (c.min_cierre != null) r[6].push(c.min_cierre); r[1] += c.estado === "Pendiente"; r[2] += c.cerrado; r[3] += !!c.cerrado_por_tiempo; r[4] += !!c.hemo_discordante; pm.set(k, r); });
   perf.forEach((m, k) => { if (!pm.has(k)) pm.set(k, [0, 0, 0, 0, 0, [], []]); });
-  const sinP = (e) => e[0].startsWith("Sin perfil"), ordMed = (L) => ordenarLista(L, (e) => e[0], (e) => e[1][0], (e) => e[1][2]);
-  // Los dispositivos sin perfil van siempre al final, en los dos modos
-  const filasMed = [...ordMed([...pm.entries()].filter((e) => !sinP(e))), ...ordMed([...pm.entries()].filter(sinP))]
-    .map(([k, v]) => { const m = perf.get(k); return [k, m ? (m.activo ? "Activo" : "Inactivo") : "—", m && m.creado ? fdia(m.creado) : "—", v[0], v[1], v[2], v[3], v[0] ? pct(pctv(v[2], v[0])) : "—", dur(cuantil(v[5], 0.5)), dur(cuantil(v[6], 0.5)), v[4]]; });
-  $("#n-med").textContent = perf.size ? `Todos los perfiles de médico (${perf.size}), también los que no tienen casos en este rango (${[...perf.keys()].filter((k) => !(pm.get(k) || [0])[0]).length}), ${ORDEN === "az" ? "en orden alfabético" : "de mayor a menor número de casos"}. Pendientes: menos de 30 h sin cierre. Los casos anteriores a la v8.0 se agrupan por dispositivo al final.` : `Casos por médico (v8.0), ${ORDEN === "az" ? "en orden alfabético" : "de mayor a menor"}. Los casos anteriores a la v8.0 se agrupan por dispositivo al final.`;
+  const filasMed = [...pm.entries()].sort((a, b) => (a[0].startsWith("Sin perfil") - b[0].startsWith("Sin perfil")) || b[1][0] - a[1][0] || b[1][2] - a[1][2] || a[0].localeCompare(b[0], "es"))
+    .map(([k, v]) => { const m = perf.get(k); return { v: [k, m ? (m.activo ? "Activo" : "Inactivo") : "—", m && m.creado ? fdia(m.creado) : "—", v[0], v[1], v[2], v[3], v[0] ? pct(pctv(v[2], v[0])) : "—", dur(cuantil(v[5], 0.5)), dur(cuantil(v[6], 0.5)), v[4]], fijo: k.startsWith("Sin perfil") ? "grupo" : "" }; });
+  $("#n-med").textContent = perf.size ? `Todos los perfiles de médico (${perf.size}), también los que no tienen casos en este rango (${[...perf.keys()].filter((k) => !(pm.get(k) || [0])[0]).length}), de mayor a menor número de casos (toque el título de una columna para ordenar de otra forma). Pendientes: menos de 30 h sin cierre. Los casos anteriores a la v8.0 se agrupan por dispositivo al final.` : "Casos por médico (v8.0), de mayor a menor. Los casos anteriores a la v8.0 se agrupan por dispositivo al final.";
   $("#t-med").innerHTML = tabla(["Médico", "Estado", "Perfil creado", "Generados", "Pendientes", "Cerrados", "Cerrados por tiempo", "% cerrado", "Hasta la SOAP (mediana)", "SOAP → cierre (mediana)", "Triaje discordante"], filasMed, [3, 4, 5, 6, 7, 8, 9, 10]);
-  // Turnos (según ORDEN)
-  const tur0 = ["Diurno", "Nocturno"].map((t) => [t, S.filter((c) => c.turno === t).length]), tur = ordenarLista([...tur0], (r) => r[0], (r) => r[1], posiciones(tur0));
+  // Turnos y campos faltantes (de mayor a menor)
+  const tur = ["Diurno", "Nocturno"].map((t) => [t, S.filter((c) => c.turno === t).length]).sort((a, b) => b[1] - a[1]);
   $("#g-turno").innerHTML = hbar(tur.map(([t, v]) => [t, v, `${t}: ${v} casos (${pct(pctv(v, n))})`]), String, "var(--c1)", ancho("#g-turno"));
   // Qué faltó para que el motor pusiera el diagnóstico del médico en 1.er lugar (simulación con el motor actual; sin campos obligatorios)
   const OM = S.filter((c) => c.omis), no1 = OM.filter((c) => c.omis.pos !== 1), uno = no1.filter((c) => c.omis.datos.some((x) => x.pos === 1));
@@ -211,31 +229,24 @@ function render() {
   $("#l-omis").innerHTML = no1.length ? leyenda(SO) : "";
   $("#g-omis").innerHTML = no1.length ? barra100([[SO[0][1], uno.length, SO[0][2]], [SO[1][1], varios.length, SO[1][2]], [SO[2][1], nada, SO[2][2]]], no1.length) : "";
   const ag = new Map(); no1.forEach((c) => c.omis.datos.forEach((x) => { const k = limpio(x.dato), r = ag.get(k) || { tipo: x.tipo, n: 0, a1: 0, casos: [] }; r.n++; r.a1 += x.pos === 1; r.casos.push(c.id); ag.set(k, r); }));
-  $("#t-omis").innerHTML = tabla(["Dato que faltó registrar", "Tipo", "Casos en que subía el diagnóstico", "Lo ponía 1.º"], ordenarLista([...ag.entries()].sort((a, b) => b[1].n - a[1].n || b[1].a1 - a[1].a1 || a[0].localeCompare(b[0], "es")).slice(0, 20), (e) => e[0], (e) => e[1].n, (e) => e[1].a1).map(([k, r]) => [k, r.tipo, r.n, r.a1]), [2, 3]);
+  $("#t-omis").innerHTML = tabla(["Dato que faltó registrar", "Tipo", "Casos en que subía el diagnóstico", "Lo ponía 1.º"], [...ag.entries()].sort((a, b) => b[1].n - a[1].n || b[1].a1 - a[1].a1 || a[0].localeCompare(b[0], "es")).slice(0, 20).map(([k, r]) => [k, r.tipo, r.n, r.a1]), [2, 3]);
   $("#t-omis-casos").innerHTML = tabla(["Caso", "Diagnóstico del médico", "Puesto con lo registrado", "Dato que más lo acercaba", "Puesto con ese dato"], no1.sort((a, b) => (a.fecha < b.fecha ? 1 : -1)).map((c) => { const x = [...c.omis.datos].sort((p, q) => p.pos - q.pos)[0];
     return [c.id, c.dx_nombre, c.omis.pos ? c.omis.pos + ".º" : "No apareció", x ? limpio(x.dato) : "Ninguno de los datos que usan sus reglas lo sube", x ? x.pos + ".º" : "—"]; }), [2, 4]);
-  // Grupos aparte: RCP, Crítico ER, conciencia y estado hemodinámico (según ORDEN; «Crítico ER» primero y «Sin marcar» al final)
+  // Grupos aparte: RCP, Crítico ER, conciencia y estado hemodinámico (de mayor a menor; «Sin marcar» al final)
   const norcp = S.filter((c) => !c.rcp), rcp = S.filter((c) => c.rcp), crit = norcp.filter((c) => c.critico);
   const grupo = (nom, L) => { const E = L.filter((c) => c.evaluable); return [nom, L.length, E.length, E.length ? pk(E.filter((c) => c.top1).length, E.length) : "—", E.length ? pk(E.filter((c) => c.top3).length, E.length) : "—"]; };
-  const ordenar = (L) => ordenarLista([...L], (r) => r[0], (r) => r[1], ((p) => (r) => [r[2], p(r)])(posiciones(L)));
+  const ordenar = (L) => L.sort((a, b) => b[1] - a[1] || b[2] - a[2]);
   $("#n-grupos").textContent = `Los casos sin signos vitales (RCP) no cuentan para el acierto: el motor no calcula presuntivos en el paro. RCP: ${rcp.length} casos, ${rcp.filter((c) => c.cerrado).length} cerrados, ${rcp.filter((c) => c.rcp_dx_codigo).length} con diagnóstico definitivo codificado. Crítico ER: ${crit.length} pacientes; ${crit.filter((c) => c.critico_completo).length} completaron el examen físico después.`;
-  $("#t-conc").innerHTML = tabla(["Estado de conciencia", "Casos", "Evaluables", "Top-1", "Top-3"], [grupo("Crítico ER (marcado alguna vez)", crit), ...ordenar(["Alerta", "Deprimido u obnubilado", "Estupor", "Coma", "Crítico ER"].map((x) => grupo(x, norcp.filter((c) => c.conciencia === x)))), grupo("Sin marcar (antes de la v8.0)", norcp.filter((c) => !c.conciencia))], [1, 2, 3, 4]);
-  $("#t-hemo").innerHTML = tabla(["Estado hemodinámico", "Casos", "Evaluables", "Top-1", "Top-3"], [...ordenar(["Estable", "Compensado", "Descompensado"].map((x) => grupo(x, norcp.filter((c) => c.hemo_marcado === x)))), grupo("Sin marcar", norcp.filter((c) => !["Estable", "Compensado", "Descompensado"].includes(c.hemo_marcado)))], [1, 2, 3, 4]);
+  $("#t-conc").innerHTML = tabla(["Estado de conciencia", "Casos", "Evaluables", "Top-1", "Top-3"], [{ v: grupo("Crítico ER (marcado alguna vez)", crit), fijo: "arriba" }, ...ordenar(["Alerta", "Deprimido u obnubilado", "Estupor", "Coma", "Crítico ER"].map((x) => grupo(x, norcp.filter((c) => c.conciencia === x)))), { v: grupo("Sin marcar (antes de la v8.0)", norcp.filter((c) => !c.conciencia)), fijo: "abajo" }], [1, 2, 3, 4]);
+  $("#t-hemo").innerHTML = tabla(["Estado hemodinámico", "Casos", "Evaluables", "Top-1", "Top-3"], [...ordenar(["Estable", "Compensado", "Descompensado"].map((x) => grupo(x, norcp.filter((c) => c.hemo_marcado === x)))), { v: grupo("Sin marcar", norcp.filter((c) => !["Estable", "Compensado", "Descompensado"].includes(c.hemo_marcado))), fijo: "abajo" }], [1, 2, 3, 4]);
   const disc = S.filter((c) => c.hemo_discordante), conH = S.filter((c) => c.hemo_discordante != null);
   $("#n-triaje").textContent = `Estado hemodinámico marcado distinto del analizado por el motor: ${disc.length} de ${conH.length} casos (${pct(pctv(disc.length, conH.length))}).`;
   $("#t-triaje").innerHTML = tabla(["Caso", "Disp.", "Marcado", "Analizado"], disc.map((c) => [c.id, c.dispositivo, c.hemo_marcado, c.hemo_analizado]));
   $("#t-venc").innerHTML = tabla(["Caso", "Registro", "Horas", "Médico o dispositivo", "Especie"], S.filter((c) => c.cerrado_por_tiempo).sort((a, b) => b.horas - a.horas).map((c) => [c.id, c.fecha, c.horas, c.medico || c.dispositivo, c.especie]), [2]);
+  // Orden por columna que eligió el usuario (se conserva al cambiar las fechas)
+  document.querySelectorAll("main table").forEach(ordenarTabla);
 }
 let ATAJO = "Todo";
-// El selector también va debajo del título de cada sección que se puede ordenar (todos los botones quedan sincronizados)
-const ORD_SEL = `<button type="button" class="ordbtn" data-o="num">Mayor a menor</button><button type="button" class="ordbtn" data-o="az">A–Z</button>`;
-[...new Set(["t-x", "t-omis", "t-sis", "t-dx", "t-med", "g-turno", "t-conc"].map((i) => document.getElementById(i).closest("section")))].forEach((sec) => {
-  const d = document.createElement("div"); d.className = "orden ordsec"; d.setAttribute("role", "group"); d.setAttribute("aria-label", "Ordenar esta lista");
-  d.innerHTML = "<span>Ordenar:</span>" + ORD_SEL; sec.querySelector("h2").after(d); });
-document.querySelectorAll(".ordbtn").forEach((b) => b.addEventListener("click", () => {
-  ORDEN = b.dataset.o; try { localStorage.setItem("tablero_orden", ORDEN); } catch (e) { /* sin almacenamiento: solo esta vista */ }
-  // El botón pulsado se queda en el mismo lugar de la pantalla aunque cambie el alto de las listas de arriba
-  const y0 = b.getBoundingClientRect().top; render(); const dy = b.getBoundingClientRect().top - y0; if (dy) scrollBy(0, dy); }));
 function poner(d, h, atajo) { ATAJO = atajo || null; $("#desde").value = d < MIN ? MIN : d; $("#hasta").value = h > MAX ? MAX : h; render(); }
 const ultimo = MAX, rapidos = [["Último día", ultimo, ultimo], ["Ayer", addDias(ultimo, -1), addDias(ultimo, -1)], ["7 días", addDias(ultimo, -6), ultimo], ["30 días", addDias(ultimo, -29), ultimo], ["Este mes", ultimo.slice(0, 8) + "01", ultimo], ["Todo", MIN, MAX]];
 $("#rapidos").innerHTML = rapidos.map(([t, d, h]) => `<button type="button" class="rapido" data-d="${d < MIN ? MIN : d}" data-h="${h}">${t}</button>`).join("");
@@ -259,9 +270,8 @@ h1{{font-size:1.6rem;margin:0;text-wrap:balance}} h2{{font-size:1.1rem;margin:0}
 .filtro{{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 0;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}}
 .filtro label{{font-size:.85rem;color:var(--mut);display:flex;gap:6px;align-items:center}}
 .filtro input{{font:inherit;padding:5px 8px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--fg)}}
-.orden{{display:flex;flex-wrap:wrap;gap:6px;align-items:center}} .orden span{{font-size:.85rem;color:var(--mut)}} .ordsec .ordbtn{{font-size:.8rem;padding:3px 10px}}
-.rapido,.ordbtn{{font:inherit;font-size:.85rem;padding:5px 10px;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--fg);cursor:pointer}}
-.rapido.on,.ordbtn.on{{background:var(--c1);border-color:var(--c1);color:#fff}} #rango{{font-weight:600;font-size:.9rem}}
+.rapido{{font:inherit;font-size:.85rem;padding:5px 10px;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--fg);cursor:pointer}}
+.rapido.on{{background:var(--c1);border-color:var(--c1);color:#fff}} #rango{{font-weight:600;font-size:.9rem}}
 .tiles{{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:12px}}
 .tile,.prop{{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px 16px;display:flex;flex-direction:column;gap:4px;min-width:0}}
 .lbl,.win{{font-size:.8rem;color:var(--mut)}} .val{{font-size:1.9rem;line-height:1.1;font-variant-numeric:tabular-nums}}
@@ -275,6 +285,8 @@ svg .grid{{stroke:var(--grid)}} svg .tot{{fill:var(--fg);font-weight:600}} svg .
 table{{border-collapse:collapse;width:100%;font-size:.85rem;font-variant-numeric:tabular-nums}}
 th,td{{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}} th{{color:var(--mut);font-weight:600}}
 td.n,th.n{{text-align:right;white-space:nowrap}}
+.ocol{{all:unset;cursor:pointer;display:inline-flex;align-items:baseline;gap:4px;border-radius:3px}} .ocol:hover{{color:var(--fg)}} .ocol:focus-visible{{outline:2px solid var(--c1);outline-offset:2px}}
+.ocol .fl{{font-size:.75em;opacity:.5}} th.on{{color:var(--fg)}} th.on .fl{{opacity:1;color:var(--c1)}}
 .pill{{display:inline-block;padding:1px 8px;border-radius:10px;font-size:.8rem;border:1px solid var(--c2);color:var(--c2)}}
 .des td:last-child{{min-width:280px}}
 details{{font-size:.85rem;color:var(--mut)}}
@@ -285,13 +297,12 @@ tr.tot td{{font-weight:700;border-top:2px solid var(--line)}} .frase{{margin:10p
 <header>
 <h1>Motor Clínico de Urgencias · Tablero</h1>
 <p class="sub">Hospital Veterinario Chivo Pets · registro hasta el {e(corte)} (hora de El Salvador) · página generada el {generado} · se actualiza en cada exportación. Sin datos del propietario ni notas clínicas.</p>
+<p class="note">Toque el título de cualquier columna (⇅) para ordenar esa tabla como prefiera: de mayor a menor, de menor a mayor o en orden alfabético. Un tercer toque vuelve al orden original. Este navegador recuerda el orden elegido.</p>
 <noscript><p class="lead"><b>Abra este archivo en un navegador (Chrome, Edge o Safari) para ver los indicadores:</b> la vista previa de OneDrive no ejecuta la página.</p></noscript>
 </header>
 <div class="filtro" role="group" aria-label="Filtrar por fecha">
 <label>Desde <input type="date" id="desde"></label><label>Hasta <input type="date" id="hasta"></label>
-<div id="rapidos" style="display:flex;flex-wrap:wrap;gap:6px"></div>
-<div class="orden" role="group" aria-label="Ordenar listas"><span>Ordenar listas</span><button type="button" class="ordbtn" data-o="num" aria-pressed="true">Mayor a menor</button><button type="button" class="ordbtn" data-o="az" aria-pressed="false">A–Z</button></div>
-<span id="rango" aria-live="polite"></span>
+<div id="rapidos" style="display:flex;flex-wrap:wrap;gap:6px"></div><span id="rango" aria-live="polite"></span>
 </div>
 <div class="tiles" id="tiles"></div>
 <section class="card"><h2>Tiempos de la atención</h2>
@@ -326,7 +337,7 @@ tr.tot td{{font-weight:700;border-top:2px solid var(--line)}} .frase{{margin:10p
 <section><h2>Grupos que se reportan aparte</h2><p class="note" id="n-grupos"></p><div class="g2"><div id="t-conc"></div><div id="t-hemo"></div></div></section>
 <section><h2>Triaje que no concuerda con las constantes</h2><p class="note" id="n-triaje"></p><div id="t-triaje"></div></section>
 <section><h2>Cerrados por tiempo (más de 30 h sin cierre)</h2><div id="t-venc"></div></section>
-<details><summary>Cómo se calculan los indicadores</summary><p>Todas las secciones se recalculan con el rango de fechas elegido (fecha de la nota SOAP, hora de El Salvador). Se excluyen casos de prueba y anulados. Un caso es cerrado cuando el médico registró el diagnóstico definitivo con su confirmación o «sin diagnóstico definitivo»; sin eso y con más de 30 h desde el corte, es «cerrado por tiempo». Un caso es evaluable cuando su cierre tiene un diagnóstico codificado y el paciente no llegó sin signos vitales (RCP); el acierto compara ese código con la lista del motor, con las mismas equivalencias de códigos que el motor (los códigos compuestos «A / B» cuentan si coincide cualquiera). La gráfica «¿Dónde quedó el diagnóstico que indicó el médico?» cuenta todos los diagnósticos definitivos registrados, también los escritos a mano o fuera del catálogo, y el puesto en la lista que el motor dio al generar la nota (hasta 8 diagnósticos). Intervalos de confianza del 95 % de Wilson. Los días, semanas y meses van en orden cronológico; <span id="n-orden">las tablas y barras, de mayor a menor</span>. Los tramos de tiempo, los casos y las filas fijas de los grupos («Crítico ER», «Sin marcar») no cambian con el selector. Fuente: Registro del motor › datos › registro.json. El detalle por caso está en el Excel Registro_Motor_Clinico_HVCP.xlsx de esta carpeta.</p></details>
+<details><summary>Cómo se calculan los indicadores</summary><p>Todas las secciones se recalculan con el rango de fechas elegido (fecha de la nota SOAP, hora de El Salvador). Se excluyen casos de prueba y anulados. Un caso es cerrado cuando el médico registró el diagnóstico definitivo con su confirmación o «sin diagnóstico definitivo»; sin eso y con más de 30 h desde el corte, es «cerrado por tiempo». Un caso es evaluable cuando su cierre tiene un diagnóstico codificado y el paciente no llegó sin signos vitales (RCP); el acierto compara ese código con la lista del motor, con las mismas equivalencias de códigos que el motor (los códigos compuestos «A / B» cuentan si coincide cualquiera). La gráfica «¿Dónde quedó el diagnóstico que indicó el médico?» cuenta todos los diagnósticos definitivos registrados, también los escritos a mano o fuera del catálogo, y el puesto en la lista que el motor dio al generar la nota (hasta 8 diagnósticos). Intervalos de confianza del 95 % de Wilson. Los días, semanas y meses van en orden cronológico; las tablas, de mayor a menor; con la flecha (⇅) del título de cada columna se puede ordenar la tabla por esa columna (un toque: de mayor a menor o A–Z; otro: al revés; un tercero: el orden original). Las filas «Crítico ER», «Sin marcar» y los totales no se mueven, y los dispositivos sin perfil quedan al final. Fuente: Registro del motor › datos › registro.json. El detalle por caso está en el Excel Registro_Motor_Clinico_HVCP.xlsx de esta carpeta.</p></details>
 </main>
 <script type="application/json" id="datos">{datos_js}</script>
 <script>{SCRIPT}</script>
