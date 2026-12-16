@@ -2897,6 +2897,13 @@ R("pioderma","citop",["cocos"],15,"Cocos en la citología de piel");
   {const d=D("distocia");if(d)d.r.push(["eco",["fbrad"],25,"Estrés fetal en la ecografía"])}
   {const d=D("neumonia");if(d)d.r.push(["tfast",["consol"],20,"Consolidación en T-FAST o radiografía"])}
 })();
+// ═══ 16/12/2026 · M50 · Panleucopenia felina: leucocitos normales o altos la hacen improbable · autorizado por la Dirección General ═══
+// Origen: desde el 28/11 quedó 1.ª sin confirmarse en MC-69UUDS, MC-ZC4WWG, MC-5KDJ8K y MC-N5EZK6. Las reglas sumaban +30 por leucopenia
+// pero no restaban nada por leucocitos normales (MC-5KDJ8K: leucocitos normales y panleucopenia 1.ª; el definitivo era pancreatitis).
+// La leucopenia es el hallazgo más constante de la panleucopenia (Truyen U et al., J Feline Med Surg 2009;11(7):538-546).
+(()=>{const d=DX.find(x=>x.id==="panleuco");
+  if(d&&!d.r.some(r=>r[0]==="leuco"&&r[2]<0))d.r.push(["leuco",["n","alto"],-30,"Leucocitos normales o altos: improbable"]);
+})();
 const ST = {hxs:new Set(),motivo2:null,soapSel:new Set(),openSys:new Set(),motivo:null,esp:null,peso:null,edad:null,sexo:null,hemo:null,vac:new Set(),signs:new Set(),ans:{},open:new Set(),
   fl:{tipo:"rl",desh:"0",horas:"24",perd:0,form:"b",ped:false,na:"",iris:{crea:"",sdma:"",upc:"",pas:""}}};
 
@@ -3686,7 +3693,7 @@ const VCAP={"14":"Enfermedades de la Piel y Tejido Subcutáneo","01":"Enfermedad
 // ═══════════════════════════════════════════════════════════════
 // V6 (v8.0): única fuente de la versión. Se usa en el título, el encabezado, la nota SOAP, el pie y el registro.
 // version.json (raíz del repositorio) debe tener los mismos valores: «Nuevo paciente» lo compara para actualizar.
-const MC_VERSION="8.0", MC_BUILD="2026-12-15a";
+const MC_VERSION="8.0", MC_BUILD="2026-12-16a";
 const MOTOR_VER=MC_VERSION; // nombre anterior (registro, scripts de catálogo, exportación y retroalimentación)
 document.title="HVCP ER Motor Clínico v"+MC_VERSION+" · registro en línea";
 {const h=document.getElementById("htitle");if(h)h.textContent="Motor Clínico de Urgencias v"+MC_VERSION+" · registro en línea";}

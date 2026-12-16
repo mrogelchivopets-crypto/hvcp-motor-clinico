@@ -52,6 +52,13 @@ const esObjetiva = (k) => OBJ.has(k.conf) || OBJ.has(k.conf2);
 const RX = { rxt: { n: "Radiografía de tórax", q: "tfast" }, rxa: { n: "Radiografía de abdomen" }, rxcab: { n: "Radiografía de cabeza" }, rxcad: { n: "Radiografía de cadera" } };
 const rxNoIngresadas = (k, ent) => Object.entries(RX).filter(([id, r]) => (k.tests || {})[id] && !(r.q && (ent.ans || {})[r.q] !== undefined))
   .map(([id, r]) => ({ id, n: r.n, res: k.tests[id] === "anormal" ? "Anormal" : k.tests[id] === "normal" ? "Normal" : String(k.tests[id]) }));
+// M51 (16/12/2026): equivalencias de códigos del motor (DX_EQUIV en index.html: la base y cada Object.assign posterior).
+// Sin ellas, un cierre como Bronconeumonía (GEN-RES-025 ≡ GEN-RES-166) salía «fuera del catálogo» aunque el motor lo tuviera 3.º.
+export function dxEquivDe(html) {
+  const eq = {};
+  for (const m of html.matchAll(/(?:const DX_EQUIV=|Object\.assign\(DX_EQUIV,)(\{[^{}]*\})/g)) { try { Object.assign(eq, JSON.parse(m[1])); } catch { /* literal no JSON: se ignora */ } }
+  return eq;
+}
 const CONF = { histo: "histopatología o necropsia", lab: "prueba de laboratorio específica", img: "imagen diagnóstica", qx: "hallazgo quirúrgico", resp: "respuesta al tratamiento", clin: "solo criterio clínico" };
 
 // ─── Dentro de la página: reproducir el caso en el motor y simular datos faltantes ───
@@ -151,6 +158,8 @@ async function main() {
 
   // Casos candidatos: cerrados, con dx definitivo codificado y que no fueron el top-1 del motor
   const cands = [], objPorDx = {};
+  const DXEQ = dxEquivDe(await readFile(join(RAIZ, "index.html"), "utf8"));
+  const codsEq = (x) => String(DXEQ[String(x).trim()] || x).split("/").map((s) => s.trim()); // códigos del motor que representa un código
   for (const c of R.casos) {
     const k = R.cierres[c.id];
     if (!cerrado(k) || k.sinDx || !k.dx) continue;
@@ -158,9 +167,10 @@ async function main() {
     const cod = String(k.dx.c || "").trim();
     if (cod && esObjetiva(k)) objPorDx[cod] = (objPorDx[cod] || 0) + 1;
     const top1 = c.sal && c.sal.top && c.sal.top[0] ? c.sal.top[0].c : null;
-    if (!cod || (top1 && String(top1).split("/").map((s) => s.trim()).includes(cod))) continue;
-    const posReg = (c.sal.top || []).findIndex((t) => String(t.c).split("/").map((s) => s.trim()).includes(cod));
-    cands.push({ codigo: c.id, f: c.f, v: c.v, por: c.por, ent: c.ent || {}, dx: cod, dxNombre: k.dx.n, conf: k.conf, conf2: k.conf2 || null, rx: rxNoIngresadas(k, c.ent || {}), fc: k.fc,
+    const dxEq = codsEq(cod), coincide = (t) => String(t).split("/").some((s) => dxEq.some((d) => codsEq(s).includes(d)));
+    if (!cod || (top1 && coincide(top1))) continue;
+    const posReg = (c.sal.top || []).findIndex((t) => coincide(t.c));
+    cands.push({ codigo: c.id, f: c.f, v: c.v, por: c.por, ent: c.ent || {}, dx: cod, dxEq: dxEq[0], dxNombre: k.dx.n, conf: k.conf, conf2: k.conf2 || null, rx: rxNoIngresadas(k, c.ent || {}), fc: k.fc,
       top1, top1Nombre: c.sal.top[0] ? c.sal.top[0].n : "—", posRegistrada: posReg < 0 ? null : posReg + 1 });
   }
 
@@ -176,7 +186,7 @@ async function main() {
     await page.goto(pathToFileURL(join(dir, "index.html")).href);
     await page.waitForLoadState("load");
     const motorVer = await page.evaluate(() => MOTOR_VER);
-    res = await page.evaluate(analizarEnMotor, { casos: cands.map((c) => ({ codigo: c.codigo, dx: c.dx, top1: c.top1, ent: c.ent })) });
+    res = await page.evaluate(analizarEnMotor, { casos: cands.map((c) => ({ codigo: c.codigo, dx: c.dxEq, top1: c.top1, ent: c.ent })) });
     if (errores.length) throw new Error("Errores del motor: " + errores.join(" | "));
     res.motorVer = motorVer;
   } finally { await browser.close(); await rm(dir, { recursive: true, force: true }); }

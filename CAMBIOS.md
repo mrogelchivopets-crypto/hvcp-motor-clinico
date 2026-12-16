@@ -1,5 +1,35 @@
 # Historial de cambios del Motor Clínico
 
+## v8.0 — compilación 2026-12-16a · panleucopenia con leucocitos normales (M50) y equivalencias en la retroalimentación (M51) · 16/12/2026 · 11:45
+
+Autorizadas por la Dirección General a partir del análisis de las 10:35, con la exportación del 16/12 a las 10:00.
+
+**M50 · Panleucopenia felina: los leucocitos normales o altos la hacen improbable**
+- **Evidencia:** desde el 28/11, la panleucopenia quedó 1.ª y no se confirmó en 4 casos que no se habían atendido: MC-69UUDS, MC-ZC4WWG, MC-5KDJ8K y MC-N5EZK6. En el mismo período se confirmó en 15 casos, 11 de ellos en 1.er lugar.
+- **Causa:** la leucopenia sumaba +30, pero los leucocitos normales no restaban nada. MC-5KDJ8K tenía leucocitos normales y la panleucopenia quedó 1.ª; el definitivo era pancreatitis.
+- **Cambio:** un bloque IIFE antes de `const ST = {` agrega a `panleuco` la regla `["leuco",["n","alto"],-30,"Leucocitos normales o altos: improbable"]`. Solo actúa cuando se responde el leucograma.
+- Se descartó endurecer también la regla de edad adulta: en la simulación bajaba a MC-7G46FC, que era panleucopenia confirmada.
+
+**M51 · `scripts/retroalimentacion.mjs` aplica DX_EQUIV.** No cambia el motor ni los puntajes.
+- **Problema:** el script comparaba el código del cierre sin aplicar las equivalencias. MC-9NR669 (bronconeumonía GEN-RES-025, equivalente a GEN-RES-166) salía «fuera del catálogo» aunque el motor lo tenía 3.º.
+- **Cambio:** la nueva función `dxEquivDe()` lee de `index.html` la base de `DX_EQUIV` y cada `Object.assign` posterior (11 equivalencias). Con ellas se normalizan el código del cierre, `sal.top` y el diagnóstico que se busca en el motor.
+- **Resultado:** con el registro del 16/12 siguen siendo 128 candidatos. MC-9NR669 pasa de «fuera del catálogo» a la posición registrada 3.ª.
+
+**Verificación, antes del commit**
+- `node --check` del script inline y del script de retroalimentación: OK.
+- **Registro desde el 28/11 (311 casos), antes y después:**
+  - Cambia el 1.er lugar en 2 casos:
+    - MC-5KDJ8K: pancreatitis, el definitivo, pasa de 2.ª a 1.ª.
+    - MC-Y9ASEL: caso abierto; pasa a 1.º retrovirosis.
+  - En MC-ZQ33QB y MC-NKQNX8 la panleucopenia sale del top-3; su definitivo y su 1.er lugar no cambian.
+  - Ningún diagnóstico definitivo empeora. Los 15 casos confirmados de panleucopenia conservan su posición.
+- **`tests/equivalencia.spec.js` contra HEAD (800 casos, `EQ_REPORTE=1`):** 766 idénticos y 34 distintos.
+  - Los 34 son gatos (o casos sin especie) con leucocitos «normales» o «leucocitosis» en los que baja la panleucopenia.
+  - Cambia el top-5 en 8 casos, el 1.er lugar en 3 y la lista de alta probabilidad en 6.
+  - Los títulos de las alertas no cambian. En 2 casos cambia el contenido de «Pregunta que más ayuda a diferenciar», porque depende del diferencial.
+  - No hay diferencias fuera de la panleucopenia.
+- **`tests/v8.spec.js`:** 33 OK y 1 falla. La que falla es la prueba del Excel: la nube no puede descargar la biblioteca XLSX de cdnjs. Falla igual con la compilación anterior.
+
 ## v8.0 — compilación 2026-12-15a · M49 pasa a versión oficial · 15/12/2026 · 20:10
 
 La Dirección General autorizó publicar la prueba piloto M49 (cierre simplificado). Los cambios y la evidencia están en la sección siguiente.
