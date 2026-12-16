@@ -2904,6 +2904,39 @@ R("pioderma","citop",["cocos"],15,"Cocos en la citología de piel");
 (()=>{const d=DX.find(x=>x.id==="panleuco");
   if(d&&!d.r.some(r=>r[0]==="leuco"&&r[2]<0))d.r.push(["leuco",["n","alto"],-30,"Leucocitos normales o altos: improbable"]);
 })();
+// ═══ 16/12/2026 · M52 · Asertividad inicial: dolor sin dolor, shock como estado, tos aguda, próstata, panleucopenia en no vacunado, ═══
+// epistaxis, obstrucción sin vómito, larvas y empate clínico · autorizado por la Dirección General
+// Origen: docs/evaluaciones/asertividad_inicial_2026-12-16.md (138 errores de primer lugar con los datos de tiempo cero, registro del 16/12).
+// Diseño con el 70 % más antiguo del registro y medición en el 30 % más reciente: top-1 de 56 a 62 de 101, top-3 sin cambio (77).
+// P01 Dolor sin dolor (WSAVA Pain Guidelines, Mathews K et al., J Small Anim Pract 2014;55:E10-E68): la escala de dolor del examen
+//     (ex.dolor) entra a las respuestas como «dolorx»; «dolor_pseudo» exige signos de dolor o dolor 2–3 (−15 si no).
+// P02 Shock como estado (Silverstein & Hopper, Small Animal Critical Care Medicine, 3.ª ed.): si el shock hipovolémico queda 1.º
+//     y el 2.º está a ≤ 10 puntos, la causa pasa al 1.er lugar y el shock al 2.º.
+// V1 Empate clínico: si el 1.º y el 2.º están a ≤ 10 puntos (en el registro el 1.º acierta 40 % y el 1.º o 2.º, 69 %), ambos se marcan.
+// P04 Tos aguda (Reagan KL, Sykes JE, Vet Clin Small Anim 2020;50:405-418; Della Maggiore A, ibid. 419-430).
+// P05 Próstata aumentada (Christensen BW, Vet Clin Small Anim 2018;48:701-719).
+// P07 Panleucopenia: la edad adulta joven resta solo si el gato tiene alguna vacuna (Truyen U et al., J Feline Med Surg 2009;11:538-546);
+//     se aplica en la regla R("panleuco","edad",["e2"],…) más abajo, porque se crea después de este bloque.
+// P09 Epistaxis en ehrlichiosis (Mylonakis ME et al., J Vet Intern Med 2004;18:319-324).
+// P13 Obstrucción sin vómito ni arcadas (Hayes G, J Small Anim Pract 2009;50:576-583).
+// P18 Larvas visibles: patognomónico de miasis (Hall MJR et al., Med Vet Entomol 2016;30:1-19).
+// F1 «Hemoparásitos» del catálogo de cierre (GEN-HEM-085) ≡ hemoparásitos del motor.
+(()=>{const D=id=>DX.find(x=>x.id===id);
+  {const _x=exDerive;exDerive=function(){const r=_x.apply(this,arguments),e=ST.ex||{};if(e.dolor!=null&&e.dolor!=="")r.a.dolorx=String(e.dolor);return r}}
+  {const d=D("dolor_pseudo");if(d)d.need={s:["dabd","dvert","cojera","noapoya","artinf","dolmanip","hiperest","posq","traum","herida","pptr","paresia"],a:[["dolorx",["2","3"]]],pen:-15,txt:"Sin signos de dolor ni dolor moderado o intenso en el examen: la taquipnea no se explica por dolor"}}
+  {const d=D("colap_traq");if(d)d.r.push(["tosdur",["ag"],-15,"Tos aguda (< 2 semanas): pensar primero en traqueobronquitis infecciosa"])}
+  {const d=D("cirdc");if(d)d.r.push(["tosdur",["ag"],10,""])}
+  {const d=D("urolit_c");if(d)d.r.push(["prost",["aum"],-20,"Próstata aumentada: considerar hiperplasia prostática"])}
+  {const d=D("hemopar");if(d)d.r.push(["s_epist",["si"],10,"Epistaxis en zona con garrapatas"])}
+  {const d=D("obstruc");if(d)d.need={s:["vom","arc","hilo"],a:[["objeto",["si"]],["eco",["ce"]],["palp",["masa","plic"]]],pen:-25,txt:"Sin vómito ni arcadas: obstrucción poco probable"}}
+  {const d=D("miasis");if(d)d.s.larvas=70}
+  Object.assign(DX_EQUIV,{"GEN-HEM-085":"PER-INF-HEM-003"});
+  const _s=scoreDx;scoreDx=function(){const o=_s.apply(this,arguments);
+    if(o.length>1&&o[0].d.id==="shock_hipo"&&o[0].sc-o[1].sc<=10){const t=o[0];o[0]=o[1];o[1]=t;t.sc=o[0].sc;
+      if(t.neg)t.neg.push("El shock es un estado: se prioriza la causa probable a ≤ 10 puntos")}
+    if(o.length>1&&Math.abs(o[0].sc-o[1].sc)<=10){o[0].emp=true;o[1].emp=true}
+    return o};
+})();
 const ST = {hxs:new Set(),motivo2:null,soapSel:new Set(),openSys:new Set(),motivo:null,esp:null,peso:null,edad:null,sexo:null,hemo:null,vac:new Set(),signs:new Set(),ans:{},open:new Set(),
   fl:{tipo:"rl",desh:"0",horas:"24",perd:0,form:"b",ped:false,na:"",iris:{crea:"",sdma:"",upc:"",pas:""}}};
 
@@ -3020,7 +3053,7 @@ D("ulcera_gi").need={s:["hemat","vom"],a:[["vomtipo",["sangre"]],["hx",["cort"]]
 D("hemoabd").need={s:["dist","masaab","dabd","traum"],a:[["palp",["fluido","masa"]],["eco",["efus"]]],pen:-15,txt:"Sin distensión, dolor ni efusión abdominal"};
 S("addison","debej",10); S("prn","paresia",35); S("prn","debej",10);
 ["parvo","panleuco"].forEach(id=>{S(id,"traum",-30);S(id,"urtic",-30);S(id,"disn",-10)});
-R("panleuco","edad",["e2"],-15,"Adulto joven: considerar otras causas");
+R("panleuco","edad",["e2"],-15,"Adulto joven: considerar otras causas",["vpl",["prot","parc","desc"]]); // M52 (P07): no resta si el gato no tiene vacunas
 S("shock_hipo","disn",-10); S("shock_hipo","ruido",-15); R("shock_hipo","palp",["masa"],-10,"");
 {const r=D("shock_hipo").r.find(x=>x[0]==="hemo"&&x[1][0]==="desc"); if(r) r[2]=25;}
 })();
@@ -3423,7 +3456,7 @@ function renderDx(list,total){
     return `<div class="dx ${open?"open":""}">
      <div class="dx-row"><label class="soapchk" title="Incluir este diagnóstico en la nota SOAP"><input type="checkbox" ${ST.soapSel.has(d.id)?"checked":""} onchange="toggleSoap('${d.id}',this.checked)">SOAP</label><button class="dx-h" aria-expanded="${open}" onclick="toggleDx('${d.id}')"><span class="dx-rank">${i+1}</span>
       <span class="dx-main"><span class="dx-n">${esc(d.n)}</span><span class="dx-meta"><span class="dot" style="background:${SYS[d.sys].col}"></span>${esc(SYS[d.sys].n)}<span class="code">${esc(d.c)}</span>${d.z?`<span class="zoo">Zoonosis</span>`:""}</span></span>
-      ${x.tie?`<span class="lk b" title="Mismo puntaje que otro diagnóstico: ordenado por hallazgos a favor y urgencia">Empate</span>`:""}<span class="lk ${lk[0]}">${lk[1]}</span></button></div>
+      ${x.tie?`<span class="lk b" title="Mismo puntaje que otro diagnóstico: ordenado por hallazgos a favor y urgencia">Empate</span>`:x.emp?`<span class="lk b" title="1.º y 2.º separados por 10 puntos o menos: confirme con el examen que los diferencia">Empate clínico</span>`:""}<span class="lk ${lk[0]}">${lk[1]}</span></button></div>
      <div class="dx-bar"><div style="width:${p*100}%;background:${SYS[d.sys].col}"></div></div>
      <div class="dx-body">
       <h4>Por qué considerarlo</h4><div>${esc(d.why)}</div>
@@ -3693,7 +3726,7 @@ const VCAP={"14":"Enfermedades de la Piel y Tejido Subcutáneo","01":"Enfermedad
 // ═══════════════════════════════════════════════════════════════
 // V6 (v8.0): única fuente de la versión. Se usa en el título, el encabezado, la nota SOAP, el pie y el registro.
 // version.json (raíz del repositorio) debe tener los mismos valores: «Nuevo paciente» lo compara para actualizar.
-const MC_VERSION="8.0", MC_BUILD="2026-12-16a";
+const MC_VERSION="8.0", MC_BUILD="2026-12-16b";
 const MOTOR_VER=MC_VERSION; // nombre anterior (registro, scripts de catálogo, exportación y retroalimentación)
 document.title="HVCP ER Motor Clínico v"+MC_VERSION+" · registro en línea";
 {const h=document.getElementById("htitle");if(h)h.textContent="Motor Clínico de Urgencias v"+MC_VERSION+" · registro en línea";}

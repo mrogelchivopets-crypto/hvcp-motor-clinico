@@ -1,5 +1,54 @@
 # Historial de cambios del Motor Clínico
 
+## v8.0 — compilación 2026-12-16b · asertividad inicial: 8 ajustes de ponderación y «Empate clínico» (M52) · 16/12/2026 · 14:21
+
+Autorizada por la Dirección General a partir de la evaluación `docs/evaluaciones/asertividad_inicial_2026-12-16.md` (commits ec657e5 y 77f0146). Usa el registro del 16/12 (exportación de las 16:00 UTC) con los datos de tiempo cero, es decir, los ingresados antes del SOAP.
+
+**Cambios.** Van en el bloque IIFE «M52», antes de `const ST = {`, salvo P07.
+
+| # | Cambio | Casos que lo originaron |
+|---|---|---|
+| P01 | La escala de dolor del examen (`ex.dolor`) entra a las respuestas como `dolorx`. `dolor_pseudo` exige signos de dolor o dolor 2–3; si no, −15 | MC-5YQTH8, MC-G6PC8C, MC-WERBAV, MC-V7UZQK, MC-NHM5TS |
+| P02 | Si el shock hipovolémico queda 1.º y la causa está a ≤ 10 puntos, la causa pasa a 1.º. El shock queda 2.º, con el mismo puntaje y la nota «El shock es un estado» | MC-RH436M, MC-G2HF4L, MC-AN5R8V, MC-W2QQL4, MC-CAP4V6, MC-LNAQAW |
+| V1 | Insignia «Empate clínico» en el 1.º y el 2.º cuando están a ≤ 10 puntos. Con ese margen, en el registro el 1.º acierta 40 % y el 1.º o el 2.º, 69 % | — |
+| P04 | Tos aguda (< 2 semanas): colapso traqueal −15 y CIRDC +10 | MC-CUSMEW, MC-5YQTH8, MC-YZ633T |
+| P05 | Próstata aumentada: urolitiasis canina −20 | MC-QQB564, MC-Q8RYRL |
+| P07 | Panleucopenia: la regla «adulto joven −15» solo resta si el gato tiene alguna vacuna (`vpl` = prot, parc o desc). Se aplicó en la propia regla `R("panleuco","edad",["e2"],…)`, porque se crea después de `const ST` | MC-EMX6V6, MC-5RFTUJ |
+| P09 | Epistaxis: hemoparásitos +10 | MC-PSB3AV |
+| P13 | Obstrucción GI sin vómito, arcadas ni hilo, y sin objeto, cuerpo extraño en la ecografía ni masa o asas plegadas: −25 | MC-5Y9DA9 |
+| P18 | Signo «Larvas en una herida»: peso en miasis de 50 a 70 | MC-W3F2M4 |
+| F1 | `DX_EQUIV`: «Hemoparásitos» del catálogo de cierre (GEN-HEM-085) ≡ PER-INF-HEM-003 | — |
+
+- Las referencias bibliográficas están en el comentario del bloque y en el informe.
+- **No se aplicaron:**
+  - Insulinoma, microlitiasis y muerte embrionaria: se cerraron como texto libre, sin código, así que no se pueden mapear en `DX_EQUIV`.
+  - E1 (herida no por mordedura), C1 (aumento de volumen perineal), C2 (PU/PD en vómito geriátrico) y D1 (examen de cabecera primero): falta diseñarlas y medirlas.
+
+**Verificación, antes del commit**
+- `node --check` del script inline: OK.
+- **Registro del 16/12, 336 casos evaluables, en tiempo cero:**
+
+| Periodo | Top-1 HEAD | Top-1 nuevo | Top-3 HEAD | Top-3 nuevo |
+|---|---|---|---|---|
+| Total | 198 (58,9 %) | **210 (62,5 %)** | 265 | 264 |
+| Validación (30 % reciente, desde el 05/12 16:30 UTC) | 56 | **62** | 77 | 77 |
+| Diseño | 142 | 148 | 188 | 187 |
+
+  - **Ganan el 1.er lugar (14):** MC-5Y9DA9, MC-W2QQL4, MC-EMX6V6, MC-V7UZQK, MC-CUSMEW, MC-QQB564, MC-AN5R8V, MC-WERBAV, MC-PSB3AV, MC-G6PC8C, MC-G2HF4L, MC-W3F2M4, MC-RH436M y MC-5YQTH8.
+  - **Pierden el 1.er lugar (2):**
+    - MC-E36RTU: el definitivo es «dolor agudo», pero el examen registró dolor 0.
+    - MC-6VPVW7: el shock cede ante el hipotiroidismo.
+  - **Sale del top-3 MC-L62LRL:** el definitivo es «dolor agudo» con dolor 0 y un síncope; es un cierre inconsistente.
+- **Todos los casos del registro (548):** cambia el 1.er lugar en 27; los 8 que no son de la tabla anterior son abiertos o no evaluables. Cambia el top-5 en 89.
+- **`tests/equivalencia.spec.js` contra HEAD** (800 casos, `EQ_REPORTE=1`): 269 idénticos y 531 distintos.
+  - La mayoría difiere solo en las respuestas (nuevo `dolorx`, 254) o en la lista de diagnósticos (insignia «Empate clínico» y notas).
+  - Cambia el top-5 en 66 casos y la lista de alta probabilidad en 41.
+  - Cambia el 1.er lugar en 17 casos: en 13 el shock cede a la causa (P02) y en 4 aparece miasis 1.ª al marcar larvas (P18).
+  - Las alertas cambian en 3 casos: «Pregunta que más ayuda a diferenciar» en 2 y «Resultados que pueden cambiar el diagnóstico» en 1. Dependen del diferencial.
+- **Regresión de la evaluación** (simulación de 3000 casos y `tests/escenarios_dx.mjs`):
+  - Top-1 de la simulación: 74,7 % → 74,5 %. Típico: 94,8 % sin cambio.
+  - Riesgo conocido: en el shock puro sin preguntas respondidas, el shock queda 2.º (P02), por eso se acompaña de «Empate clínico».
+
 ## v8.0 — compilación 2026-12-16a · panleucopenia con leucocitos normales (M50) y equivalencias en la retroalimentación (M51) · 16/12/2026 · 11:45
 
 Autorizadas por la Dirección General a partir del análisis de las 10:35, con la exportación del 16/12 a las 10:00.
