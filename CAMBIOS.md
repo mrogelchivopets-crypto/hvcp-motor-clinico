@@ -1,5 +1,89 @@
 # Historial de cambios del Motor Clínico
 
+## v8.0 — compilación 2026-12-15a-piloto · cierre simplificado: hallazgos propios por examen, hemograma y heces, un solo control al guardar (M49) · 15/12/2026 · 18:45 · **PRUEBA PILOTO**
+
+Pedido de la Dirección General. Es un cambio de interfaz, así que se publica **solo como prueba piloto**, en `piloto/` (https://mrogelchivopets-crypto.github.io/hvcp-motor-clinico/piloto/). La página oficial (`index.html`, compilación 2026-12-08a) y `version.json` **no cambian**. El piloto pasa a ser oficial solo cuando la Dirección General lo indique: entonces se copia `piloto/index.html` a `index.html`, con `config.js` en lugar de `../config.js`, y se actualizan `MC_BUILD` y `version.json`; `MC_VERSION` sigue en 8.0.
+
+Los casos del piloto van al registro real, con la versión `8.0+2026-12-15a-piloto`, que permite separarlos en el Excel.
+
+**Evidencia (registro desde el 28/11; 227 cierres, exportación del 15/12):**
+- Exámenes anormales: eco 52, 4Dx positivo 65, Rx abdomen 20, T-FAST 12, Rx tórax 10, orina 1.
+- 33 llevan el hallazgo «No determinado»: eco 18, Rx abdomen 7, Rx tórax 5, T-FAST 2, orina 1. El hallazgo obligatorio (M9) se llenaba con «No determinado» para poder guardar. Además, eco y Rx compartían la lista de la pregunta del motor, sin hallazgos propios de cada examen.
+- El hemograma y el examen de heces no tenían casilla: se anotaban en «Otros resultados» o en las notas (10 cierres mencionan hemograma; 2, heces o parásitos).
+- Guardar podía encadenar hasta tres ventanas: M10, M46 (`confirm()`) y «No registró el diagnóstico» (`confirm()`).
+
+**Parte A · cierre**
+- **A1 · Hallazgos propios por examen**, opcionales y de selección múltiple:
+  - Rx tórax, T-FAST, Rx abdomen, eco y orina tienen su propia lista, más «Otro», que abre un texto de hasta 120 caracteres.
+  - Se guardan en `tests[id+"_hs"]` (lista) y `tests[id+"_otro"]`.
+  - `tests[id+"_h"]` conserva su significado: el primer hallazgo marcado, con su equivalente en el motor cuando lo tiene (así `regDatosCierre` lo sigue pasando al motor).
+  - Los cierres nuevos no ofrecen «No determinado». Los viejos se leen, se muestran («Registrado antes: …») y se exportan igual.
+  - 4Dx no cambia: una sola opción y el aviso M38. Ya no ofrece «No determinado».
+  - Decisiones en las listas:
+    - La silueta cardíaca de la Rx de tórax se separa en «aumentada» y «globosa» (esta última pasa al motor como derrame pericárdico).
+    - En la eco no se agregó «Riñones aumentados o nefritis», porque la opción M43 «Riñones alterados» ya lo cubre.
+- **A2 · Exámenes nuevos:**
+  - Hemograma (`hg`: anormal o normal), con hallazgos: anemia regenerativa, anemia no regenerativa, leucopenia, leucocitosis, trombocitopenia y hemoparásitos.
+  - Examen general de heces (`egh`: positivo o negativo), con hallazgos: Giardia, coccidias, nematodos, Trichuris y sangre.
+  - Están en el cierre, en la lista de exámenes de M10 (`PRU`) y en las hojas «Casos» y «Diccionario» del Excel (dos columnas nuevas al final del bloque de exámenes).
+  - El tablero no lista los exámenes del cierre: sin cambio.
+- **A3 · Un solo control al guardar.** Solo bloquean dos cosas:
+  - un cierre sin diagnóstico, sin «Sin diagnóstico definitivo» y sin ningún dato;
+  - un diagnóstico sin base de confirmación.
+  
+  Lo demás va a un panel único, «Revise antes de guardar», con «Volver» y «Guardar así»:
+  - la base de la confirmación sin el examen que la respalda (M10);
+  - valores fuera de rango (M46), que además se ven en rojo en su propio campo apenas se escriben;
+  - un cierre sin diagnóstico definitivo.
+  
+  Junto a los hallazgos se lee: «Hallazgo opcional: ayuda a ajustar el motor».
+- **A4 · Formulario más corto:**
+  - Arriba van los exámenes que el motor recomendó en la nota SOAP del caso y los que ya tienen resultado. Con la base «Imagen» suben todos los de imagen; con «Laboratorio», los de laboratorio. El resto queda en «+ Agregar examen».
+  - Los valores numéricos van en «Valores de laboratorio (opcional)», desplegable. Se abre si hay valores o si el motor recomendó química, electrolitos, hemograma, lactato, glucosa, hematocrito y proteínas totales, o perfil renal.
+  - Concomitantes y notas quedan recogidos («+ Agregar concomitante», «+ Agregar nota») salvo que tengan contenido.
+  - Los avisos M34 y M38 no cambian.
+
+**Parte B · motor**
+- **B1.** Pregunta `eco`, opción nueva `fbrad` «Fetos vivos con bradicardia (estrés fetal)» (roja):
+  - Distocia +25, «Estrés fetal en la ecografía».
+  - Alerta roja «Bradicardia fetal», con texto distinto para la perra y para la gata.
+  - Refs.: Lopate 2008; Zone & Wanke 2001.
+  - La pregunta `eco` ahora también se muestra con el signo «parto», que antes no la mostraba en la distocia.
+- **B2.** Pregunta `tfast`, opción nueva `consol` «Consolidación pulmonar (neumonía)» (amarilla): neumonía +20, «Consolidación en T-FAST o radiografía».
+
+**Lo que se quita:**
+- el bloqueo por hallazgo obligatorio (M9);
+- la ventana M10 «Falta el resultado que confirma el diagnóstico», que pasa a ser un punto del panel;
+- el `confirm()` de valores improbables (M46);
+- el `confirm()` de cierre sin diagnóstico definitivo.
+
+**Verificación (piloto frente a la compilación oficial 2026-12-08a):**
+- `node --check` del script inline: OK.
+- **Registro desde el 28/11** (304 casos, 227 con cierre): `regDatosCierre`, la entrada al motor con y sin cierre, el texto de hallazgos y los indicadores (`regStats`) dan resultados **idénticos**.
+- **Excel:**
+  - «Casos»: las columnas anteriores son idénticas. Hay 2 columnas nuevas (Hemograma, Examen general de heces), vacías en los cierres anteriores. Los 32 cierres con «No determinado» se exportan igual.
+  - Las hojas Indicadores, Por médico, Por diagnóstico, Fuera del motor y Matriz ML son idénticas.
+  - «Diccionario»: 5 filas nuevas o con texto nuevo.
+- **Equivalencia (800 casos, `EQ_REPORTE=1`):**
+  - Top-5 y lista de alta probabilidad idénticos en los 800.
+  - En 597 cambia solo el dibujo de las preguntas eco y T-FAST, por los botones nuevos.
+  - En 2 aparece además «Pregunta que más ayuda a diferenciar»:
+    - uno de neumonía, porque ahora la T-FAST la diferencia;
+    - uno de distocia, porque la eco ahora se ve con «parto».
+  - Las combinaciones aleatorias no marcaron `fbrad` ni `consol`. Su efecto se probó aparte en `tests/m49.spec.js`.
+- `v8.spec.js` y `sesion.spec.js`: OK.
+  - `flujo.spec.js` se salta sin `.env`; se actualizó su comentario.
+  - `v8_consola` con WebKit no corre en la nube porque falta el navegador; con Chromium, OK.
+- **`tests/m49.spec.js` (nuevo, sobre el piloto): 14 pruebas OK.**
+  - Bronconeumonía: Rx anormal + patrón alveolar + base imagen se guarda con un toque. Distocia: la eco con «fetos con bradicardia» se guarda y sale en el Excel. Ambas en celular 390 × 844 y en escritorio, claro y oscuro.
+  - Eco anormal sin hallazgo: se guarda sin avisos.
+  - Base imagen sin examen + Na 200 + sin diagnóstico: un solo panel con 3 puntos, con el sodio en rojo. «Volver» no guarda; «Guardar así» guarda.
+  - «Otro» con texto, hemograma y heces aparecen en «Hallazgos específicos» y en sus columnas.
+  - Solo arriba los recomendados: la eco y la Rx de abdomen en la distocia, y la Rx de tórax en la neumonía.
+  - Solo bloquean los dos casos indicados. Un cierre viejo con «No determinado» se lee igual.
+  - En la consulta, eco `fbrad` + parto deja la distocia primero con la alerta roja (perra y gata); T-FAST `consol` sube la neumonía 20.
+  - Sin desplazamiento horizontal y sin errores en la consola.
+
 ## Tablero · 15/12/2026 · flechas para ordenar cada tabla por cualquier columna (pedido por Melvyn; reemplaza el selector «Ordenar listas»)
 
 Melvyn prefirió, en lugar de un solo botón para todo el tablero, una flecha en cada indicador para ordenar cada tabla como quiera. Se quita el selector «Ordenar listas» de la entrada anterior (mismo día), y la página vuelve al orden de siempre más las flechas.

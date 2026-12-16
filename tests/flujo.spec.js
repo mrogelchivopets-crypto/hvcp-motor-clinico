@@ -161,7 +161,7 @@ test.describe("con el proyecto de prueba", () => {
     await page.locator("#regbody button.opt", { hasText: "presuntivo del motor" }).first().click();
     await page.getByRole("button", { name: "Guardar" }).click();
     await expect(page.locator("#regedmsg")).toContainText("Indique la base de la confirmación");
-    await page.locator("#regbody button.opt", { hasText: "Solo criterio clínico" }).click(); // laboratorio sin resultado pide confirmar (M10)
+    await page.locator("#regbody button.opt", { hasText: "Solo criterio clínico" }).click(); // con base de laboratorio sin resultado se abriría el panel «Revise antes de guardar» (M49)
     await page.getByRole("button", { name: "Guardar" }).click();
     await expect(page.locator("#regedmsg")).toHaveText("Caso cerrado.", { timeout: 20000 });
     const { data } = await ADM.from("cierres").select("confirmacion,dx_nombre,casos!inner(codigo)").eq("casos.codigo", codigoNormal);
