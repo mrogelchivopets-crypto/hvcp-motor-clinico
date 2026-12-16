@@ -1,10 +1,9 @@
 // M49 · Cierre de casos simplificado (hallazgos propios por examen, hemograma y heces, un solo control al guardar).
-// Se prueba sobre la página piloto (piloto/index.html) mientras la Dirección General no la apruebe como oficial.
-// M49_URL=/index.html la prueba sobre la página oficial.
+// Oficial desde la compilación 2026-12-15a (antes, prueba piloto en piloto/). M49_URL permite probar otra ruta.
 import { test, expect } from "@playwright/test";
 import { abrir, COMPLETO, llenar, rutaCaptura } from "./v8_util.mjs";
 
-const URL = process.env.M49_URL || "/piloto/index.html";
+const URL = process.env.M49_URL || "/index.html";
 const CEL = { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true };
 const ESC = { viewport: { width: 1366, height: 900 } };
 

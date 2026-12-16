@@ -1,6 +1,21 @@
 # Historial de cambios del Motor Clínico
 
-## v8.0 — compilación 2026-12-15a-piloto · cierre simplificado: hallazgos propios por examen, hemograma y heces, un solo control al guardar (M49) · 15/12/2026 · 18:45 · **PRUEBA PILOTO**
+## v8.0 — compilación 2026-12-15a · M49 pasa a versión oficial · 15/12/2026 · 20:10
+
+La Dirección General autorizó publicar la prueba piloto M49 (cierre simplificado). Los cambios y la evidencia están en la sección siguiente.
+
+- `index.html` es ahora el piloto, con dos diferencias: carga `config.js` en lugar de `../config.js` y lleva `MC_BUILD="2026-12-15a"`. `version.json` tiene la misma compilación. `MC_VERSION` sigue en 8.0. Al tocar «Nuevo paciente», los dispositivos se actualizan solos.
+- `piloto/index.html` ahora solo redirige a la página oficial, y se borró `piloto/version.json`. `tests/m49.spec.js` prueba la página oficial.
+- **Verificación sobre la página oficial:**
+  - `node --check`: OK.
+  - **Equivalencia de 800 casos contra la compilación 2026-12-08a**, con el mismo resultado que el piloto:
+    - Top-5 y alta probabilidad idénticos en los 800.
+    - En 597 cambia solo el dibujo de las preguntas eco y T-FAST.
+    - En 2 aparece además «Pregunta que más ayuda a diferenciar».
+  - `m49.spec.js` (14 pruebas), `v8.spec.js`, `sesion.spec.js` y `v8_medicos.spec.js`: 49 OK; se saltan 3 que necesitan el servidor de prueba.
+  - El código del motor es idéntico al del piloto, que ya se verificó contra el registro desde el 28/11 y el Excel.
+
+## v8.0 — compilación 2026-12-15a-piloto · cierre simplificado: hallazgos propios por examen, hemograma y heces, un solo control al guardar (M49) · 15/12/2026 · 18:45 · prueba piloto (publicada como oficial en la compilación 2026-12-15a)
 
 Pedido de la Dirección General. Es un cambio de interfaz, así que se publica **solo como prueba piloto**, en `piloto/` (https://mrogelchivopets-crypto.github.io/hvcp-motor-clinico/piloto/). La página oficial (`index.html`, compilación 2026-12-08a) y `version.json` **no cambian**. El piloto pasa a ser oficial solo cuando la Dirección General lo indique: entonces se copia `piloto/index.html` a `index.html`, con `config.js` en lugar de `../config.js`, y se actualizan `MC_BUILD` y `version.json`; `MC_VERSION` sigue en 8.0.
 

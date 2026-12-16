@@ -247,6 +247,9 @@ textarea,input,select{font-size:16px}
 .reg-th{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px;padding:2px 0 6px 12px;border-bottom:1px solid var(--border)}
 .reg-th .opt{font-size:11.5px;padding:4px 8px}
 .reg-th.falta{box-shadow:inset 3px 0 0 var(--yellow);border-radius:4px}.reg-th.falta b{color:var(--yellow)}
+.reg-th .reg-otro{flex:1 1 100%;margin:2px 0 0;font-size:13px}.reg-th .reg-hop{flex:1 1 100%;font-size:11.5px}
+details.reg-labs>summary{cursor:pointer;list-style:revert}details.reg-labs .fl-grid{margin-top:6px}
+input.lab-fuera{border-color:var(--red)!important;box-shadow:0 0 0 1px var(--red)}.lab-fuera-t{color:var(--red);font-size:12.5px;margin-top:4px}
 .reg-sug{margin:6px 0;display:flex;flex-direction:column;gap:4px}
 .reg-test{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12.5px;padding:3px 0;border-bottom:1px solid var(--border);flex-wrap:wrap}
 .reg-test .opt{padding:4px 9px;font-size:12px}
@@ -2359,11 +2362,12 @@ ADD({id:"urolit_f",n:"Urolitiasis vesical o sedimento urinario felino (cristalur
 // (MC-4EAY72, MC-CUTRND, MC-CFCABE, MC-PY3M3H, MC-PS4XJ2, MC-XVPFSA; MC-782BSM, MC-2TVB5F, MC-HJURA4, MC-DC4FQ4, MC-PWTG2Z).
 // No bloquea: se puede guardar sin el resultado. El texto de «Otros resultados» cuenta como resultado. No cambia puntajes.
 (function(){
-const IMG=["eco","rxt","rxa","rxcab","rxcad","tfast","afast"],PRU=["parvo","4dx","felv","frotis","autoag","uri"];
+const IMG=["eco","rxt","rxa","rxcab","rxcad","tfast","afast"],PRU=["parvo","4dx","felv","frotis","autoag","uri","hg","egh"]; // M49: hemograma y heces
 const NOM={img:["Imagen diagnóstica","ningún examen de imagen (ecografía, radiografía, T-FAST o A-FAST)"],
-  lab:["Prueba de laboratorio específica","ningún valor de laboratorio ni prueba rápida (SNAP, FeLV/FIV, frotis, autoaglutinación o urianálisis)"]};
+  lab:["Prueba de laboratorio específica","ningún valor de laboratorio ni prueba (SNAP, FeLV/FIV, frotis, autoaglutinación, urianálisis, hemograma o heces)"]};
+window.m10Texto=f=>f.map(b=>`La base de la confirmación es «${NOM[b][0]}», pero no registró ${NOM[b][1]}.`);
 window.m10Faltan=function(E){
-  if(!E||!E.dx)return [];
+  if(!E||!(E.dx||E.conf||E.conf2))return [];
   const t=E.tests||{},L=E.labs||{},bases=[E.conf,E.conf2];
   if(String(E.otros||"").trim())return [];
   const f=[];
@@ -2371,23 +2375,8 @@ window.m10Faltan=function(E){
   if(bases.includes("lab")&&!Object.keys(L).some(k=>L[k]!=null&&L[k]!=="")&&!PRU.some(id=>t[id]))f.push("lab");
   return f;
 };
-const _guardar=regGuardarCierre;
-regGuardarCierre=async function(){
-  const ok=REG.m10Ok;REG.m10Ok=false;
-  const f=ok?[]:m10Faltan(REG.ed);
-  if(f.length){avisoM10(f);return}
-  return _guardar.apply(this,arguments);
-};
-window.avisoM10=function(f){
-  avisoCerrar();const d=document.createElement("div");
-  d.id="aviso";d.className="av-fondo";d.setAttribute("role","alertdialog");d.setAttribute("aria-modal","true");
-  const txt=f.map(b=>`La base de la confirmación es «${NOM[b][0]}», pero no registró ${NOM[b][1]}.`).join(" ");
-  d.innerHTML=`<div class="av-caja"><h3>Falta el resultado que confirma el diagnóstico</h3><p>${txt} Si puede, registre el resultado (normal o anormal): respalda el diagnóstico en los indicadores y permite revisar el caso. Si el examen no está en la lista, escríbalo en «Otros resultados».</p>
-   <div class="av-bts"><button onclick="avisoCerrar();REG.m10Ok=true;regGuardarCierre()">Guardar sin el resultado</button><button class="av-pri" onclick="avisoM10Ir()">Registrar el resultado</button></div></div>`;
-  d.addEventListener("click",ev=>{if(ev.target===d)avisoCerrar()});
-  document.body.appendChild(d);const b=d.querySelector(".av-pri");if(b)b.focus();
-};
-window.avisoM10Ir=function(){avisoCerrar();const s=document.querySelector(".reg-tests");if(s&&s.scrollIntoView)s.scrollIntoView({behavior:"smooth",block:"center"})};
+// M49 (15/12/2026): la ventana «Falta el resultado que confirma el diagnóstico» se reemplazó por un punto del panel
+// «Revise antes de guardar» (regRevisar), junto con los valores improbables (M46) y el cierre sin diagnóstico definitivo.
 })();
 // M11 (26/11/2026): Anaplasmosis canina y Babesiosis cuentan como «Hemoparásitos» en los indicadores del registro (no cambia puntajes). Caso de origen: MC-7DLPEQ.
 (()=>{Object.assign(DX_EQUIV,{"PER-INF-HEM-004":"PER-INF-HEM-003","GEN-HEM-020":"PER-INF-HEM-003"})})();
@@ -2893,6 +2882,21 @@ R("pioderma","citop",["cocos"],15,"Cocos en la citología de piel");
   out.sort((a,b)=>(b.sc-a.sc)||(b.nr-a.nr)||((b.d.prio||1)-(a.d.prio||1)));
   out.forEach((y,i)=>{y.tie=(out[i-1]&&out[i-1].sc===y.sc)||(out[i+1]&&out[i+1].sc===y.sc)});
   return out;};}
+// ═══ 15/12/2026 · M49 (parte B) · Estrés fetal en la ecografía y consolidación pulmonar en T-FAST · pedido de la Dirección General ═══
+// Origen: cierres de distocia con cachorros en estrés fetal y de bronconeumonía con Rx de tórax anormal, en los que no había opción y el
+// médico marcó «No determinado». Con estas opciones lo que se ve en la consulta también cuenta para el diagnóstico (y el cierre las usa
+// como equivalencia: ecografía «Fetos vivos con bradicardia» → eco=fbrad; T-FAST «Consolidación pulmonar» → tfast=consol).
+// La pregunta de la ecografía también aparece con el signo «parto» (distocia): la viabilidad fetal se evalúa con ecografía.
+// Alerta roja de bradicardia fetal en renderAlerts. Referencias: Lopate C, Theriogenology 2008;70(3):397-402;
+// Zone MA, Wanke MM, Theriogenology 2001;55(4):1059-1072.
+(()=>{const D=id=>DX.find(x=>x.id===id),Q=id=>QS.find(q=>q.id===id);
+  const antes=(q,o)=>{const x=Q(q);if(!x||x.o.some(y=>y[0]===o[0]))return;const i=x.o.findIndex(y=>y[0]==="n");x.o.splice(i<0?x.o.length:i,0,o)};
+  antes("eco",["fbrad","Fetos vivos con bradicardia (estrés fetal)","r"]);
+  antes("tfast",["consol","Consolidación pulmonar (neumonía)","y"]);
+  {const e=Q("eco");if(e&&!e.w.includes("parto"))e.w.push("parto")}
+  {const d=D("distocia");if(d)d.r.push(["eco",["fbrad"],25,"Estrés fetal en la ecografía"])}
+  {const d=D("neumonia");if(d)d.r.push(["tfast",["consol"],20,"Consolidación en T-FAST o radiografía"])}
+})();
 const ST = {hxs:new Set(),motivo2:null,soapSel:new Set(),openSys:new Set(),motivo:null,esp:null,peso:null,edad:null,sexo:null,hemo:null,vac:new Set(),signs:new Set(),ans:{},open:new Set(),
   fl:{tipo:"rl",desh:"0",horas:"24",perd:0,form:"b",ped:false,na:"",iris:{crea:"",sdma:"",upc:"",pas:""}}};
 
@@ -3300,6 +3304,9 @@ function renderAlerts(){
   if(s.has("vendaje")) al.push(["y","Retire el vendaje","Hinchazón o frialdad por debajo de un vendaje: retírelo ahora y revise color, temperatura y sensibilidad de los dedos."]);
   if(A.cxtipo==="gi"&&["d2","d5","d14"].includes(A.cxdias)&&(s.has("dabd")||s.has("vom")||s.has("fieb")||["comp","desc"].includes(A.hemo))) al.push(["r","Sospecha de fuga de la sutura intestinal","Cirugía digestiva reciente con dolor abdominal, vómito, fiebre o shock: AFAST y abdominocentesis (glucosa del líquido > 20 mg/dL menor que en sangre o bacterias intracelulares = peritonitis séptica)."]);
   if(s.has("posq")&&(s.has("hqsang")||s.has("pali"))&&["d0","d2"].includes(A.cxdias)) al.push(["y","Posible hemorragia posquirúrgica","Hto/PT seriados y AFAST; vigile FC, mucosas y TLLC."]);
+  // M49: bradicardia fetal en la ecografía (Lopate 2008; Zone y Wanke 2001)
+  if(A.eco==="fbrad") al.push(["r","Bradicardia fetal",ST.esp==="f"?"En la gata, una FC fetal claramente inferior a la habitual de la especie indica estrés o sufrimiento fetal: considerar cesárea de urgencia."
+    :"En la perra, una FC fetal menor de 180 lpm indica estrés, y menor de 150 lpm indica sufrimiento fetal: considerar cesárea de urgencia."]);
   ST._al=al;
   document.getElementById("alerts").innerHTML = al.length? al.map(a=>`<div class="alert ${a[0]}"><b>${esc(a[1])}</b>${esc(a[2])}</div>`).join("")
     : `<div class="empty">Sin alertas críticas con los datos actuales.</div>`;
@@ -3679,7 +3686,7 @@ const VCAP={"14":"Enfermedades de la Piel y Tejido Subcutáneo","01":"Enfermedad
 // ═══════════════════════════════════════════════════════════════
 // V6 (v8.0): única fuente de la versión. Se usa en el título, el encabezado, la nota SOAP, el pie y el registro.
 // version.json (raíz del repositorio) debe tener los mismos valores: «Nuevo paciente» lo compara para actualizar.
-const MC_VERSION="8.0", MC_BUILD="2026-12-08a";
+const MC_VERSION="8.0", MC_BUILD="2026-12-15a";
 const MOTOR_VER=MC_VERSION; // nombre anterior (registro, scripts de catálogo, exportación y retroalimentación)
 document.title="HVCP ER Motor Clínico v"+MC_VERSION+" · registro en línea";
 {const h=document.getElementById("htitle");if(h)h.textContent="Motor Clínico de Urgencias v"+MC_VERSION+" · registro en línea";}
@@ -3699,22 +3706,72 @@ const LABN=[["lact","Lactato","mmol/L"],["glu","Glucosa","mg/dL"],["hto","Hemato
 // M46 (08/12/2026): valores improbables en los laboratorios del cierre. Solo pide confirmar antes de guardar; no cambia el motor.
 const LAB_RANGO={na:[120,180],k:[2,9],glu:[20,800],hto:[5,80],crea:[null,20]};
 function labsImprobables(L){return Object.entries(LAB_RANGO).filter(([id,[lo,hi]])=>L&&L[id]!=null&&((lo!=null&&L[id]<lo)||(hi!=null&&L[id]>hi))).map(([id])=>{const r=LABN.find(x=>x[0]===id);return `${r[1]} ${L[id]} ${r[2]}`})}
-const LABT=[["parvo","SNAP parvovirus",["pos","neg"]],["4dx","SNAP 4Dx",["pos","neg"]],["felv","FeLV / FIV",["pos","neg"]],["frotis","Frotis de hemoparásitos",["pos","neg"]],["autoag","Autoaglutinación",["pos","neg"]],["afast","AFAST: líquido libre",["pos","neg"]],["tfast","TFAST",["anormal","normal"]],["rxt","Radiografía de tórax",["anormal","normal"]],["rxa","Radiografía de abdomen",["anormal","normal"]],["rxcab","Radiografía de cabeza",["anormal","normal"]],["rxcad","Radiografía de cadera",["anormal","normal"]],["eco","Ecografía abdominal",["anormal","normal"]],["uri","Urianálisis",["anormal","normal"]]];
+const LABT=[["parvo","SNAP parvovirus",["pos","neg"]],["4dx","SNAP 4Dx",["pos","neg"]],["felv","FeLV / FIV",["pos","neg"]],["frotis","Frotis de hemoparásitos",["pos","neg"]],["autoag","Autoaglutinación",["pos","neg"]],["afast","AFAST: líquido libre",["pos","neg"]],["tfast","TFAST",["anormal","normal"]],["rxt","Radiografía de tórax",["anormal","normal"]],["rxa","Radiografía de abdomen",["anormal","normal"]],["rxcab","Radiografía de cabeza",["anormal","normal"]],["rxcad","Radiografía de cadera",["anormal","normal"]],["eco","Ecografía abdominal",["anormal","normal"]],["uri","Urianálisis",["anormal","normal"]],["hg","Hemograma",["anormal","normal"]],["egh","Examen general de heces",["pos","neg"]]];
 const TLBL={pos:"Positivo",neg:"Negativo",anormal:"Anormal",normal:"Normal"};
-// Hallazgo específico de los exámenes del cierre (24/11/2026). Usa las opciones de la pregunta equivalente del motor
-// y se guarda aparte en tests como «<id>_h» (p. ej., tests.eco="anormal" y tests.eco_h="utero"): el valor general no cambia.
+// Hallazgo específico de los exámenes del cierre (24/11/2026). Hasta la compilación 2026-12-08a usaba las opciones de la pregunta
+// equivalente del motor, con una sola respuesta, y se guardaba en tests como «<id>_h» (p. ej., tests.eco="anormal" y tests.eco_h="utero").
+// Configuración de esa época: se conserva para leer y exportar los cierres guardados sin cambios.
 // [valor que abre la pregunta, pregunta del motor, opciones incluidas (null = todas), opciones excluidas]
-const LABT_H={"4dx":["pos","snap4",["pos","lyme","diro"]],eco:["anormal","eco",null,["n"]],rxa:["anormal","eco",["utero","vej","efus","ce","cesin","colon","feto"]],
+const LABT_H_V1={"4dx":["pos","snap4",["pos","lyme","diro"]],eco:["anormal","eco",null,["n"]],rxa:["anormal","eco",["utero","vej","efus","ce","cesin","colon","feto"]],
   tfast:["anormal","tfast",null,["n","nm"]],rxt:["anormal","tfast",null,["n","nm"]],uri:["anormal","crist",["oxal","estru"]]};
-// M9 (24/11/2026): el hallazgo es obligatorio al guardar; «No determinado» (nd) existe para cuando no se pudo precisar y no se envía al motor.
+// M9 (24/11/2026): «No determinado» (nd). Desde M49 ya no se ofrece (el hallazgo es opcional), pero se sigue leyendo y exportando.
 const LABT_ND=["nd","No determinado"];
-function labtOpts(id){const [,q,inc,exc]=LABT_H[id],Q=QS.find(x=>x.id===q);return (Q?Q.o.filter(([v])=>(!inc||inc.includes(v))&&!(exc||[]).includes(v)):[]).concat([LABT_ND])}
-function labtFaltan(t){return Object.keys(LABT_H).filter(id=>t&&t[id]===LABT_H[id][0]&&!t[id+"_h"])}
-function labtHTexto(t){return Object.keys(LABT_H).filter(id=>t&&t[id+"_h"]).map(id=>{const o=labtOpts(id).find(([v])=>v===t[id+"_h"]);return `${(LABT.find(x=>x[0]===id)||[,id])[1]}: ${o?o[1]:t[id+"_h"]}${id==="4dx"&&t["4dx_exp"]?" (solo exposición)":""}`}).join("; ")}
+function labtOptsV1(id){const c=LABT_H_V1[id];if(!c)return [];const [,q,inc,exc]=c,Q=QS.find(x=>x.id===q);return (Q?Q.o.filter(([v])=>(!inc||inc.includes(v))&&!(exc||[]).includes(v)):[]).concat([LABT_ND])}
+// ═══ M49 (15/12/2026): hallazgos propios de cada examen del cierre, de selección múltiple, con «Otro» ═══
+// Cada opción: [valor, texto, respuesta equivalente de la pregunta del motor (opcional)]. Se guardan todas en tests["<id>_hs"] (arreglo);
+// tests["<id>_h"] guarda, como antes, un solo valor: la equivalencia del motor de la primera opción que la tenga (o la primera opción si ninguna
+// la tiene: entonces no se envía nada al motor, ver regDatosCierre). «Otro» abre tests["<id>_otro"] (máximo 120 caracteres).
+// 4Dx sigue igual: una sola respuesta, con las opciones de la pregunta «snap4» (aviso M38).
+const LABT_OTRO=["otro","Otro"];
+const LABT_HL={
+  rxt:[["alv","Patrón alveolar (neumonía, edema o contusión)"],["bronq","Patrón bronquial o broncointersticial"],["inter","Patrón intersticial o nodular (incluye metástasis)"],
+    ["pleural","Derrame pleural","pleural"],["neumo","Neumotórax","neumo"],["cardio","Silueta cardíaca aumentada"],["glob","Silueta cardíaca globosa (derrame pericárdico)","peric"],
+    ["cong","Congestión venosa o edema cardiogénico"],["visc","Vísceras abdominales en tórax (hernia diafragmática)","visc"],["masa","Masa mediastínica o pulmonar","masamed"],
+    ["megae","Megaesófago o cuerpo extraño esofágico"],["colapso","Colapso traqueal"],["costal","Fracturas costales o lesión de la pared"]],
+  tfast:"q",
+  rxa:[["gdv","Estómago dilatado con gas o «doble burbuja» (dilatación-vólvulo)"],["obst","Patrón obstructivo (asas dilatadas, dos poblaciones de asas)","ce"],["cesin","Cuerpo extraño radiopaco sin obstrucción","cesin"],
+    ["efus","Pérdida de detalle seroso (líquido libre o peritonitis)","efus"],["neumop","Gas libre abdominal (neumoperitoneo)"],["urol","Urolitos radiopacos","vej"],["utero","Útero aumentado de tamaño","utero"],
+    ["gest","Gestación: fetos visibles (número y tamaño frente a la pelvis)"],["fmuerte","Signos de muerte fetal (gas en útero o fetos, colapso o superposición craneal)","feto"],
+    ["colon","Retención fecal o megacolon","colon"],["masa","Organomegalia o masa abdominal","masaorg"]],
+  eco:"q",
+  uri:[["dens","Densidad baja (isostenuria o hipostenuria)"],["prot","Proteinuria"],["gluc","Glucosuria (con o sin cetonuria)"],["hemat","Hematuria"],["piuria","Piuria o bacteriuria"],
+    ["estru","Cristales de estruvita","estru"],["oxal","Cristales de oxalato de calcio","oxal"],["bili","Bilirrubinuria"],["hemog","Orina oscura sin glóbulos rojos (hemoglobinuria o mioglobinuria)"],["cil","Cilindros (lesión tubular)"]],
+  hg:[["areg","Anemia regenerativa"],["anoreg","Anemia no regenerativa"],["leucop","Leucopenia o neutropenia"],["leucoc","Leucocitosis o neutrofilia"],["trombo","Trombocitopenia"],["hemop","Hemoparásitos en el frotis"]],
+  egh:[["giardia","Giardia"],["cocci","Coccidias (Cystoisospora)"],["nemat","Nematodos (Toxocara o Ancylostoma)"],["trico","Trichomonas o Entamoeba"],["sangre","Sangre oculta o digerida"]]};
+// Valor del examen que abre la lista de hallazgos
+const LABT_HA={"4dx":"pos",rxt:"anormal",tfast:"anormal",rxa:"anormal",eco:"anormal",uri:"anormal",hg:"anormal",egh:"pos"};
+// Opciones de la lista de un examen: [valor, texto, equivalente del motor]. T-FAST y ecografía parten de su pregunta del motor (valor = equivalente).
+function labtLista(id){
+  if(id==="4dx")return labtOptsV1("4dx").filter(o=>o[0]!==LABT_ND[0]).map(([v,l])=>[v,l,v]);
+  const L=LABT_HL[id];if(!L)return [];
+  if(L!=="q")return L.concat([LABT_OTRO]);
+  const Q=QS.find(x=>x.id===id),base=(Q?Q.o:[]).filter(([v])=>!["n","nm","fbrad"].includes(v)).map(([v,l])=>[v,l,v]);
+  return id==="eco"?base.concat([["fviv","Fetos vivos con frecuencia cardíaca normal"]],Q&&Q.o.some(o=>o[0]==="fbrad")?[["fbrad","Fetos vivos con bradicardia (estrés fetal)","fbrad"]]:[],
+    [["higado","Hígado alterado (hepatomegalia, parénquima o nódulos)"],["bazo","Bazo alterado sin masa (esplenomegalia o congestión)"],["paredint","Pared intestinal engrosada o pérdida de capas"],LABT_OTRO])
+    :base.concat([LABT_OTRO]);
+}
+// Compatibilidad: [valor, texto] de la lista (lo usan pruebas y scripts)
+function labtOpts(id){return labtLista(id).map(([v,l])=>[v,l])}
+// Recalcula tests["<id>_h"] a partir de la selección múltiple
+function labtFijarH(T,id){
+  const sel=T[id+"_hs"]||[],L=labtLista(id),eq=sel.map(v=>(L.find(o=>o[0]===v)||[])[2]).filter(Boolean);
+  if(sel.length)T[id+"_h"]=eq[0]||sel[0];else delete T[id+"_h"];
+  if(!sel.includes("otro"))delete T[id+"_otro"];
+}
+// Texto de los hallazgos para el Excel («Hallazgos específicos»). Los cierres guardados antes de M49 (sin «_hs») salen igual que antes.
+const LABT_HORDEN=["4dx","eco","rxa","tfast","rxt","uri","hg","egh"];
+function labtHTexto(t){return LABT_HORDEN.filter(id=>t&&(t[id+"_h"]||(t[id+"_hs"]||[]).length)).map(id=>{const nom=(LABT.find(x=>x[0]===id)||[,id])[1];
+  if(Array.isArray(t[id+"_hs"])&&t[id+"_hs"].length){const L=labtLista(id);
+    return `${nom}: ${t[id+"_hs"].map(v=>v==="otro"?(String(t[id+"_otro"]||"").trim()?"Otro: "+String(t[id+"_otro"]).trim():"Otro"):((L.find(o=>o[0]===v)||[,v])[1])).join(", ")}`}
+  const o=(id==="4dx"?labtOptsV1(id):labtOptsV1(id).length?labtOptsV1(id):labtLista(id)).find(([v])=>v===t[id+"_h"]);
+  return `${nom}: ${o?o[1]:t[id+"_h"]}${id==="4dx"&&t["4dx_exp"]?" (solo exposición)":""}`}).join("; ")}
 // Respuestas que el motor habría recibido con los resultados del cierre (solo preguntas que el médico no respondió).
 function regDatosCierre(k,ent){
   const t0=k.tests||{},t={...t0},L=k.labs||{},A=(ent&&ent.ans)||{},f=ent&&ent.esp==="f",o={};
   Object.keys(t).forEach(x=>{if(/_h$/.test(x)&&t[x]===LABT_ND[0])delete t[x]}); // «No determinado» no aporta dato al motor
+  // M49: un hallazgo sin equivalente en la pregunta del motor (p. ej., «Hígado alterado») no se envía
+  const valido=(q,v)=>{const Q=QS.find(z=>z.id===q);return !Q||Q.o.some(z=>z[0]===v)};
+  ["eco_h","rxa_h","tfast_h","rxt_h","uri_h"].forEach(x=>{if(t[x]!=null&&!valido(x==="uri_h"?"crist":x==="eco_h"||x==="rxa_h"?"eco":"tfast",t[x]))delete t[x]});
   const put=(q,v)=>{if(v!=null&&A[q]===undefined&&o[q]===undefined)o[q]=v};
   if(t.parvo)put("virq",t.parvo==="pos"?"ppos":"pneg");
   if(t["4dx"])put("snap4",t["4dx"]==="neg"?"neg":(t["4dx_h"]||"pos"));
@@ -4090,7 +4147,10 @@ function regBuscar(){REG.busca=(document.getElementById("regbusca").value||"").t
 // ─── Ficha y cierre del caso ───
 function regAbrir(id){const x=REG.casos.find(c=>c.id===id);if(!x)return;const k=REG.cierres.get(id)||{};
   REG.sel=x;REG.ed=JSON.parse(JSON.stringify({dx:k.dx||null,con:k.con||[],sinDx:!!k.sinDx,conf:k.conf||"",conf2:k.conf2||"",labs:k.labs||{},tests:k.tests||{},otros:k.otros||"",notas:k.notas||""}));
-  REG.edMsg="";REG.sugDx=null;regRender();window.scrollTo(0,0)}
+  REG.edMsg="";REG.sugDx=null;REG.revOk=false;
+  {const rc=regRecomendados(x),E=REG.ed; // M49: qué se muestra abierto
+   REG.edUI={masX:false,labs:Object.keys(E.labs).length>0||rc.labs,con:E.con.length>0,nota:!!String(E.notas||"").trim(),rec:rc.x}}
+  regRender();window.scrollTo(0,0)}
 function regCerrarFicha(){REG.sel=null;REG.ed=null;REG.sugDx=null;regRender()}
 function regFicha(){
   const x=REG.sel,e=x.ent,s=x.sal,E=REG.ed,ex=e.ex||{},k=REG.cierres.get(x.id);
@@ -4122,14 +4182,13 @@ function regFicha(){
    </div>
    ${E.dx?`<div class="field"><span class="flabel">Base de la confirmación <span class="muted">(puede marcar hasta 2)</span></span><div class="opts">${CONF.map(([v,n,o])=>`<button class="opt ${E.conf===v||E.conf2===v?"on":""} ${o?"":"y"}" aria-pressed="${E.conf===v||E.conf2===v}" onclick="regConf('${v}')">${esc(n)}</button>`).join("")}</div><div class="muted" style="margin-top:4px;font-size:12.5px">${E.conf?"Marcada: <b>"+[E.conf,E.conf2].filter(Boolean).map(c=>esc((CONF.find(x=>x[0]===c)||[,c])[1])).join("</b> y <b>")+"</b>":"<span style=\"color:var(--red)\">Ninguna marcada: toque una opción</span>"}</div>
      <div class="muted" style="margin-top:4px">Solo las cuatro primeras cuentan como confirmación objetiva en los indicadores.</div></div>
-     <div class="field"><span class="flabel">Diagnósticos concomitantes</span>
+     ${E.con.length||regUI().con?`<div class="field"><span class="flabel">Diagnósticos concomitantes</span>
      ${E.con.map((c,i)=>`<div class="reg-pick"><span>${esc(c.n)} <span class="code">${esc(c.c||"sin código")}</span></span><button class="mot2b" onclick="REG.ed.con.splice(${i},1);regRender()">Quitar</button></div>`).join("")}
-     <input id="regvc2" class="reg-in" placeholder="Agregar concomitante (VetCIE-1)" oninput="regBuscaVC(this.value,'con')" autocomplete="off"><div id="regvcres2" class="reg-vcres"></div></div>`:""}
-   <div class="field"><span class="flabel">Exámenes clave (valor al ingreso)</span><div class="fl-grid">${LABN.map(([id,n,u])=>`<label>${esc(n)} (${u})<input type="number" step="any" inputmode="decimal" value="${esc(E.labs[id]??"")}" onchange="regLab('${id}',this.value)"></label>`).join("")}</div>
-    <div class="reg-tests">${LABT.map(([id,n,vals])=>`<div class="reg-test"><span>${esc(n)}</span><span class="opts">${vals.map(v=>`<button class="opt ${E.tests[id]===v?"on "+(v==="pos"||v==="anormal"?"r":"g"):""}" onclick="regTest('${id}','${v}')">${TLBL[v]}</button>`).join("")}</span></div>${LABT_H[id]&&E.tests[id]===LABT_H[id][0]?`<div class="reg-th${E.tests[id+"_h"]?"":" falta"}"><span class="muted">Hallazgo principal${E.tests[id+"_h"]?"":" <b>(obligatorio)</b>"}:</span>${labtOpts(id).map(([v,l])=>`<button class="opt ${E.tests[id+"_h"]===v?"on":""}" onclick="regTestH('${id}','${v}')">${esc(l)}</button>`).join("")}</div>`:""}`).join("")}</div>
-    ${regAvisoFelv(x,E)}${regAviso4dx(x,E)}${E.tests&&E.tests["4dx_exp"]?`<div class="muted" style="margin:6px 0">4Dx registrado como solo exposición (seropositivo, sin enfermedad activa). <button class="mot2b" onclick="delete REG.ed.tests['4dx_exp'];regRender()">Deshacer</button></div>`:""}
-    <input class="reg-in" style="margin-top:8px" maxlength="300" placeholder="Otros resultados relevantes (sin datos del propietario)" value="${esc(E.otros)}" onchange="REG.ed.otros=this.value"></div>
-   <div class="field"><span class="flabel">Notas clínicas</span><textarea class="reg-in" rows="3" maxlength="600" placeholder="Sin nombres ni datos del propietario" onchange="REG.ed.notas=this.value">${esc(E.notas)}</textarea></div>
+     <input id="regvc2" class="reg-in" placeholder="Agregar concomitante (VetCIE-1)" oninput="regBuscaVC(this.value,'con')" autocomplete="off"><div id="regvcres2" class="reg-vcres"></div></div>`
+     :`<div class="field"><button class="mot2b" onclick="regUI().con=true;regRender();setTimeout(()=>{const i=document.getElementById('regvc2');if(i)i.focus()},30)">+ Agregar concomitante</button></div>`}`:""}
+   ${regExamenes(x,E)}
+   ${String(E.notas||"").trim()||regUI().nota?`<div class="field"><span class="flabel">Notas clínicas</span><textarea id="regnota" class="reg-in" rows="3" maxlength="600" placeholder="Sin nombres ni datos del propietario" onchange="REG.ed.notas=this.value">${esc(E.notas)}</textarea></div>`
+    :`<div class="field"><button class="mot2b" onclick="regUI().nota=true;regRender();setTimeout(()=>{const i=document.getElementById('regnota');if(i)i.focus()},30)">+ Agregar nota</button></div>`}
    <div class="opts"><button class="opt on" onclick="regGuardarCierre()">Guardar</button></div><div id="regedmsg" class="regmsg ${REG.edErr?"err":REG.edMsg&&/dispositivo/.test(REG.edMsg)?"warn":""}" role="status" style="font-size:13px">${esc(REG.edMsg||"")}</div>
    ${REG.admin?`<div class="opts" style="margin-top:14px"><button class="mot2b" onclick="regAnular()">Anular este caso</button><span class="muted" style="align-self:center">No se borra: sale de la lista y de los indicadores, y queda constancia.</span></div>`:""}
    ${k&&k.fc?`<div class="ref">Última actualización: ${esc(fCorta(k.fc))}</div>`:""}
@@ -4161,9 +4220,58 @@ function regAviso4dx(x,E){
   return `<div class="alert y" style="margin:8px 0"><b>${esc(A[0])}</b>Registre la enfermedad como diagnóstico ${E.dx?"concomitante":"principal o concomitante"} si considera que hay infección activa, o márquelo como solo exposición si el paciente es seropositivo sin enfermedad.
     <div class="opts" style="margin-top:6px">${opc.map(([c,n])=>`<button class="mot2b" onclick="regPick('${c}','${dest}')">${E.dx?`Agregar ${esc(n)} como concomitante`:`Usar ${esc(n)} como diagnóstico principal`}</button>`).join("")}<button class="mot2b" onclick="REG.ed.tests['4dx_exp']='si';regRender()">Solo exposición (seropositivo)</button></div></div>`;
 }
-function regLab(id,v){if(v===""||isNaN(parseFloat(v)))delete REG.ed.labs[id];else REG.ed.labs[id]=parseFloat(v)}
-function regTest(id,v){if(tapRepetido("t:"+id+v))return;const T=REG.ed.tests;T[id]===v?delete T[id]:T[id]=v;if(LABT_H[id]&&T[id]!==LABT_H[id][0])delete T[id+"_h"];if(id==="4dx"&&T[id]!=="pos")delete T["4dx_exp"];regRender()}
-function regTestH(id,v){if(tapRepetido("h:"+id+v))return;const T=REG.ed.tests;T[id+"_h"]===v?delete T[id+"_h"]:T[id+"_h"]=v;if(id==="4dx")delete T["4dx_exp"];regRender()}
+// ═══ M49 (15/12/2026): formulario de cierre más corto ═══
+// Exámenes del caso primero: los de LABT que el motor recomendó en la nota SOAP del caso (diagnósticos de la nota, como «Exámenes por
+// realizar») y los que ya tienen resultado; con base «Imagen» o «Laboratorio» suben todos los de ese tipo. El resto, en «+ Agregar examen».
+const LB_LABT={snap_parvo:"parvo",snap_panleuco:"parvo",snap_4dx:"4dx",snap_felv:"felv",frotis_hp:"frotis",autoag:"autoag",afast:"afast",tfast:"tfast",
+  rx_torax:"rxt",rx_abd:"rxa",rx_uro:"rxa",eco_abd:"eco",uro:"uri",cetonas:"uri",hemograma:"hg",copro:"egh",snap_giardia:"egh"};
+const LB_LABN=["quimica","electrolitos","hemograma","lactato","glucosa","hto_pt","renal"]; // abren «Valores de laboratorio»
+const LABT_IMG=["afast","tfast","rxt","rxa","rxcab","rxcad","eco"];
+function regUI(){return REG.edUI||(REG.edUI={masX:false,labs:false,con:false,nota:false,rec:[]})}
+function regRecomendados(x){
+  const e=(x&&x.ent)||{},s=(x&&x.sal)||{},cods=new Set(s.soap||[]),ids=new Set();let labs=false;
+  DX.filter(d=>cods.has(d.c)&&(!d.sp||!e.esp||d.sp.includes(e.esp))).forEach(d=>(d.lab||[]).forEach(l=>{const k=l.replace("!","");if(LB_LABT[k])ids.add(LB_LABT[k]);if(LB_LABN.includes(k))labs=true}));
+  if((e.signsAll||[]).includes("icter")&&cods.size)ids.add("uri");
+  return {x:LABT.map(t=>t[0]).filter(id=>ids.has(id)),labs};
+}
+function regExamenes(x,E){
+  const U=regUI(),T=E.tests,bases=[E.conf,E.conf2],img=bases.includes("img"),lab=bases.includes("lab");
+  const arriba=LABT.map(t=>t[0]).filter(id=>U.rec.includes(id)||T[id]||(img&&LABT_IMG.includes(id))||(lab&&!LABT_IMG.includes(id)));
+  const orden=arriba.sort((a,b)=>(img?LABT_IMG.includes(b)-LABT_IMG.includes(a):lab?LABT_IMG.includes(a)-LABT_IMG.includes(b):0)||LABT.findIndex(t=>t[0]===a)-LABT.findIndex(t=>t[0]===b));
+  const resto=LABT.map(t=>t[0]).filter(id=>!arriba.includes(id));
+  const fila=id=>{const [,n,vals]=LABT.find(t=>t[0]===id);
+    return `<div class="reg-test" data-x="${id}"><span>${esc(n)}</span><span class="opts">${vals.map(v=>`<button class="opt ${T[id]===v?"on "+(v==="pos"||v==="anormal"?"r":"g"):""}" onclick="regTest('${id}','${v}')">${TLBL[v]}</button>`).join("")}</span></div>${regHallazgos(id,T)}`};
+  const fuera=labsImprobables(E.labs).length,abierto=U.labs||fuera;
+  return `<div class="field"><span class="flabel">Exámenes del caso ${U.rec.length?`<span class="muted">(recomendados por el motor${T&&Object.keys(T).length?" o con resultado":""})</span>`:""}</span>
+    <div class="reg-tests">${orden.map(fila).join("")||`<div class="muted">El motor no recomendó exámenes de esta lista para este caso.</div>`}
+    ${resto.length?(U.masX?resto.map(fila).join("")+`<button class="mot2b" style="align-self:flex-start;margin-top:4px" onclick="regUI().masX=false;regRender()">− Ocultar los demás exámenes</button>`
+      :`<button class="mot2b" style="align-self:flex-start;margin-top:4px" onclick="regUI().masX=true;regRender()">+ Agregar examen</button>`):""}</div>
+    ${regAvisoFelv(x,E)}${regAviso4dx(x,E)}${T&&T["4dx_exp"]?`<div class="muted" style="margin:6px 0">4Dx registrado como solo exposición (seropositivo, sin enfermedad activa). <button class="mot2b" onclick="delete REG.ed.tests['4dx_exp'];regRender()">Deshacer</button></div>`:""}
+    <input class="reg-in" style="margin-top:8px" maxlength="300" placeholder="Otros resultados relevantes (sin datos del propietario)" value="${esc(E.otros)}" onchange="REG.ed.otros=this.value"></div>
+   <details class="field reg-labs" ${abierto?"open":""} ontoggle="regUI().labs=this.open"><summary class="flabel">Valores de laboratorio (opcional)${Object.keys(E.labs).length?` <span class="muted">· ${Object.keys(E.labs).length} registrado${Object.keys(E.labs).length>1?"s":""}</span>`:""}</summary>
+    <div class="fl-grid">${LABN.map(([id,n,u])=>`<label>${esc(n)} (${u})<input type="number" step="any" inputmode="decimal" class="${labsImprobables({[id]:E.labs[id]}).length?"lab-fuera":""}" value="${esc(E.labs[id]??"")}" onchange="regLab('${id}',this.value,this)"></label>`).join("")}</div>
+    <div class="muted lab-fuera-t" ${fuera?"":"hidden"}>Valor fuera del rango habitual: revise el valor y la unidad.</div></details>`;
+}
+// Hallazgos de un examen con resultado anormal (o 4Dx o heces positivos): opcional, selección múltiple (4Dx: una sola) y «Otro»
+function regHallazgos(id,T){
+  if(!LABT_HA[id]||T[id]!==LABT_HA[id])return "";
+  const L=labtLista(id),uno=id==="4dx",sel=uno?(T[id+"_h"]?[T[id+"_h"]]:[]):(T[id+"_hs"]||[]);
+  const viejo=!uno&&!sel.length&&T[id+"_h"]?(labtOptsV1(id).find(o=>o[0]===T[id+"_h"])||[,T[id+"_h"]])[1]:"";
+  return `<div class="reg-th"><span class="muted">${uno?"Hallazgo":"Hallazgos (puede marcar varios)"}:</span>${L.map(([v,l])=>`<button class="opt ${sel.includes(v)?"on":""}" aria-pressed="${sel.includes(v)}" onclick="regTestH('${id}','${v}')">${esc(l)}</button>`).join("")}
+    ${sel.includes("otro")?`<input class="reg-in reg-otro" maxlength="120" placeholder="¿Cuál? (máximo 120 caracteres)" value="${esc(T[id+"_otro"]||"")}" onchange="regTestOtro('${id}',this.value)">`:""}
+    <span class="muted reg-hop">${viejo?`Registrado antes: ${esc(viejo)}. `:""}Hallazgo opcional: ayuda a ajustar el motor.</span></div>`;
+}
+function regLab(id,v,el){if(v===""||isNaN(parseFloat(v)))delete REG.ed.labs[id];else REG.ed.labs[id]=parseFloat(v);
+  if(el)el.classList.toggle("lab-fuera",labsImprobables({[id]:REG.ed.labs[id]}).length>0);
+  const t=document.querySelector(".reg-labs .lab-fuera-t");if(t)t.hidden=!labsImprobables(REG.ed.labs).length}
+function regTest(id,v){if(tapRepetido("t:"+id+v))return;const T=REG.ed.tests;T[id]===v?delete T[id]:T[id]=v;
+  if(LABT_HA[id]&&T[id]!==LABT_HA[id]){delete T[id+"_h"];delete T[id+"_hs"];delete T[id+"_otro"]}if(id==="4dx"&&T[id]!=="pos")delete T["4dx_exp"];regRender()}
+function regTestH(id,v){if(tapRepetido("h:"+id+v))return;const T=REG.ed.tests;
+  if(id==="4dx"){T[id+"_h"]===v?delete T[id+"_h"]:T[id+"_h"]=v;delete T["4dx_exp"];regRender();return}
+  const sel=T[id+"_hs"]||[],i=sel.indexOf(v);i<0?sel.push(v):sel.splice(i,1);
+  if(sel.length)T[id+"_hs"]=sel;else delete T[id+"_hs"];labtFijarH(T,id);regRender();
+  if(v==="otro"&&i<0)setTimeout(()=>{const e=document.querySelector(`.reg-test[data-x="${id}"]+.reg-th .reg-otro`);if(e)e.focus()},30)}
+function regTestOtro(id,v){const T=REG.ed.tests,t=String(v||"").trim().slice(0,120);if(t)T[id+"_otro"]=t;else delete T[id+"_otro"]}
 function regBuscaVC(q,dest){
   const box=document.getElementById(dest==="con"?"regvcres2":"regvcres");if(!box)return;
   const t=String(q||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
@@ -4196,12 +4304,9 @@ async function regGuardarCierre(){
   if(E.dx&&!E.conf){regEdAviso("Indique la base de la confirmación del diagnóstico.",true);return}
   // Sin diagnóstico ni ningún resultado: no se guarda un cierre vacío.
   const conDatos=Object.keys(E.labs||{}).length||Object.keys(E.tests||{}).length||(E.con||[]).length||String(E.otros||"").trim()||String(E.notas||"").trim();
-  // M9: examen anormal o 4Dx positivo sin hallazgo principal: no se guarda (puede elegir «No determinado»).
-  const fh=labtFaltan(E.tests);
-  if(fh.length){regEdAviso("No se guardó: indique el hallazgo principal de "+fh.map(id=>(LABT.find(x=>x[0]===id)||[,id])[1]).join(", ")+" (o «No determinado»).",true);return}
   if(!E.dx&&!E.sinDx&&!conDatos){regEdAviso("Registre el diagnóstico definitivo (o «Sin diagnóstico definitivo») antes de guardar.",true);return}
-  {const li=labsImprobables(E.labs);if(li.length&&!confirm("Valor fuera del rango habitual: "+li.join(", ")+". Revise el valor y la unidad. ¿Confirmar y guardar?"))return}
-  if(!E.dx&&!E.sinDx&&!confirm("No registró el diagnóstico definitivo. Se guardarán los resultados y el caso seguirá pendiente. ¿Continuar?"))return;
+  // M49: el hallazgo de los exámenes es opcional (sin bloqueo M9). Lo demás se revisa en un solo panel, una vez.
+  {const ok=REG.revOk;REG.revOk=false;const rv=ok?[]:regRevisar(E);if(rv.length){avisoRevisar(rv);return}}
   const doc=JSON.parse(JSON.stringify({...E,fc:new Date().toISOString(),por:REG.uid||null,medicoId:MED?MED.id:null}));
   if(String(doc.notas||"").length>600)doc.notas=String(doc.notas).slice(0,600);
   if(String(doc.otros||"").length>300)doc.otros=String(doc.otros).slice(0,300);
@@ -4219,6 +4324,22 @@ async function regGuardarCierre(){
   regEdAviso(/falta_confirmacion/.test(m)?"Indique la base de la confirmación del diagnóstico."
     :/caso_no_encontrado/.test(m)?"El caso ya no existe o fue anulado."
     :`No se pudo guardar (${regErrTxt(r.error)}). Intente de nuevo; si se repite, reporte este código a la Dirección.`,true);
+}
+// M49 (15/12/2026): puntos para revisar antes de guardar el cierre. No bloquean: «Guardar así» guarda igual.
+// Reemplazan la ventana M10, el confirm() de valores improbables (M46) y el confirm() del cierre sin diagnóstico definitivo.
+function regRevisar(E){
+  const r=m10Texto(m10Faltan(E));
+  const li=labsImprobables(E.labs);if(li.length)r.push("Valor fuera del rango habitual: "+li.join(", ")+". Revise el valor y la unidad.");
+  if(!E.dx&&!E.sinDx)r.push("No registró el diagnóstico definitivo: se guardarán los resultados y el caso seguirá pendiente.");
+  return r;
+}
+function avisoRevisar(L){
+  avisoCerrar();const d=document.createElement("div");
+  d.id="aviso";d.className="av-fondo";d.setAttribute("role","alertdialog");d.setAttribute("aria-modal","true");d.setAttribute("aria-labelledby","avrev-t");
+  d.innerHTML=`<div class="av-caja"><h3 id="avrev-t">Revise antes de guardar</h3><ul>${L.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>
+   <div class="av-bts"><button onclick="avisoCerrar()">Volver</button><button class="av-pri" onclick="avisoCerrar();REG.revOk=true;regGuardarCierre()">Guardar así</button></div></div>`;
+  d.addEventListener("click",ev=>{if(ev.target===d)avisoCerrar()});
+  document.body.appendChild(d);const b=d.querySelector(".av-pri");if(b)b.focus();
 }
 // Mensaje del cierre: los errores en rojo, con aviso flotante y desplazamiento hasta el mensaje (en el teléfono quedaba fuera de la vista).
 function regEdAviso(t,err){REG.edMsg=t;REG.edErr=!!err;regRender();if(!err)return;toastMsg(t.length>90?"No se guardó: revise el mensaje junto a «Guardar»":t);{const tt=document.getElementById("toast");if(tt){tt.style.background="#B91C1C";clearTimeout(tt._rojo);tt._rojo=setTimeout(()=>{tt.style.background=""},4500)}}
@@ -4490,8 +4611,10 @@ function regLibro(etq){
       ["Confirmación 2","Hoja Casos: segunda base de la confirmación del diagnóstico definitivo (opcional; vacía en los cierres que solo tienen una). Mismos valores que «Confirmación»: "+CONF.map(c=>c[1]).join("; ")+"."],
       ["Confirmación objetiva","Hoja Casos: «Sí» si «Confirmación» o «Confirmación 2» es histopatología o necropsia, prueba de laboratorio específica, imagen diagnóstica o hallazgo quirúrgico; «No» en otro caso; vacía si el caso no tiene confirmación."],
       ...LABT.filter(t=>["rxa","rxcab","rxcad"].includes(t[0])).map(t=>[t[1],"Hoja Casos: resultado de la "+t[1].toLowerCase()+" registrado en el cierre: «Anormal» o «Normal»; vacía si no se registró."]),
+      ["Hemograma","Hoja Casos: resultado del hemograma registrado en el cierre: «Anormal» o «Normal»; vacía si no se registró (desde el 15/12/2026, M49)."],
+      ["Examen general de heces","Hoja Casos: resultado del examen general de heces registrado en el cierre: «Positivo» o «Negativo»; vacía si no se registró (desde el 15/12/2026, M49)."],
       ["Compilación","Hoja Casos: publicación exacta de la página con que se registró el caso (fecha y letra, p. ej. 2026-11-24b). Vacía en los casos anteriores al 24/11/2026. Si un caso nuevo trae una compilación vieja, esa tableta usa una página en caché."],
-      ["Hallazgos específicos","Hoja Casos: hallazgo principal de cada examen anormal o 4Dx positivo. Obligatorio desde el 24/11/2026 (M9); «No determinado» cuando no se pudo precisar."],
+      ["Hallazgos específicos","Hoja Casos: hallazgos de cada examen anormal (o 4Dx y heces positivos), separados por coma; «Otro: …» es el texto que escribió el médico. Del 24/11/2026 al cambio M49 (15/12/2026) era un solo hallazgo obligatorio, con «No determinado» cuando no se pudo precisar o no existía la opción; desde M49 son opcionales, de selección múltiple y con listas propias de cada examen."],
       ["conf2","Hoja Matriz ML: segunda base de la confirmación (código; vacía si no hay)."],
       ["Médico / medico","Perfil del médico que generó la nota SOAP (v8.0). Vacío en los casos anteriores a la v8.0."],
       ["Estado del caso / estado","Pendiente (pend): sin cierre y menos de "+VENCE_H+" h desde la nota SOAP. Cerrado (cerr): el médico registró el diagnóstico definitivo o «sin diagnóstico definitivo». Cerrado por tiempo (venc): más de "+VENCE_H+" h sin cierre."],
