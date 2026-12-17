@@ -1,5 +1,60 @@
 # Historial de cambios del Motor Clínico
 
+## v8.0 — compilación 2026-12-17e · ojos, edema, hemorragia externa, desprendimiento de piel y catálogo de cierre (M57) · 17/12/2026 · 15:50
+
+Autorizada por la Dirección General. Origen: `docs/evaluaciones/diseno_m57_2026-12-17.md` (commit e5db85a), a partir de los reportes de Emergencia del 17/12:
+- MC-LX3C7V: prolapso de la glándula del tercer párpado sin opción para registrarlo;
+- pedido de neoplasia ocular y TVT ocular;
+- perro con edema de un miembro;
+- faltaban los motivos de edema, hemorragia y desprendimiento de piel.
+
+La lógica va en el bloque IIFE «M57», antes de `const ST = {`. Los códigos y sinónimos van en el literal de `VCIE`.
+
+**A · Ojos**
+- Signo «Ojo rojo, doloroso, protruido o con una masa». «Secreción nasal» se agrega al motivo «Problema en los ojos».
+- «¿Qué se observa en el ojo?» suma 3 opciones: masa rosada en el ángulo interno, masa en párpado, conjuntiva u órbita, y conjuntiva roja con córnea clara. Las 3 restan −30 a proptosis, úlcera corneal, glaucoma y uveítis.
+- Diagnósticos nuevos:
+  - **prolapso de la glándula del tercer párpado** (GEN-OFT-416);
+  - **conjuntivitis** (GEN-OFT-030);
+  - **neoplasia ocular o periocular** (**GEN-NEO-528**, código nuevo).
+- TVT entra también con el signo de ojo; masa ocular +20.
+
+**B · Hemorragia**
+- El motivo pasa a llamarse «Sangrado o hemorragia (externa o interna) o mucosas pálidas».
+- Signo nuevo «Hemorragia activa externa (herida, oreja, uña, boca o nariz)» en los motivos Sangrado, Trauma y Piel.
+- Pesos del signo nuevo: shock hipovolémico +25 (signo llave y fuente de pérdida en su requisito); herida por corte +10; rodenticida +10.
+
+**C · Edema y desprendimiento de piel**
+- Motivo nuevo «Edema, hinchazón o reacción alérgica».
+- Signos nuevos: «Edema de uno o más miembros» y «Desprendimiento, pérdida o necrosis de piel».
+- Preguntas nuevas: «¿Cómo es el edema de los miembros?» y «¿Cómo se produjo la lesión de la piel?».
+- Diagnósticos nuevos:
+  - edema por obstrucción linfática o venosa (**GEN-CAR-529**);
+  - edema por hipoalbuminemia (GEN-GAS-270);
+  - avulsión de piel o *degloving* (**GEN-TRA-525**);
+  - quemadura de piel (**GEN-TRA-526**);
+  - necrosis cutánea (**GEN-DER-527**).
+- Araneísmo entra también con el desprendimiento de piel.
+
+**D · Catálogo de cierre**
+- Se borraron 75 sinónimos de búsqueda corridos desde la fusión de la v8.0. Cada uno era el sinónimo del diagnóstico siguiente en orden alfabético; por ejemplo, «Proptosis» en el prolapso de glándula y «Aumento rápido de presión ocular» en Giardiasis. La lista está en el informe de diseño.
+- Sinónimos nuevos: GEN-OFT-416 («cherry eye», glándula lagrimal), GEN-ALR-004, GEN-GAS-270 y GEN-NEO-423.
+- Se agregaron los 5 códigos nuevos.
+
+**Verificación, antes del commit**
+- `node --check` del script inline: OK.
+- Auditoría del catálogo: 0 errores, 0 avisos (169 dx, 111 signos, 98 preguntas, 20 motivos).
+- **Registro del 17/12, 570 casos, antes y después:** 0 cambios de 1.er lugar y 0 de top-5.
+- **`tests/equivalencia.spec.js` (800 casos, `EQ_REPORTE=1`):** 0 cambios de top-5, de alta probabilidad y de alertas. Las diferencias son todas esperadas:
+  - `vistas.s2` en todos los casos: motivo nuevo y signo de ojo renombrado;
+  - en unos 120 casos, sobre todo de ojos y sangrado: diagnósticos nuevos por debajo del top-5 (`dx`) y la nota SOAP con los nombres nuevos.
+- **Escenarios** (3000 perfiles): típico 94,9 → 95,2 %. Los 8 diagnósticos nuevos quedan 1.º en su escenario típico.
+  - Contra la compilación 17d, ningún diagnóstico existente baja.
+  - «Shock hipovolémico» sin preguntas y con datos mínimos sube de 0 a 100 %.
+- **Simulación** (3000 casos, 2864 comparables): 74,6 → 74,8 %. 3 mejoran y 0 empeoran.
+- **Casos reales publicados:** 20/34 y 23/34, sin cambio.
+- **Pruebas de interfaz (Chromium):** 57 aprobadas, 8 omitidas. Se agregó la prueba «M57» en `tests/v8.spec.js`.
+
 ## v8.0 — compilación 2026-12-17d · palpación del miembro (M55), prueba de parvovirus en gato y resultados clave visibles (M56) · 17/12/2026 · 14:40
 
 Autorizada por la Dirección General. Origen: `docs/evaluaciones/diseno_m55_m56_2026-12-17.md` (commit 9d6cd55). M55 y M56‑A van en el bloque IIFE «M55», antes de `const ST = {`. M56‑B va en `renderS3`.

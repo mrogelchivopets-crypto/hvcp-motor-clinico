@@ -885,3 +885,43 @@ test("M55 · Palpación del miembro (fractura) y M56 · prueba de parvovirus en 
   expect(errores).toEqual([]);
   await ctx.close();
 });
+
+test("M57 · Ojos (glándula del tercer párpado, neoplasia, conjuntivitis), motivo Edema, hemorragia externa, desprendimiento de piel y catálogo de cierre", async ({ browser }) => {
+  const { ctx, page, errores } = await abrir(browser);
+  const r = await page.evaluate(() => {
+    const top = () => scoreDx().slice(0, 3).map((x) => x.d.id);
+    const paso = (esp, ed, mot, signos, ans) => { resetAll(); setEsp(esp); setSexo(esp === "f" ? "hc" : "me"); setEdad(ed); setPeso("10"); setConc("alerta"); setMotivo(mot);
+      signos.forEach((s) => { if (!ST.signs.has(s)) toggleSign(s); }); renderAll(); Object.entries(ans).forEach(([k, v]) => answer(k, v)); return top(); };
+    const ojoOpts = QS.find((q) => q.id === "ojoq").o.map((o) => o[0]);
+    const cherry = paso("c", "e1", "oft", ["ojo"], { ojoq: "tercer" });
+    const masa = paso("c", "e4", "oft", ["ojo"], { ojoq: "masa" });
+    const conj = paso("f", "e1", "oft", ["ojo", "secoc"], { ojoq: "conj" });
+    const edemaMot = MOTIVOS.find((m) => m.id === "edema");
+    const edema = paso("c", "e4", "edema", ["edmiem"], { edmq: "masa" });
+    const degl = paso("c", "e2", "tra", ["traum", "despiel"], { pielq: "arrastre" });
+    const quem = paso("c", "e2", "piel", ["despiel"], { pielq: "quem" });
+    const hem = MOTIVOS.find((m) => m.id === "hem");
+    const vc = (c) => VC.get(c);
+    const busca = (t) => VC_NORM.filter(([, s]) => t.split(" ").every((p) => s.includes(p))).map(([x]) => x[0]);
+    return { ojoOpts, cherry, masa, conj, edema: !!edemaMot && edemaMot.signs.includes("edmiem"), edemaTop: edema, degl, quem,
+      hemNom: hem.n, hemExt: hem.signs.includes("hemext"),
+      nuevos: ["GEN-TRA-525", "GEN-TRA-526", "GEN-DER-527", "GEN-NEO-528", "GEN-CAR-529"].every((c) => !!vc(c)),
+      lagrimal: busca("lagrimal"), proptosis: busca("proptosis"), giardia: vc("GEN-PAR-044")[2] };
+  });
+  expect(r.ojoOpts).toEqual(expect.arrayContaining(["tercer", "masa", "conj"]));
+  expect(r.cherry[0]).toBe("prolapso_3p");
+  expect(r.masa[0]).toBe("neo_ocular");
+  expect(r.conj[0]).toBe("conjuntivitis");
+  expect(r.edema).toBe(true);
+  expect(r.edemaTop[0]).toBe("edema_obs");
+  expect(r.degl[0]).toBe("avulsion");
+  expect(r.quem[0]).toBe("quemadura");
+  expect(r.hemNom).toMatch(/hemorragia/i);
+  expect(r.hemExt).toBe(true);
+  expect(r.nuevos).toBe(true);
+  expect(r.lagrimal).toContain("GEN-OFT-416");
+  expect(r.proptosis).not.toContain("GEN-OFT-416");
+  expect(r.giardia).toBe("");
+  expect(errores).toEqual([]);
+  await ctx.close();
+});
