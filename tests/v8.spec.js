@@ -827,3 +827,31 @@ test("M53 · Herida no por mordedura y aumento de volumen perineal", async ({ br
   expect(errores).toEqual([]);
   await ctx.close();
 });
+
+test("M54 · Celo como pregunta clave, días desde la monta, ayudas por especie, lamido de vulva y preguntas pendientes", async ({ browser }) => {
+  const { ctx, page, errores } = await abrir(browser);
+  const r = await page.evaluate(() => {
+    const clave = () => [...document.querySelectorAll("#s3 > .q .q-t")].map((x) => x.textContent.trim());
+    const hembra = (sx, ed) => { resetAll(); setEsp("c"); setSexo(sx); setEdad(ed); setPeso("20"); setConc("alerta"); setMotivo("dig");
+      toggleSign("vom"); toggleSign("dabd"); renderAll(); return clave().some((t) => t.includes("Celo")); };
+    const entera = hembra("he", "e4"), cachorra = hembra("he", "e0"), castrada = hembra("hc", "e4");
+    hembra("he", "e3"); const monta0 = visibleQs().some((q) => q.id === "diasg");
+    answer("gestq", "prob"); const monta1 = visibleQs().some((q) => q.id === "diasg");
+    const defq = QS.find((q) => q.id === "defq"); resetAll(); setEsp("c"); const hPerro = qH(defq); setEsp("f"); const hGato = qH(defq);
+    resetAll(); setEsp("c"); setSexo("me"); setEdad("e2"); setPeso("10"); setConc("alerta"); setMotivo("uro"); toggleSign("lamv"); toggleSign("estr"); toggleSign("colap");
+    const lamvMacho = SG().has("lamv"); setEx("temp", "39"); renderAll(); const snap = regSnapshot(), tempVis = visibleQs().some((q) => q.id === "temp");
+    return { tempVis, entera, cachorra, castrada, monta0, monta1, hPerro, hGato, lamvMacho, pend: snap.sal.qPend };
+  });
+  expect(r.entera).toBe(true);
+  expect(r.cachorra).toBe(false);
+  expect(r.castrada).toBe(false);
+  expect(r.monta0).toBe(false);
+  expect(r.monta1).toBe(true);
+  expect(r.hPerro).not.toMatch(/gato/i);
+  expect(r.hGato).toMatch(/gato/i);
+  expect(r.lamvMacho).toBe(false);
+  expect(r.tempVis).toBe(true);
+  expect(r.pend).not.toContain("temp");
+  expect(errores).toEqual([]);
+  await ctx.close();
+});

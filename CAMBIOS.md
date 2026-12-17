@@ -1,5 +1,29 @@
 # Historial de cambios del Motor Clínico
 
+## v8.0 — compilación 2026-12-17c · practicidad del llenado (M54) · 17/12/2026 · 11:20
+
+Autorizada por la Dirección General. Origen: `docs/evaluaciones/evaluacion_motor_2026-12-17.md` (commit 050bcf6). No cambia ningún puntaje. Va en el bloque IIFE «M54», antes de `const ST = {`; tres ajustes puntuales van fuera del bloque, en `SIGSX`, `renderS3` y `regSnapshot`.
+
+- **A · Celo como pregunta clave.** Aplica a hembra entera, no cachorra (< 6 meses), con vómito, dolor abdominal, anorexia, letargo, PU/PD, descarga vulvar o fiebre. Antes quedaba escondida en «Más preguntas».
+  - Casos que la originaron: MC-8V5B33, MC-66VRWU y MC-3ALYUJ (piometra en 2.º o 3.er lugar). Con celo = sí, los tres quedan 1.º.
+  - En el registro, la pregunta estaba respondida en 42 de 96 hembras enteras con signos compatibles.
+- **B · «¿Días desde la monta?»** solo se muestra con gestación confirmada o probable, o con signo de parto o descarga vulvar. Antes salía a toda hembra con dolor abdominal: 25 casos del registro sin gestación la tuvieron visible.
+- **C · Ayudas según la especie.**
+  - `defq`, `vejiga`, `objeto`, `apet` y `pelea`: el texto sobre gatos pasa a `hf` y el perro tiene su propio texto.
+  - `hto` y `tosdur`: el gato tiene su propio texto (antes leía el del perro).
+  - «Se lame la vulva o vulva irritada» (`lamv`) solo se ofrece a hembras (`SIGSX`).
+- **D · Registro: «Preguntas sin responder»** (`qPend`) ya no cuenta las respondidas por el examen físico o los antecedentes (temperatura, perfusión, auscultación, vejiga, glucemia, garrapatas, condición corporal, antecedentes). Antes, «temperatura» figuraba como pendiente en 243 casos que tenían la temperatura medida. Los casos ya registrados conservan el valor anterior.
+
+**Verificación, antes del commit**
+- `node --check` del script inline: OK.
+- **Registro del 16/12, 548 casos, antes y después:** 0 cambios de 1.er lugar y 0 de top-5. Evaluables: top-1 210/336 y top-3 264, sin cambio.
+- **`tests/equivalencia.spec.js` (800 casos, `EQ_REPORTE=1`):** 218 idénticos y 582 distintos, todos esperados. En los 800 casos hay 0 cambios de top-5, de alta probabilidad y de alertas.
+  - `vistas.s3` (pantalla de preguntas): celo como clave, «Días desde la monta» oculta y ayudas por especie.
+  - `vistas.s2` (pantalla de signos, solo machos): «Se lame la vulva» ya no se ofrece.
+  - `respuestas` y `soap` (26 casos): la respuesta de «Días desde la monta» sin gestación, o el signo «lamido de vulva» marcado al azar en un macho, ya no entran.
+- **Auditoría del catálogo:** 0 errores, 0 avisos.
+- **Pruebas de interfaz (Chromium):** 55 aprobadas, 8 omitidas. Se agregó la prueba «M54» en `tests/v8.spec.js`.
+
 ## v8.0 — compilación 2026-12-17b · revisión de pruebas de interfaz tras M52 y M53 · 17/12/2026 · 10:08
 
 Revisión pedida por la Dirección General para que el motor quede en orden para los médicos. No hay cambios clínicos.

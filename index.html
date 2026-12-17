@@ -2964,6 +2964,24 @@ R("pioderma","citop",["cocos"],15,"Cocos en la citología de piel");
   {const d=D("hernia_perineal");if(d){if(!d.k.includes("perin"))d.k.push("perin");d.s.perin=40}}
   {const d=D("estrenimiento");if(d)d.s.perin=-15}
 })();
+// ═══ 17/12/2026 · M54 · Practicidad del llenado (sin cambio de puntajes) · autorizado por la Dirección General ═══
+// Origen: docs/evaluaciones/evaluacion_motor_2026-12-17.md. (A) «¿Celo…?» pasa a pregunta clave en hembra entera no cachorra con signos
+// compatibles con piometra (MC-8V5B33, MC-66VRWU, MC-3ALYUJ: quedaba escondida en «Más preguntas»); va en renderS3 (pinT).
+// (B) «¿Días desde la monta?» solo con gestación confirmada o probable, o con signo de parto o descarga vulvar.
+// (C) Ayudas según la especie (h = perro, hf = gato); «Se lame la vulva» solo en hembras (SIGSX).
+// (D) Registro: «preguntas sin responder» (qPend) ya no cuenta las respondidas por el examen físico o los antecedentes (regSnapshot).
+(()=>{const Q=id=>QS.find(x=>x.id===id);
+  {const _v=visibleQs;visibleQs=function(){const l=_v.apply(this,arguments);if(!l.some(q=>q.id==="diasg"))return l;
+    const g=SG(),a=ST.ans||{};return (["conf","prob"].includes(a.gestq)||g.has("parto")||g.has("desv"))?l:l.filter(q=>q.id!=="diasg")}}
+  const H={defq:["Haga tacto rectal: próstata, hernia perineal, sacos anales y fecaloma",null],
+    vejiga:["Vejiga grande y firme con estranguria: obstrucción uretral (urolitos, sobre todo en el macho)",null],
+    objeto:["Pregunte por juguetes, huesos, mazorcas, calcetines o ropa que falten en casa",null],
+    apet:["Polifagia con pérdida de peso: diabetes mellitus o insuficiencia pancreática exocrina",null],
+    pelea:["Los abscesos por mordedura aparecen días después de la pelea",null],
+    hto:[null,"Hto alto: hemoconcentración (deshidratación). Hto bajo en gato: pensar en micoplasmosis hemotrópica o FeLV"],
+    tosdur:[null,"Tos de más de 2 meses en un gato adulto: asma felina o bronquitis crónica"]};
+  Object.entries(H).forEach(([id,[hc,hf]])=>{const q=Q(id);if(!q)return;if(hc!==null){q.hf=q.hf||q.h;q.h=hc}if(hf!==null)q.hf=hf});
+})();
 const ST = {hxs:new Set(),motivo2:null,soapSel:new Set(),openSys:new Set(),motivo:null,esp:null,peso:null,edad:null,sexo:null,hemo:null,vac:new Set(),signs:new Set(),ans:{},open:new Set(),
   fl:{tipo:"rl",desh:"0",horas:"24",perd:0,form:"b",ped:false,na:"",iris:{crea:"",sdma:"",upc:"",pas:""}}};
 
@@ -3169,7 +3187,7 @@ function exDerive(){
 function hxDerive(){const H=[...(ST.hxs||[])],a={};if(H.includes("ninguno"))a.hx="ninguno";if(H.includes("card"))a.card="si";if(H.includes("dm"))a.dm="si";if(H.includes("epi"))a.convhx="epi";const hx=H.find(x=>["hep","endo","erc","neo","aine"].includes(x));if(hx)a.hx={hep:"hep",endo:"hipot",erc:"renal",neo:"neo",aine:"cort"}[hx];return a}
 function EXS(){return exDerive().sg}
 const EXCTRL={fieb:["temp"],hipot:["temp"],brad:["fc"],taqp:["fr"],pali:["muc"],icter:["muc"],cian:["muc"],tlc:["tllc","muc"],linfad:["linf"],masamam:["mam"],masaab:["abm"]};
-const SIGSX={celoc:["hc"],desv:["he","hl","hc"],parto:["he","hl"],mastit:["he","hl","hc"],masamam:["he","hl","hc"],prep:["me","mc"]};
+const SIGSX={lamv:["he","hl","hc"],celoc:["hc"],desv:["he","hl","hc"],parto:["he","hl"],mastit:["he","hl","hc"],masamam:["he","hl","hc"],prep:["me","mc"]};
 function sxOk(s){return !ST.sexo||!SIGSX[s]||SIGSX[s].includes(ST.sexo)}
 function locked(s){const k=EXCTRL[s],e=ST.ex||{};return !!(k&&k.some(x=>e[x]!=null&&e[x]!==""))}
 function SG(){const u=new Set([...ST.signs].filter(x=>!locked(x)&&sxOk(x)));EXS().forEach(x=>u.add(x));return u}
@@ -3290,7 +3308,7 @@ function renderS3(){
   if(!vq.length){el.innerHTML=exNote+`<div class="empty">${exq.length?"No hay más preguntas para los signos marcados.":"Marque los signos presentes: aparecerán solo las preguntas necesarias."}</div>`;return}
   const imp=qImpact(clin), prim=MOTIVOS.find(x=>x.id===ST.motivo).sys;
   const ranked=clin.filter(q=>imp[q.id]>0).sort((a,b)=>imp[b.id]-imp[a.id]||((b.s===prim)-(a.s===prim)));
-  const PIN={toxt:"expt",evento:"disn",paresq:"paresia",ojoq:"ojo",partoq:"parto",defq:"nodef",expul:"regurg"}, GG=SG(), pinT=clin.filter(q=>(PIN[q.id]&&GG.has(PIN[q.id]))||(q.id==="garr"&&ST.esp==="c"&&!(ST.ex&&ST.ex.ecto)&&["vom","diar","letar","anor","fieb"].some(x=>GG.has(x)))||(q.id==="agua"&&((GG.has("icter")&&GG.has("fieb"))||["l","m","s"].includes(ST.ans.crea)||ST.ans.hep_lab==="alta"))), SYSOK=(()=>{const M2=ST.motivo2?MOTIVOS.find(x=>x.id===ST.motivo2).sys:null, t=scoreDx().slice(0,2).map(x=>x.d.sys), o=new Set([prim,M2,...t].filter(Boolean)); if(["comp","desc"].includes(HEMO())) o.add("cv"); return o})(), key=[...pinT,...ranked.filter(q=>!pinT.includes(q)&&SYSOK.has(q.s))].slice(0,5), keyIds=new Set(key.map(q=>q.id)), rest=clin.filter(q=>!keyIds.has(q.id));
+  const PIN={toxt:"expt",evento:"disn",paresq:"paresia",ojoq:"ojo",partoq:"parto",defq:"nodef",expul:"regurg"}, GG=SG(), pinT=clin.filter(q=>(PIN[q.id]&&GG.has(PIN[q.id]))||(q.id==="garr"&&ST.esp==="c"&&!(ST.ex&&ST.ex.ecto)&&["vom","diar","letar","anor","fieb"].some(x=>GG.has(x)))||(q.id==="agua"&&((GG.has("icter")&&GG.has("fieb"))||["l","m","s"].includes(ST.ans.crea)||ST.ans.hep_lab==="alta"))||(q.id==="celo"&&ST.sexo==="he"&&ST.edad!=="e0"&&["vom","dabd","anor","letar","pupd","desv","fieb"].some(x=>GG.has(x)))), SYSOK=(()=>{const M2=ST.motivo2?MOTIVOS.find(x=>x.id===ST.motivo2).sys:null, t=scoreDx().slice(0,2).map(x=>x.d.sys), o=new Set([prim,M2,...t].filter(Boolean)); if(["comp","desc"].includes(HEMO())) o.add("cv"); return o})(), key=[...pinT,...ranked.filter(q=>!pinT.includes(q)&&SYSOK.has(q.s))].slice(0,5), keyIds=new Set(key.map(q=>q.id)), rest=clin.filter(q=>!keyIds.has(q.id));
   const XA3=exDerive().a; const qhtml=q=>{const cur=ST.ans[q.id]!==undefined?ST.ans[q.id]:XA3[q.id];return `<div class="q ${cur!==undefined?"done":""}">
       <div class="q-t"><span class="dot" style="background:${SYS[q.s].col};margin-right:6px"></span>${esc(qT(q))}</div>${qH(q)?`<div class="q-h">${esc(qH(q))}</div>`:""}
       <div class="opts">${q.o.map(o=>{const on=Array.isArray(cur)?cur.includes(o[0]):cur===o[0];return `<button class="opt ${on?"on "+o[2]:""}" aria-pressed="${on}" onclick="answer('${q.id}','${o[0]}')">${esc(o[1])}</button>`}).join("")}</div></div>`};
@@ -3753,7 +3771,7 @@ const VCAP={"14":"Enfermedades de la Piel y Tejido Subcutáneo","01":"Enfermedad
 // ═══════════════════════════════════════════════════════════════
 // V6 (v8.0): única fuente de la versión. Se usa en el título, el encabezado, la nota SOAP, el pie y el registro.
 // version.json (raíz del repositorio) debe tener los mismos valores: «Nuevo paciente» lo compara para actualizar.
-const MC_VERSION="8.0", MC_BUILD="2026-12-17b";
+const MC_VERSION="8.0", MC_BUILD="2026-12-17c";
 const MOTOR_VER=MC_VERSION; // nombre anterior (registro, scripts de catálogo, exportación y retroalimentación)
 document.title="HVCP ER Motor Clínico v"+MC_VERSION+" · registro en línea";
 {const h=document.getElementById("htitle");if(h)h.textContent="Motor Clínico de Urgencias v"+MC_VERSION+" · registro en línea";}
@@ -3891,7 +3909,7 @@ function regSnapshot(){
   const vq=visibleQs(),mini=x=>({id:x.d.id,c:x.d.c,n:x.d.n,sys:x.d.sys,sc:Math.round(x.sc)});
   return JSON.parse(JSON.stringify({
     ent:{esp:ST.esp,peso:ST.peso,edad:ST.edad,sexo:ST.sexo,hemo:HEMO()||null,hemoEf:HEMO()||null,hemoCrit:hemoCalc().crit,conc:ST.conc||null,critico:ST.conc==="crit",rcp:ST.conc==="ssv",vac:[...ST.vac],hxs:[...ST.hxs],ex:e,motivo:ST.motivo,motivo2:ST.motivo2,signs:[...ST.signs],signsAll:[...SG()],ans:ST.ans},
-    sal:{top:all.slice(0,8).map(mini),alta:alta.map(x=>x.d.c),insuf:!alta.length&&all.length>0,sinDx:!all.length,soap:soap.map(x=>x.d.c),soapAuto:auto,faltan,qVis:vq.length,qPend:vq.filter(q=>ST.ans[q.id]===undefined).map(q=>q.id)}
+    sal:{top:all.slice(0,8).map(mini),alta:alta.map(x=>x.d.c),insuf:!alta.length&&all.length>0,sinDx:!all.length,soap:soap.map(x=>x.d.c),soapAuto:auto,faltan,qVis:vq.length,qPend:(XAr=>vq.filter(q=>ST.ans[q.id]===undefined&&XAr[q.id]===undefined).map(q=>q.id))(Object.assign({},exDerive().a,hxDerive()))}
   }));
 }
 function regTrasSOAP(){
