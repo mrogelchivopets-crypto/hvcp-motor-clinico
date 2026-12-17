@@ -16,8 +16,8 @@ const r = await p.evaluate(() => {
   const Q = new Map(QS.map((q) => [q.id, q])), ops = (q) => new Set(q.o.map((o) => o[0]));
   // Preguntas «derivadas» que no están en QS pero el motor sí responde (answers(), exDerive)
   resetAll(); const derivadas = new Set(["especie", "edad", "sexo", "hemo", "conc", "vp", "vr", "vpl", "vfl", "ant", "hx", "card", "dm", "convhx", ...Object.keys(SIGNS).map((s) => "s_" + s), "s_urin", "s_exptnr", "s_gi2"]);
-  // Datos que salen del examen físico: se calculan con un examen completo de prueba (galope → «galope» y «cardx», condición corporal → «cc», etc.)
-  for (const card of ["galope", "arrit", "soplo", "n"]) { ST.esp = "c"; ST.peso = 10; ST.ex = { temp: "38.5", fc: "100", fr: "20", gluc: "100", muc: "rosa", tllc: "n", pulso: "n", card, pulm: "n", vej: "n", cc: "3", ecto: "garr", mam: "no", linf: "no", abm: "no" };
+  // Datos que salen del examen físico: se calculan con un examen completo de prueba (galope → «galope» y «cardx», condición corporal → «cc», escala de dolor → «dolorx», etc.)
+  for (const card of ["galope", "arrit", "soplo", "n"]) { ST.esp = "c"; ST.peso = 10; ST.ex = { temp: "38.5", fc: "100", fr: "20", gluc: "100", muc: "rosa", tllc: "n", pulso: "n", card, pulm: "n", vej: "n", cc: "3", dolor: "2", ecto: "garr", mam: "no", linf: "no", abm: "no" };
     try { Object.keys(exDerive().a || {}).forEach((k) => derivadas.add(k)); } catch (x) {} }
   resetAll();
   const opcDerivadas = { especie: ["c", "f"], edad: P_EDAD.map((x) => x[0]), sexo: P_SEXO.map((x) => x[0]), hemo: P_HEMO.map((x) => x[0]), conc: P_CONC.map((x) => x[0]), ant: HXS.map((x) => x[0]) };
