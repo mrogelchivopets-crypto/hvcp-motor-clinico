@@ -1,5 +1,18 @@
 # Historial de cambios del Motor Clínico
 
+## v8.0 — compilación 2026-12-17b · revisión de pruebas de interfaz tras M52 y M53 · 17/12/2026 · 10:08
+
+Revisión pedida por la Dirección General para que el motor quede en orden para los médicos. No hay cambios clínicos.
+- **Prueba «M45 · Shock hipovolémico baja 15» fallaba.** Desde M52, cuando el shock cede el 1.er lugar a la causa (a ≤ 10 puntos), se muestra con el puntaje de la causa y la prueba ya no veía la baja de M45, aunque se seguía aplicando.
+  - El motor guarda ahora el puntaje propio del shock en `sc0`. La pantalla, el orden y los puntajes no cambian.
+  - La prueba lee `sc0`.
+- **Prueba nueva «M53»** en `tests/v8.spec.js`. Comprueba que:
+  - la pregunta del mecanismo aparece con el signo «Herida o mordedura» y muestra las opciones nuevas;
+  - corte → herida_lac 1.ª; cirugía → infección del sitio quirúrgico 1.ª; mordedura o sin responder → mordedura 1.ª;
+  - el signo perineal está en los motivos Defecación y Urinario y pone la hernia perineal 1.ª;
+  - GEN-TRA-524 está en el catálogo de cierre.
+- **Resultado:** las pruebas de interfaz con Chromium (flujo, M49, v8, consola, médicos y sesión) pasan: 54 aprobadas, 8 omitidas, 0 errores de consola. Las 3 de WebKit no se pudieron correr: ese navegador no está instalado en el entorno de la nube.
+
 ## v8.0 — compilación 2026-12-17a · herida no por mordedura y aumento de volumen perineal (M53) · 17/12/2026 · 09:38
 
 Autorizada por la Dirección General. Origen: `docs/evaluaciones/asertividad_inicial_2026-12-17_herida_hernia.md` (commit 085f493). Va en el bloque IIFE «M53», antes de `const ST = {`, y el código nuevo se agregó al catálogo de cierre (`VCIE`).

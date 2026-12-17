@@ -2932,7 +2932,7 @@ R("pioderma","citop",["cocos"],15,"Cocos en la citología de piel");
   {const d=D("miasis");if(d)d.s.larvas=70}
   Object.assign(DX_EQUIV,{"GEN-HEM-085":"PER-INF-HEM-003"});
   const _s=scoreDx;scoreDx=function(){const o=_s.apply(this,arguments);
-    if(o.length>1&&o[0].d.id==="shock_hipo"&&o[0].sc-o[1].sc<=10){const t=o[0];o[0]=o[1];o[1]=t;t.sc=o[0].sc;
+    if(o.length>1&&o[0].d.id==="shock_hipo"&&o[0].sc-o[1].sc<=10){const t=o[0];o[0]=o[1];o[1]=t;t.sc0=t.sc;t.sc=o[0].sc;
       if(t.neg)t.neg.push("El shock es un estado: se prioriza la causa probable a ≤ 10 puntos")}
     if(o.length>1&&Math.abs(o[0].sc-o[1].sc)<=10){o[0].emp=true;o[1].emp=true}
     return o};
@@ -3753,7 +3753,7 @@ const VCAP={"14":"Enfermedades de la Piel y Tejido Subcutáneo","01":"Enfermedad
 // ═══════════════════════════════════════════════════════════════
 // V6 (v8.0): única fuente de la versión. Se usa en el título, el encabezado, la nota SOAP, el pie y el registro.
 // version.json (raíz del repositorio) debe tener los mismos valores: «Nuevo paciente» lo compara para actualizar.
-const MC_VERSION="8.0", MC_BUILD="2026-12-17a";
+const MC_VERSION="8.0", MC_BUILD="2026-12-17b";
 const MOTOR_VER=MC_VERSION; // nombre anterior (registro, scripts de catálogo, exportación y retroalimentación)
 document.title="HVCP ER Motor Clínico v"+MC_VERSION+" · registro en línea";
 {const h=document.getElementById("htitle");if(h)h.textContent="Motor Clínico de Urgencias v"+MC_VERSION+" · registro en línea";}

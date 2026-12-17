@@ -788,7 +788,8 @@ test("M45 · Shock hipovolémico baja 15 con paciente alerta y pulso normal", as
     ["diar", "vom"].forEach((s) => toggleSign(s));
     setEx("muc", "pali"); setEx("tllc", "l"); setEx("pulso", pulso); setEx("dh", "7");
     const l = scoreDx(); const x = l.find((y) => y.d.id === "shock_hipo");
-    return { sc: x ? x.sc : null, neg: x ? x.neg : [] };
+    // M52: si el shock cede el 1.er lugar a la causa, se muestra con el puntaje de la causa; sc0 guarda el propio
+    return { sc: x ? (x.sc0 ?? x.sc) : null, neg: x ? x.neg : [] };
   }, [conc, pulso]);
   const alerta = await caso("alerta", "n"), debil = await caso("alerta", "deb"), dep = await caso("dep", "n");
   // Solo con conciencia «Alerta» y pulso normal: −15 y el aviso; con pulso débil o deprimido, sin cambio
@@ -796,6 +797,33 @@ test("M45 · Shock hipovolémico baja 15 con paciente alerta y pulso normal", as
   expect(debil.neg.join(" ")).not.toContain("Alerta y con pulso normal");
   expect(dep.neg.join(" ")).not.toContain("Alerta y con pulso normal");
   if (alerta.sc !== null && dep.sc !== null) expect(dep.sc - alerta.sc).toBe(15);
+  expect(errores).toEqual([]);
+  await ctx.close();
+});
+
+test("M53 · Herida no por mordedura y aumento de volumen perineal", async ({ browser }) => {
+  const { ctx, page, errores } = await abrir(browser);
+  const r = await page.evaluate(() => {
+    const top = () => scoreDx().slice(0, 3).map((x) => x.d.id);
+    const herida = (mec) => { resetAll(); setEsp("c"); setSexo("me"); setEdad("e2"); setPeso("12"); setConc("alerta"); setMotivo("piel");
+      toggleSign("herida"); renderAll(); const vis = visibleQs().some((q) => q.id === "traumt"); if (mec) answer("traumt", mec); return { vis, top: top() }; };
+    const corte = herida("corte"), qx = herida("qx"), mord = herida("mord"), sinMec = herida(null);
+    resetAll(); setEsp("c"); setSexo("me"); setEdad("e3"); setPeso("10"); setConc("alerta"); setMotivo("def"); renderAll();
+    const enMotivo = MOTIVOS.find((m) => m.id === "def").signs.includes("perin") && MOTIVOS.find((m) => m.id === "uro").signs.includes("perin");
+    toggleSign("nodef"); toggleSign("perin"); const hernia = top();
+    return { corte, qx, mord, sinMec, enMotivo, hernia, opts: QS.find((q) => q.id === "traumt").o.map((o) => o[0]),
+      cierre: VCIE.some((v) => v[0] === "GEN-TRA-524"), cod: DX.find((d) => d.id === "herida_lac").c };
+  });
+  expect(r.corte.vis).toBe(true);
+  expect(r.opts).toEqual(expect.arrayContaining(["corte", "qx", "mord", "pen", "otro"]));
+  expect(r.corte.top[0]).toBe("herida_lac");
+  expect(r.qx.top[0]).toBe("isq");
+  expect(r.mord.top[0]).toBe("mordedura");
+  expect(r.sinMec.top[0]).toBe("mordedura");
+  expect(r.enMotivo).toBe(true);
+  expect(r.hernia[0]).toBe("hernia_perineal");
+  expect(r.cierre).toBe(true);
+  expect(r.cod).toBe("GEN-TRA-524");
   expect(errores).toEqual([]);
   await ctx.close();
 });
