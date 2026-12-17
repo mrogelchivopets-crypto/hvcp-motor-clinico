@@ -1,5 +1,53 @@
 # Historial de cambios del Motor Clínico
 
+## v8.0 — compilación 2026-12-17a · herida no por mordedura y aumento de volumen perineal (M53) · 17/12/2026 · 09:38
+
+Autorizada por la Dirección General. Origen: `docs/evaluaciones/asertividad_inicial_2026-12-17_herida_hernia.md` (commit 085f493). Va en el bloque IIFE «M53», antes de `const ST = {`, y el código nuevo se agregó al catálogo de cierre (`VCIE`).
+
+**E1 · Herida por corte, laceración o punción (no por mordedura)**
+- Casos que la originaron: MC-7HTDG2 (herida cortopunzante), MC-P6D52G (herida infectada) y MC-T58ZBG (herida posquirúrgica inflamada). Los tres se cerraron como texto libre; el motor solo tenía «Heridas por mordedura».
+- **«¿Mecanismo del trauma?»**: opciones nuevas «Corte, laceración o punción con un objeto» (`corte`) y «Herida de una cirugía reciente» (`qx`). No se reusaron «Herida penetrante» ni «Otro», porque hay mordeduras confirmadas con esas respuestas (MC-RUTD4X, MC-R9S6JG, MC-ZDEHF2).
+- **Diagnóstico nuevo `herida_lac`**, con código de cierre nuevo **GEN-TRA-524**:
+  - signo llave: «Herida o mordedura»;
+  - mecanismo «corte» +40; mecanismo «mordedura» o «cirugía» −40;
+  - requisito: mecanismo = corte; sin él, −40.
+- **Mordedura:** mecanismo «corte» −30 y «cirugía» −40.
+- **Infección del sitio quirúrgico (`isq`):** entra también con el signo «Herida o mordedura». Mecanismo «cirugía» +40. Requisito: cirugía reciente, signos de herida quirúrgica o mecanismo «cirugía»; sin ninguno, −40.
+- Referencia: Pavletic M.M., *Atlas of Small Animal Wound Management and Reconstructive Surgery*, 4.ª ed., 2018.
+
+**C1 · Signo «Aumento de volumen perineal (a un lado del ano)» (`perin`)**
+- Casos que la originaron: MC-YJD5ZX y MC-H3MAUW.
+- Aparece en los motivos Defecación y Urinario.
+- **Hernia perineal:** el signo entra como llave y suma +40, igual que la respuesta de la pregunta de defecación.
+- **Estreñimiento:** el signo resta −15.
+- Referencia: Gill S.S. & Barstad R.D. 2018, *Vet Clin Small Anim* 48:781–795.
+
+**Verificación, antes del commit**
+- `node --check` del script inline: OK.
+- **Registro del 16/12, 548 casos, antes y después:** 0 cambios de 1.er lugar y 0 de top-5. Los datos nuevos aún no se han registrado. Evaluables: top-1 210/336 y top-3 264, sin cambio.
+- **Contrafactual con el dato que correspondía:** los 5 casos quedan 1.º.
+
+| Caso | Dato agregado | Resultado |
+|---|---|---|
+| MC-7HTDG2 | corte | herida_lac 75 frente a mordedura 30 |
+| MC-P6D52G | corte | herida_lac 75 |
+| MC-P6D52G | cirugía | isq 45, en empate clínico con shock |
+| MC-T58ZBG | cirugía | isq 40 |
+| MC-YJD5ZX | signo perineal | hernia 110 frente a prostatitis 95 |
+| MC-H3MAUW | signo perineal | hernia 105 |
+
+  - Si se registran esos datos y los cierres usan el código, el top-1 sería 215/336 (64,0 %).
+- **`tests/equivalencia.spec.js` contra HEAD** (800 casos, `EQ_REPORTE=1`): 621 idénticos y 179 distintos.
+  - Los 179 difieren solo en la pantalla de signos y preguntas: el signo nuevo y las opciones nuevas del mecanismo.
+  - 0 cambios en top-5, 1.er lugar, lista de alta probabilidad y alertas.
+  - En 1 caso entra `isq` más abajo del top-5: edema de la herida quirúrgica con herida.
+- **Casos ficticios:**
+  - Simulación (3000 casos): top-1 74,6 % → 74,9 %; hernia perineal 63,2 % → 94,7 %; herida_lac (perfil nuevo) 100 %. Ningún perfil empeora.
+  - `tests/escenarios_dx.mjs`:
+    - típico 94,8 % → 94,9 %; la hernia perineal sale de los fallos en típico (73 % → 100 %);
+    - estrés sin excepciones.
+    - Bajas esperadas: `isq` con solo el signo «Herida» y `herida_lac` sin responder el mecanismo no quedan 1.º.
+
 ## v8.0 — compilación 2026-12-16b · asertividad inicial: 8 ajustes de ponderación y «Empate clínico» (M52) · 16/12/2026 · 14:21
 
 Autorizada por la Dirección General a partir de la evaluación `docs/evaluaciones/asertividad_inicial_2026-12-16.md` (commits ec657e5 y 77f0146). Usa el registro del 16/12 (exportación de las 16:00 UTC) con los datos de tiempo cero, es decir, los ingresados antes del SOAP.
