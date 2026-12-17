@@ -855,3 +855,33 @@ test("M54 · Celo como pregunta clave, días desde la monta, ayudas por especie,
   expect(errores).toEqual([]);
   await ctx.close();
 });
+
+test("M55 · Palpación del miembro (fractura) y M56 · prueba de parvovirus en gato y resultados clave visibles", async ({ browser }) => {
+  const { ctx, page, errores } = await abrir(browser);
+  const r = await page.evaluate(() => {
+    const top = () => scoreDx().slice(0, 3).map((x) => x.d.id);
+    const pata = (v) => { resetAll(); setEsp("f"); setSexo("hc"); setEdad("e2"); setPeso("4"); setConc("alerta"); setMotivo("tra");
+      if (!ST.signs.has("traum")) toggleSign("traum"); renderAll(); const vis = visibleQs().some((q) => q.id === "fxq"); if (v) answer("fxq", v); return { vis, top: top() }; };
+    const deform = pata("deform"), sinResp = pata(null);
+    resetAll(); setEsp("c"); setSexo("mc"); setEdad("e3"); setPeso("35"); setConc("alerta"); setMotivo("dolor"); toggleSign("cojera"); toggleSign("noapoya");
+    answer("dolloc", "post"); answer("fxq", "cajon"); const cajon = top();
+    resetAll(); setEsp("f"); setSexo("he"); setEdad("e0"); setPeso("1.5"); setConc("alerta"); setMotivo("dig"); toggleSign("vom"); toggleSign("diar"); renderAll();
+    const fpvVis = visibleQs().some((q) => q.id === "fpvq");
+    const s3 = document.getElementById("s3"), clave = document.getElementById("labkey");
+    const fuera = [...s3.querySelectorAll(":scope > .q .q-t")].map((x) => x.textContent).some((t) => t.includes("parvovirus en heces"));
+    answer("fpvq", "pos"); const pos = top()[0];
+    setEsp("c"); renderAll(); const fpvPerro = visibleQs().some((q) => q.id === "fpvq");
+    return { deform, sinResp, cajon, fpvVis, clave: !!clave, fuera, pos, fpvPerro };
+  });
+  expect(r.deform.vis).toBe(true);
+  expect(r.deform.top[0]).toBe("fractura");
+  expect(r.sinResp.top[0]).not.toBe("fractura");
+  expect(r.cajon[0]).toBe("cruzado");
+  expect(r.fpvVis).toBe(true);
+  expect(r.clave).toBe(true);
+  expect(r.fuera).toBe(true);
+  expect(r.pos).toBe("panleuco");
+  expect(r.fpvPerro).toBe(false);
+  expect(errores).toEqual([]);
+  await ctx.close();
+});

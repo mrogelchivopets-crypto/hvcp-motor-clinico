@@ -2982,6 +2982,22 @@ R("pioderma","citop",["cocos"],15,"Cocos en la citología de piel");
     tosdur:[null,"Tos de más de 2 meses en un gato adulto: asma felina o bronquitis crónica"]};
   Object.entries(H).forEach(([id,[hc,hf]])=>{const q=Q(id);if(!q)return;if(hc!==null){q.hf=q.hf||q.h;q.h=hc}if(hf!==null)q.hf=hf});
 })();
+// ═══ 17/12/2026 · M55 · Palpación del miembro (fractura) y M56‑A · prueba de parvovirus en gato · autorizado por la Dirección General ═══
+// Origen: docs/evaluaciones/diseno_m55_m56_2026-12-17.md. Fracturas fuera del 1.er lugar (MC-7AKYEE, MC-STJQB4, MC-RLMR43): no había
+// ningún dato de la consulta que la distinguiera. Panleucopenia: la prueba rápida (virq) era solo para perro.
+// M56‑B (resultados clave fuera de la sección plegada) va en renderS3. Referencias: Tobias & Johnston, Veterinary Surgery: Small
+// Animal, 2.ª ed.; Piermattei, Flo & DeCamp, Handbook of Small Animal Orthopedics and Fracture Repair, 5.ª ed.
+(()=>{const D=id=>DX.find(x=>x.id===id), R=(id,q,v,d,t)=>{const x=D(id);if(x)x.r.push([q,v,d,t||""])};
+  if(!QS.some(q=>q.id==="fxq"))QS.push({id:"fxq",s:"tra",t:"¿Qué encuentra al palpar el miembro o la zona afectada?",h:"Palpe con analgesia y compare con el lado sano; la radiografía confirma",w:["cojera","noapoya","traum"],
+    o:[["deform","Deformidad, angulación, acortamiento o crepitación ósea","r"],["luxa","Articulación desplazada o con movilidad anormal (luxación)","r"],["cajon","Rodilla con cajón o compresión tibial positivos","y"],
+      ["masa","Aumento de volumen óseo firme, sin trauma","y"],["dolor","Dolor o inflamación sin deformidad ni inestabilidad","y"],["normal","Sin hallazgos al palpar","g"]]});
+  R("fractura","fxq",["deform"],45,"Deformidad o crepitación ósea");R("fractura","fxq",["luxa"],35,"Luxación");R("fractura","fxq",["cajon","masa"],-20);R("fractura","fxq",["dolor"],-10);R("fractura","fxq",["normal"],-25,"Sin hallazgos al palpar");
+  R("cruzado","fxq",["cajon"],40,"Cajón o compresión tibial positivos");R("cruzado","fxq",["deform"],-20);R("cruzado","fxq",["normal"],-15);
+  R("artrosis","fxq",["deform","luxa"],-20);
+  R("osteosarcoma","fxq",["masa"],35,"Aumento de volumen óseo");R("osteosarcoma","fxq",["deform"],-10);R("osteosarcoma","fxq",["normal"],-15);
+  if(!QS.some(q=>q.id==="fpvq"))QS.push({id:"fpvq",lab:true,sp:["f"],s:"dig",t:"¿Prueba rápida de parvovirus en heces (panleucopenia)?",h:"La prueba de parvovirus canino detecta el virus de la panleucopenia. Un negativo no la descarta del todo; una vacuna de los últimos 5–12 días puede dar un positivo débil",w:["vom","diar","hemq","letar","anor"],o:[["pos","Positivo","r"],["neg","Negativo","g"]]});
+  R("panleuco","fpvq",["pos"],45,"Prueba de parvovirus positiva");R("panleuco","fpvq",["neg"],-25,"Prueba de parvovirus negativa (no la descarta del todo)");
+})();
 const ST = {hxs:new Set(),motivo2:null,soapSel:new Set(),openSys:new Set(),motivo:null,esp:null,peso:null,edad:null,sexo:null,hemo:null,vac:new Set(),signs:new Set(),ans:{},open:new Set(),
   fl:{tipo:"rl",desh:"0",horas:"24",perd:0,form:"b",ped:false,na:"",iris:{crea:"",sdma:"",upc:"",pas:""}}};
 
@@ -3312,11 +3328,13 @@ function renderS3(){
   const XA3=exDerive().a; const qhtml=q=>{const cur=ST.ans[q.id]!==undefined?ST.ans[q.id]:XA3[q.id];return `<div class="q ${cur!==undefined?"done":""}">
       <div class="q-t"><span class="dot" style="background:${SYS[q.s].col};margin-right:6px"></span>${esc(qT(q))}</div>${qH(q)?`<div class="q-h">${esc(qH(q))}</div>`:""}
       <div class="opts">${q.o.map(o=>{const on=Array.isArray(cur)?cur.includes(o[0]):cur===o[0];return `<button class="opt ${on?"on "+o[2]:""}" aria-pressed="${on}" onclick="answer('${q.id}','${o[0]}')">${esc(o[1])}</button>`}).join("")}</div></div>`};
+  const labTop=scoreDx().slice(0,5).map(x=>x.d), labPeso=q=>Math.max(0,...labTop.flatMap(d=>d.r.filter(r=>r[0]===q.id).map(r=>r[2]))); // M56‑B: resultados clave visibles
+  const labKey=labq.filter(q=>ST.ans[q.id]===undefined&&labPeso(q)>=30).sort((x,y)=>labPeso(y)-labPeso(x)).slice(0,3), labVis=labq.filter(q=>ST.ans[q.id]!==undefined||labKey.includes(q)), labRest=labq.filter(q=>!labVis.includes(q));
   const restDone=rest.filter(q=>ST.ans[q.id]!==undefined).length, labDone=labq.filter(q=>ST.ans[q.id]!==undefined).length;
   el.innerHTML=exNote+`<div class="muted" style="margin-bottom:8px">Preguntas clínicas clave (historia y examen físico): las que más cambian los diagnósticos diferenciales.</div>
     ${key.map(qhtml).join("")||`<div class="empty">Sin preguntas clínicas para los signos marcados.</div>`}
     ${rest.length?`<details class="more" ${ST.openSys.has("_rest")?"open":""} ontoggle="toggleSys('_rest',this.open)" style="margin-top:6px"><summary>Más preguntas clínicas (${restDone}/${rest.length})</summary><div style="margin-top:8px">${rest.map(qhtml).join("")}</div></details>`:""}
-    ${labq.length?`<details class="more" ${ST.openSys.has("_lab")?"open":""} ontoggle="toggleSys('_lab',this.open)" style="margin-top:10px"><summary>Resultados de laboratorio e imagen, solo si ya los tiene (${labDone}/${labq.length})</summary><div class="q-h" style="margin:8px 0">Opcional: el motor funciona con signos y examen físico. Si ya cuenta con algún resultado, ingresarlo afina el diagnóstico.</div>${labq.map(qhtml).join("")}</details>`:""}`;
+    ${labVis.length?`<div class="muted" id="labkey" style="margin:12px 0 6px">Si ya tiene estos resultados, ingréselos: son los que más cambian el diagnóstico.</div>${labVis.map(qhtml).join("")}`:""}${labRest.length?`<details class="more" ${ST.openSys.has("_lab")?"open":""} ontoggle="toggleSys('_lab',this.open)" style="margin-top:10px"><summary>Otros resultados de laboratorio e imagen, solo si ya los tiene (${labDone}/${labq.length})</summary><div class="q-h" style="margin:8px 0">Opcional: el motor funciona con signos y examen físico. Si ya cuenta con algún resultado, ingresarlo afina el diagnóstico.</div>${labRest.map(qhtml).join("")}</details>`:""}`;
 }
 function toggleSys(s,open){open?ST.openSys.add(s):ST.openSys.delete(s)}
 function inA(v,x){return Array.isArray(v)?v.includes(x):v===x}
@@ -3771,7 +3789,7 @@ const VCAP={"14":"Enfermedades de la Piel y Tejido Subcutáneo","01":"Enfermedad
 // ═══════════════════════════════════════════════════════════════
 // V6 (v8.0): única fuente de la versión. Se usa en el título, el encabezado, la nota SOAP, el pie y el registro.
 // version.json (raíz del repositorio) debe tener los mismos valores: «Nuevo paciente» lo compara para actualizar.
-const MC_VERSION="8.0", MC_BUILD="2026-12-17c";
+const MC_VERSION="8.0", MC_BUILD="2026-12-17d";
 const MOTOR_VER=MC_VERSION; // nombre anterior (registro, scripts de catálogo, exportación y retroalimentación)
 document.title="HVCP ER Motor Clínico v"+MC_VERSION+" · registro en línea";
 {const h=document.getElementById("htitle");if(h)h.textContent="Motor Clínico de Urgencias v"+MC_VERSION+" · registro en línea";}

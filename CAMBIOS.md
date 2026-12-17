@@ -1,5 +1,44 @@
 # Historial de cambios del Motor Clínico
 
+## v8.0 — compilación 2026-12-17d · palpación del miembro (M55), prueba de parvovirus en gato y resultados clave visibles (M56) · 17/12/2026 · 14:40
+
+Autorizada por la Dirección General. Origen: `docs/evaluaciones/diseno_m55_m56_2026-12-17.md` (commit 9d6cd55). M55 y M56‑A van en el bloque IIFE «M55», antes de `const ST = {`. M56‑B va en `renderS3`.
+
+**M55 · «¿Qué encuentra al palpar el miembro o la zona afectada?» (`fxq`)**
+- Casos que la originaron: MC-7AKYEE, MC-STJQB4 y MC-RLMR43 (fracturas confirmadas fuera del 1.er lugar).
+- Se muestra con los signos «cojera», «no apoya» o «trauma».
+- Pesos:
+  - deformidad o crepitación: fractura +45; ligamento cruzado −20; artrosis −20; osteosarcoma −10;
+  - luxación: fractura +35; artrosis −20;
+  - cajón o compresión tibial: ligamento cruzado +40; fractura −20;
+  - aumento de volumen óseo sin trauma: osteosarcoma +35; fractura −20;
+  - dolor sin deformidad: fractura −10;
+  - sin hallazgos: fractura −25; ligamento cruzado −15; osteosarcoma −15.
+- Referencias: Tobias & Johnston, *Veterinary Surgery: Small Animal*, 2.ª ed.; Piermattei, Flo & DeCamp, *Handbook of Small Animal Orthopedics and Fracture Repair*, 5.ª ed.
+
+**M56‑A · Prueba rápida de parvovirus en gato (`fpvq`)**
+- Pregunta de laboratorio, solo para gatos. Panleucopenia: positivo +45, negativo −25 (los mismos pesos que la parvovirosis en el perro).
+- Origen: la panleucopenia quedó 1.ª sin ser el cierre en 6 casos, y la prueba rápida (`virq`) solo existía para perros.
+
+**M56‑B · Resultados clave visibles**
+- Hasta 3 resultados de laboratorio sin responder, los de mayor peso en el top‑5 (los mismos del aviso «Resultados que pueden cambiar el diagnóstico»), se muestran abiertos con el título «Si ya tiene estos resultados, ingréselos».
+- Los resultados ya respondidos también quedan visibles.
+- El resto sigue en la sección plegada, ahora llamada «Otros resultados de laboratorio e imagen».
+- No cambia puntajes.
+
+**Verificación, antes del commit**
+- `node --check` del script inline: OK.
+- **Registro del 16/12, 548 casos, antes y después:** 0 cambios de 1.er lugar y 0 de top-5. Nadie ha respondido aún las preguntas nuevas.
+- **Contrafactual en los evaluables** (diseño): con la respuesta de palpación, top-1 210 → 213 y 0 pérdidas. Con la prueba de parvovirus en gato, 3 gatos más quedan en 1.er lugar y 0 pierden.
+- **`tests/equivalencia.spec.js` (800 casos, `EQ_REPORTE=1`):** 30 idénticos y 770 distintos, todos esperados. En los 800 casos hay 0 cambios de top-5 y de alta probabilidad.
+  - `vistas.s3`: bloque de resultados clave y preguntas nuevas.
+  - Alertas, en 19 casos (17 gatos y 2 con signos de trauma o cojera): aparecen «Resultados que pueden cambiar el diagnóstico» (la prueba de parvovirus del gato) o «Pregunta que más ayuda a diferenciar» (la palpación del miembro).
+- **Escenarios** (3000 perfiles): típico 94,9 % y top-3 99,8 %, sin cambios. Fractura, ligamento cruzado, artrosis, osteosarcoma, politrauma y panleucopenia siguen en 100 % en el escenario típico.
+- **Simulación** (3000 casos): 74,9 → 75,3 % (top-3 91,4 → 91,6 %). 2 mejoran y 0 empeoran.
+- **Casos reales publicados:** 20/34 y 23/34, sin cambio.
+- **Auditoría del catálogo:** 0 errores, 0 avisos (96 preguntas).
+- **Pruebas de interfaz (Chromium):** 56 aprobadas, 8 omitidas. Se agregó la prueba «M55 · Palpación del miembro…» en `tests/v8.spec.js`.
+
 ## v8.0 — compilación 2026-12-17c · practicidad del llenado (M54) · 17/12/2026 · 11:20
 
 Autorizada por la Dirección General. Origen: `docs/evaluaciones/evaluacion_motor_2026-12-17.md` (commit 050bcf6). No cambia ningún puntaje. Va en el bloque IIFE «M54», antes de `const ST = {`; tres ajustes puntuales van fuera del bloque, en `SIGSX`, `renderS3` y `regSnapshot`.
