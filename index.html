@@ -3079,6 +3079,38 @@ R("pioderma","citop",["cocos"],15,"Cocos en la citología de piel");
 // La regla sumaba con «objeto = sí» (+40) o «posible» (+20), pero no restaba con «no»: la obstrucción quedaba 1.ª solo con vómito o dolor
 // abdominal (MC-LSE2EL: barro biliar; MC-JJ6D43, MC-V2PGVW, MC-FELAS4). Resta pequeña: el dueño puede no haber visto la ingestión.
 (()=>{const d=DX.find(x=>x.id==="obstruc");if(d&&!d.r.some(x=>x[0]==="objeto"&&x[1].includes("no")))d.r.push(["objeto",["no"],-10,""])})();
+// ═══ 17/12/2026 · M60 · Sin enrofloxacina en gatos (alternativas del formulario HVCP) · autorizado por la Dirección General ═══
+// Caso MC-B3HV9E: gato de 2.1 kg con sepsis; la nota indicó enrofloxacina 5 mg/kg. En gatos produce degeneración retiniana difusa
+// (ceguera) aun cerca de 5 mg/kg/día; ISCAID recomienda evitarla (marbofloxacina y pradofloxacina no están en el formulario).
+// 1) Ficha: en el gato no se calcula dosis. 2) En el gato, la línea de enrofloxacina se reemplaza por la alternativa del diagnóstico
+// (lista de tratamiento y nota SOAP, ambas pasan por resolveTx). En el perro no cambia nada.
+(()=>{
+  const e=DR.enrofloxacina; if(e){e.fe="No recomendada en gatos: degeneración retiniana (ceguera) aun a dosis de 5 mg/kg/día. Usar la alternativa indicada";e.mf=null;e.hf=null;}
+  const AMI="Sepsis grave: añadir para gramnegativos solo con el paciente rehidratado y sin azotemia; vigilar cilindros en orina. Si hay azotemia, mantener solo la ceftriaxona",
+    MET="Anaerobios del foco abdominal (la ceftriaxona no los cubre)";
+  const ALT={sepsis:[["amikacina",AMI]],
+    peritonitis:[["amikacina",AMI],["metronidazol",MET]],
+    piometra:[["amikacina",AMI],["metronidazol","Anaerobios"]],
+    piom_munon:[["amikacina",AMI],["metronidazol","Anaerobios"]],
+    neumonia:[["doxiciclina","Gato: cubre Mycoplasma y Bordetella; seguir con agua o alimento"],["amikacina","Solo si es grave o séptica, con el paciente rehidratado y sin azotemia"]],
+    itu:[["ceftriaxona","Pielonefritis en paciente hospitalizado"],["cefovecina","Pielonefritis en manejo ambulatorio; ajustar según urocultivo"]]};
+  const SUBN="Sustituye a enrofloxacina (no se recomienda en gatos)", W=new WeakMap();
+  DX.forEach(d=>{if(ALT[d.id]&&Array.isArray(d.tx)&&d.tx.some(t=>t[0]==="enrofloxacina"))W.set(d.tx,ALT[d.id])});
+  const real=id=>DR[id]?id:(SUB[id]&&DR[SUB[id]]?SUB[id]:id);
+  const felino=list=>{const alt=W.get(list); if(!alt) return list;
+    const out=[];
+    list.forEach(t=>{
+      if(t[0]!=="enrofloxacina"){out.push(t.slice());return}
+      alt.forEach(([id,nota])=>out.push([id,nota+" · "+SUBN]));
+    });
+    // Sin duplicar: si el diagnóstico ya tiene el fármaco (directo o por sustitución del formulario), una sola línea con la nota combinada
+    const res=[], pos={};
+    out.forEach(t=>{if(t[0]==="_"){res.push(t);return} const k=real(t[0]);
+      if(pos[k]!=null){const a=res[pos[k]]; res[pos[k]]=[a[0],[a[1],t[1]].filter(Boolean).join(" · ")]} else {pos[k]=res.length;res.push(t)}});
+    return res;};
+  const _rt=resolveTx;
+  resolveTx=function(list){return _rt.call(this,(typeof ST!=="undefined"&&ST.esp==="f"&&Array.isArray(list))?felino(list):list)};
+})();
 const ST = {hxs:new Set(),motivo2:null,soapSel:new Set(),openSys:new Set(),motivo:null,esp:null,peso:null,edad:null,sexo:null,hemo:null,vac:new Set(),signs:new Set(),ans:{},open:new Set(),
   fl:{tipo:"rl",desh:"0",horas:"24",perd:0,form:"b",ped:false,na:"",iris:{crea:"",sdma:"",upc:"",pas:""}}};
 
@@ -3870,7 +3902,7 @@ const VCAP={"14":"Enfermedades de la Piel y Tejido Subcutáneo","01":"Enfermedad
 // ═══════════════════════════════════════════════════════════════
 // V6 (v8.0): única fuente de la versión. Se usa en el título, el encabezado, la nota SOAP, el pie y el registro.
 // version.json (raíz del repositorio) debe tener los mismos valores: «Nuevo paciente» lo compara para actualizar.
-const MC_VERSION="8.0", MC_BUILD="2026-12-17f";
+const MC_VERSION="8.0", MC_BUILD="2026-12-17g";
 const MOTOR_VER=MC_VERSION; // nombre anterior (registro, scripts de catálogo, exportación y retroalimentación)
 document.title="HVCP ER Motor Clínico v"+MC_VERSION+" · registro en línea";
 {const h=document.getElementById("htitle");if(h)h.textContent="Motor Clínico de Urgencias v"+MC_VERSION+" · registro en línea";}

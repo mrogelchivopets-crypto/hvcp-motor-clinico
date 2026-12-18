@@ -926,6 +926,32 @@ test("M57 · Ojos (glándula del tercer párpado, neoplasia, conjuntivitis), mot
   await ctx.close();
 });
 
+test("M60 · Sin enrofloxacina en gatos: alternativas del formulario y perro sin cambios", async ({ browser }) => {
+  const { ctx, page, errores } = await abrir(browser);
+  const r = await page.evaluate(() => {
+    const plan = (esp, peso, id) => { ST.esp = esp; ST.peso = peso; return resolveTx(DX.find((x) => x.id === id).tx).out.map(txText).join("\n"); };
+    const ids = ["sepsis", "peritonitis", "piometra", "piom_munon", "neumonia", "itu"], gato = {}, perro = {};
+    ids.forEach((id) => { gato[id] = plan("f", 2.1, id); perro[id] = plan("c", 18, id); });
+    perro.prostatitis = plan("c", 18, "prostatitis");
+    // Sin duplicar: si el diagnóstico ya tiene el fármaco sustituto, una sola línea con la nota combinada
+    const itu = DX.find((x) => x.id === "itu"); itu.tx.push(["ceftriaxona", "Línea de prueba"]); const dup = plan("f", 2.1, "itu"); itu.tx.pop();
+    return { gato, perro, dup, ficha: [DR.enrofloxacina.mf, DR.enrofloxacina.hf] };
+  });
+  for (const [id, t] of Object.entries(r.gato)) {
+    expect(t, id).not.toMatch(/· Enrofloxacina/);
+    expect(t, id).toMatch(/Sustituye a enrofloxacina \(no se recomienda en gatos\)/);
+  }
+  expect(r.gato.sepsis).toMatch(/Amikacina.*→ 21–31\.5 mg/);
+  expect(r.gato.peritonitis).toMatch(/Metronidazol.*→ 21–31\.5 mg/);
+  expect(r.gato.neumonia).toMatch(/Doxiciclina.*→ 10\.5 mg/);
+  expect(r.gato.itu).toMatch(/Cefovecina.*→ 16\.8 mg/);
+  for (const id of ["sepsis", "peritonitis", "piometra", "neumonia", "itu", "prostatitis"]) expect(r.perro[id], id).toMatch(/· Enrofloxacina/);
+  expect(r.dup.match(/· Ceftriaxona/g).length).toBe(1);
+  expect(r.dup).toMatch(/Pielonefritis en paciente hospitalizado · Sustituye a enrofloxacina \(no se recomienda en gatos\) · Línea de prueba/);
+  expect(r.ficha).toEqual([null, null]);
+  expect(errores).toEqual([]);
+  await ctx.close();
+});
 test("M58 · Obstrucción sin ingestión de objeto y M59 · aviso de FC y FR intercambiadas", async ({ browser }) => {
   const { ctx, page, errores } = await abrir(browser);
   const r = await page.evaluate(() => {

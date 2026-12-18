@@ -1,5 +1,54 @@
 # Historial de cambios del Motor Clínico
 
+## v8.0 — compilación 2026-12-17g · sin enrofloxacina en gatos (M60) · 17/12/2026 · 20:05
+
+Autorizada por la Dirección General. Es una corrección de seguridad del tratamiento: no cambia diagnósticos, puntajes, preguntas ni alertas.
+
+**Caso de origen: MC-B3HV9E** (17/12/2026). Gato de 9 meses y 2.1 kg con sepsis; la nota SOAP indicó «Enrofloxacina… máximo 5 mg/kg q24h (riesgo de ceguera) → 10.5 mg». El caso se registró después de la exportación de las 4 p. m., por eso no está en la reproducción del registro.
+
+**Fundamento**
+- En gatos, la enrofloxacina produce degeneración retiniana aguda difusa. El daño depende de la dosis, pero se ha descrito aun cerca de 5 mg/kg/día y suele ser irreversible.
+- Las guías ISCAID recomiendan evitarla en gatos; si se necesita una fluoroquinolona, marbofloxacina o pradofloxacina. Ninguna de las dos está en el formulario HVCP.
+- Referencias:
+  - Wiebe V, Hamilton P, *J Am Vet Med Assoc* 2002;221(11):1568-1571;
+  - Gelatt KN et al., *Vet Ophthalmol* 2001;4(2):99-106;
+  - Weese JS et al., ISCAID urinary guidelines, *Vet J* 2019;247:8-25;
+  - Lappin MR et al., ISCAID respiratory guidelines, *J Vet Intern Med* 2017;31(2):279-294.
+
+**Cambio.** Va en el bloque IIFE «M60», antes de `const ST = {`.
+1. Ficha `DR.enrofloxacina`, en gato: «No recomendada en gatos: degeneración retiniana (ceguera) aun a dosis de 5 mg/kg/día. Usar la alternativa indicada», sin dosis calculada (`mf` y `hf` nulos). Es la red de seguridad si el fármaco aparece por otra vía.
+2. Con especie gato, `resolveTx` reemplaza la línea de enrofloxacina por la alternativa del diagnóstico, en la lista de tratamiento y en la nota SOAP. Cada sustituto lleva «Sustituye a enrofloxacina (no se recomienda en gatos)». Si el diagnóstico ya tiene el fármaco, queda una sola línea con la nota combinada. En el perro no cambia nada.
+
+| Diagnóstico | Gato: reemplazo |
+|---|---|
+| Shock séptico / SIRS (`sepsis`) | Amikacina: «Sepsis grave: añadir para gramnegativos solo con el paciente rehidratado y sin azotemia; vigilar cilindros en orina. Si hay azotemia, mantener solo la ceftriaxona» |
+| Peritonitis séptica | Amikacina (misma nota) + metronidazol: «Anaerobios del foco abdominal (la ceftriaxona no los cubre)» |
+| Piometra y piometra del muñón | Amikacina (misma nota) + metronidazol: «Anaerobios» |
+| Neumonía | Doxiciclina: «Gato: cubre Mycoplasma y Bordetella; seguir con agua o alimento» + amikacina: «Solo si es grave o séptica, con el paciente rehidratado y sin azotemia» |
+| Infección urinaria / pielonefritis | Ceftriaxona: «Pielonefritis en paciente hospitalizado» + cefovecina: «Pielonefritis en manejo ambulatorio; ajustar según urocultivo» |
+| Prostatitis | Solo perro: sin cambios |
+
+Las dosis felinas de amikacina, ceftriaxona, cefovecina, doxiciclina y metronidazol ya existían en el formulario y no se cambiaron. Ejemplo, gato de 2.1 kg con sepsis: ceftriaxona 52.5 mg (0.53 mL) y amikacina 21–31.5 mg (0.08–0.13 mL).
+
+**Pendiente de decisión: cobertura de anaerobios (sin corregir en esta compilación)**
+- La ampicilina-sulbactam (`ampsulb`) no está en el formulario y se sustituye por ceftriaxona, que **no cubre anaerobios**.
+- Afecta también al perro en peritonitis, piometra, piometra del muñón y sepsis de foco abdominal.
+- Opciones:
+  1. agregar metronidazol en esos diagnósticos en ambas especies;
+  2. que el hospital incorpore ampicilina-sulbactam al formulario.
+
+**Verificación, antes del commit**
+- `node --check` del script inline: OK.
+- **Gato de 2.1 kg** con sepsis, peritonitis, piometra, piometra del muñón, neumonía y pielonefritis: ninguna lista ni nota SOAP indica enrofloxacina con dosis; aparecen las alternativas con su dosis calculada.
+- **Perro de 18 kg** con los mismos diagnósticos y prostatitis: lista de tratamiento y SOAP idénticas a la compilación 2026-12-17f.
+- **Registro desde el 28/11** (exportación del 17/12 a las 4:04 p. m., 348 casos sin pruebas, 113 felinos), antes y después:
+  - diagnósticos y puntajes, alta probabilidad y alertas: 0 cambios;
+  - **16 casos felinos** tenían enrofloxacina en el tratamiento de su lista de alta probabilidad, que es la que usa la nota SOAP. Son MC-8ZHQAJ, MC-LNAQAW, MC-9NR669, MC-ZX78HR, MC-Z8U887, MC-5Y9DA9, MC-W8UKYD, MC-N5Z6T5, MC-RJCFDW, MC-QE284V, MC-R8C2RZ, MC-2L9X3J, MC-HE4VUS, MC-E67HN3, MC-WERBAV y MC-76XE3Q. Después del cambio: 0;
+  - 52 casos felinos la tenían en algún diagnóstico del top-5; después: 0;
+  - ningún caso de perro cambia el tratamiento.
+- **`tests/equivalencia.spec.js` (800 casos, `EQ_REPORTE=1`):** 87 casos distintos, todos de gato y solo en el plan terapéutico (lista de diagnósticos y SOAP); 0 cambios en top-5, alta probabilidad y alertas.
+- **`tests/v8.spec.js`, `flujo.spec.js`, `sesion.spec.js` y el resto de la suite de interfaz (Chromium):** 59 aprobadas, 8 omitidas. Se agregó la prueba «M60». Las 3 de consola en el proyecto «webkit» no arrancan en la nube porque no hay navegador WebKit; la causa es el entorno y no tiene relación con el cambio.
+
 ## v8.0 — compilación 2026-12-17f · obstrucción sin ingestión de objeto (M58) y aviso de FC y FR intercambiadas (M59) · 17/12/2026 · 18:30
 
 Autorizada por la Dirección General. Origen: análisis programado del 17/12 a las 16:35 (incoherencias entre signos, motor y cierre).
