@@ -17,6 +17,18 @@
 4. Verificar: `node --check` del script inline, reproducción de todos los casos del registro antes/después y `tests/equivalencia.spec.js` (800 casos por defecto) comparando top-5, lista de alta probabilidad y alertas. Esta prueba compara el `index.html` de la carpeta con el de `HEAD`: correrla **antes del commit**. En un ajuste de reglas aprobado, las diferencias que muestra son las esperadas: revisarlas y anotarlas en `CAMBIOS.md`.
 5. Agregar una sección al inicio de `CAMBIOS.md` con fecha, hora, propuesta (M#) y los códigos de caso que la originaron.
 6. `git pull --rebase origin main`, commit y `git push origin main`.
+7. **Actualizar el Excel VetCIE-1** (ver «Excel VetCIE-1: base del motor») si el cambio toca diagnósticos, códigos, sinónimos, tratamientos o formulario.
+
+## Excel VetCIE-1: base del motor
+- El clasificador VetCIE-1 en OneDrive (`Documentos/Motor/VetCIE-1_HVCP_Clasificador_v3.2.xlsx`, versión vigente 3.2) es la **base del motor**: códigos, nombres, sinónimos y tratamientos deben coincidir con `index.html`. Al subir una versión nueva, las anteriores no se editan.
+- Si un cambio agrega o modifica un código del catálogo de cierre (`VCIE`) o un diagnóstico (`DX`): agregar o corregir la fila del Excel (con todas sus columnas), el índice alfabético y la portada.
+- Si un cambio toca tratamientos, dosis o el formulario: regenerar la columna P («Tratamiento disponible en HVCP») con el motor ya actualizado:
+  1. `node scripts/servir.mjs 5174`
+  2. `node scripts/vetcie/tratamientos.mjs tratamientos.json` (en la nube: `PW_CHROMIUM=/opt/pw-browsers/chromium`)
+  3. `python3 scripts/vetcie/alinear_columnaP.py VetCIE.xlsx tratamientos.json VetCIE_nuevo.xlsx`
+  - Usa la especie del diagnóstico (solo gato → tratamiento de gato; perro y gato distintos → «(solo perros)» y «En gatos:») y, donde el motor ajusta la analgesia según el dolor, el protocolo de analgesia por dolor.
+- Verificar que solo cambió lo esperado (las demás hojas y el formato iguales), subir el archivo al mismo lugar de OneDrive y anotarlo en la sección de `CAMBIOS.md`.
+- Si la tarea corre sin acceso a OneDrive, dejar anotado en `CAMBIOS.md` «Pendiente: actualizar el Excel VetCIE-1» con lo que hay que cambiar.
 
 ## Reglas fijas
 - Desde la v8.0 cada caso lleva el perfil del médico (usuario y PIN). En reportes y análisis, identificar los casos por su código (MC-…) y a los médicos por el nombre de su perfil; los casos anteriores a la v8.0 o sin perfil, por dispositivo («Anónimo · disp.»).

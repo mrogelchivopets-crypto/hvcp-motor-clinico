@@ -1,5 +1,18 @@
 # Historial de cambios del Motor Clínico
 
+## Excel VetCIE-1 v3.2 · columna P alineada con el motor (compilación 2026-12-17k) · 18/12/2026 · 11:57
+
+Autorizada por la Dirección General («aplica actualización pendiente»). El Excel VetCIE-1 es la base del motor; desde ahora se actualiza junto con cada cambio del motor (regla nueva en `CLAUDE.md`). El motor no cambia.
+
+**Excel** (`Documentos/Motor/VetCIE-1_HVCP_Clasificador_v3.2.xlsx`, reemplazado en el mismo lugar)
+- La columna P («Tratamiento disponible en HVCP») de 167 filas muestra exactamente el tratamiento que da el motor para ese diagnóstico. Sin cambios: 1 fila que ya coincidía y 188 códigos que el motor no propone como diagnóstico.
+- 16 diagnósticos solo de gato usan el tratamiento de gato; en 6 de perro y gato con tratamiento distinto se marcan «(solo perros)» y «En gatos:». Ninguna fila de gato lleva enrofloxacina (M60).
+- 49 diagnósticos en los que el motor ajusta la analgesia según el dolor llevan el protocolo completo de analgesia por dolor, en lugar de una lista fija de analgésicos.
+- Algunas filas pierden medicamentos que el motor no receta para ese diagnóstico (p. ej., dexametasona en GEN-DER-440, ketoprofeno en GEN-OFT-030). Para recuperarlos hay que agregarlos primero al motor como regla autorizada.
+- Solo cambió la columna P de «Clasificador Principal»; las otras 8 hojas, el número de filas y el formato quedaron iguales.
+
+**Repositorio:** se agregaron `scripts/vetcie/tratamientos.mjs` y `scripts/vetcie/alinear_columnaP.py`, que reproducen exactamente el archivo subido.
+
 ## v8.0 — compilación 2026-12-17k · M63 pasa a la versión oficial: registro por día hospitalario de 6:00 a. m. a 6:00 a. m. y turno AM, PM o Todo · 17/12/2026 · 22:27
 
 La Dirección General autorizó publicar como versión oficial la prueba piloto 2026-12-17j-piloto (sección siguiente).
