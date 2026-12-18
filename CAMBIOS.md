@@ -1,5 +1,32 @@
 # Historial de cambios del Motor Clínico
 
+## v8.0 — compilación 2026-12-17h · metronidazol para anaerobios en infecciones abdominales y uterinas (M61) · 17/12/2026 · 20:30
+
+Autorizada por la Dirección General («Agrega el metronidazol»). Resuelve el pendiente de cobertura de anaerobios que quedó anotado en M60 (caso de origen MC-B3HV9E), con la opción 1.
+
+**Cambio.** Va en el bloque IIFE «M61», antes de `const ST = {`.
+- La ampicilina-sulbactam no está en el formulario y se sustituye por ceftriaxona, que no cubre anaerobios.
+- Se agrega metronidazol, en perro y gato, inmediatamente después del antibiótico:
+
+| Diagnóstico | Nota del metronidazol |
+|---|---|
+| Peritonitis séptica | «Anaerobios del foco abdominal (la ceftriaxona no los cubre)» |
+| Piometra | «Anaerobios (la ceftriaxona no los cubre)» |
+| Piometra del muñón | «Anaerobios (la ceftriaxona no los cubre)» |
+| Shock séptico / SIRS | «Si el foco es abdominal o uterino (peritonitis, piometra): anaerobios; la ceftriaxona no los cubre» |
+
+- En el gato, M60 ya agregaba metronidazol en peritonitis, piometra y piometra del muñón como parte del reemplazo de la enrofloxacina. Ahora lo agrega M61 en ambas especies y M60 solo pone la amikacina. Queda una sola línea de metronidazol.
+- La dosis del formulario no cambia: 10–15 mg/kg IV lento o PO cada 12 h, sin superar 30 mg/kg/día. Ejemplos: perro de 18 kg, 180–270 mg (36–54 mL de la solución de 5 mg/mL); gato de 2.1 kg, 21–31.5 mg.
+
+**Verificación, antes del commit**
+- `node --check` del script inline: OK.
+- **Perro de 18 kg y gato de 2.1 kg** con los 4 diagnósticos: una sola línea de metronidazol con su dosis calculada. Neumonía, infección urinaria y prostatitis sin cambios. En el gato sigue sin aparecer la enrofloxacina.
+- **Registro desde el 28/11** (348 casos sin pruebas), antes y después:
+  - diagnósticos y puntajes, alta probabilidad y alertas: 0 cambios;
+  - en 38 casos (27 de perro y 11 de gato) el tratamiento de la nota agrega el metronidazol.
+- **`tests/equivalencia.spec.js` (800 casos, `EQ_REPORTE=1`):** 164 casos distintos, solo en el plan terapéutico (lista de diagnósticos y SOAP); 0 cambios en top-5, alta probabilidad y alertas.
+- **Suite de interfaz (Chromium):** 60 aprobadas, 8 omitidas; se agregó la prueba «M61». Las 3 de consola en el proyecto «webkit» no arrancan en la nube (no hay WebKit), como en M60.
+
 ## v8.0 — compilación 2026-12-17g · sin enrofloxacina en gatos (M60) · 17/12/2026 · 20:05
 
 Autorizada por la Dirección General. Es una corrección de seguridad del tratamiento: no cambia diagnósticos, puntajes, preguntas ni alertas.

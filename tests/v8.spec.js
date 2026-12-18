@@ -926,6 +926,22 @@ test("M57 · Ojos (glándula del tercer párpado, neoplasia, conjuntivitis), mot
   await ctx.close();
 });
 
+test("M61 · Metronidazol para anaerobios en peritonitis, piometra, piometra del muñón y sepsis (perro y gato)", async ({ browser }) => {
+  const { ctx, page, errores } = await abrir(browser);
+  const r = await page.evaluate(() => {
+    const plan = (esp, peso, id) => { ST.esp = esp; ST.peso = peso; return resolveTx(DX.find((x) => x.id === id).tx).out.map(txText).join("\n"); };
+    const o = {}; ["peritonitis", "piometra", "piom_munon", "sepsis"].forEach((id) => { o["c:" + id] = plan("c", 18, id); o["f:" + id] = plan("f", 2.1, id); });
+    o["c:neumonia"] = plan("c", 18, "neumonia"); return o;
+  });
+  for (const k of ["peritonitis", "piometra", "piom_munon", "sepsis"]) {
+    expect(r["c:" + k].match(/· Metronidazol/g), k).toHaveLength(1);
+    expect(r["f:" + k].match(/· Metronidazol/g), k).toHaveLength(1);
+    expect(r["c:" + k], k).toMatch(/Metronidazol.*→ 180–270 mg.*la ceftriaxona no los cubre/);
+  }
+  expect(r["c:neumonia"]).not.toMatch(/Metronidazol/);
+  expect(errores).toEqual([]);
+  await ctx.close();
+});
 test("M60 · Sin enrofloxacina en gatos: alternativas del formulario y perro sin cambios", async ({ browser }) => {
   const { ctx, page, errores } = await abrir(browser);
   const r = await page.evaluate(() => {

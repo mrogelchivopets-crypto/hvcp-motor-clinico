@@ -3086,12 +3086,12 @@ R("pioderma","citop",["cocos"],15,"Cocos en la citología de piel");
 // (lista de tratamiento y nota SOAP, ambas pasan por resolveTx). En el perro no cambia nada.
 (()=>{
   const e=DR.enrofloxacina; if(e){e.fe="No recomendada en gatos: degeneración retiniana (ceguera) aun a dosis de 5 mg/kg/día. Usar la alternativa indicada";e.mf=null;e.hf=null;}
-  const AMI="Sepsis grave: añadir para gramnegativos solo con el paciente rehidratado y sin azotemia; vigilar cilindros en orina. Si hay azotemia, mantener solo la ceftriaxona",
-    MET="Anaerobios del foco abdominal (la ceftriaxona no los cubre)";
+  const AMI="Sepsis grave: añadir para gramnegativos solo con el paciente rehidratado y sin azotemia; vigilar cilindros en orina. Si hay azotemia, mantener solo la ceftriaxona";
+  // El metronidazol (anaerobios) de peritonitis, piometra y piometra del muñón lo agrega M61 en ambas especies.
   const ALT={sepsis:[["amikacina",AMI]],
-    peritonitis:[["amikacina",AMI],["metronidazol",MET]],
-    piometra:[["amikacina",AMI],["metronidazol","Anaerobios"]],
-    piom_munon:[["amikacina",AMI],["metronidazol","Anaerobios"]],
+    peritonitis:[["amikacina",AMI]],
+    piometra:[["amikacina",AMI]],
+    piom_munon:[["amikacina",AMI]],
     neumonia:[["doxiciclina","Gato: cubre Mycoplasma y Bordetella; seguir con agua o alimento"],["amikacina","Solo si es grave o séptica, con el paciente rehidratado y sin azotemia"]],
     itu:[["ceftriaxona","Pielonefritis en paciente hospitalizado"],["cefovecina","Pielonefritis en manejo ambulatorio; ajustar según urocultivo"]]};
   const SUBN="Sustituye a enrofloxacina (no se recomienda en gatos)", W=new WeakMap();
@@ -3110,6 +3110,18 @@ R("pioderma","citop",["cocos"],15,"Cocos en la citología de piel");
     return res;};
   const _rt=resolveTx;
   resolveTx=function(list){return _rt.call(this,(typeof ST!=="undefined"&&ST.esp==="f"&&Array.isArray(list))?felino(list):list)};
+})();
+// ═══ 17/12/2026 · M61 · Metronidazol para anaerobios en infecciones abdominales y genitales · autorizado por la Dirección General ═══
+// La ampicilina-sulbactam no está en el formulario y se sustituye por ceftriaxona, que no cubre anaerobios (hallazgo de M60).
+// Se agrega metronidazol junto al antibiótico en peritonitis, piometra, piometra del muñón y sepsis de foco abdominal, en perro y gato.
+// Se modifica la lista en su lugar (misma referencia) para que la sustitución felina de M60 siga aplicando.
+(()=>{
+  const MET={peritonitis:"Anaerobios del foco abdominal (la ceftriaxona no los cubre)",
+    piometra:"Anaerobios (la ceftriaxona no los cubre)",
+    piom_munon:"Anaerobios (la ceftriaxona no los cubre)",
+    sepsis:"Si el foco es abdominal o uterino (peritonitis, piometra): anaerobios; la ceftriaxona no los cubre"};
+  Object.entries(MET).forEach(([id,nota])=>{const d=DX.find(x=>x.id===id); if(!d||d.tx.some(t=>t[0]==="metronidazol")) return;
+    const i=d.tx.findIndex(t=>t[0]==="ampsulb"); d.tx.splice(i>=0?i+1:d.tx.length,0,["metronidazol",nota]);});
 })();
 const ST = {hxs:new Set(),motivo2:null,soapSel:new Set(),openSys:new Set(),motivo:null,esp:null,peso:null,edad:null,sexo:null,hemo:null,vac:new Set(),signs:new Set(),ans:{},open:new Set(),
   fl:{tipo:"rl",desh:"0",horas:"24",perd:0,form:"b",ped:false,na:"",iris:{crea:"",sdma:"",upc:"",pas:""}}};
@@ -3902,7 +3914,7 @@ const VCAP={"14":"Enfermedades de la Piel y Tejido Subcutáneo","01":"Enfermedad
 // ═══════════════════════════════════════════════════════════════
 // V6 (v8.0): única fuente de la versión. Se usa en el título, el encabezado, la nota SOAP, el pie y el registro.
 // version.json (raíz del repositorio) debe tener los mismos valores: «Nuevo paciente» lo compara para actualizar.
-const MC_VERSION="8.0", MC_BUILD="2026-12-17g";
+const MC_VERSION="8.0", MC_BUILD="2026-12-17h";
 const MOTOR_VER=MC_VERSION; // nombre anterior (registro, scripts de catálogo, exportación y retroalimentación)
 document.title="HVCP ER Motor Clínico v"+MC_VERSION+" · registro en línea";
 {const h=document.getElementById("htitle");if(h)h.textContent="Motor Clínico de Urgencias v"+MC_VERSION+" · registro en línea";}
