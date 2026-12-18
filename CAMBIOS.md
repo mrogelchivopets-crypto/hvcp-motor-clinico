@@ -1,5 +1,34 @@
 # Historial de cambios del Motor Clínico
 
+## v8.0 — compilación 2026-12-17f · obstrucción sin ingestión de objeto (M58) y aviso de FC y FR intercambiadas (M59) · 17/12/2026 · 18:30
+
+Autorizada por la Dirección General. Origen: análisis programado del 17/12 a las 16:35 (incoherencias entre signos, motor y cierre).
+
+**M58 · Obstrucción por cuerpo extraño sin ingestión de objeto.** Va en el bloque IIFE «M58», antes de `const ST = {`.
+- La regla de «Cuerpo extraño / obstrucción intestinal» (GEN-GAS-408) sumaba con «¿Ingestión de objeto?» = sí (+40) o posible (+20), pero no restaba con «no». Por eso quedaba 1.ª solo con vómito o dolor abdominal.
+- Casos: MC-LSE2EL (cierre: barro biliar), MC-JJ6D43, MC-V2PGVW y MC-FELAS4.
+- Cambio: «objeto = no» −10. La resta es pequeña porque el dueño puede no haber visto la ingestión.
+
+**M59 · Aviso «¿Intercambió FC y FR?».** Es una edición puntual en `fcfrAviso()` y en las alertas.
+- Antes, el aviso solo aparecía con FC < 40 y FR > 60. Ahora también aparece cuando la FR supera a la FC y la FR es de 40 rpm o más.
+- No cambia puntajes.
+- Casos: MC-YWJUQB (FC 60 y FR 145), MC-52NK5V, MC-J8CRC3, MC-DPDP87, MC-JQJ245 y MC-4MW7D5.
+
+**Verificación, antes del commit**
+- `node --check` del script inline: OK.
+- **Registro del 17/12, 348 casos con perfil, antes y después:**
+  - definitivo en 1.er lugar 152 → 152; top-3 194 → 195 (MC-FAGU4B, gastroenteritis aguda, sube de 4.º a 3.º); ningún definitivo empeora;
+  - cambia el 1.º en 3 casos: MC-JJ6D43, MC-V2PGVW y MC-FELAS4, donde la obstrucción deja el 1.er lugar.
+- **`tests/equivalencia.spec.js` (800 casos, `EQ_REPORTE=1`):** 52 casos distintos, todos esperados.
+  - 37 con «objeto = no» (M58): solo la obstrucción baja 10 puntos; cambia el 1.º en 3 casos y la alerta «Pregunta que más ayuda a diferenciar» en 2.
+  - 11 con la FR mayor que la FC (M59): solo se agrega el aviso «¿Intercambió FC y FR?», sin cambios de diagnósticos ni de alta probabilidad.
+  - 4 con ambos.
+- **`tests/v8.spec.js` (Chromium):** 38 aprobadas. Se agregó la prueba «M58 · M59». La prueba del Excel falla en la nube porque no puede descargar XLSX de cdnjs; la causa es la red y no tiene relación con el cambio.
+
+**Señales a vigilar, sin cambio**
+- Piometra 1.ª en perras con gestación confirmada o probable: MC-FRZL5K y MC-LLS6F8. Falta en el catálogo «aborto» y «parto inminente o descarga normal de la gestación».
+- Absceso del 4.º premolar 2.º en una picadura de abeja en la cara: MC-CWUSNG.
+
 ## v8.0 — compilación 2026-12-17e · ojos, edema, hemorragia externa, desprendimiento de piel y catálogo de cierre (M57) · 17/12/2026 · 15:50
 
 Autorizada por la Dirección General. Origen: `docs/evaluaciones/diseno_m57_2026-12-17.md` (commit e5db85a), a partir de los reportes de Emergencia del 17/12:

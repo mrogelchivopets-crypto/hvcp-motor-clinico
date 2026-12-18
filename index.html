@@ -2332,7 +2332,7 @@ R("addison","especie",["f"],-20,"");
 })();
 function fcfrAviso(){const e=ST.ex||{},fc=parseFloat(e.fc),fr=parseFloat(e.fr);if(isNaN(fc)||isNaN(fr))return "";
   if(fc===fr)return `<div class="alert y" style="margin-top:8px"><b>FC y FR con el mismo valor (${fc})</b>Confirme que no copió el mismo número en ambos campos.</div>`;
-  if(fc<40&&fr>60)return `<div class="alert y" style="margin-top:8px"><b>¿Intercambió FC y FR?</b>FC ${fc} lpm y FR ${fr} rpm: parecen estar en el campo equivocado.</div>`;return ""}
+  if(fc<40&&fr>60||fr>fc&&fr>=40)return `<div class="alert y" style="margin-top:8px"><b>¿Intercambió FC y FR?</b>FC ${fc} lpm y FR ${fr} rpm: la FR casi nunca supera a la FC; parecen estar en el campo equivocado.</div>`;return ""}
 function toastMsg(t){let el=document.getElementById("toast");if(!el){el=document.createElement("div");el.id="toast";el.className="toast";el.setAttribute("role","status");el.setAttribute("aria-live","polite");document.body.appendChild(el)}
   el.textContent=t;el.classList.add("on");clearTimeout(toastMsg._t);toastMsg._t=setTimeout(()=>el.classList.remove("on"),2600)}
 function relojHVCP(){const el=document.getElementById("hclock");if(!el)return;const d=new Date();
@@ -3075,6 +3075,10 @@ R("pioderma","citop",["cocos"],15,"Cocos en la citología de piel");
     lab:["hemograma","quimica","citologia"],ref:"Miller, Griffin & Campbell, Muller and Kirk's Small Animal Dermatology, 7.ª ed."});
   {const d=D("arana");if(d){if(!d.k.includes("despiel"))d.k.push("despiel");d.s.despiel=10;R("arana","pielq",["picad"],30,"Mordedura de araña o picadura")}}
 })();
+// ═══ 17/12/2026 · M58 · Obstrucción por cuerpo extraño sin ingestión de objeto · autorizado por la Dirección General ═══
+// La regla sumaba con «objeto = sí» (+40) o «posible» (+20), pero no restaba con «no»: la obstrucción quedaba 1.ª solo con vómito o dolor
+// abdominal (MC-LSE2EL: barro biliar; MC-JJ6D43, MC-V2PGVW, MC-FELAS4). Resta pequeña: el dueño puede no haber visto la ingestión.
+(()=>{const d=DX.find(x=>x.id==="obstruc");if(d&&!d.r.some(x=>x[0]==="objeto"&&x[1].includes("no")))d.r.push(["objeto",["no"],-10,""])})();
 const ST = {hxs:new Set(),motivo2:null,soapSel:new Set(),openSys:new Set(),motivo:null,esp:null,peso:null,edad:null,sexo:null,hemo:null,vac:new Set(),signs:new Set(),ans:{},open:new Set(),
   fl:{tipo:"rl",desh:"0",horas:"24",perd:0,form:"b",ped:false,na:"",iris:{crea:"",sdma:"",upc:"",pas:""}}};
 
@@ -3434,7 +3438,7 @@ function renderAlerts(){
   {const fx=faltantes(), imp=fx.filter(x=>x.imp), vac=fx.filter(x=>!x.imp);
    if(imp.length) al.push(["r","Valor imposible en el examen físico",imp.map(x=>x.l+": "+x.imp).join(" · ")+". Corrija el dato: no se usa en el análisis ni permite generar la nota SOAP."]);
    {const e0=ST.ex||{}, fr0=parseFloat(e0.fr), fc0=parseFloat(e0.fc); if(!isNaN(fr0)&&fr0>100&&(e0.fc==null||e0.fc==="")) al.push(["y","Verifique la FR",`FR de ${fr0} rpm sin FC registrada: ¿se escribió la frecuencia cardíaca en el campo de FR?`]);
-    if(!isNaN(fc0)&&!isNaN(fr0)&&fc0<40&&fr0>60) al.push(["y","¿Intercambió FC y FR?",`FC ${fc0} lpm y FR ${fr0} rpm: parece que los valores están en el campo equivocado. Revise antes de continuar.`]);
+    if(!isNaN(fc0)&&!isNaN(fr0)&&(fc0<40&&fr0>60||fr0>fc0&&fr0>=40)) al.push(["y","¿Intercambió FC y FR?",`FC ${fc0} lpm y FR ${fr0} rpm: parece que los valores están en el campo equivocado. Revise antes de continuar.`]);
     else if(!isNaN(fc0)&&!isNaN(fr0)&&fc0===fr0) al.push(["y","FC y FR iguales",`FC y FR registradas con el mismo valor (${fc0}): confirme que no se copió el mismo número en ambos campos.`]);}
    if(vac.length&&(ST.motivo||ST.valTried)) al.push(["y","Datos obligatorios pendientes",vac.map(x=>x.l).join(", ")+". Son necesarios para generar la nota SOAP."]);}
   {const hi=hemoInfo(), L=x=>(P_HEMO.find(p=>p[0]===x)||[,"sin marcar"])[1].toLowerCase();
@@ -3866,7 +3870,7 @@ const VCAP={"14":"Enfermedades de la Piel y Tejido Subcutáneo","01":"Enfermedad
 // ═══════════════════════════════════════════════════════════════
 // V6 (v8.0): única fuente de la versión. Se usa en el título, el encabezado, la nota SOAP, el pie y el registro.
 // version.json (raíz del repositorio) debe tener los mismos valores: «Nuevo paciente» lo compara para actualizar.
-const MC_VERSION="8.0", MC_BUILD="2026-12-17e";
+const MC_VERSION="8.0", MC_BUILD="2026-12-17f";
 const MOTOR_VER=MC_VERSION; // nombre anterior (registro, scripts de catálogo, exportación y retroalimentación)
 document.title="HVCP ER Motor Clínico v"+MC_VERSION+" · registro en línea";
 {const h=document.getElementById("htitle");if(h)h.textContent="Motor Clínico de Urgencias v"+MC_VERSION+" · registro en línea";}

@@ -925,3 +925,21 @@ test("M57 · Ojos (glándula del tercer párpado, neoplasia, conjuntivitis), mot
   expect(errores).toEqual([]);
   await ctx.close();
 });
+
+test("M58 · Obstrucción sin ingestión de objeto y M59 · aviso de FC y FR intercambiadas", async ({ browser }) => {
+  const { ctx, page, errores } = await abrir(browser);
+  const r = await page.evaluate(() => {
+    const sc = (id) => (scoreDx().find((x) => x.d.id === id) || {}).sc;
+    resetAll(); setEsp("c"); setSexo("he"); setEdad("e2"); setPeso("4"); setConc("alerta"); setMotivo("dig"); toggleSign("vom"); renderAll();
+    const sinResp = sc("obstruc"); answer("objeto", "no"); const conNo = sc("obstruc"); answer("objeto", "si"); const conSi = sc("obstruc");
+    const avisos = (fc, fr) => { setEx("fc", fc); setEx("fr", fr); renderAll(); return { caja: fcfrAviso() !== "", alerta: (ST._al || []).some((a) => /Intercambió FC y FR/.test(a[1])) }; };
+    return { sinResp, conNo, conSi, invertidas: avisos("60", "145"), normales: avisos("120", "30"), gatoTaquipnea: avisos("200", "90") };
+  });
+  expect(r.conNo).toBe(r.sinResp - 10);
+  expect(r.conSi).toBeGreaterThan(r.sinResp);
+  expect(r.invertidas).toEqual({ caja: true, alerta: true });
+  expect(r.normales).toEqual({ caja: false, alerta: false });
+  expect(r.gatoTaquipnea).toEqual({ caja: false, alerta: false });
+  expect(errores).toEqual([]);
+  await ctx.close();
+});
