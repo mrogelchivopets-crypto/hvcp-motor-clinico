@@ -1,5 +1,52 @@
 # Historial de cambios del Motor Clínico
 
+## v8.0 — compilación 2026-12-17j-piloto · registro: día hospitalario de 6:00 a. m. a 6:00 a. m., filtro por día y por turno AM, PM o Todo (M63) · 17/12/2026 · 22:20 · prueba piloto
+
+Solicitada por la Dirección General: un cambio de la interfaz del panel del administrador, sin código de caso de origen. **Se publica como prueba piloto** en https://mrogelchivopets-crypto.github.io/hvcp-motor-clinico/piloto/
+- Los archivos del piloto son `piloto/index.html` (con `../config.js`) y `piloto/version.json`.
+- El `index.html` oficial y su `version.json` (2026-12-17i) **no cambian**.
+- El motor clínico (diagnósticos, alertas y tratamientos) no cambia.
+
+**Definiciones** (hora de El Salvador, independiente de la zona horaria del dispositivo)
+- **Día hospitalario D:** de las 6:00 a. m. de D a las 6:00 a. m. de D+1. Por ejemplo, un caso del 18 a las 5:59 a. m. cuenta para el día 17.
+- **Turno AM:** de 6:00 a. m. a 6:00 p. m. **Turno PM:** de 6:00 p. m. a 6:00 a. m. del día siguiente. **Todo** = AM + PM.
+
+**Cambios en el panel de Registro**
+- **Selección del período**
+  - En «Período» se agrega la opción «Día específico», con un selector de fecha y flechas ◀ ▶ para pasar de un día a otro, limitadas a las fechas del registro.
+  - Al abrir el panel, el día propuesto es el día hospitalario actual.
+  - «Últimos N días» se corta a las 6:00 a. m.
+- **Turno**
+  - Botones «Todo», «AM» y «PM».
+  - El filtro se aplica en un solo lugar (`regFiltrarVet`), así que Casos, Indicadores, Uso, Usuarios y la exportación a Excel usan los mismos casos.
+  - El turno se recuerda en el dispositivo (`reg_turno`); el día no se recuerda.
+- **Textos y avisos**
+  - Debajo de la barra aparece una línea «Evaluando: …» con el día, el turno y el horario exacto.
+  - Si el período tiene casos de menos de 30 h, Indicadores y Uso muestran el aviso «Período con casos abiertos», porque el % de cierre y el acierto aún pueden cambiar.
+- **Vista Uso**
+  - El gráfico «Casos por día hospitalario» agrupa por día hospitalario.
+  - Una nota aclara que las sesiones se cuentan por día calendario completo y no se separan por turno. La base de datos no se modificó.
+  - Corrección: en «Por veterinario o dispositivo», el nombre de un dispositivo se toma de su caso más reciente, así que la etiqueta no cambia entre Todo, AM y PM.
+- **Excel**
+  - La hoja «Período» indica el día y el turno, por ejemplo «Día 16/12/2026 · PM (6:00 p. m.–6:00 a. m.)».
+  - El archivo se llama, por ejemplo, `Registro_MC_2026-12-16_PM.xlsx`.
+
+**Verificación, antes del commit** (585 casos del registro exportado el 17/12 a las 16:04, con un administrador simulado)
+- **Código:** `node --check` del script inline: OK.
+- **Cortes:**
+  - 5:59 a. m. → día anterior, PM; 6:00 a. m. → día nuevo, AM.
+  - 5:59 p. m. → AM; 6:00 p. m. → PM.
+- **Sumas:** AM + PM = Todo los días 14, 15 y 16/12 (15 = 7 + 8, 5 = 5 + 0, 13 = 7 + 6) en casos, cerrados, vencidos, cada tarjeta de Uso y la tabla por veterinario. Casos, Indicadores, Uso, Usuarios y Excel dan el mismo número de casos.
+- **Zona horaria:** con el dispositivo en otra zona horaria (America/New_York), el resultado es idéntico.
+- **Pantallas:**
+  - celular (390 px) y tablet (820 px), en tema claro y oscuro: sin desplazamiento horizontal;
+  - flechas de 44 × 40 px;
+  - 0 errores de consola.
+- **«Últimos 30 días»:** 0 casos cambian de día, porque el registro empieza el 19/11. En «Últimos 7 días» cambia 1 caso, registrado entre las 0:00 y las 6:00 del 11/12.
+- **`tests/equivalencia.spec.js` (800 casos, `EQ_REPORTE=1`):** 0 casos distintos.
+- **Suite de interfaz (Chromium):** 61 aprobadas, 8 omitidas. Las 3 de consola del proyecto «webkit» no arrancan en la nube, porque no hay WebKit.
+- **Piloto:** `/piloto/` carga `../config.js`, muestra la compilación 2026-12-17j-piloto y no tiene errores.
+
 ## v8.0 — compilación 2026-12-17i · hidrocefalia y embolismo fibrocartilaginoso en el catálogo de cierre (M62) · 17/12/2026 · 21:11
 
 Autorizada por la Dirección General. Origen: la revisión del clasificador VetCIE-1 (base en OneDrive). En la versión 3.2 del Excel, que ahora tiene 356 códigos, hay 2 códigos que no estaban en el catálogo de cierre del motor, y por eso no se podía cerrar un caso con ellos.
