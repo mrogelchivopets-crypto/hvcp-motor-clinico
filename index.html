@@ -3127,6 +3127,61 @@ R("pioderma","citop",["cocos"],15,"Cocos en la citología de piel");
   Object.entries(MET).forEach(([id,nota])=>{const d=DX.find(x=>x.id===id); if(!d||d.tx.some(t=>t[0]==="metronidazol")) return;
     const i=d.tx.findIndex(t=>t[0]==="ampsulb"); d.tx.splice(i>=0?i+1:d.tx.length,0,["metronidazol",nota]);});
 })();
+// ═══ 18/12/2026 · M65 · Propuestas P1–P6 de la simulación integral del 18/12/2026 · autorizado por la Dirección General ═══
+// Origen: «Simulacion integral 2026-12-18.md» (VetCIE-1 v3.2 y casos publicados). Mecanismos: need, reglas r con condición,
+// pesos s, envoltura de exDerive() (P4) y de scoreDx() para las reglas que combinan signos (como M42 y M45).
+// P1 «venanim» primero cuando hay picadura: entrada venanim:"picad" en PIN de renderS3 (mecanismo de M54).
+(()=>{
+  const D=id=>DX.find(x=>x.id===id);
+  const S=(id,k,w)=>{const d=D(id);if(d)d.s[k]=w}, K=(id,k)=>{const d=D(id);if(d&&!d.k.includes(k))d.k.push(k)};
+  const R=(id,q,vals,dl,txt,cond)=>{const d=D(id);if(d)d.r.push(cond?[q,vals,dl,txt||"",cond]:[q,vals,dl,txt||""])};
+  const SETR=(id,q,vals,dl)=>{const d=D(id);if(!d)return;const r=d.r.find(x=>x[0]===q&&JSON.stringify(x[1])===JSON.stringify(vals));if(r)r[2]=dl;else R(id,q,vals,dl)};
+  // P1 · El «need» de los animales venenosos resta −30 solo si «¿Qué animal fue?» se respondió con otro animal; sin respuesta, −5.
+  // (Con «No vio el animal» se trata como sin respuesta para la coral; para alacrán, himenópteros y araña ya cumplía el need.)
+  const AN=["serp_v","serp_c","serp_nd","escorp","abeja","arana","sapo"];
+  ["coral","escorp","himen","arana"].forEach(id=>{const d=D(id);if(!d||!d.need)return;const ok=d.need.a[0][1];
+    d.need.pen=-5; d.r.push(["venanim",AN.filter(a=>!ok.includes(a)),-25,d.need.txt]);});
+  // P2 · Crisis addisoniana: necesita signos digestivos, bradicardia, anorexia o electrolitos sugestivos; colapso 15 → 10.
+  {const d=D("addison");if(d){d.need={s:["vom","diar","brad","anor"],a:[["nak",["bajo","hiperk"]]],pen:-25,txt:"Sin signos digestivos, bradicardia ni electrolitos sugestivos"};S("addison","colap",10)}}
+  // P3 · Edema cardiogénico frente a neumotórax, hernia diafragmática y derrame.
+  // El need anterior de icc («Sin signos respiratorios») siempre se cumplía (icc solo entra con disnea, taquipnea, tos o cianosis): se reemplaza.
+  {const d=D("icc");if(d)d.need={s:["arrit"],a:[["card",["si"]],["galope",["si"]],["ausc",["crep"]]],pen:-20,txt:"Sin soplo, arritmia, galope, crepitaciones ni cardiopatía conocida"}}
+  S("neumotorax","cian",5); SETR("hernia_diaf","ausc",["sv"],20);
+  // P4 · TEA felino: paresia como signo de entrada, pulso femoral débil y polirradiculoneuritis sin pulso femoral.
+  K("tea","paresia"); S("tea","paresia",15); R("tea","pulsof",["deb"],20,"Pulso femoral débil");
+  R("prn","pulsof",["aus"],-15,"Sin pulso femoral: pensar en tromboembolismo",["especie",["f"]]);
+  {const _xd=exDerive; exDerive=function(){const r=_xd.apply(this,arguments); const e=ST.ex||{};
+    // Solo con paresia o parálisis de posteriores (la pregunta es «¿Pulso femoral en miembros afectados?»). El pulso débil no cuenta
+    // en shock compensado o descompensado: ahí es sistémico (MC-AN5R8V, MC-2L9X3J perdían el diagnóstico de cierre).
+    const lim=ST.signs&&(ST.signs.has("paresia")||ST.signs.has("pptr"));
+    if(ST.esp==="f"&&lim&&r&&r.a){if(["aus","fil"].includes(e.pulso))r.a.pulsof="aus"; else if(e.pulso==="deb"&&!["comp","desc","pcr"].includes(HEMO()))r.a.pulsof="deb"}
+    return r;};}
+  // Reglas que combinan signos (P1, P3, P5 y P6): ajuste sobre la lista ya puntuada.
+  {const _sd=scoreDx; scoreDx=function(){const l=_sd.apply(this,arguments); const G=SG(), A=answers(); let cambio=false;
+    const M=new Set();
+    const aj=(id,dl,txt)=>{const x=l.find(y=>y.d.id===id); if(!x)return; x.sc+=dl; cambio=true; M.add(x); if(!txt)return; if(dl>0){x.nr++;x.pos.push(txt)} else x.neg.push(txt)};
+    if(G.has("pptr")&&G.has("paresia")) aj("tea",-15,null); // P4: la paresia ya está en la parálisis de posteriores (no sumar dos veces)
+    if(G.has("picad")){aj("sapo",-25,"Mordedura o picadura: el sapo es contacto oral");
+      ["parvo","panleuco","tetanos"].forEach(id=>aj(id,-20,"Mordedura o picadura de animal venenoso registrada"))}
+    if(["e0","e1"].includes(ST.edad)&&A.card!=="si") aj("icc",-15,"Cachorro: insuficiencia cardíaca congestiva poco probable sin soplo");
+    // Con auscultación pulmonar normal registrada no suma: llevaba el neumotórax al 1.er lugar en traumas sin signos respiratorios (MC-4PFJLE, MC-BHNJHP, MC-JKGL7R).
+    if(G.has("traum")&&!["crep","n"].includes(A.ausc)) aj("neumotorax",10,"Trauma sin crepitaciones");
+    if(G.has("debej")||G.has("vom")) aj("hernia_diaf",10,"Vísceras en tórax: intolerancia al ejercicio o signos digestivos");
+    if(G.has("pali")&&G.has("icter")){aj("ahim",20,"Palidez con ictericia: hemólisis (ictericia prehepática)");
+      if(!["petq","mel","hemat"].some(k=>G.has(k))) aj("hepatopatia",-15,"Palidez con ictericia sin sangrado: pensar en hemólisis")}
+    if(G.has("calor")){
+      if(["colap","ment","taqp","disn","fieb"].some(k=>G.has(k))||["alto","vhi"].includes(A.temp)) aj("golpe_calor",20,"Exposición a calor con signos sistémicos");
+      aj("pif",-15,"Exposición a calor registrada"); aj("neumonia",-10,"Exposición a calor registrada")}
+    if(!cambio) return l;
+    // Reordenar sin deshacer los desempates previos (p. ej. «El shock es un estado»): en un empate solo se desempata si M65 tocó a uno de los dos.
+    const out=l.filter(y=>y.sc>=8);
+    out.sort((a,b)=>(b.sc-a.sc)||((M.has(a)||M.has(b))?((b.nr-a.nr)||((b.d.prio||1)-(a.d.prio||1))):0));
+    if(out.length>1&&out[0].d.id==="shock_hipo"&&out[0].sc0===undefined&&out[0].sc-out[1].sc<=10){const t=out[0];out[0]=out[1];out[1]=t;t.sc0=t.sc;t.sc=out[0].sc;
+      if(t.neg)t.neg.push("El shock es un estado: se prioriza la causa probable a ≤ 10 puntos")} // misma regla existente, tras el reordenamiento
+    out.forEach((y,i)=>{y.tie=(out[i-1]&&out[i-1].sc===y.sc)||(out[i+1]&&out[i+1].sc===y.sc); delete y.emp});
+    if(out.length>1&&Math.abs(out[0].sc-out[1].sc)<=10){out[0].emp=true;out[1].emp=true}
+    return out;};}
+})();
 const ST = {hxs:new Set(),motivo2:null,soapSel:new Set(),openSys:new Set(),motivo:null,esp:null,peso:null,edad:null,sexo:null,hemo:null,vac:new Set(),signs:new Set(),ans:{},open:new Set(),
   fl:{tipo:"rl",desh:"0",horas:"24",perd:0,form:"b",ped:false,na:"",iris:{crea:"",sdma:"",upc:"",pas:""}}};
 
@@ -3453,7 +3508,7 @@ function renderS3(){
   if(!vq.length){el.innerHTML=exNote+`<div class="empty">${exq.length?"No hay más preguntas para los signos marcados.":"Marque los signos presentes: aparecerán solo las preguntas necesarias."}</div>`;return}
   const imp=qImpact(clin), prim=MOTIVOS.find(x=>x.id===ST.motivo).sys;
   const ranked=clin.filter(q=>imp[q.id]>0).sort((a,b)=>imp[b.id]-imp[a.id]||((b.s===prim)-(a.s===prim)));
-  const PIN={toxt:"expt",evento:"disn",paresq:"paresia",ojoq:"ojo",partoq:"parto",defq:"nodef",expul:"regurg"}, GG=SG(), pinT=clin.filter(q=>(PIN[q.id]&&GG.has(PIN[q.id]))||(q.id==="garr"&&ST.esp==="c"&&!(ST.ex&&ST.ex.ecto)&&["vom","diar","letar","anor","fieb"].some(x=>GG.has(x)))||(q.id==="agua"&&((GG.has("icter")&&GG.has("fieb"))||["l","m","s"].includes(ST.ans.crea)||ST.ans.hep_lab==="alta"))||(q.id==="celo"&&ST.sexo==="he"&&ST.edad!=="e0"&&["vom","dabd","anor","letar","pupd","desv","fieb"].some(x=>GG.has(x)))), SYSOK=(()=>{const M2=ST.motivo2?MOTIVOS.find(x=>x.id===ST.motivo2).sys:null, t=scoreDx().slice(0,2).map(x=>x.d.sys), o=new Set([prim,M2,...t].filter(Boolean)); if(["comp","desc"].includes(HEMO())) o.add("cv"); return o})(), key=[...pinT,...ranked.filter(q=>!pinT.includes(q)&&SYSOK.has(q.s))].slice(0,5), keyIds=new Set(key.map(q=>q.id)), rest=clin.filter(q=>!keyIds.has(q.id));
+  const PIN={venanim:"picad",toxt:"expt",evento:"disn",paresq:"paresia",ojoq:"ojo",partoq:"parto",defq:"nodef",expul:"regurg"}, GG=SG(), pinT=clin.filter(q=>(PIN[q.id]&&GG.has(PIN[q.id]))||(q.id==="garr"&&ST.esp==="c"&&!(ST.ex&&ST.ex.ecto)&&["vom","diar","letar","anor","fieb"].some(x=>GG.has(x)))||(q.id==="agua"&&((GG.has("icter")&&GG.has("fieb"))||["l","m","s"].includes(ST.ans.crea)||ST.ans.hep_lab==="alta"))||(q.id==="celo"&&ST.sexo==="he"&&ST.edad!=="e0"&&["vom","dabd","anor","letar","pupd","desv","fieb"].some(x=>GG.has(x)))), SYSOK=(()=>{const M2=ST.motivo2?MOTIVOS.find(x=>x.id===ST.motivo2).sys:null, t=scoreDx().slice(0,2).map(x=>x.d.sys), o=new Set([prim,M2,...t].filter(Boolean)); if(["comp","desc"].includes(HEMO())) o.add("cv"); return o})(), key=[...pinT,...ranked.filter(q=>!pinT.includes(q)&&SYSOK.has(q.s))].slice(0,5), keyIds=new Set(key.map(q=>q.id)), rest=clin.filter(q=>!keyIds.has(q.id));
   const XA3=exDerive().a; const qhtml=q=>{const cur=ST.ans[q.id]!==undefined?ST.ans[q.id]:XA3[q.id];return `<div class="q ${cur!==undefined?"done":""}">
       <div class="q-t"><span class="dot" style="background:${SYS[q.s].col};margin-right:6px"></span>${esc(qT(q))}</div>${qH(q)?`<div class="q-h">${esc(qH(q))}</div>`:""}
       <div class="opts">${q.o.map(o=>{const on=Array.isArray(cur)?cur.includes(o[0]):cur===o[0];return `<button class="opt ${on?"on "+o[2]:""}" aria-pressed="${on}" onclick="answer('${q.id}','${o[0]}')">${esc(o[1])}</button>`}).join("")}</div></div>`};
@@ -3918,7 +3973,7 @@ const VCAP={"14":"Enfermedades de la Piel y Tejido Subcutáneo","01":"Enfermedad
 // ═══════════════════════════════════════════════════════════════
 // V6 (v8.0): única fuente de la versión. Se usa en el título, el encabezado, la nota SOAP, el pie y el registro.
 // version.json (raíz del repositorio) debe tener los mismos valores: «Nuevo paciente» lo compara para actualizar.
-const MC_VERSION="8.0", MC_BUILD="2026-12-17k";
+const MC_VERSION="8.0", MC_BUILD="2026-12-18a";
 const MOTOR_VER=MC_VERSION; // nombre anterior (registro, scripts de catálogo, exportación y retroalimentación)
 document.title="HVCP ER Motor Clínico v"+MC_VERSION+" · registro en línea";
 {const h=document.getElementById("htitle");if(h)h.textContent="Motor Clínico de Urgencias v"+MC_VERSION+" · registro en línea";}

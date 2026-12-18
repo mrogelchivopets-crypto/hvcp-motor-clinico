@@ -1,5 +1,76 @@
 # Historial de cambios del Motor Clínico
 
+## v8.0 — compilación 2026-12-18a · P1–P6 de la simulación integral: picaduras y mordeduras venenosas, Addison, edema cardiogénico frente a neumotórax y hernia, TEA felino, AHIM y golpe de calor (M65) · 18/12/2026 · 14:29
+
+Autorizada por la Dirección General el 18/12/2026 («aplica las propuestas de p1 a p6»), con publicación en la versión oficial.
+- **Origen:** `Simulacion integral 2026-12-18.md`, una prueba independiente con el VetCIE-1 v3.2 y casos publicados. P7 (enriquecer el Excel VetCIE-1) no entra en esta tarea.
+- **Dónde va:** en el bloque IIFE «M65», antes de `const ST = {`.
+- **Mecanismos:** `need`, reglas `r` con condición, pesos `s`, envoltura de `exDerive()` (P4) y envoltura de `scoreDx()` (como M42 y M45) para las reglas que combinan signos.
+- **Fuera del bloque:** en P1, la entrada `venanim:"picad"` en `PIN` de `renderS3`, con el mismo mecanismo de preguntas prioritarias que usó M54.
+- No cambia códigos, nombres ni tratamientos, así que el Excel VetCIE-1 no requiere cambios.
+
+**Cambios**
+- **P1 · Mordedura o picadura de animal venenoso (`picad`)**
+  - En `coral`, `escorp`, `himen` y `arana`, el `need` resta −5 si «¿Qué animal fue?» (`venanim`) no se respondió.
+  - Si se respondió con otro animal, resta −30, igual que antes (`need.pen` −5 más una regla `venanim` con los otros animales de −25). En la coral, «No vio el animal» cuenta como sin respuesta.
+  - Con `picad` marcado:
+    - `sapo` −25 («Mordedura o picadura: el sapo es contacto oral»);
+    - `parvo`, `panleuco` y `tetanos` −20 («Mordedura o picadura de animal venenoso registrada»).
+  - Con `picad` marcado, `venanim` pasa a pregunta clave: sale de «Más preguntas» y es la primera de su sistema.
+- **P2 · Crisis addisoniana**
+  - `addison.need`: vómito, diarrea, bradicardia, anorexia o Na/K bajo o hiperkalemia, con −25 («Sin signos digestivos, bradicardia ni electrolitos sugestivos»). No tenía `need`.
+  - `addison.s.colap` pasa de 15 a 10.
+- **P3 · Edema cardiogénico frente a neumotórax, hernia diafragmática y derrame**
+  - `icc.need` exige arritmia, soplo o cardiopatía (`card`), galope o crepitaciones, con −20. Reemplaza el `need` anterior («Sin signos respiratorios»), que siempre se cumplía porque `icc` solo entra con disnea, taquipnea, tos o cianosis.
+  - `icc` −15 en cachorros (`e0`, `e1`) sin cardiopatía registrada.
+  - `neumotorax`: `cian` +5; con `traum`, +10 si la auscultación no es de crepitaciones. **Ajuste:** con auscultación normal registrada no suma, porque llevaba el neumotórax al 1.er lugar en traumas sin signos respiratorios (MC-4PFJLE, MC-BHNJHP, MC-JKGL7R).
+  - `hernia_diaf`: `ausc` `sv` pasa de +10 a +20, y +10 con `debej` o `vom`.
+- **P4 · TEA felino**
+  - En `exDerive()`, en el gato, `e.pulso` ausente o filiforme da `pulsof` «aus», y débil da «deb»; `perf` no cambia.
+  - **Ajustes:**
+    - El pulso solo se deriva con paresia o parálisis de posteriores, que es cuando aplica la pregunta «¿Pulso femoral en miembros afectados?».
+    - El pulso débil no cuenta en shock compensado o descompensado, porque ahí es sistémico. Sin este ajuste se perdían MC-AN5R8V (trauma torácico, 1.º → 3.º) y MC-2L9X3J (PIF, 3.º → 4.º).
+  - `tea`: `paresia` como signo de entrada (+15; no suma si ya está `pptr`, que es el mismo hallazgo) y `pulsof` «deb» +20.
+  - `prn` en el gato: −15 con `pulsof` «aus».
+- **P5 · AHIM frente a hepatopatía**
+  - Con palidez e ictericia juntas, `ahim` +20 («Palidez con ictericia: hemólisis (ictericia prehepática)»).
+  - Con palidez e ictericia, sin petequias, melena ni hematemesis, `hepatopatia` −15.
+  - Hemoparásitos y micoplasmosis felina no se tocan.
+- **P6 · Golpe de calor**
+  - Con `calor` y además colapso, alteración mental, taquipnea, disnea o fiebre, `golpe_calor` +20. La fiebre cuenta también por temperatura alta o muy alta, porque con `calor` el motor no deriva `fieb`.
+  - Con `calor`: `pif` −15 y `neumonia` −10.
+- **Orden de la lista:** el reordenamiento conserva los desempates previos y vuelve a aplicar la regla existente «El shock es un estado: se prioriza la causa probable a ≤ 10 puntos».
+
+**Verificación, antes del commit, contra `HEAD` (2026-12-17k)**
+1. **Código:** `node --check` del script inline: OK.
+2. **Simulación VetCIE-1**
+   - Sin M64 ni los archivos `claude/sim/*` (están en el proyecto de claude.ai, no en el repositorio ni en OneDrive), se usó un sustituto: los cuadros de la columna «Signos Clínicos» del VetCIE-1 v3.2, traducidos a mano para los 13 diagnósticos tocados, en perro y gato. Modo D = signos; modo E = signos + anamnesis (picadura, calor, trauma).
+   - **Modo D:** top-1 de 6 a 9, top-3 de 8 a 13 (de 25); Addison 1.º en cuadros ajenos de 3 a 0.
+   - **Modo E:** top-1 de 13 a 18, top-3 de 18 a 22 (de 25).
+   - **Pierde el top-3 solo la ICC** (de 1.º–2.º a 13.º–14.º) con el cuadro «disnea, tos, intolerancia al ejercicio» sin auscultación. Es el efecto buscado en P3: con soplo, galope o crepitaciones vuelve a ser 1.ª en perro y gato.
+   - **Escenarios dirigidos (52):** se cumplen las metas de P1 a P6. Por ejemplo:
+     - escorpionismo, coral, araña e himenópteros quedan 1.º con picadura, con o sin `venanim`;
+     - TEA aparece siempre con paresia en el gato y queda 1.º con pulso ausente;
+     - AHIM queda por encima de hepatopatía con palidez e ictericia;
+     - golpe de calor queda 1.º en perro y gato.
+3. **Casos publicados:** se midieron los 34 de `docs/v8/casos_reales.json`: 20/34 en el top-1 y 23/34 en el top-3, antes y después, sin cambios caso por caso. **Pendiente:** los 11 nuevos de la simulación integral (`claude/sim/casos_reales_nuevos.json`) no están disponibles en el repositorio.
+4. **Registro desde el 28/11** (exportación del 18/12, 382 casos y 271 evaluables):
+   - Acierto real sin cambios: 163/271 en el top-1 y 209/271 en el top-3.
+   - Cambia de 1.º solo MC-3MLE88: Addison pasa a lepto. El cierre es hemoparásitos y sigue 6.º, así que no gana ni pierde.
+   - **`tests/equivalencia.spec.js` (800 casos sintéticos, `EQ_REPORTE=1`):** 271 con alguna diferencia, todas esperadas.
+     - Top-5 en 105 casos y 1.er lugar en 15.
+     - Ganan el 1.er lugar golpe de calor (4), neumotórax (4), hernia diafragmática, himenópteros, TEA, derrame, sepsis, hemoparásitos y retrovirus felino (1 cada uno).
+     - Pierden el 1.er lugar sapo (3), Addison (3), neumonía, ERC, politraumatismo, parvovirosis, TVT, arritmia, piometra, miasis y tétanos (1 cada uno).
+     - La lista de alta probabilidad cambia en 64 casos.
+     - Alertas: solo las informativas «Pregunta que más ayuda a diferenciar» y «Resultados que pueden cambiar el diagnóstico», en 10 casos, porque dependen de la distancia entre el 1.º y el 2.º. Ninguna alerta de triaje cambia.
+5. **Pruebas**
+   - `tests/auditoria_catalogo.mjs`: 0 errores.
+   - **`tests/escenarios_dx.mjs`:** típicos sin cambios (top-1 95.2 %, top-3 99.8 %, los mismos 17 fallos); «sin preguntas» top-1 de 63.3 a 65.4 %. Pierden en «sin preguntas»:
+     - contusión: top-1 de 100 a 0, sigue en el top-3; con trauma y disnea sin auscultación va primero el neumotórax;
+     - micoplasmosis felina: top-3 de 20 a 0, desplazada por AHIM.
+   - **Suite de interfaz** (`v8.spec.js`, `flujo.spec.js`, `sesion.spec.js`, Chromium): 61 aprobadas, 8 omitidas. Las 3 de consola del proyecto «webkit» no arrancan en la nube, porque no hay WebKit.
+6. **Robustez:** cada signo solo (222) y todos los pares (12 210), en perro y gato: 0 errores. Addison 1.º pasa de 310 a 138 pares y del 5.º al 37.º lugar entre los diagnósticos que más salen 1.º.
+
 ## Excel VetCIE-1 v3.2 · columna P alineada con el motor (compilación 2026-12-17k) · 18/12/2026 · 11:57
 
 Autorizada por la Dirección General («aplica actualización pendiente»). El Excel VetCIE-1 es la base del motor; desde ahora se actualiza junto con cada cambio del motor (regla nueva en `CLAUDE.md`). El motor no cambia.
