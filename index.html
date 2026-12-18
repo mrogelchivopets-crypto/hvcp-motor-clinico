@@ -226,6 +226,7 @@ textarea,input,select{font-size:16px}
 .reg-wrap{max-width:1100px;margin:0 auto;padding:20px}
 .reg-head{margin-bottom:12px}.reg-head .muted{margin-top:4px}
 .reg-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.reg-dia{display:inline-flex;gap:6px;align-items:center}.reg-flecha{min-width:44px;min-height:40px;justify-content:center}#regdia{min-height:40px}.reg-per{margin:-4px 0 12px}
 .reg-sel{background:var(--surface2);border:1px solid var(--border2);border-radius:6px;color:var(--text);padding:7px 10px;font-family:var(--sans)}
 .reg-tools{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-bottom:10px}
 .reg-list{background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:hidden}
@@ -448,9 +449,12 @@ details[open]>summary .sg-ocu{display:inline}
 <section id="regview" style="display:none"><div class="reg-wrap">
  <div class="reg-head"><div class="step-t">Registro de casos</div><div class="muted">Sin datos del propietario. Cada nota SOAP generada crea un caso; aquí se agrega el diagnóstico definitivo y los exámenes clave.</div></div>
  <div class="reg-bar" id="regbar" style="display:none"><div class="opts" id="regtabs"><button class="opt" data-v="casos" onclick="REG.sel=null;regSet('vista','casos')">Casos</button><button class="opt" data-v="ind" onclick="REG.sel=null;regSet('vista','ind')">Indicadores</button><button class="opt" data-v="uso" onclick="REG.sel=null;regSet('vista','uso')">Uso</button><button class="opt" data-v="med" onclick="REG.sel=null;regSet('vista','med')">Usuarios</button></div>
-  <select id="regrango" class="reg-sel" onchange="regSet('rango',this.value)"><option value="7">Últimos 7 días</option><option value="30">Últimos 30 días</option><option value="90">Últimos 90 días</option><option value="365">Últimos 12 meses</option><option value="todo">Todo el registro</option></select>
+  <select id="regrango" class="reg-sel" onchange="regSet('rango',this.value)"><option value="7">Últimos 7 días</option><option value="30">Últimos 30 días</option><option value="90">Últimos 90 días</option><option value="365">Últimos 12 meses</option><option value="todo">Todo el registro</option><option value="dia">Día específico</option></select>
+  <span id="regdiaw" class="reg-dia" style="display:none"><button class="opt reg-flecha" onclick="regDiaMover(-1)" aria-label="Día anterior">◀</button><input type="date" id="regdia" class="reg-sel" aria-label="Día hospitalario a evaluar" onchange="if(this.value)regSet('dia',this.value)"><button class="opt reg-flecha" onclick="regDiaMover(1)" aria-label="Día siguiente">▶</button></span>
+  <span class="opts" id="regturno" role="group" aria-label="Turno"><button class="opt" data-v="todo" onclick="regSet('turno','todo')">Todo</button><button class="opt" data-v="am" onclick="regSet('turno','am')">AM · 6:00 a. m.–6:00 p. m.</button><button class="opt" data-v="pm" onclick="regSet('turno','pm')">PM · 6:00 p. m.–6:00 a. m.</button></span>
   <select id="regvet" class="reg-sel" onchange="regSet('vet',this.value)" aria-label="Filtrar por veterinario o dispositivo"><option value="">Todo el hospital</option></select>
   <button class="opt" onclick="regCargar()">Actualizar</button><button class="opt" id="regexport" onclick="regExportar()">Exportar a Excel</button><button class="mot2b" onclick="regSalirAdmin()">Cerrar sesión de administrador</button></div>
+ <p class="muted reg-per" id="regper" style="display:none"></p>
  <div id="regbody"></div></div></section>
 <div class="foot" id="foot"></div>
 <div class="bbar" id="bbar"></div>
@@ -3914,7 +3918,7 @@ const VCAP={"14":"Enfermedades de la Piel y Tejido Subcutáneo","01":"Enfermedad
 // ═══════════════════════════════════════════════════════════════
 // V6 (v8.0): única fuente de la versión. Se usa en el título, el encabezado, la nota SOAP, el pie y el registro.
 // version.json (raíz del repositorio) debe tener los mismos valores: «Nuevo paciente» lo compara para actualizar.
-const MC_VERSION="8.0", MC_BUILD="2026-12-17i";
+const MC_VERSION="8.0", MC_BUILD="2026-12-17k";
 const MOTOR_VER=MC_VERSION; // nombre anterior (registro, scripts de catálogo, exportación y retroalimentación)
 document.title="HVCP ER Motor Clínico v"+MC_VERSION+" · registro en línea";
 {const h=document.getElementById("htitle");if(h)h.textContent="Motor Clínico de Urgencias v"+MC_VERSION+" · registro en línea";}
@@ -4030,11 +4034,37 @@ function motorConDatos(ent,extra){
 // o cerrar un caso por su código MC; desde la v8.0 el médico entra con usuario y PIN y su perfil queda en cada caso. Solo el admin lee el registro.
 const REG={sb:null,uid:null,admin:false,nombre:"",sesion:null,listo:false,cur:null,cola:Promise.resolve(),
   vista:"casos",rango:"30",filtro:"pend",busca:"",vet:"",casos:[],cierres:new Map(),
-  cargado:false,cargando:false,err:"",sel:null,ed:null,accMsg:"",accCod:""};
+  cargado:false,cargando:false,err:"",sel:null,ed:null,accMsg:"",accCod:"",dia:null,turno:(()=>{try{const t=localStorage.getItem("reg_turno");return ["todo","am","pm"].includes(t)?t:"todo"}catch(e){return "todo"}})()};
 
 function regMsg(t,cls){const m=document.getElementById("regmsg");if(m){m.textContent=t||"";m.className="regmsg"+(cls?" "+cls:"")}}
 function bucketOf(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}${d.getDate()<=15?"a":"b"}`}
-function regDesde(){const r=REG.rango;if(r==="todo")return REG_INICIO;const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-parseInt(r)+1);return d<REG_INICIO?REG_INICIO:d}
+// ─── 17/12/2026 · M63 · Día hospitalario y turno (pedido de la Dirección General) ───
+// Día hospitalario D: de las 6:00 a. m. de D a las 5:59 a. m. del día siguiente, hora de El Salvador (UTC−6, sin horario de verano),
+// igual que turnoSV() y turno_de() en la base. AM: D 6:00 a. m.–5:59 p. m.; PM: D 6:00 p. m.–(D+1) 5:59 a. m.
+// Todo se calcula en hora SV: una tableta con otra zona horaria no cambia los cortes.
+const REG_INICIO_K="2026-10-01";
+function diaHosp(f){return diaSV(new Date(new Date(f).getTime()-6*36e5))}
+function inicioDiaHosp(k){return new Date(k+"T06:00:00-06:00")}
+function sumaDias(k,n){const d=new Date(k+"T12:00:00Z");d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)}
+function hoyHosp(){return diaHosp(Date.now())}
+function turnoKey(f){const h=horaSV(f);return h>=6&&h<18?"am":"pm"}
+function regDiaK(){return REG.dia||(REG.dia=hoyHosp())}
+function regDesde(){const r=REG.rango;if(r==="todo")return inicioDiaHosp(REG_INICIO_K);
+  const k=r==="dia"?regDiaK():sumaDias(hoyHosp(),-parseInt(r)+1);return k<REG_INICIO_K?inicioDiaHosp(REG_INICIO_K):inicioDiaHosp(k)}
+function regHasta(){return REG.rango==="dia"?inicioDiaHosp(sumaDias(regDiaK(),1)):null}
+function regDiaMover(n){const k=sumaDias(regDiaK(),n);if(k<REG_INICIO_K||k>hoyHosp())return;regSet("dia",k)}
+const MES_C=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"],DIA_L=["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
+function fDiaK(k,largo){const [y,m,d]=k.split("-").map(Number),w=new Date(Date.UTC(y,m-1,d)).getUTCDay();return (largo?DIA_L[w]+" ":"")+d+" "+MES_C[m-1]+" "+y}
+// Período elegido: texto de la línea «Evaluando», título del Excel y sufijo del nombre del archivo.
+function regPeriodo(){
+  const t=REG.turno,T={todo:"Todo",am:"AM",pm:"PM"}[t],r=REG.rango;
+  if(r==="dia"){const k=regDiaK(),k2=sumaDias(k,1),d1=+k.slice(8),d2=+k2.slice(8);
+    const rango={todo:`6:00 a. m. del ${d1} a 6:00 a. m. del ${d2}`,am:`6:00 a. m. a 6:00 p. m. del ${d1}`,pm:`6:00 p. m. del ${d1} a 6:00 a. m. del ${d2}`}[t];
+    const [y,m,d]=k.split("-");
+    return {txt:`Evaluando: ${fDiaK(k,true)} · ${T} (${rango})`,xls:`Día ${d}/${m}/${y} · ${T} (${{todo:"6:00 a. m.–6:00 a. m.",am:"6:00 a. m.–6:00 p. m.",pm:"6:00 p. m.–6:00 a. m."}[t]})`,arch:`${k}_${T}`}}
+  const et=r==="todo"?"Todo el registro":r==="365"?"Últimos 12 meses":`Últimos ${r} días`,k0=diaHosp(regDesde());
+  const tt={todo:"Todo",am:"AM (6:00 a. m.–6:00 p. m.)",pm:"PM (6:00 p. m.–6:00 a. m.)"}[t];
+  return {txt:`Evaluando: ${et.toLowerCase()} · días hospitalarios del ${fDiaK(k0)} al ${fDiaK(hoyHosp())} (cada día de 6:00 a. m. a 6:00 a. m.) · ${tt}`,xls:`${et} · ${T}`,arch:`${r==="todo"?"todo":r==="365"?"ult12meses":"ult"+r+"dias"}_hasta_${hoyHosp()}_${T}`}}
 function bucketsRango(){const out=[],d=new Date(regDesde()),fin=new Date();d.setHours(0,0,0,0);while(d<=fin){const b=bucketOf(d);if(!out.includes(b))out.push(b);d.setDate(d.getDate()+1)}return out}
 function nuevoId(){const A="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",b=crypto.getRandomValues(new Uint8Array(6));return "MC-"+[...b].map(x=>A[x%32]).join("")}
 function numX(v){return v===""||v==null?"":isNaN(+v)?v:+v}
@@ -4304,7 +4334,7 @@ setTimeout(borRevisar,0);
 function regToggle(on){
   const app=document.querySelector(".app"),rv=document.getElementById("regview"),b=document.getElementById("regbtn");
   REG.abierto=on;app.style.display=on?"none":"";rv.style.display=on?"block":"none";b.textContent=on?"Volver al motor":"Registro de casos";
-  if(on){if(REG.admin)regCargar();regRender()}window.scrollTo(0,0);
+  if(on){REG.dia=hoyHosp();if(REG.admin)regCargar();regRender()}window.scrollTo(0,0);
 }
 // Solo el admin lista el registro (la RPC admin_casos lo verifica en el servidor).
 async function regCargar(){
@@ -4313,19 +4343,23 @@ async function regCargar(){
     const casos=[],cier=new Map();(data||[]).forEach(r=>{casos.push(r.caso);if(r.cierre)cier.set(r.caso.id,r.cierre)});
     REG.todos=casos;REG.cierresTodos=cier;regFiltrarVet();
     // Sesiones de uso del período (tablero «Uso»); si falla, el resto del panel sigue funcionando.
-    REG.ses=null;try{const r=await REG.sb.from("v_uso_sesiones").select("dia,usuario,veterinario,sesiones,minutos_de_uso").gte("dia",diaSV(regDesde()));if(!r.error)REG.ses=r.data||[]}catch(e){}
+    REG.ses=null;try{const r=await REG.sb.from("v_uso_sesiones").select("dia,usuario,veterinario,sesiones,minutos_de_uso").gte("dia",diaSV(regDesde())).lte("dia",REG.rango==="dia"?regDiaK():"9999-12-31");if(!r.error)REG.ses=r.data||[]}catch(e){}
     await regMedCargar();
     REG.cargado=true}
   catch(e){REG.err=e&&e.code==="42501"?"Esta cuenta no tiene rol de administrador.":"No se pudo leer el registro. Revise la conexión e intente de nuevo."}
   REG.cargando=false;regRender();
 }
 // Filtro por veterinario o dispositivo: reduce REG.casos para que lista, indicadores y Excel usen el mismo subconjunto.
-function regFiltrarVet(){const t=REG.todos||[],sel=document.getElementById("regvet");
+// M63: aquí también se aplican el fin del día específico y el turno, para que Casos, Indicadores, Uso, Usuarios y el Excel
+// usen exactamente el mismo subconjunto.
+function regFiltrarVet(){const h=regHasta(),t=(REG.todos||[]).filter(c=>!h||new Date(c.f)<h),sel=document.getElementById("regvet");
   const vets=[...new Map(t.map(c=>[c.por,c.vet||"—"])).entries()].sort((a,b)=>a[1].localeCompare(b[1]));
   if(REG.vet&&!vets.some(([u])=>u===REG.vet))REG.vet="";
   if(sel)sel.innerHTML=`<option value="">Todo el hospital</option>`+vets.map(([u,n])=>`<option value="${esc(u)}" ${REG.vet===u?"selected":""}>${esc(n)}</option>`).join("");
-  REG.casos=REG.vet?t.filter(c=>c.por===REG.vet):t.slice();REG.cierres=REG.cierresTodos||new Map()}
-function regSet(k,v){REG[k]=v;if(k==="rango")regCargar();else{if(k==="vet")regFiltrarVet();regRender()}}
+  REG.casos=(REG.vet?t.filter(c=>c.por===REG.vet):t.slice()).filter(c=>REG.turno==="todo"||turnoKey(c.f)===REG.turno);REG.cierres=REG.cierresTodos||new Map()}
+function regSet(k,v){REG[k]=v;
+  if(k==="turno")try{localStorage.setItem("reg_turno",v)}catch(e){}
+  if(k==="rango"||k==="dia")regCargar();else{if(k==="vet"||k==="turno")regFiltrarVet();regRender()}}
 function nombreMotivo(id){const m=MOTIVOS.find(x=>x.id===id);return m?m.n:"—"}
 function dxNom(c){const r=VC.get(c);return r?r[1]:c||"—"}
 // Toque duplicado (videos de las médicas, 03/12/2026): en algunas tabletas un toque llegaba dos veces y marcaba y desmarcaba
@@ -4345,6 +4379,10 @@ function regRender(){
   const el=document.getElementById("regbody");if(!el||!REG.abierto)return;
   document.querySelectorAll("#regtabs .opt").forEach(b=>b.classList.toggle("on",b.dataset.v===REG.vista));
   document.getElementById("regrango").value=REG.rango;
+  {const dw=document.getElementById("regdiaw"),di=document.getElementById("regdia"),pe=document.getElementById("regper");
+    dw.style.display=REG.rango==="dia"?"":"none";if(REG.rango==="dia"){di.min=REG_INICIO_K;di.max=hoyHosp();di.value=regDiaK()}
+    document.querySelectorAll("#regturno .opt").forEach(b=>b.classList.toggle("on",b.dataset.v===REG.turno));
+    pe.style.display=REG.admin&&!REG.sel?"":"none";pe.textContent=regPeriodo().txt}
   document.getElementById("regbar").style.display=REG.admin?"":"none";
   if(!REG.listo){el.innerHTML=`<div class="empty">Conectando con el registro…</div>`;return}
   if(!REG.sb){el.innerHTML=`<div class="alert y"><b>Registro sin conexión</b>${esc(REG.err||"No se pudo conectar con el registro del hospital.")} El motor funciona con normalidad y los casos quedan guardados en este dispositivo hasta que se restablezca la conexión.</div>`;return}
@@ -4659,21 +4697,19 @@ function usoVersiones(C){
 function regUso(){
   const C=REG.casos;
   if(!C.length)return `<div class="empty">Sin casos en el período elegido.</div>`;
-  const desde=regDesde(),hoy=new Date(),nDias=Math.max(1,Math.round((hoy-desde)/864e5));
+  const k0=diaHosp(regDesde()),k1=REG.rango==="dia"?regDiaK():hoyHosp(),nDias=Math.max(1,Math.round((new Date(k1)-new Date(k0))/864e5)+1);
   const cerr=C.filter(c=>cerrado(REG.cierres.get(c.id))),nVenc=C.filter(c=>vencido(c.f,REG.cierres.get(c.id))).length;
   const minSoap=mediana(C.map(c=>c.min));
   const minCierre=mediana(cerr.map(c=>{const k=REG.cierres.get(c.id);return k&&k.fc?(new Date(k.fc)-new Date(c.f))/6e4:null}).filter(x=>x!=null&&x>=0));
   const ses=(REG.ses||[]).filter(s=>!REG.vet||s.usuario===REG.vet);
   const nSes=ses.reduce((a,s)=>a+(s.sesiones||0),0),minUso=ses.reduce((a,s)=>a+Number(s.minutos_de_uso||0),0);
-  // Casos por día (o por semana si el período es largo)
-  const porDia={};C.forEach(c=>{const d=diaSV(c.f);porDia[d]=(porDia[d]||0)+1});
+  // Casos por día hospitalario (6:00 a. m.–6:00 a. m., M63), o por semana si el período es largo
+  const porDia={};C.forEach(c=>{const d=diaHosp(c.f);porDia[d]=(porDia[d]||0)+1});
   const semanal=nDias>62,cols=[];
-  const d=new Date(desde);d.setHours(12,0,0,0);
-  while(d<=hoy){const k=diaSV(d);
-    if(semanal){const lunes=new Date(d);lunes.setDate(d.getDate()-((d.getDay()+6)%7));const kl=diaSV(lunes);
+  for(let k=k0;k<=k1;k=sumaDias(k,1)){
+    if(semanal){const kl=sumaDias(k,-((new Date(k+"T12:00:00Z").getUTCDay()+6)%7));
       const u=cols[cols.length-1];if(u&&u.k===kl)u.v+=porDia[k]||0;else cols.push({k:kl,v:porDia[k]||0})}
-    else cols.push({k,v:porDia[k]||0});
-    d.setDate(d.getDate()+1)}
+    else cols.push({k,v:porDia[k]||0})}
   const maxC=Math.max(1,...cols.map(x=>x.v));
   const fLbl=k=>{const [y,m,dd]=k.split("-").map(Number);return new Date(y,m-1,dd).toLocaleDateString("es-SV",{day:"numeric",month:"short"})};
   const barras=cols.map(x=>`<span class="${x.v?"":"cero"}" style="height:${x.v/maxC*100}%" title="${semanal?"Semana del ":""}${fLbl(x.k)}: ${x.v} caso${x.v===1?"":"s"}"></span>`).join("");
@@ -4683,8 +4719,11 @@ function regUso(){
   const esp=cuenta(c=>(P_ESP.find(x=>x[0]===c.ent.esp)||[0,"Sin especie"])[1]);
   const mot=Object.entries(cuenta(c=>c.ent.motivo?nombreMotivo(c.ent.motivo):"Sin motivo")).sort((a,b)=>b[1]-a[1]);
   // Por veterinario o dispositivo
+  // M63: el nombre de cada dispositivo sale de su caso más reciente en todo el período cargado (no del turno), para que la fila
+  // se llame igual en Todo, AM y PM.
+  const nomPor=new Map();(REG.todos||[]).forEach(c=>{const u=nomPor.get(c.por);if(!u||c.f>u.f)nomPor.set(c.por,{f:c.f,n:c.vet||"—"})});
   const pv=new Map();
-  C.forEach(c=>{const r=pv.get(c.por)||{n:c.vet||"—",casos:0,cerr:0,min:[],ses:0,uso:0};r.casos++;if(cerrado(REG.cierres.get(c.id)))r.cerr++;r.min.push(c.min);pv.set(c.por,r)});
+  C.forEach(c=>{const r=pv.get(c.por)||{n:(nomPor.get(c.por)||{}).n||c.vet||"—",casos:0,cerr:0,min:[],ses:0,uso:0};r.casos++;if(cerrado(REG.cierres.get(c.id)))r.cerr++;r.min.push(c.min);pv.set(c.por,r)});
   ses.forEach(s=>{const r=pv.get(s.usuario)||{n:s.veterinario||"—",casos:0,cerr:0,min:[],ses:0,uso:0};r.ses+=s.sesiones||0;r.uso+=Number(s.minutos_de_uso||0);pv.set(s.usuario,r)});
   const todosV=[...pv.values()],filasV=todosV.filter(r=>r.casos).sort((a,b)=>b.casos-a.casos||b.ses-a.ses),sinCasos=todosV.filter(r=>!r.casos);
   const card=(t,b,nota)=>`<div class="card"><div class="card-h">${t}</div><div class="card-b">${b}${nota?`<p class="muted" style="margin-top:8px">${nota}</p>`:""}</div></div>`;
@@ -4696,9 +4735,10 @@ function regUso(){
     <div><span class="reg-k">${fDur(minCierre)}</span><span class="muted">mediana desde la nota hasta el cierre</span></div>
     <div><span class="reg-k">${new Set(C.map(c=>c.por)).size}</span><span class="muted">dispositivos o usuarios que registraron</span></div>
     <div><span class="reg-k">${REG.ses?nSes:"—"}</span><span class="muted">sesiones de uso${REG.ses?` · ${new Set(ses.map(x=>x.usuario)).size} dispositivos · ${fDur(minUso)} en total`:" (no disponible)"}</span></div></div>
+  ${REG.ses&&(REG.rango==="dia"||REG.turno!=="todo")?`<p class="muted" style="margin:-4px 0 10px">Sesiones: ${REG.rango==="dia"?"día calendario completo; ":"días calendario; "}no se separan por turno.</p>`:""}${regNotaAbiertos(C)}
   <div class="uso-grid">
-    ${card(semanal?"Casos por semana":"Casos por día",`<div class="uso-cols" role="img" aria-label="Casos ${semanal?"por semana":"por día"}: máximo ${maxC}"><em class="uso-max">${maxC}</em>${barras}</div>
-      <div class="uso-ejex"><span>${fLbl(cols[0].k)}</span><span>${fLbl(cols[cols.length-1].k)}</span></div>`,"Pase el cursor sobre una barra para ver la fecha y el número de casos.")}
+    ${card(semanal?"Casos por semana":"Casos por día hospitalario",`<div class="uso-cols" role="img" aria-label="Casos ${semanal?"por semana":"por día"}: máximo ${maxC}"><em class="uso-max">${maxC}</em>${barras}</div>
+      <div class="uso-ejex"><span>${fLbl(cols[0].k)}</span><span>${fLbl(cols[cols.length-1].k)}</span></div>`,"Cada día va de 6:00 a. m. a 6:00 a. m. (hora de El Salvador). Pase el cursor sobre una barra para ver la fecha y el número de casos.")}
     ${card("Por turno",usoBarrasH(TURNOS.map(t=>[t,turnos[t]||0]).sort((a,b)=>b[1]-a[1]),"casos"),"Hora de El Salvador, según la hora en que se generó la nota SOAP.")}
     ${card("Por día de la semana",usoBarrasH(DIAS_SEM.map(x=>[x,sem[x]||0]),"casos"))}
     ${card("Especie",usoBarrasH(Object.entries(esp).sort((a,b)=>b[1]-a[1]),"casos"))}
@@ -4771,10 +4811,13 @@ function regPodio(s){const A=s.acc,f=o=>({n:o.h1.n,p1:o.h1.k,p23:o.h3.k-o.h1.k,f
    ${T.n?`<p class="muted" style="margin-top:4px">Rango probable (IC 95 %), todos los casos: primer lugar ${ic(T,T.p1)}; entre los 3 primeros ${ic(T,T.p1+T.p23)}. Con pocos casos el rango es amplio; se irá estrechando con más cierres.</p>`:""}
    ${T.n&&A.todos.hc3&&s.nDc&&A.todos.hc3.k!==T.p1+T.p23?`<p class="muted" style="margin-top:4px"><b>Con los datos del cierre:</b> si se hubieran ingresado al motor los resultados que solo quedaron en el cierre (${s.nDc} casos recalculados), el diagnóstico correcto habría quedado entre los 3 primeros en ${A.todos.hc3.k} de ${A.todos.hc3.n} (${P(A.todos.hc3.k,A.todos.hc3.n)}), frente a ${T.p1+T.p23} de ${T.n} (${P(T.p1+T.p23,T.n)}). La diferencia es lo que se pierde por datos no registrados.</p>`:""}
   </div></div>`}
+// M63: casos del período con menos de 30 h sin cierre: el % de cierre y el acierto todavía pueden cambiar.
+function regNotaAbiertos(C){const n=C.filter(c=>estadoCaso(c.f,REG.cierres.get(c.id))==="pend").length;
+  return n?`<div class="alert y"><b>Período con casos abiertos</b>Hay ${n} caso${n===1?"":"s"} de este período aún abierto${n===1?"":"s"} (menos de ${VENCE_H} h): el % de cierre y el acierto pueden cambiar.</div>`:""}
 function regIndicadores(){
   if(!REG.casos.length)return `<div class="empty">Sin casos en el período elegido.</div>`;
   const s=regStats(),A=s.acc;
-  return `<div class="reg-kpis">
+  return regNotaAbiertos(REG.casos)+`<div class="reg-kpis">
     <div><span class="reg-k">${s.N}</span><span class="muted">casos registrados</span></div>
     <div><span class="reg-k">${s.nEv}</span><span class="muted">con diagnóstico definitivo</span></div>
     <div><span class="reg-k">${pct(s.insuf,s.N)}</span><span class="muted">con datos insuficientes (${s.insuf})</span></div>
@@ -4858,9 +4901,9 @@ async function regExportar(){
   const btn=document.getElementById("regexport");if(!REG.casos.length){alert("No hay casos en el período elegido.");return}
   btn.disabled=true;btn.textContent="Preparando…";
   try{await cargarXLSX();
-    const wb=regLibro(document.getElementById("regrango").selectedOptions[0].text);
+    const per=regPeriodo(),wb=regLibro(per.xls);
     const buf=XLSX.write(wb,{bookType:"xlsx",type:"array"}),blob=new Blob([buf],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"});
-    const nom=`Registro_MC_HVCP_${new Date().toISOString().slice(0,10)}.xlsx`;
+    const nom=`Registro_MC_${per.arch}.xlsx`;
     const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=nom;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);
     regEvento("exportar");
   }catch(e){alert("No se pudo generar el Excel.")}

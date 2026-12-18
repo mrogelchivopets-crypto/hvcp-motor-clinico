@@ -1,5 +1,18 @@
 # Historial de cambios del Motor Clínico
 
+## v8.0 — compilación 2026-12-17k · M63 pasa a la versión oficial: registro por día hospitalario de 6:00 a. m. a 6:00 a. m. y turno AM, PM o Todo · 17/12/2026 · 22:27
+
+La Dirección General autorizó publicar como versión oficial la prueba piloto 2026-12-17j-piloto (sección siguiente).
+- El `index.html` oficial es idéntico al del piloto; solo cambian la compilación y la ruta de `config.js`.
+- `version.json` pasa a 2026-12-17k; «Nuevo paciente» actualiza los dispositivos.
+- `piloto/index.html` vuelve a ser una página que redirige a la versión oficial; se eliminó `piloto/version.json`.
+- El motor clínico no cambia.
+
+**Verificación, antes del commit**
+- `node --check` del script inline: OK.
+- **`tests/equivalencia.spec.js` contra HEAD (800 casos, `EQ_REPORTE=1`):** 0 casos distintos.
+- Las demás pruebas son las del piloto (sección siguiente).
+
 ## v8.0 — compilación 2026-12-17j-piloto · registro: día hospitalario de 6:00 a. m. a 6:00 a. m., filtro por día y por turno AM, PM o Todo (M63) · 17/12/2026 · 22:20 · prueba piloto
 
 Solicitada por la Dirección General: un cambio de la interfaz del panel del administrador, sin código de caso de origen. **Se publica como prueba piloto** en https://mrogelchivopets-crypto.github.io/hvcp-motor-clinico/piloto/
