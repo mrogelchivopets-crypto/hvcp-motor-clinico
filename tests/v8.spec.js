@@ -926,6 +926,19 @@ test("M57 · Ojos (glándula del tercer párpado, neoplasia, conjuntivitis), mot
   await ctx.close();
 });
 
+test("M62 · Hidrocefalia y embolismo fibrocartilaginoso en el catálogo de cierre", async ({ browser }) => {
+  const { ctx, page, errores } = await abrir(browser);
+  const r = await page.evaluate(() => {
+    const busca = (q) => { const p = q.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().split(/\s+/); return VC_NORM.filter(([, s]) => p.every((x) => s.includes(x))).map(([v]) => v[0]); };
+    return { hidro: busca("hidrocefalia"), emb: busca("embolismo"), fce: busca("mielopatia isquemica"), dup: VCIE.length - new Set(VCIE.map((v) => v[0])).size };
+  });
+  expect(r.hidro).toContain("GEN-NEU-524");
+  expect(r.emb).toContain("GEN-NEU-525");
+  expect(r.fce).toContain("GEN-NEU-525");
+  expect(r.dup).toBe(0);
+  expect(errores).toEqual([]);
+  await ctx.close();
+});
 test("M61 · Metronidazol para anaerobios en peritonitis, piometra, piometra del muñón y sepsis (perro y gato)", async ({ browser }) => {
   const { ctx, page, errores } = await abrir(browser);
   const r = await page.evaluate(() => {

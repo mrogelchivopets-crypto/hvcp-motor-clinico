@@ -1,5 +1,29 @@
 # Historial de cambios del Motor Clínico
 
+## v8.0 — compilación 2026-12-17i · hidrocefalia y embolismo fibrocartilaginoso en el catálogo de cierre (M62) · 17/12/2026 · 21:11
+
+Autorizada por la Dirección General. Origen: la revisión del clasificador VetCIE-1 (base en OneDrive). En la versión 3.2 del Excel, que ahora tiene 356 códigos, hay 2 códigos que no estaban en el catálogo de cierre del motor, y por eso no se podía cerrar un caso con ellos.
+
+**Cambio.** Se agregaron al literal de `VCIE` con el mismo nombre y sinónimo que el Excel v3.2:
+- **GEN-NEU-524** Hidrocefalia, capítulo 06; sinónimo «Hidrocefalia congénita o adquirida».
+- **GEN-NEU-525** Embolismo Fibrocartilaginoso, capítulo 06; sinónimos «Mielopatía isquémica; EFC; FCE».
+
+Quedan solo en el catálogo de cierre: no son diagnósticos presuntivos y no cambian puntajes. Para que el motor los proponga habría que diseñar sus reglas y medirlas.
+
+**Excel VetCIE-1 v3.2** (`Documentos/Motor/VetCIE-1_HVCP_Clasificador_v3.2.xlsx`; la 3.1 quedó sin cambios)
+- Se agregaron los 6 códigos del motor que faltaban, con todas sus columnas: GEN-TRA-524, GEN-TRA-525, GEN-TRA-526, GEN-DER-527, GEN-NEO-528 y GEN-CAR-529.
+- Se actualizaron el índice alfabético y la portada.
+- Se llenaron 9 sinónimos vacíos con los del motor.
+- Se reflejan M60 y M61: en los gatos, sin enrofloxacina; metronidazol para anaerobios.
+- Ahora el motor (356 códigos) y el Excel tienen los mismos códigos.
+- Pendiente: los números 524 y 525 se repiten entre GEN-NEU y GEN-TRA. Los códigos completos son distintos, así que no hay conflicto en el cierre.
+
+**Verificación, antes del commit**
+- `node --check` del script inline: OK. `tests/auditoria_catalogo.mjs`: 0 errores.
+- **Registro desde el 28/11** (348 casos): 0 cambios en diagnósticos, alta probabilidad, alertas y tratamiento.
+- **`tests/equivalencia.spec.js` (800 casos, `EQ_REPORTE=1`):** 0 casos distintos.
+- **Suite de interfaz (Chromium):** 61 aprobadas, 8 omitidas; se agregó la prueba «M62», que confirma que la búsqueda de cierre encuentra los 2 códigos y que no hay códigos duplicados. Las 3 de consola en el proyecto «webkit» no arrancan en la nube (no hay WebKit).
+
 ## v8.0 — compilación 2026-12-17h · metronidazol para anaerobios en infecciones abdominales y uterinas (M61) · 17/12/2026 · 20:30
 
 Autorizada por la Dirección General («Agrega el metronidazol»). Resuelve el pendiente de cobertura de anaerobios que quedó anotado en M60 (caso de origen MC-B3HV9E), con la opción 1.
