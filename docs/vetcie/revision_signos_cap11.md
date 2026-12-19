@@ -1,6 +1,6 @@
 # VetCIE-1 v3.3 · Revisión de signos clínicos · Capítulo 11: Enfermedades del Aparato Digestivo
 
-M66. 19 diagnósticos: 12 revisado, 7 revisado con poca evidencia.
+M66. 36 diagnósticos: 15 revisado, 21 revisado con poca evidencia.
 Frecuencias: frecuente > 50 %, común 20–50 %, ocasional < 20 %; «sin cifra publicada» cuando la literatura no la da.
 
 ## GEN-GAS-019 · Atresia Anal
@@ -603,3 +603,544 @@ Frecuencias: frecuente > 50 %, común 20–50 %, ocasional < 20 %; «sin cifra p
 - Hinton LE, McLoughlin MA, Johnson SE, Weisbrode SE. Spontaneous gastroduodenal perforation in 16 dogs and seven cats (1982-1999). J Am Anim Hosp Assoc. 2002;38(2):176-187 · PMID:11908837; DOI:10.5326/0380176 · perforación: Rottweiler, sangrado menos visible en gatos
 - Marks SL, Kook PH, Papich MG, Tolbert MK, Willard MD. ACVIM consensus statement: Support for rational administration of gastrointestinal protectants to dogs and cats. J Vet Intern Med. 2018;32(6):1823-1840 · PMID:30378711; PMCID:PMC6271318; DOI:10.1111/jvim.15337 · consenso ACVIM sobre protectores gastrointestinales e indicaciones
 - Liptak JM, Hunt GB, Barrs VR, et al. Gastroduodenal ulceration in cats: eight cases and a review of the literature. J Feline Med Surg. 2002;4(1):27-42 · PMID:11869053; PMCID:PMC10829154; DOI:10.1053/jfms.2001.0148 · úlcera gastroduodenal en gatos
+
+## GEN-GAS-381 · Cólico Gástrico
+
+*fuera del motor · estado: revisado con poca evidencia; para validar por la Dirección*
+
+**Signos clínicos (columna J nueva).** Dolor abdominal (craneal), sin cifra publicada; Vómito, sin cifra publicada; Arcadas improductivas, sin cifra publicada; Distensión abdominal craneal, sin cifra publicada; Letargo, sin cifra publicada; Anorexia o hiporexia, sin cifra publicada; Sialorrea, sin cifra publicada; perro o gato de cualquier edad, más relevante en perro de raza grande tras comida abundante
+
+**Reseña típica.** Perro y gato; no hay series publicadas para «cólico gástrico» como entidad. En perro de raza grande o gigante de tórax profundo debe descartarse primero la dilatación-vólvulo gástrica (incidencia acumulada 5,7 % en razas grandes y gigantes, aumenta con la edad; Glickman 2000).
+
+**Anamnesis clave.** Ingesta abundante o rápida, cambio de dieta, acceso a basura o comida grasosa, ingestión de objeto, AINE o corticoides recientes; inicio agudo (horas); ejercicio después de comer en raza grande.
+
+**Signos de presentación.** Dolor abdominal agudo con vómito o arcadas, inquietud, posición de rezo; abdomen craneal distendido (sin cifra publicada).
+
+**Examen físico.** Dolor a la palpación del abdomen craneal; estómago distendido o timpánico; FC y FR aumentadas por dolor; valorar perfusión (mucosas, TLLC, pulso femoral) porque el abdomen agudo puede evolucionar a shock (Mazzaferro 2003); temperatura normal o elevada.
+
+**Signos discriminantes.** 1) Dolor abdominal craneal de inicio agudo tras ingesta abundante o de basura. 2) Ausencia de arcadas improductivas con abdomen timpánico y shock (orienta a dilatación simple o gastritis más que a vólvulo). 3) Perfusión conservada.
+
+**Diferenciales y cómo separarlos.** Dilatación-vólvulo gástrica: arcadas improductivas, abdomen timpánico y shock en perro de tórax profundo; Pancreatitis aguda: dolor craneal, vómito, antecedente de comida grasosa; Cuerpo extraño u obstrucción intestinal: objeto ingerido, vómito persistente, asa dolorosa; Úlcera gastroduodenal: AINE o corticoides, melena o hematemesis; Peritonitis séptica: fiebre o hipotermia, dolor difuso y abdomen rígido.
+
+**Laboratorio e imagen esperados.** Radiografía abdominal (lateral derecha para descartar vólvulo); ecografía abdominal; hemograma, bioquímica, lactato, lipasa pancreática específica; abdominocentesis si hay líquido libre (Mazzaferro 2003).
+
+**Claves del motor.** dabd, vom, arc, dist, letar, anor, sial; palp=craneal/timp; basura=si; vomtipo=alim/comun; razag=si/no; dur=d0
+
+**Notas para el motor.** No está en el motor. Entidad poco definida que se superpone con dilatación gástrica, dilatación-vólvulo (GEN-GAS-035), gastroenteritis aguda y pancreatitis; considerar fusionarla o tratarla como motivo de consulta.
+
+**Signos sin clave en el motor.** Posición de rezo; Inquietud por dolor abdominal
+
+**Referencias.**
+
+- Mazzaferro EM. Triage and approach to the acute abdomen. Clin Tech Small Anim Pract. 2003;18(1):1-6 · PMID:12772864; DOI:10.1016/1096-2867(03)90020-x · abordaje y estabilización del abdomen agudo
+- Glickman LT, Glickman NW, Schellenberg DB, Raghavan M, Lee TL. Incidence of and breed-related risk factors for gastric dilatation-volvulus in dogs. J Am Vet Med Assoc. 2000;216(1):40-45 · PMID:10638316; DOI:10.2460/javma.2000.216.40 · riesgo de dilatación-vólvulo en razas grandes y gigantes
+- Olimpo M, Cillari S, Ferraris EI, et al. Gastric Dilatation-Volvulus in Dogs: Analysis of 130 Cases in a Single Institution. Animals (Basel). 2025;15(4):579 · PMID:40003061; PMCID:PMC11851494; DOI:10.3390/ani15040579 · presentación de la dilatación-vólvulo como diferencial
+
+## GEN-GAS-248 · Colitis Crónica
+
+*fuera del motor · estado: revisado con poca evidencia*
+
+**Signos clínicos (columna J nueva).** Diarrea de intestino grueso intermitente con moco, sin cifra publicada; Diarrea con sangre fresca (hematoquecia), sin cifra publicada; No defeca o tenesmo, sin cifra publicada; aumento de la frecuencia de defecación, sin cifra publicada; Vómito ocasional y menos intenso que la diarrea, sin cifra publicada; Pérdida de peso solo en formas inflamatorias graves, sin cifra publicada; perro adulto (mediana 6 años en la colitis idiopática; Leib 2000) o gato adulto
+
+**Reseña típica.** Perro adulto (mediana 6 años y 13,9 kg en 37 perros con diarrea idiopática crónica de intestino grueso; Leib 2000); en la enteropatía inflamatoria crónica, Pastor Alemán, Soft-coated Wheaten Terrier y Shar Pei (consenso ACVIM 2026). Gato adulto: los signos de intestino grueso son comunes en la EII felina (Jergens 1992).
+
+**Anamnesis clave.** Diarrea de más de 3 semanas o recurrente, con moco, sangre fresca y esfuerzo; urgencia y defecación frecuente en poca cantidad; factores de estrés o rasgos de personalidad ansiosa (Leib 2000); cambios de dieta, respuesta parcial a dietas previas; desparasitación incompleta (tricúridos en perro).
+
+**Signos de presentación.** Consulta por diarrea crónica con moco y sangre fresca y tenesmo; rara vez urgencia, salvo deshidratación o hematoquecia abundante (sin cifra publicada).
+
+**Examen físico.** Paciente habitualmente estable, con condición corporal normal en la forma idiopática; tacto rectal con mucosa irregular o dolorosa, moco o sangre fresca; dolor leve en abdomen caudal; en formas graves, condición corporal baja.
+
+**Signos discriminantes.** 1) Diarrea de intestino grueso (moco, hematoquecia, tenesmo, poca cantidad) de más de 3 semanas. 2) Buen estado general y peso conservado (forma idiopática). 3) Tacto rectal con moco o sangre fresca sin masa.
+
+**Diferenciales y cómo separarlos.** Colitis aguda o parasitaria (tricúridos, Giardia): curso corto o respuesta a desparasitación; Colitis granulomatosa (histiocítica ulcerativa): Boxer o Bulldog Francés joven con pérdida de peso marcada; Neoplasia colorrectal: perro mayor, masa o estenosis al tacto rectal; Estreñimiento: heces duras y escasas en el recto; Enteropatía de intestino delgado: heces voluminosas, pérdida de peso, sin tenesmo.
+
+**Laboratorio e imagen esperados.** Coproparasitológico seriado y prueba de Giardia; hemograma y bioquímica habitualmente normales en la forma idiopática (Leib 2000); citología rectal; colonoscopia con biopsias (mucosa normal o con infiltrado inflamatorio); albúmina y cobalamina como marcadores de gravedad en la enteropatía crónica (Allenspach 2007).
+
+**Claves del motor.** diar, hemq, nodef, vom, pesop; dur=d3; desp=no/desc; defq=recto; palp=caudal
+
+**Notas para el motor.** No está en el motor. Se superpone con Enfermedad Inflamatoria Intestinal (GEN-GAS-139) y con Síndrome del Intestino Irritable (GEN-GAS-303).
+
+**Signos sin clave en el motor.** Moco en las heces; Defecación frecuente en poca cantidad; Urgencia para defecar
+
+**Referencias.**
+
+- Leib MS. Treatment of chronic idiopathic large-bowel diarrhea in dogs with a highly digestible diet and soluble fiber: a retrospective review of 37 cases. J Vet Intern Med. 2000;14(1):27-32 · PMID:10668813; DOI:10.1892/0891-6640(2000)014<0027:tocilb>2.3.co;2 · perro: edad, signos de intestino grueso, laboratorio normal y factores de estrés
+- Jergens AE, Moore FM, Haynes JS, Miles KG. Idiopathic inflammatory bowel disease in dogs and cats: 84 cases (1987-1990). J Am Vet Med Assoc. 1992;201(10):1603-1608 · PMID:1289345 · perros y gatos: signos de intestino grueso frecuentes en EII
+- Heilmann RM, Jergens AE, Kathrani A, Allenspach K, Salavati Schmitz S, Priestnall SL, et al. ACVIM-endorsed statement: consensus statement and systematic review on guidelines for the diagnosis and treatment of chronic inflammatory enteropathy in dogs. J Vet Intern Med. 2026;40(1):aalaf017 · PMID:41742497; PMCID:PMC12881957; DOI:10.1093/jvimsj/aalaf017 · definición y razas predispuestas de la enteropatía inflamatoria crónica
+- Allenspach K, Wieland B, Gröne A, Gaschen F. Chronic enteropathies in dogs: evaluation of risk factors for negative outcome. J Vet Intern Med. 2007;21(4):700-708 · PMID:17708389; DOI:10.1892/0891-6640(2007)21[700:ceideo]2.0.co;2 · marcadores de gravedad (albúmina, cobalamina)
+
+## GEN-GAS-314 · Colitis Granulomatosa
+
+*fuera del motor · estado: revisado; para validar por la Dirección*
+
+**Signos clínicos (columna J nueva).** Diarrea crónica de intestino grueso, sin cifra publicada; Diarrea con sangre fresca (hematoquecia), sin cifra publicada; No defeca o tenesmo, sin cifra publicada; Pérdida de peso marcada, sin cifra publicada; moco en las heces, sin cifra publicada; perro Boxer o Bulldog Francés joven (8 de 9 Boxer en Hostutler 2004; 20 Boxer y 4 Bulldog Francés en Manchester 2021)
+
+**Reseña típica.** Perro, casi exclusivamente Boxer y Bulldog Francés (también Bulldog Inglés); joven, habitualmente menor de 4 años (sin cifra en los resúmenes revisados). No descrita en gato.
+
+**Anamnesis clave.** Diarrea crónica de intestino grueso con sangre y moco, tenesmo y adelgazamiento progresivo; falta de respuesta a dietas, desparasitación, metronidazol o corticoides (Hostutler 2004); tratamientos previos con fluoroquinolonas (resistencias; Manchester 2021).
+
+**Signos de presentación.** Diarrea sanguinolenta crónica con pérdida de peso marcada en Boxer o Bulldog Francés joven (sin cifra publicada).
+
+**Examen físico.** Condición corporal baja; tacto rectal con mucosa engrosada, irregular o dolorosa, sangre fresca; puede haber estenosis rectal en casos avanzados; generalmente sin fiebre.
+
+**Signos discriminantes.** 1) Boxer o Bulldog Francés joven. 2) Diarrea crónica de intestino grueso con sangre y pérdida de peso marcada. 3) Sin respuesta a tratamiento inmunosupresor.
+
+**Diferenciales y cómo separarlos.** Colitis crónica linfoplasmocítica o idiopática: otras razas, peso conservado; Tricuriasis: huevos en coproparasitológico, respuesta a fenbendazol; Neoplasia colorrectal (linfoma, adenocarcinoma): perro mayor, masa al tacto rectal; Pitiosis o histoplasmosis intestinal: zona endémica, pared engrosada; Colitis por Clostridium o Campylobacter: curso agudo.
+
+**Laboratorio e imagen esperados.** Colonoscopia: mucosa engrosada, irregular y ulcerada; biopsias con macrófagos PAS positivos y E. coli intramucosa por FISH (Simpson 2006); cultivo de biopsia y antibiograma (fluoroquinolona resistente en 15 de 24 perros, mayoría multirresistente; Manchester 2021); anemia o hipoalbuminemia en casos graves (sin cifra publicada).
+
+**Claves del motor.** diar, hemq, nodef, pesop; dur=d3; defq=recto
+
+**Notas para el motor.** No está en el motor. Misma entidad que Colitis Ulcerativa (GEN-GAS-418, colitis ulcerativa histiocítica del Boxer); considerar unificar los códigos.
+
+**Signos sin clave en el motor.** Moco en las heces; Raza Boxer o Bulldog Francés; Estenosis rectal al tacto
+
+**Referencias.**
+
+- Hostutler RA, Luria BJ, Johnson SE, Weisbrode SE, Sherding RG, Jaeger JQ, Guilford WG. Antibiotic-responsive histiocytic ulcerative colitis in 9 dogs. J Vet Intern Med. 2004;18(4):499-504 · PMID:15320587; DOI:10.1892/0891-6640(2004)18<499:ahucid>2.0.co;2 · signos (diarrea de intestino grueso, tenesmo, pérdida de peso marcada) y razas
+- Manchester AC, Dogan B, Guo Y, Simpson KW. Escherichia coli-associated granulomatous colitis in dogs treated according to antimicrobial susceptibility profiling. J Vet Intern Med. 2021;35(1):150-161 · PMID:33321554; PMCID:PMC7848323; DOI:10.1111/jvim.15995 · razas, E. coli y resistencia a fluoroquinolonas
+- Simpson KW, Dogan B, Rishniw M, Goldstein RE, Klaessig S, McDonough PL, et al. Adherent and invasive Escherichia coli is associated with granulomatous colitis in boxer dogs. Infect Immun. 2006;74(8):4778-4792 · PMID:16861666; PMCID:PMC1539603; DOI:10.1128/iai.00067-06 · E. coli adherente-invasiva intramucosa en Boxer
+
+## GEN-GAS-418 · Colitis Ulcerativa
+
+*fuera del motor · estado: revisado con poca evidencia; para validar por la Dirección*
+
+**Signos clínicos (columna J nueva).** Diarrea crónica de intestino grueso, sin cifra publicada; Diarrea con sangre fresca (hematoquecia), sin cifra publicada; No defeca o tenesmo, sin cifra publicada; Pérdida de peso marcada, sin cifra publicada; moco en las heces, sin cifra publicada; perro Boxer joven (8 de 9 casos; Hostutler 2004) o Bulldog Francés; excepcional en gato
+
+**Reseña típica.** Perro: la colitis ulcerativa histiocítica afecta sobre todo a Boxer y Bulldog Francés jóvenes (Hostutler 2004; Manchester 2021). En gato no se encontró evidencia publicada que respalde la entidad.
+
+**Anamnesis clave.** Diarrea crónica con sangre y moco, tenesmo y adelgazamiento; mala respuesta a tratamiento inmunosupresor convencional (prednisona, azatioprina, sulfasalazina, metronidazol) y mejoría con enrofloxacina en 2–12 días (Hostutler 2004).
+
+**Signos de presentación.** Diarrea sanguinolenta crónica con pérdida de peso marcada (sin cifra publicada).
+
+**Examen físico.** Condición corporal baja; tacto rectal con mucosa engrosada, irregular y dolorosa, sangre fresca; en casos graves palidez por pérdida crónica de sangre.
+
+**Signos discriminantes.** 1) Boxer o Bulldog Francés joven. 2) Diarrea de intestino grueso con hematoquecia y pérdida de peso marcada. 3) Mejoría rápida con antibiótico que penetra macrófagos tras fallar inmunosupresores.
+
+**Diferenciales y cómo separarlos.** Colitis crónica idiopática o linfoplasmocítica: peso conservado, otras razas; Tricuriasis: huevos en heces; Neoplasia colorrectal: perro mayor, masa o estenosis; Colitis infecciosa aguda: inicio brusco; Enfermedad inflamatoria intestinal de intestino delgado: heces voluminosas, sin hematoquecia.
+
+**Laboratorio e imagen esperados.** Colonoscopia con úlceras y engrosamiento; histología con macrófagos PAS positivos y E. coli invasiva (Simpson 2006); cultivo de biopsia y antibiograma (Manchester 2021).
+
+**Claves del motor.** diar, hemq, nodef, pesop, pali; dur=d3; defq=recto
+
+**Notas para el motor.** No está en el motor. Duplica Colitis Granulomatosa (GEN-GAS-314): en la literatura es la misma enfermedad (colitis ulcerativa histiocítica o granulomatosa del Boxer). La mención de gatos del Excel no tiene respaldo encontrado.
+
+**Signos sin clave en el motor.** Moco en las heces; Raza Boxer o Bulldog Francés
+
+**Referencias.**
+
+- Hostutler RA, Luria BJ, Johnson SE, Weisbrode SE, Sherding RG, Jaeger JQ, Guilford WG. Antibiotic-responsive histiocytic ulcerative colitis in 9 dogs. J Vet Intern Med. 2004;18(4):499-504 · PMID:15320587; DOI:10.1892/0891-6640(2004)18<499:ahucid>2.0.co;2 · signos, razas y respuesta a antibiótico
+- Manchester AC, Dogan B, Guo Y, Simpson KW. Escherichia coli-associated granulomatous colitis in dogs treated according to antimicrobial susceptibility profiling. J Vet Intern Med. 2021;35(1):150-161 · PMID:33321554; PMCID:PMC7848323; DOI:10.1111/jvim.15995 · razas afectadas y multirresistencia
+- Simpson KW, Dogan B, Rishniw M, Goldstein RE, Klaessig S, McDonough PL, et al. Adherent and invasive Escherichia coli is associated with granulomatous colitis in boxer dogs. Infect Immun. 2006;74(8):4778-4792 · PMID:16861666; PMCID:PMC1539603; DOI:10.1128/iai.00067-06 · E. coli intramucosa
+
+## GEN-GAS-179 · Dilatación Gástrica
+
+*fuera del motor · estado: revisado con poca evidencia; para validar por la Dirección*
+
+**Signos clínicos (columna J nueva).** Distensión abdominal craneal, sin cifra publicada; Arcadas improductivas o Vómito, sin cifra publicada; Dolor abdominal, sin cifra publicada; Sialorrea, sin cifra publicada; Letargo, sin cifra publicada; Respiración rápida, sin cifra publicada; perro de raza grande o gigante, adulto a mayor, tras comida abundante; rara en gato
+
+**Reseña típica.** Perro de raza grande o gigante de tórax profundo (Gran Danés, San Bernardo, Weimaraner, Setter Irlandés, Akita, Pastor Alemán); el riesgo de dilatación-vólvulo aumenta con la edad (Glickman 2000). Rara en gato. No hay series publicadas de dilatación simple sin vólvulo.
+
+**Anamnesis clave.** Comida abundante o ingesta rápida (sobrecarga alimentaria, comida para perros robada del saco), agua en exceso, ejercicio después de comer; inicio en horas; episodios previos de distensión.
+
+**Signos de presentación.** Abdomen distendido, inquietud, arcadas o vómito, salivación (sin cifra publicada).
+
+**Examen físico.** Abdomen craneal distendido; timpánico o con contenido firme (sobrecarga de alimento) a la palpación; FC y FR aumentadas; perfusión generalmente conservada en la dilatación simple; si hay mucosas pálidas, TLLC prolongado o pulso débil, sospechar vólvulo.
+
+**Signos discriminantes.** 1) Distensión gástrica tras comida abundante con perfusión conservada. 2) Radiografía lateral derecha sin compartimentación ni píloro desplazado (diferencia con vólvulo). 3) Paso de sonda orogástrica sin resistencia.
+
+**Diferenciales y cómo separarlos.** Dilatación-vólvulo gástrica: arcadas improductivas, shock, «doble burbuja» en radiografía; Obstrucción pilórica por cuerpo extraño: vómito persistente, objeto ingerido; Ascitis: onda de fluido, sin timpanismo; Pancreatitis aguda: dolor craneal sin distensión timpánica; Íleo paralítico: distensión de asas intestinales más que de estómago.
+
+**Laboratorio e imagen esperados.** Radiografía abdominal lateral derecha: estómago distendido por gas o alimento, sin compartimentación (excluye vólvulo); lactato normal o leve; hemograma y bioquímica (Olimpo 2025, para los hallazgos del vólvulo).
+
+**Claves del motor.** dist, arc, vom, dabd, sial, letar, taqp; razag=si; palp=timp; vomtipo=espuma/alim; dur=d0
+
+**Notas para el motor.** No está en el motor. Se superpone con Dilatación-Vólvulo Gástrica (GEN-GAS-035): el motor debería distinguir la dilatación simple solo cuando la radiografía excluye vólvulo.
+
+**Signos sin clave en el motor.** Sobrecarga alimentaria (comió en exceso); Contenido gástrico firme a la palpación
+
+**Referencias.**
+
+- Glickman LT, Glickman NW, Schellenberg DB, Raghavan M, Lee TL. Incidence of and breed-related risk factors for gastric dilatation-volvulus in dogs. J Am Vet Med Assoc. 2000;216(1):40-45 · PMID:10638316; DOI:10.2460/javma.2000.216.40 · razas grandes y gigantes y riesgo con la edad
+- Olimpo M, Cillari S, Ferraris EI, et al. Gastric Dilatation-Volvulus in Dogs: Analysis of 130 Cases in a Single Institution. Animals (Basel). 2025;15(4):579 · PMID:40003061; PMCID:PMC11851494; DOI:10.3390/ani15040579 · presentación y hallazgos del vólvulo para diferenciarlo
+
+## GEN-GAS-415 · Enteritis Linfoplasmocítica
+
+*fuera del motor · estado: revisado*
+
+**Signos clínicos (columna J nueva).** Diarrea crónica de intestino delgado, sin cifra publicada; Vómito intermitente, sin cifra publicada; Pérdida de peso, sin cifra publicada (signo más constante en gato); Anorexia o hiporexia, sin cifra publicada; Letargo, sin cifra publicada; Ascitis o edema si hay pérdida de proteínas, sin cifra publicada; perro adulto (Pastor Alemán, Shar Pei, Wheaten Terrier) o gato adulto a mayor
+
+**Reseña típica.** Forma histológica más frecuente de la EII: 38 de 80 perros (48 %; Craven 2004). Perro adulto joven a mediana edad, Pastor Alemán, Soft-coated Wheaten Terrier y Shar Pei (consenso ACVIM 2026). Gato adulto a mayor; difícil de diferenciar del linfoma intestinal de células pequeñas (consenso ACVIM gatos 2023).
+
+**Anamnesis clave.** Diarrea o vómito de más de 3 semanas, recurrente; dietas previas sin respuesta completa; desparasitación hecha; sin acceso a tóxicos ni cambios bruscos; en gato, adelgazamiento con apetito variable.
+
+**Signos de presentación.** Consulta por diarrea o vómito crónicos con adelgazamiento; urgencia si hay deshidratación, ascitis o edema por hipoalbuminemia (sin cifra publicada).
+
+**Examen físico.** Condición corporal baja; asas intestinales engrosadas a la palpación (sobre todo en gato); dolor abdominal leve; deshidratación; ascitis o edema en declive si hay pérdida de proteínas.
+
+**Signos discriminantes.** 1) Diarrea o vómito crónicos (> 3 semanas) con pérdida de peso. 2) Asas engrosadas a la palpación (gato). 3) Exclusión previa de parásitos, endocrinopatías e insuficiencia pancreática exocrina.
+
+**Diferenciales y cómo separarlos.** Linfoma intestinal de células pequeñas (gato): gato mayor, asas engrosadas, solo se separa por histología e inmunohistoquímica; Insuficiencia pancreática exocrina: polifagia, heces voluminosas, TLI baja; Hipertiroidismo (gato): polifagia, taquicardia, nódulo tiroideo; Hipoadrenocorticismo atípico (perro): Na/K bajo o cortisol basal bajo; Parasitosis (Giardia): respuesta a desparasitación.
+
+**Laboratorio e imagen esperados.** Hemograma, bioquímica (hipoalbuminemia como factor de mal pronóstico; Craven 2004; Allenspach 2007), cobalamina y folato, TLI, T4 total en gato; ecografía con engrosamiento de la muscular o de la mucosa; endoscopia y biopsias con infiltrado linfoplasmocítico de la lámina propia (Jergens 1992).
+
+**Claves del motor.** diar, vom, pesop, anor, letar, ascitis, edmiem; dur=d3; pt=baja; apet=dis/aum; palp=masa
+
+**Notas para el motor.** No está en el motor como código propio; es el subtipo histológico más frecuente de la Enfermedad Inflamatoria Intestinal (GEN-GAS-139), que sí está. Considerar tratarla como sinónimo.
+
+**Signos sin clave en el motor.** Asas intestinales engrosadas a la palpación; Condición muscular baja; Respuesta parcial a dietas previas
+
+**Referencias.**
+
+- Craven M, Simpson JW, Ridyard AE, Chandler ML. Canine inflammatory bowel disease: retrospective analysis of diagnosis and outcome in 80 cases (1995-2002). J Small Anim Pract. 2004;45(7):336-342 · PMID:15266855; DOI:10.1111/j.1748-5827.2004.tb00245.x · frecuencia del tipo linfoplasmocítico y factor pronóstico
+- Jergens AE, Moore FM, Haynes JS, Miles KG. Idiopathic inflammatory bowel disease in dogs and cats: 84 cases (1987-1990). J Am Vet Med Assoc. 1992;201(10):1603-1608 · PMID:1289345 · signos en perros y gatos e histología
+- Heilmann RM, Jergens AE, Kathrani A, Allenspach K, Salavati Schmitz S, Priestnall SL, et al. ACVIM-endorsed statement: consensus statement and systematic review on guidelines for the diagnosis and treatment of chronic inflammatory enteropathy in dogs. J Vet Intern Med. 2026;40(1):aalaf017 · PMID:41742497; PMCID:PMC12881957; DOI:10.1093/jvimsj/aalaf017 · razas y diagnóstico en perro
+- Marsilio S, Freiche V, Johnson E, Leo C, Langerak AW, Peters I, et al. ACVIM consensus statement guidelines on diagnosing and distinguishing low-grade neoplastic from inflammatory lymphocytic chronic enteropathies in cats. J Vet Intern Med. 2023;37(3):794-816 · PMID:37130034; PMCID:PMC10229359; DOI:10.1111/jvim.16690 · diferenciación con linfoma en gato
+- Allenspach K, Wieland B, Gröne A, Gaschen F. Chronic enteropathies in dogs: evaluation of risk factors for negative outcome. J Vet Intern Med. 2007;21(4):700-708 · PMID:17708389; DOI:10.1892/0891-6640(2007)21[700:ceideo]2.0.co;2 · albúmina y cobalamina como marcadores
+
+## GEN-GAS-042 · Fístula Anal
+
+*fuera del motor · estado: revisado con poca evidencia; para validar por la Dirección*
+
+**Signos clínicos (columna J nueva).** Se arrastra o se lame la zona anal, sin cifra publicada; Secreción purulenta, fístula o mal olor en la piel perianal, sin cifra publicada; No defeca o tenesmo con dolor al defecar (disquecia), sin cifra publicada; Se queja o agrede al tocarlo o moverlo (dolor al levantar la cola), sin cifra publicada; Diarrea o heces blandas, sin cifra publicada; Pérdida de peso en casos crónicos, sin cifra publicada; Pastor Alemán de mediana edad
+
+**Reseña típica.** Perro, sobre todo Pastor Alemán de mediana edad, con posible base genética e inmunomediada (Cain 2019; Bruet 2025). No es enfermedad del gato.
+
+**Anamnesis clave.** Lamido o arrastre del ano, dolor y esfuerzo al defecar, olor fétido, sangre o pus en la zona; recaídas frecuentes; tratamiento previo con antibióticos con respuesta parcial; a veces diarrea o reacción alimentaria concomitante.
+
+**Signos de presentación.** Dolor perianal, disquecia y secreción fétida; rara vez urgencia, salvo dolor intenso o constipación (sin cifra publicada).
+
+**Examen físico.** Tractos fistulosos y úlceras alrededor del ano (inspección con sedación si hay dolor); dolor intenso a la elevación de la cola; tacto rectal doloroso, valorar estenosis anal y sacos anales; temperatura habitualmente normal.
+
+**Signos discriminantes.** 1) Pastor Alemán de mediana edad. 2) Tractos fistulosos y úlceras perianales múltiples a la inspección. 3) Dolor al levantar la cola y disquecia.
+
+**Diferenciales y cómo separarlos.** Absceso o saculitis de sacos anales: lesión única a las 4 u 8 del reloj, sin tractos múltiples; Neoplasia perianal o de sacos anales: masa firme, perro mayor; Hernia perineal: aumento de volumen a un lado del ano, macho entero; Prolapso rectal: masa tubular que protruye del ano; Pioderma o dermatitis perianal: sin tractos profundos.
+
+**Laboratorio e imagen esperados.** Diagnóstico clínico por inspección; biopsia si la lesión es atípica o para descartar neoplasia; coproparasitológico y valoración de enteropatía si hay diarrea concomitante (sin cifra publicada).
+
+**Claves del motor.** arrastre, pus, nodef, dolmanip, diar, pesop; zonap=perianal; defq=duras
+
+**Notas para el motor.** No está en el motor. Duplica Fístula Perianal (GEN-DER-370): es la misma enfermedad (forunculosis anal); considerar unificar códigos.
+
+**Signos sin clave en el motor.** Tractos fistulosos perianales; Dolor al levantar la cola; Disquecia (dolor al defecar); Olor fétido perianal
+
+**Referencias.**
+
+- Cain CL. Canine Perianal Fistulas: Clinical Presentation, Pathogenesis, and Management. Vet Clin North Am Small Anim Pract. 2019;49(1):53-65 · PMID:30213533; DOI:10.1016/j.cvsm.2018.08.006 · reseña (Pastor Alemán de mediana edad), base inmunomediada y presentación
+- Bruet V, Buendia E, Cadiergues MC, Laffort C, Bensignor E, Videmont E, et al. Literature review and authors' consensus recommendations for the medical management of perianal fistulae in dogs. Vet Dermatol. 2025;36(5):566-580 · PMID:40364777; DOI:10.1111/vde.13354 · enfermedad común, recurrente y dolorosa en Pastor Alemán; consenso de manejo
+- Hardie RJ, Gregory SP, Tomlin J, Sturgeon C, Lipscomb V, Ladlow J. Cyclosporine treatment of anal furunculosis in 26 dogs. J Small Anim Pract. 2005;46(1):3-9 · PMID:15682733; DOI:10.1111/j.1748-5827.2005.tb00267.x · gravedad de las lesiones y recurrencias
+
+## GEN-CIR-429 · Fístula Oronasal
+
+*fuera del motor · estado: revisado con poca evidencia*
+
+**Signos clínicos (columna J nueva).** Secreción nasal unilateral (serosa, mucopurulenta o con sangre), sin cifra publicada; Estornudos, sin cifra publicada; Epistaxis, sin cifra publicada; sale agua o alimento por la nariz al comer o beber, sin cifra publicada; Halitosis (mal aliento), sin cifra publicada; Dientes flojos, fracturados o con mucho sarro (canino superior), sin cifra publicada; perro adulto a mayor con enfermedad periodontal avanzada o con extracción del canino superior; rara en gato
+
+**Reseña típica.** Perro adulto a mayor con enfermedad periodontal avanzada de los caninos maxilares (Okano 2026); también complicación de extracción del canino superior, maxilectomía o reparación de paladar hendido (Smith 2000; Castejón-González 2023). Rara en gato.
+
+**Anamnesis clave.** Extracción reciente del canino superior o cirugía oral; enfermedad periodontal conocida; estornudos o secreción nasal crónica unilateral que no responde a antibióticos; sale agua por la nariz al beber; trauma oral o mordedura de cable.
+
+**Signos de presentación.** Secreción nasal crónica unilateral, estornudos o epistaxis (Okano 2026); rara vez urgencia.
+
+**Examen físico.** Examen oral (sedación): bolsa periodontal profunda en la cara palatina del canino superior o comunicación visible tras extracción; sonda periodontal que penetra hacia la nariz y sangrado nasal ipsilateral al sondar; prueba de paso de agua con fluoresceína positiva (Ogawa 2025); sin deformidad facial.
+
+**Signos discriminantes.** 1) Secreción nasal unilateral crónica del lado de un canino superior afectado o extraído. 2) Bolsa periodontal palatina profunda o defecto que comunica con la nariz. 3) Salida de agua o fluoresceína por la narina al irrigar.
+
+**Diferenciales y cómo separarlos.** Rinitis crónica o cuerpo extraño nasal: estornudos paroxísticos, sin bolsa periodontal; Neoplasia nasal: perro mayor, deformidad facial, epistaxis progresiva; Absceso del cuarto premolar: aumento de volumen o fístula bajo el ojo; Aspergilosis nasal: despigmentación del plano nasal, dolor; Paladar hendido congénito: cachorro, leche por la nariz desde el nacimiento.
+
+**Laboratorio e imagen esperados.** Radiografía dental o tomografía para valorar pérdida ósea alveolar y comunicación con la cavidad nasal; prueba de fluoresceína (Ogawa 2025); rinoscopia si se sospecha otra causa.
+
+**Claves del motor.** secnas, epist, halit, dfloj, sangoral, disfag; secr=sang/muco/leche; curso=cr; edad=e3/e4/e5
+
+**Notas para el motor.** No está en el motor. El motor no tiene la clave «estornudos»; secr=leche cubre en parte la salida de agua o alimento por la nariz.
+
+**Signos sin clave en el motor.** Estornudos; Bolsa periodontal profunda en el canino superior; Sale agua por la nariz al beber
+
+**Referencias.**
+
+- Okano K. Adjunctive use of a collagen membrane for surgical closure of oronasal fistulae in dogs with challenging local conditions: a case series. Front Vet Sci. 2026;13:1854434 · PMID:42416300; PMCID:PMC13337420; DOI:10.3389/fvets.2026.1854434 · signos (epistaxis, secreción nasal, estornudos) y caninos maxilares
+- Smith MM. Oronasal fistula repair. Clin Tech Small Anim Pract. 2000;15(4):243-250 · PMID:11270001; DOI:10.1053/svms.2000.21398 · causas: extracción del canino, maxilectomía, paladar hendido
+- Ogawa M, Yamaki S, Yamashita M, Kanegaya S, Amimoto H, Hachimura H, et al. Detection of Oronasal Fistula Using a Fluorescent Water Passing Test. J Vet Dent. 2025;42(4):255-260 · PMID:39544077; DOI:10.1177/08987564241292661 · prueba de paso de agua con fluoresceína
+- Castejón-González AC, Reiter AM. Surgical treatment for cleft palate in dogs yields excellent outcomes despite high rates of oronasal fistula formation: a narrative review. J Am Vet Med Assoc. 2023;261(S2):S34-S43 · PMID:37607675; DOI:10.2460/javma.23.06.0330 · fístula oronasal tras reparación de paladar hendido
+
+## GEN-DER-370 · Fístula Perianal
+
+*fuera del motor · estado: revisado con poca evidencia; para validar por la Dirección*
+
+**Signos clínicos (columna J nueva).** Se arrastra o se lame la zona anal, sin cifra publicada; Secreción purulenta, fístula o mal olor en la piel perianal, sin cifra publicada; No defeca o tenesmo con dolor al defecar, sin cifra publicada; Se queja o agrede al tocarlo o moverlo, sin cifra publicada; Diarrea, sin cifra publicada; Pérdida de peso, sin cifra publicada; Pastor Alemán de mediana edad
+
+**Reseña típica.** Perro, sobre todo Pastor Alemán de mediana edad (Cain 2019; Bruet 2025). No es enfermedad del gato.
+
+**Anamnesis clave.** Lamido y arrastre del ano, dolor y esfuerzo al defecar, olor fétido, pus o sangre en la zona perianal; evolución crónica y recaídas; tratamientos previos con antibióticos o pomadas.
+
+**Signos de presentación.** Dolor perianal con secreción fétida y disquecia (sin cifra publicada).
+
+**Examen físico.** Úlceras y tractos fistulosos alrededor del ano; dolor intenso al levantar la cola; tacto rectal doloroso, valorar estenosis y sacos anales.
+
+**Signos discriminantes.** 1) Pastor Alemán de mediana edad. 2) Tractos fistulosos y úlceras perianales múltiples. 3) Dolor al levantar la cola.
+
+**Diferenciales y cómo separarlos.** Saculitis o absceso de saco anal: lesión única lateral; Neoplasia perianal: masa firme en perro mayor; Hernia perineal: aumento de volumen lateral; Prolapso rectal: masa tubular protruyendo del ano; Dermatitis perianal superficial: sin tractos profundos.
+
+**Laboratorio e imagen esperados.** Diagnóstico clínico por inspección; biopsia si es atípica o para descartar neoplasia; lesiones clasificadas en leves, moderadas y graves según extensión (Hardie 2005).
+
+**Claves del motor.** arrastre, pus, nodef, dolmanip, diar, pesop; zonap=perianal
+
+**Notas para el motor.** No está en el motor. Duplica Fístula Anal (GEN-GAS-042); considerar unificar códigos.
+
+**Signos sin clave en el motor.** Tractos fistulosos perianales; Dolor al levantar la cola; Disquecia (dolor al defecar); Olor fétido perianal
+
+**Referencias.**
+
+- Cain CL. Canine Perianal Fistulas: Clinical Presentation, Pathogenesis, and Management. Vet Clin North Am Small Anim Pract. 2019;49(1):53-65 · PMID:30213533; DOI:10.1016/j.cvsm.2018.08.006 · reseña y presentación
+- Bruet V, Buendia E, Cadiergues MC, Laffort C, Bensignor E, Videmont E, et al. Literature review and authors' consensus recommendations for the medical management of perianal fistulae in dogs. Vet Dermatol. 2025;36(5):566-580 · PMID:40364777; DOI:10.1111/vde.13354 · enfermedad común y recurrente en Pastor Alemán
+- Hardie RJ, Gregory SP, Tomlin J, Sturgeon C, Lipscomb V, Ladlow J. Cyclosporine treatment of anal furunculosis in 26 dogs. J Small Anim Pract. 2005;46(1):3-9 · PMID:15682733; DOI:10.1111/j.1748-5827.2005.tb00267.x · gradación de las lesiones y recurrencias
+
+## GEN-GAS-445 · Gastritis Crónica
+
+*fuera del motor · estado: revisado con poca evidencia*
+
+**Signos clínicos (columna J nueva).** Vómito crónico o intermitente (más de 1–2 semanas), sin cifra publicada; Anorexia o hiporexia, sin cifra publicada; Pérdida de peso, sin cifra publicada; vómito bilioso en ayunas o con hierba, sin cifra publicada; Dolor abdominal craneal leve, sin cifra publicada; en braquicéfalos, Ruido respiratorio audible y esfuerzo inspiratorio asociados; perro adulto, gato adulto
+
+**Reseña típica.** Perro adulto de cualquier raza; los braquicéfalos jóvenes con dificultad inspiratoria tienen más gastritis con hiperplasia linfofolicular (Faucher 2020). Gato: sin series publicadas revisadas.
+
+**Anamnesis clave.** Vómito intermitente durante semanas, a veces bilioso en ayunas o tras comer hierba; ingestión de cuerpos extraños, plantas o cambios de dieta; AINE o corticoides; antecedentes de Helicobacter o reacción alimentaria; en braquicéfalos, ronquido y esfuerzo respiratorio.
+
+**Signos de presentación.** Vómito crónico con hiporexia; rara vez urgencia salvo hematemesis o deshidratación (sin cifra publicada).
+
+**Examen físico.** Estado general conservado; dolor leve en abdomen craneal; condición corporal normal o baja; en braquicéfalos, estridor o ronquido inspiratorio; valorar mucosas pálidas y melena (úlcera).
+
+**Signos discriminantes.** 1) Vómito crónico intermitente con estado general conservado. 2) Diarrea ausente o mínima. 3) Braquicéfalo con esfuerzo inspiratorio (forma con hiperplasia linfofolicular).
+
+**Diferenciales y cómo separarlos.** Enfermedad inflamatoria intestinal: diarrea crónica y pérdida de peso; Cuerpo extraño gástrico: objeto ingerido, vómito persistente; Hipoadrenocorticismo: Na/K bajo, debilidad episódica; Enfermedad renal crónica: poliuria/polidipsia, aliento urémico; Neoplasia gástrica: perro mayor, pérdida de peso marcada, hematemesis.
+
+**Laboratorio e imagen esperados.** Hemograma, bioquímica, orina y cortisol basal para excluir causas extragástricas; ecografía con engrosamiento de la pared gástrica; endoscopia con biopsias: hiperemia y cambio de color de la mucosa e hiperplasia linfofolicular (Faucher 2020).
+
+**Claves del motor.** vom, anor, pesop, dabd, ruido; vomtipo=bilis/comun; vomfreq=baja; dur=d3; razar=braq; hx=cort; patron=insp
+
+**Notas para el motor.** No está en el motor. Relacionada con Gastritis por Helicobacter (GEN-GAS-486) y con el síndrome braquicefálico.
+
+**Signos sin clave en el motor.** Vómito bilioso en ayunas; Come hierba o plantas
+
+**Referencias.**
+
+- Webb C, Twedt DC. Canine gastritis. Vet Clin North Am Small Anim Pract. 2003;33(5):969-985 · PMID:14552157; PMCID:PMC7124327; DOI:10.1016/s0195-5616(03)00052-4 · revisión: pocos casos publicados, causas y abordaje
+- Faucher MR, Biourge V, German AJ, Freiche V. Comparison of clinical, endoscopic, and histologic features between dogs with chronic gastritis with and without lymphofollicular hyperplasia. J Am Vet Med Assoc. 2020;256(8):906-913 · PMID:32223711; DOI:10.2460/javma.256.8.906 · braquicéfalos jóvenes, disnea inspiratoria e hiperplasia linfofolicular
+
+## GEN-GAS-452 · Gastritis Erosiva
+
+*fuera del motor · estado: revisado con poca evidencia*
+
+**Signos clínicos (columna J nueva).** Vómito, sin cifra publicada; Hematemesis (vómito con sangre) o «pozo de café», sin cifra publicada; Melena (heces negras), sin cifra publicada; Anorexia o hiporexia, sin cifra publicada; Dolor abdominal craneal, sin cifra publicada; Mucosas pálidas, sin cifra publicada; el sangrado no siempre es evidente (Stanton 1989; Liptak 2002); perro o gato con AINE, corticoides, hepatopatía o mastocitoma
+
+**Reseña típica.** Perro y gato sin predisposición de edad, sexo o raza (Stanton 1989). En gato la presentación suele ser crítica y la anemia es común, aunque los signos de sangrado digestivo se identifican poco (Liptak 2002).
+
+**Anamnesis clave.** AINE (incluido ibuprofeno o diclofenaco humano) o corticoides recientes, combinación de ambos, hepatopatía, enfermedad renal, mastocitoma; estrés, cirugía o shock recientes; ingestión de cáusticos.
+
+**Signos de presentación.** Vómito agudo, con sangre o en «pozo de café», heces negras, debilidad (sin cifra publicada).
+
+**Examen físico.** Dolor en abdomen craneal; mucosas pálidas y TLLC prolongado si hay sangrado; taquicardia; melena al tacto rectal; buscar masas cutáneas (mastocitoma) e ictericia (hepatopatía).
+
+**Signos discriminantes.** 1) AINE o corticoides recientes. 2) Hematemesis o melena. 3) Dolor craneal con mucosas pálidas.
+
+**Diferenciales y cómo separarlos.** Úlcera gastroduodenal perforada: dolor difuso, abdomen rígido, fiebre o shock; Gastroenteritis aguda inespecífica: sin fármacos ni sangre digerida; Coagulopatía (rodenticida): sangrado en otros sitios; Hipoadrenocorticismo: Na/K bajo, bradicardia; Neoplasia gástrica: animal mayor, curso crónico.
+
+**Laboratorio e imagen esperados.** Anemia frecuente (no regenerativa en 33 de 43 perros con úlcera; Stanton 1989); urea elevada con creatinina normal por sangre digerida; bioquímica hepática y renal; endoscopia con erosiones; radiografía o ecografía para descartar perforación (gas libre).
+
+**Claves del motor.** vom, hemat, mel, anor, dabd, pali, letar; toxt=aine; hx=cort/hep/renal/neo; vomtipo=sangre; hto=low
+
+**Notas para el motor.** No está en el motor. Se superpone con Úlcera gastroduodenal / sangrado digestivo alto (GEN-GAS-481) e Intoxicación por AINE (GEN-TOX-471).
+
+**Signos sin clave en el motor.** Melena al tacto rectal; Masa cutánea (mastocitoma)
+
+**Referencias.**
+
+- Stanton ME, Bright RM. Gastroduodenal ulceration in dogs. Retrospective study of 43 cases and literature review. J Vet Intern Med. 1989;3(4):238-244 · PMID:2685273; DOI:10.1111/j.1939-1676.1989.tb00863.x · causas (AINE, hepatopatía), anemia, sangrado no siempre visible
+- Liptak JM, Hunt GB, Barrs VR, Foster SF, Tisdall PL, O'Brien CR, et al. Gastroduodenal ulceration in cats: eight cases and a review of the literature. J Feline Med Surg. 2002;4(1):27-42 · PMID:11869053; PMCID:PMC10829154; DOI:10.1053/jfms.2001.0148 · gatos: presentación crítica, anemia común
+- Marks SL, Kook PH, Papich MG, Tolbert MK, Willard MD. ACVIM consensus statement: Support for rational administration of gastrointestinal protectants to dogs and cats. J Vet Intern Med. 2018;32(6):1823-1840 · PMID:30378711; PMCID:PMC6271318; DOI:10.1111/jvim.15337 · consenso ACVIM sobre protectores gastrointestinales
+
+## GEN-GAS-315 · Linfangiectasia
+
+*fuera del motor · estado: revisado*
+
+**Signos clínicos (columna J nueva).** Diarrea crónica, frecuente (67 %; Simmerson 2014, Yorkshire Terrier); Ascitis o Distensión abdominal, común (37 %); Vómito, común (37 %); Dificultad respiratoria por derrame pleural, común (27 %); Pérdida de peso, sin cifra publicada; Anorexia o hiporexia y Letargo, sin cifra publicada (Kull 2001); Edema de uno o más miembros, sin cifra publicada; perro adulto (media 8,3 años; Kull 2001), Yorkshire Terrier, más en hembras (20 de 30; Simmerson 2014)
+
+**Reseña típica.** Perro adulto a mayor (media 8,3 años; Kull 2001); Yorkshire Terrier con mediana de 7 años y predominio de hembras (20/30; Simmerson 2014). No se encontró respaldo para el Basenji del Excel en las fuentes revisadas. Rara en gato.
+
+**Anamnesis clave.** Diarrea crónica o intermitente, abdomen que crece, edema de miembros, dificultad respiratoria, adelgazamiento con apetito variable; a veces sin diarrea; tratamientos previos sin respuesta.
+
+**Signos de presentación.** Diarrea crónica con abdomen distendido por ascitis o dificultad respiratoria por derrame pleural (Simmerson 2014).
+
+**Examen físico.** Deshidratación, ascitis (onda de fluido) y dolor a la palpación abdominal (Kull 2001); edema en declive; silencio ventral a la auscultación si hay derrame pleural; condición corporal y muscular baja; posibles temblores por hipocalcemia (sin cifra publicada).
+
+**Signos discriminantes.** 1) Ascitis o edema con condición corporal baja en perro de raza pequeña (Yorkshire). 2) Diarrea crónica (puede faltar). 3) Panhipoproteinemia con hipocolesterolemia y linfopenia, sin proteinuria.
+
+**Diferenciales y cómo separarlos.** Nefropatía perdedora de proteínas: proteinuria marcada, globulinas normales; Insuficiencia hepática: hipoalbuminemia con ácidos biliares altos, urea baja, ictericia; Enfermedad inflamatoria intestinal sin pérdida de proteínas: albúmina normal; Insuficiencia cardíaca derecha: venas yugulares distendidas, soplo; Hipoadrenocorticismo: Na/K bajo.
+
+**Laboratorio e imagen esperados.** Panhipoproteinemia, hipocolesterolemia, linfopenia, hipocalcemia iónica e hipoalbuminemia (la gravedad de la hipoalbuminemia se correlaciona con la histología; Kull 2001); ecografía con alteraciones intestinales (8 de 12) y derrame peritoneal (7 de 12; Kull 2001), estrías hiperecoicas mucosas; biopsia con dilatación de quilíferos.
+
+**Claves del motor.** diar, ascitis, dist, vom, disn, pesop, anor, letar, edmiem; dur=d3; pt=baja; ausc=sv; eco=efus; edmq=varios
+
+**Notas para el motor.** No está en el motor como código propio; es una causa de Enteropatía Perdedora de Proteínas (GEN-GAS-270), que sí está.
+
+**Signos sin clave en el motor.** Condición muscular baja; Tetania o temblores por hipocalcemia
+
+**Referencias.**
+
+- Kull PA, Hess RS, Craig LE, Saunders HM, Washabau RJ. Clinical, clinicopathologic, radiographic, and ultrasonographic characteristics of intestinal lymphangiectasia in dogs: 17 cases (1996-1998). J Am Vet Med Assoc. 2001;219(2):197-202 · PMID:11469575; DOI:10.2460/javma.2001.219.197 · edad, signos, hallazgos de examen, laboratorio e imagen
+- Simmerson SM, Armstrong PJ, Wünschmann A, Jessen CR, Crews LJ, Washabau RJ. Clinical features, intestinal histopathology, and outcome in protein-losing enteropathy in Yorkshire Terrier dogs. J Vet Intern Med. 2014;28(2):331-337 · PMID:24467282; PMCID:PMC4857982; DOI:10.1111/jvim.12291 · frecuencias de signos, sexo y edad en Yorkshire Terrier
+
+## GEN-TRA-460 · Prolapso Rectal
+
+*fuera del motor · estado: revisado con poca evidencia; para validar por la Dirección*
+
+**Signos clínicos (columna J nueva).** Masa tubular roja que protruye del ano, sin cifra publicada; No defeca o tenesmo, sin cifra publicada; Diarrea (causa frecuente del esfuerzo), sin cifra publicada; sangrado rectal o Diarrea con sangre fresca, sin cifra publicada; Se arrastra o se lame la zona anal, sin cifra publicada; dolor perianal, sin cifra publicada; cachorro o gatito no desparasitado o con enteritis; adulto con tenesmo crónico
+
+**Reseña típica.** Perro y gato; sin series publicadas con reseña. Más probable en cachorros o gatitos con parasitosis intestinal o enteritis (parvovirus en no vacunados) y en adultos con tenesmo por enfermedad rectal, perineal, prostática o urinaria (sin cifra publicada).
+
+**Anamnesis clave.** Esfuerzo prolongado para defecar u orinar; diarrea, parásitos, cachorro sin desparasitar o sin vacunar; parto o distocia reciente; prolapsos previos (recurrente).
+
+**Signos de presentación.** Masa que sale por el ano, sangrado y esfuerzo (sin cifra publicada).
+
+**Examen físico.** Masa cilíndrica de mucosa rectal; valorar color (rosada y húmeda viable; negra, fría o ulcerada necrosada); pasar una sonda roma entre la masa y el ano: si no hay fondo de saco es prolapso rectal, si la sonda avanza es intususcepción prolapsada; temperatura, deshidratación y dolor; próstata en machos enteros.
+
+**Signos discriminantes.** 1) Masa tubular que protruye del ano sin fondo de saco al pasar una sonda. 2) Tenesmo previo (diarrea, parásitos, parto o enfermedad prostática). 3) Cachorro o gatito con enteritis.
+
+**Diferenciales y cómo separarlos.** Intususcepción prolapsada: la sonda avanza entre la masa y el ano, signos de obstrucción; Neoplasia o pólipo rectal: masa pedunculada, perro mayor; Prolapso de sacos anales o hernia perineal: aumento de volumen lateral, no circunferencial; Prolapso vaginal o uretral: origen en vulva o pene; Fístula perianal: úlceras y tractos sin masa protruida.
+
+**Laboratorio e imagen esperados.** Coproparasitológico y prueba de parvovirus en cachorros; ecografía abdominal para descartar intususcepción o masa; tacto rectal y palpación prostática; la recurrencia es un problema descrito en perros y gatos (Popovitch 1994; Guadalupi 2024).
+
+**Claves del motor.** nodef, diar, hemq, arrastre, dabd, vom; desp=no/cri; contagio=si; virq=ppos; edad=e0/e1
+
+**Notas para el motor.** No está en el motor. Falta un signo para «masa que protruye del ano» (masagen es genital y perin es lateral).
+
+**Signos sin clave en el motor.** Masa tubular que protruye del ano; Mucosa rectal necrótica
+
+**Referencias.**
+
+- Popovitch CA, Holt D, Bright R. Colopexy as a treatment for rectal prolapse in dogs and cats: a retrospective study of 14 cases. Vet Surg. 1994;23(2):115-118 · PMID:8191670; DOI:10.1111/j.1532-950x.1994.tb00455.x · prolapso recurrente en perros y gatos
+- Guadalupi M, Piemontese C, Stabile M, Dizonno R, Staffieri F, Lacitignola L. Total Laparoscopic Colopexy for the Treatment of Recurrent Rectal Prolapses in Three Cats. Vet Sci. 2024;11(8):355 · PMID:39195809; PMCID:PMC11359361; DOI:10.3390/vetsci11080355 · prolapso recurrente en gatos
+
+## GEN-GAS-193 · Síndrome de Mala Absorción
+
+*fuera del motor · estado: revisado con poca evidencia; para validar por la Dirección*
+
+**Signos clínicos (columna J nueva).** Pérdida de peso, frecuente (91 % en gatos con insuficiencia pancreática exocrina; Xenoulis 2016); Diarrea crónica voluminosa o heces sin forma, frecuente (62 % heces sin forma, 28 % acuosa; Xenoulis 2016); pelaje de mala calidad, común (50 %); Anorexia o hiporexia, común (45 %) o polifagia, común (42 %); Letargo, común (40 %); Vómito, ocasional (19 %); perro joven de raza predispuesta (Pastor Alemán, Collie, Chow Chow) o perro y gato adulto con enteropatía crónica
+
+**Reseña típica.** Perro y gato. Síndrome, no diagnóstico final: causas digestivas (enteropatía inflamatoria crónica, linfangiectasia, linfoma) o pancreáticas (insuficiencia pancreática exocrina). En perro, la insuficiencia pancreática exocrina se asocia a Chow Chow, Cavalier King Charles, Collie de pelo largo y Pastor Alemán, con diagnóstico a menor edad en Chow (mediana 16 meses) y Pastor Alemán (36 meses) (Batchelor 2007). En gato, mediana 7,7 años, condición corporal mediana 3/9 (Xenoulis 2016).
+
+**Anamnesis clave.** Diarrea de más de 3 semanas, heces voluminosas, pálidas o grasosas, apetito aumentado con adelgazamiento, coprofagia; dietas y desparasitaciones previas sin respuesta completa.
+
+**Signos de presentación.** Adelgazamiento progresivo con diarrea crónica; urgencia si hay deshidratación, ascitis o edema por hipoalbuminemia (sin cifra publicada).
+
+**Examen físico.** Condición corporal baja (mediana 3/9 en gatos; Xenoulis 2016) y muscular baja; pelaje opaco o grasoso alrededor del ano; asas engrosadas a la palpación (enteropatía o linfoma); ascitis o edema si hay pérdida de proteínas; temperatura normal.
+
+**Signos discriminantes.** 1) Pérdida de peso con apetito conservado o aumentado. 2) Diarrea de intestino delgado (voluminosa, sin tenesmo ni moco). 3) TLI baja (pancreática) frente a TLI normal con hipoalbuminemia o asas engrosadas (intestinal).
+
+**Diferenciales y cómo separarlos.** Insuficiencia pancreática exocrina: polifagia, heces voluminosas y pálidas, TLI baja; Enteropatía inflamatoria crónica: vómito asociado, albúmina baja o normal, biopsia; Linfangiectasia o enteropatía perdedora de proteínas: ascitis o edema, panhipoproteinemia; Hipertiroidismo (gato): polifagia, taquicardia, nódulo tiroideo; Diabetes mellitus: poliuria/polidipsia y glucosuria.
+
+**Laboratorio e imagen esperados.** TLI sérica (insuficiencia pancreática exocrina), cobalamina (baja en 77 % de gatos con insuficiencia pancreática; Xenoulis 2016) y folato; albúmina, colesterol y globulinas; coproparasitológico; T4 total en gato; ecografía abdominal; biopsias intestinales si la TLI es normal (consenso ACVIM 2026).
+
+**Claves del motor.** pesop, diar, anor, letar, vom, ascitis; apet=aum/dis; dur=d3; pt=baja; palp=masa
+
+**Notas para el motor.** No está en el motor. Duplica Síndrome de Malabsorción Intestinal (GEN-GAS-356). La «polifagia» del Excel encaja sobre todo con la insuficiencia pancreática exocrina. Las frecuencias citadas son de gatos con insuficiencia pancreática; no hay series del síndrome como tal.
+
+**Signos sin clave en el motor.** Heces voluminosas, pálidas o grasosas; Polifagia con adelgazamiento; Pelaje de mala calidad; Coprofagia
+
+**Referencias.**
+
+- Xenoulis PG, Zoran DL, Fosgate GT, Suchodolski JS, Steiner JM. Feline Exocrine Pancreatic Insufficiency: A Retrospective Study of 150 Cases. J Vet Intern Med. 2016;30(6):1790-1797 · PMID:27641602; PMCID:PMC5115185; DOI:10.1111/jvim.14560 · gato: frecuencias de signos, edad, condición corporal y cobalamina
+- Batchelor DJ, Noble PJ, Cripps PJ, Taylor RH, McLean L, Leibl MA, German AJ. Breed associations for canine exocrine pancreatic insufficiency. J Vet Intern Med. 2007;21(2):207-214 · PMID:17427378; DOI:10.1892/0891-6640(2007)21[207:bafcep]2.0.co;2 · perro: razas y edades en insuficiencia pancreática exocrina
+- Heilmann RM, Jergens AE, Kathrani A, Allenspach K, Salavati Schmitz S, Priestnall SL, et al. ACVIM-endorsed statement: consensus statement and systematic review on guidelines for the diagnosis and treatment of chronic inflammatory enteropathy in dogs. J Vet Intern Med. 2026;40(1):aalaf017 · PMID:41742497; PMCID:PMC12881957; DOI:10.1093/jvimsj/aalaf017 · enteropatía inflamatoria crónica como causa intestinal
+
+## GEN-GAS-356 · Síndrome de Malabsorción Intestinal
+
+*fuera del motor · estado: revisado con poca evidencia; para validar por la Dirección*
+
+**Signos clínicos (columna J nueva).** Pérdida de peso, frecuente (91 % en gatos con insuficiencia pancreática exocrina; Xenoulis 2016); Diarrea crónica voluminosa o heces sin forma, frecuente (62 % heces sin forma, 28 % acuosa; Xenoulis 2016); pelaje de mala calidad, común (50 %); Anorexia o hiporexia, común (45 %) o polifagia, común (42 %); Letargo, común (40 %); Vómito, ocasional (19 %); perro joven de raza predispuesta (Pastor Alemán, Collie, Chow Chow) o perro y gato adulto con enteropatía crónica
+
+**Reseña típica.** Perro y gato. Síndrome, no diagnóstico final: causas digestivas (enteropatía inflamatoria crónica, linfangiectasia, linfoma) o pancreáticas (insuficiencia pancreática exocrina). En perro, la insuficiencia pancreática exocrina se asocia a Chow Chow, Cavalier King Charles, Collie de pelo largo y Pastor Alemán, con diagnóstico a menor edad en Chow (mediana 16 meses) y Pastor Alemán (36 meses) (Batchelor 2007). En gato, mediana 7,7 años, condición corporal mediana 3/9 (Xenoulis 2016).
+
+**Anamnesis clave.** Diarrea de más de 3 semanas, heces voluminosas, pálidas o grasosas, apetito aumentado con adelgazamiento, coprofagia; dietas y desparasitaciones previas sin respuesta completa.
+
+**Signos de presentación.** Adelgazamiento progresivo con diarrea crónica; urgencia si hay deshidratación, ascitis o edema por hipoalbuminemia (sin cifra publicada).
+
+**Examen físico.** Condición corporal baja (mediana 3/9 en gatos; Xenoulis 2016) y muscular baja; pelaje opaco o grasoso alrededor del ano; asas engrosadas a la palpación (enteropatía o linfoma); ascitis o edema si hay pérdida de proteínas; temperatura normal.
+
+**Signos discriminantes.** 1) Pérdida de peso con apetito conservado o aumentado. 2) Diarrea de intestino delgado (voluminosa, sin tenesmo ni moco). 3) TLI baja (pancreática) frente a TLI normal con hipoalbuminemia o asas engrosadas (intestinal).
+
+**Diferenciales y cómo separarlos.** Insuficiencia pancreática exocrina: polifagia, heces voluminosas y pálidas, TLI baja; Enteropatía inflamatoria crónica: vómito asociado, albúmina baja o normal, biopsia; Linfangiectasia o enteropatía perdedora de proteínas: ascitis o edema, panhipoproteinemia; Hipertiroidismo (gato): polifagia, taquicardia, nódulo tiroideo; Diabetes mellitus: poliuria/polidipsia y glucosuria.
+
+**Laboratorio e imagen esperados.** TLI sérica (insuficiencia pancreática exocrina), cobalamina (baja en 77 % de gatos con insuficiencia pancreática; Xenoulis 2016) y folato; albúmina, colesterol y globulinas; coproparasitológico; T4 total en gato; ecografía abdominal; biopsias intestinales si la TLI es normal (consenso ACVIM 2026).
+
+**Claves del motor.** pesop, diar, anor, letar, vom, ascitis; apet=aum/dis; dur=d3; pt=baja; palp=masa
+
+**Notas para el motor.** No está en el motor. Duplica Síndrome de Mala Absorción (GEN-GAS-193); si se conserva como intestinal, excluir la insuficiencia pancreática exocrina y asimilarlo a Enfermedad Inflamatoria Intestinal (GEN-GAS-139) o Enteropatía Perdedora de Proteínas (GEN-GAS-270).
+
+**Signos sin clave en el motor.** Heces voluminosas, pálidas o grasosas; Polifagia con adelgazamiento; Pelaje de mala calidad; Coprofagia
+
+**Referencias.**
+
+- Xenoulis PG, Zoran DL, Fosgate GT, Suchodolski JS, Steiner JM. Feline Exocrine Pancreatic Insufficiency: A Retrospective Study of 150 Cases. J Vet Intern Med. 2016;30(6):1790-1797 · PMID:27641602; PMCID:PMC5115185; DOI:10.1111/jvim.14560 · gato: frecuencias de signos, edad, condición corporal y cobalamina
+- Batchelor DJ, Noble PJ, Cripps PJ, Taylor RH, McLean L, Leibl MA, German AJ. Breed associations for canine exocrine pancreatic insufficiency. J Vet Intern Med. 2007;21(2):207-214 · PMID:17427378; DOI:10.1892/0891-6640(2007)21[207:bafcep]2.0.co;2 · perro: razas y edades en insuficiencia pancreática exocrina
+- Heilmann RM, Jergens AE, Kathrani A, Allenspach K, Salavati Schmitz S, Priestnall SL, et al. ACVIM-endorsed statement: consensus statement and systematic review on guidelines for the diagnosis and treatment of chronic inflammatory enteropathy in dogs. J Vet Intern Med. 2026;40(1):aalaf017 · PMID:41742497; PMCID:PMC12881957; DOI:10.1093/jvimsj/aalaf017 · enteropatía inflamatoria crónica como causa intestinal
+
+## GEN-GAS-303 · Síndrome del Intestino Irritable
+
+*fuera del motor · estado: revisado con poca evidencia; para validar por la Dirección*
+
+**Signos clínicos (columna J nueva).** Diarrea de intestino grueso intermitente con moco, sin cifra publicada; Diarrea con sangre fresca (hematoquecia) ocasional, sin cifra publicada; No defeca o tenesmo, sin cifra publicada; aumento de la frecuencia de defecación, sin cifra publicada; Vómito menos frecuente e intenso que la diarrea, sin cifra publicada; Dolor abdominal leve, sin cifra publicada; peso conservado; perro adulto (mediana 6 años; Leib 2000) con estrés o personalidad ansiosa
+
+**Reseña típica.** Perro adulto (mediana 6 años, mediana 13,9 kg; Leib 2000, «diarrea idiopática crónica de intestino grueso»). Gato: sin evidencia publicada encontrada.
+
+**Anamnesis clave.** Diarrea intermitente durante meses (mediana 32 semanas antes del diagnóstico; Leib 2000), con moco y sangre fresca, desencadenada por estrés (viajes, visitas, cambios en casa) o en perros de personalidad nerviosa; buen apetito y peso.
+
+**Signos de presentación.** Diarrea intermitente de intestino grueso; rara vez urgencia.
+
+**Examen físico.** Examen físico normal o dolor abdominal leve; buena condición corporal; tacto rectal sin masas, con moco.
+
+**Signos discriminantes.** 1) Diarrea crónica intermitente de intestino grueso con buen estado general y peso conservado. 2) Desencadenantes de estrés o personalidad ansiosa. 3) Hemograma, bioquímica, heces e histología colónica normales.
+
+**Diferenciales y cómo separarlos.** Colitis crónica inflamatoria: infiltrado en biopsia, a veces pérdida de peso; Parasitosis (tricúridos, Giardia): huevos o antígeno en heces; Colitis granulomatosa: Boxer o Bulldog Francés con pérdida de peso marcada; Neoplasia colorrectal: perro mayor, masa al tacto rectal; Reacción adversa al alimento: respuesta a dieta de eliminación.
+
+**Laboratorio e imagen esperados.** Hemograma y bioquímica normales; heces rara vez con parásitos; citología rectal normal o con algunos neutrófilos; colonoscopia normal o con menos folículos linfoides y mucosa histológicamente normal (Leib 2000).
+
+**Claves del motor.** diar, hemq, nodef, dabd, vom; dur=d3; desp=si
+
+**Notas para el motor.** No está en el motor. Diagnóstico de exclusión; se superpone con Colitis Crónica (GEN-GAS-248). La «rutina irregular» del Excel no tiene respaldo; la literatura menciona estrés y rasgos de personalidad.
+
+**Signos sin clave en el motor.** Moco en las heces; Desencadenado por estrés; Defecación frecuente en poca cantidad
+
+**Referencias.**
+
+- Leib MS. Treatment of chronic idiopathic large-bowel diarrhea in dogs with a highly digestible diet and soluble fiber: a retrospective review of 37 cases. J Vet Intern Med. 2000;14(1):27-32 · PMID:10668813; DOI:10.1892/0891-6640(2000)014<0027:tocilb>2.3.co;2 · edad, curso, signos, estrés y hallazgos normales de laboratorio, colonoscopia e histología
+
+## FEL-GAS-437 · Tricobezoares en Gatos
+
+*fuera del motor · estado: revisado con poca evidencia*
+
+**Signos clínicos (columna J nueva).** Vómito o arcadas con bolas de pelo, sin cifra publicada; Anorexia o hiporexia, sin cifra publicada; No defeca o tenesmo (estreñimiento), sin cifra publicada; Masa abdominal palpable en la obstrucción intestinal, frecuente (5 de 5; Barrs 1999); Letargo, sin cifra publicada; Pérdida de peso, sin cifra publicada; Prurito (se rasca, lame o muerde) o pulgas como causa, sin cifra publicada; gato de pelo largo (4 de 5; Barrs 1999)
+
+**Reseña típica.** Gato, sobre todo de pelo largo (4 de 5 en obstrucción intestinal; Barrs 1999), de cualquier edad (3 de 5 con 10 años o más, 2 menores de 4 años). En gato de pelo corto, la expulsión frecuente de bolas de pelo sugiere enfermedad subyacente (Cannon 2013).
+
+**Anamnesis clave.** Vómito frecuente de bolas de pelo, acicalamiento excesivo, prurito o pulgas (dermatitis alérgica a pulgas), enfermedad intestinal inflamatoria, ingestión de material vegetal (Barrs 1999; Cannon 2013); estreñimiento; muda estacional.
+
+**Signos de presentación.** Vómito o arcadas recurrentes con pelo; si hay obstrucción, vómito persistente, anorexia y letargo con masa abdominal palpable (Barrs 1999).
+
+**Examen físico.** Masa intestinal o gástrica firme a la palpación en obstrucción; dolor abdominal; deshidratación; examen de piel: pulgas, alopecia por lamido, dermatitis miliar; recto con heces duras con pelo.
+
+**Signos discriminantes.** 1) Vómito o arcadas con pelo en gato de pelo largo o con prurito. 2) Masa abdominal palpable con vómito persistente (obstrucción). 3) Pulgas o alopecia por lamido.
+
+**Diferenciales y cómo separarlos.** Cuerpo extraño lineal: hilo bajo la lengua, asas plegadas; Linfoma o neoplasia intestinal: gato mayor, pérdida de peso progresiva (Barrs 1999 lo destaca como confusión frecuente); Enfermedad inflamatoria intestinal: vómito y diarrea crónicos sin masa; Megacolon o estreñimiento: heces duras en colon, sin vómito con pelo; Asma felina: tos confundida con «intentar sacar bolas de pelo».
+
+**Laboratorio e imagen esperados.** Radiografía o ecografía abdominal: masa intraluminal, signos de obstrucción; laparotomía confirma el tricobezoar en obstrucción intestinal (yeyuno proximal a íleon distal; Barrs 1999).
+
+**Claves del motor.** vom, arc, anor, nodef, masaab, letar, pesop, prur, alop; especie=f; vomfreq=alta/baja; palp=masa; zonap=dorso; objeto=pos
+
+**Notas para el motor.** No está en el motor.
+
+**Signos sin clave en el motor.** Vómito con bolas de pelo; Acicalamiento excesivo; Pelo largo
+
+**Referencias.**
+
+- Barrs VR, Beatty JA, Tisdall PL, Hunt GB, Gunew M, Nicoll RG, Malik R. Intestinal obstruction by trichobezoars in five cats. J Feline Med Surg. 1999;1(4):199-207 · PMID:11714236; PMCID:PMC10822377; DOI:10.1053/jfms.1999.0042 · obstrucción intestinal por tricobezoar: masa palpable, pelo largo, edades y factores predisponentes
+- Cannon M. Hair balls in cats: a normal nuisance or a sign that something is wrong? J Feline Med Surg. 2013;15(1):21-29 · PMID:23254238; PMCID:PMC10816490; DOI:10.1177/1098612X12470342 · bolas de pelo como indicador de enfermedad subyacente en gatos de pelo corto
