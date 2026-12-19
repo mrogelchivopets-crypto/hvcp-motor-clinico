@@ -1,0 +1,1529 @@
+{
+ "lab": {
+  "taquic": "Taquicardia (frecuencia cardíaca alta)",
+  "polaq": "Orina muchas veces y poca cantidad (polaquiuria)",
+  "estorn": "Estornudos",
+  "propio": "Déficits propioceptivos (arrastra la pata o apoya el dorso)",
+  "ceguera": "Ceguera o pérdida de visión (choca con objetos)",
+  "hifema": "Sangre o turbidez dentro del ojo (hifema o uveítis)",
+  "horner": "Síndrome de Horner (pupila pequeña, párpado caído y tercer párpado de un lado)",
+  "miocl": "Mioclonías (sacudidas musculares rítmicas)"
+ },
+ "dx": [
+  {
+   "id": "parvo",
+   "c": "PER-INF-GAS-001",
+   "n": "Parvovirosis canina",
+   "k": [],
+   "s": {},
+   "r": []
+  },
+  {
+   "id": "panleuco",
+   "c": "FEL-INF-350",
+   "n": "Panleucopenia felina",
+   "k": [],
+   "s": {},
+   "r": []
+  },
+  {
+   "id": "ge_parasit",
+   "c": "GEN-GAS-070",
+   "n": "Gastroenteritis parasitaria (nematodos, cestodos)",
+   "k": [],
+   "s": {},
+   "r": []
+  },
+  {
+   "id": "giardia",
+   "c": "GEN-PAR-044",
+   "n": "Giardiasis",
+   "k": [],
+   "s": {},
+   "r": []
+  },
+  {
+   "id": "coccidio",
+   "c": "GEN-PAR-405",
+   "n": "Coccidiosis intestinal (Cystoisospora)",
+   "k": [],
+   "s": {},
+   "r": []
+  },
+  {
+   "id": "ge_aguda",
+   "c": "GEN-GAS-462",
+   "n": "Gastroenteritis aguda inespecífica / indiscreción dietética",
+   "k": [],
+   "s": {},
+   "r": []
+  },
+  {
+   "id": "shga",
+   "c": "GEN-GAS-361",
+   "n": "Síndrome de hemorragia gastrointestinal aguda (SHGA)",
+   "k": [],
+   "s": {},
+   "r": []
+  },
+  {
+   "id": "obstruc",
+   "c": "GEN-GAS-408",
+   "n": "Cuerpo extraño / obstrucción intestinal",
+   "k": [],
+   "s": {},
+   "r": []
+  },
+  {
+   "id": "dvg",
+   "c": "GEN-GAS-035",
+   "n": "Dilatación-vólvulo gástrico (DVG)",
+   "k": [],
+   "s": {},
+   "r": []
+  },
+  {
+   "id": "pancreatitis",
+   "c": "GEN-GAS-430",
+   "n": "Pancreatitis aguda",
+   "k": [],
+   "s": {},
+   "r": []
+  },
+  {
+   "id": "eii",
+   "c": "GEN-GAS-139",
+   "n": "Enteropatía crónica / enfermedad inflamatoria intestinal",
+   "k": [],
+   "s": {},
+   "r": []
+  },
+  {
+   "id": "linfoma_gi",
+   "c": "GEN-NEO-463",
+   "n": "Linfoma alimentario",
+   "k": [],
+   "s": {},
+   "r": []
+  },
+  {
+   "id": "peritonitis",
+   "c": "GEN-TRA-455",
+   "n": "Peritonitis séptica",
+   "k": [],
+   "s": {},
+   "r": []
+  },
+  {
+   "id": "intusus",
+   "c": "GEN-GAS-300",
+   "n": "Intususcepción intestinal",
+   "k": [],
+   "s": {},
+   "r": []
+  },
+  {
+   "id": "hepatopatia",
+   "c": "GEN-HEP-114",
+   "n": "Hepatopatía aguda / insuficiencia hepática",
+   "k": [],
+   "s": {},
+   "r": []
+  },
+  {
+   "id": "lipidosis",
+   "c": "FEL-HEP-MET-042",
+   "n": "Lipidosis hepática felina",
+   "k": [],
+   "s": {},
+   "r": []
+  },
+  {
+   "id": "colangitis",
+   "c": "GEN-HEP-086",
+   "n": "Colangitis / colangiohepatitis felina",
+   "k": [],
+   "s": {},
+   "r": []
+  },
+  {
+   "id": "enc_hep",
+   "c": "GEN-HEP-307",
+   "n": "Encefalopatía hepática (incluye shunt portosistémico)",
+   "k": [],
+   "s": {
+    "ceguera": 10
+   },
+   "r": []
+  },
+  {
+   "id": "cad",
+   "c": "GEN-END-291",
+   "n": "Cetoacidosis diabética / diabetes descompensada",
+   "k": [],
+   "s": {},
+   "r": []
+  },
+  {
+   "id": "hipoglucemia",
+   "c": "GEN-END-464",
+   "n": "Hipoglucemia (sobredosis de insulina, insulinoma, juvenil, sepsis, xilitol)",
+   "k": [],
+   "s": {
+    "ceguera": 5,
+    "miocl": 5
+   },
+   "r": []
+  },
+  {
+   "id": "addison",
+   "c": "GEN-END-203",
+   "n": "Crisis addisoniana (hipoadrenocorticismo)",
+   "k": [],
+   "s": {},
+   "r": []
+  },
+  {
+   "id": "hipotir",
+   "c": "GEN-END-441",
+   "n": "Hipotiroidismo descompensado (coma mixedematoso)",
+   "k": [],
+   "s": {},
+   "r": []
+  },
+  {
+   "id": "hipertir",
+   "c": "FEL-END-135",
+   "n": "Hipertiroidismo felino",
+   "k": [
+    "taquic"
+   ],
+   "s": {
+    "taquic": 15
+   },
+   "r": []
+  },
+  {
+   "id": "eclampsia",
+   "c": "GEN-REP-111",
+   "n": "Hipocalcemia puerperal (eclampsia)",
+   "k": [],
+   "s": {},
+   "r": []
+  },
+  {
+   "id": "ira",
+   "c": "PER-REN-SIS-013",
+   "n": "Insuficiencia renal aguda (IRA)",
+   "k": [],
+   "s": {},
+   "r": []
+  },
+  {
+   "id": "erc",
+   "c": "GEN-REN-067",
+   "n": "Enfermedad renal crónica agudizada",
+   "k": [],
+   "s": {
+    "ceguera": 5
+   },
+   "r": []
+  },
+  {
+   "id": "lepto",
+   "c": "GEN-INF-391",
+   "n": "Leptospirosis",
+   "k": [],
+   "s": {},
+   "r": []
+  },
+  {
+   "id": "obs_uret_f",
+   "c": "GEN-URI-353",
+   "n": "Obstrucción uretral felina",
+   "k": [],
+   "s": {},
+   "r": []
+  },
+  {
+   "id": "urolit_c",
+   "c": "GEN-URI-146",
+   "n": "Urolitiasis obstructiva canina",
+   "k": [
+    "polaq"
+   ],
+   "s": {
+    "polaq": 10
+   },
+   "r": []
+  },
+  {
+   "id": "itu",
+   "c": "GEN-URI-153",
+   "n": "Infección urinaria alta / pielonefritis",
+   "k": [
+    "polaq"
+   ],
+   "s": {
+    "polaq": 5
+   },
+   "r": []
+  },
+  {
+   "id": "cif",
+   "c": "GEN-URI-451",
+   "n": "Cistitis idiopática felina (no obstructiva)",
+   "k": [
+    "polaq"
+   ],
+   "s": {
+    "polaq": 15
+   },
+   "r": []
+  },
+  {
+   "id": "piometra",
+   "c": "GEN-REP-245",
+   "n": "Piometra / metritis posparto",
+   "k": [],
+   "s": {},
+   "r": []
+  },
+  {
+   "id": "uroabd",
+   "c": "GEN-URI-465",
+   "n": "Uroabdomen (ruptura de vías urinarias)",
+   "k": [],
+   "s": {},
+   "r": []
+  },
+  {
+   "id": "icc",
+   "c": "GEN-CAR-324",
+   "n": "Edema pulmonar cardiogénico (ICC izquierda)",
+   "k": [],
+   "s": {
+    "taquic": 5
+   },
+   "r": []
+  },
+  {
+   "id": "derrame",
+   "c": "GEN-RES-466",
+   "n": "Derrame pleural",
+   "k": [],
+   "s": {},
+   "r": []
+  },
+  {
+   "id": "neumotorax",
+   "c": "GEN-TRA-431",
+   "n": "Neumotórax",
+   "k": [],
+   "s": {},
+   "r": []
+  },
+  {
+   "id": "neumonia",
+   "c": "GEN-RES-166",
+   "n": "Neumonía bacteriana / por aspiración",
+   "k": [],
+   "s": {},
+   "r": []
+  },
+  {
+   "id": "asma",
+   "c": "GEN-RES-200",
+   "n": "Asma felina / bronquitis",
+   "k": [],
+   "s": {},
+   "r": []
+  },
+  {
+   "id": "vas",
+   "c": "GEN-RES-421",
+   "n": "Obstrucción de vías aéreas superiores (braquicefálico, parálisis laríngea)",
+   "k": [],
+   "s": {},
+   "r": []
+  },
+  {
+   "id": "colap_traq",
+   "c": "GEN-RES-144",
+   "n": "Colapso traqueal",
+   "k": [],
+   "s": {},
+   "r": []
+  },
+  {
+   "id": "contusion",
+   "c": "GEN-TRA-133",
+   "n": "Contusión pulmonar",
+   "k": [],
+   "s": {},
+   "r": []
+  },
+  {
+   "id": "cirdc",
+   "c": "GEN-RES-076",
+   "n": "Traqueobronquitis infecciosa canina (tos de perreras)",
+   "k": [
+    "estorn"
+   ],
+   "s": {
+    "estorn": 10
+   },
+   "r": []
+  },
+  {
+   "id": "pif",
+   "c": "FEL-INF-SIS-034",
+   "n": "Peritonitis infecciosa felina (forma efusiva)",
+   "k": [],
+   "s": {
+    "hifema": 10
+   },
+   "r": []
+  },
+  {
+   "id": "hernia_diaf",
+   "c": "GEN-CIR-317",
+   "n": "Hernia diafragmática",
+   "k": [],
+   "s": {},
+   "r": []
+  },
+  {
+   "id": "dolor_pseudo",
+   "c": "GEN-SIS-467",
+   "n": "Dolor agudo no controlado como causa de taquipnea (abdominal, vertebral o musculoesquelético)",
+   "k": [],
+   "s": {
+    "taquic": 10
+   },
+   "r": []
+  },
+  {
+   "id": "shock_hipo",
+   "c": "GEN-SIS-217",
+   "n": "Shock hipovolémico / hemorrágico",
+   "k": [],
+   "s": {
+    "taquic": 10
+   },
+   "r": []
+  },
+  {
+   "id": "sepsis",
+   "c": "GEN-SIS-285",
+   "n": "Shock séptico / SIRS",
+   "k": [],
+   "s": {
+    "taquic": 10
+   },
+   "r": []
+  },
+  {
+   "id": "anafilaxia",
+   "c": "GEN-ALR-004",
+   "n": "Anafilaxia",
+   "k": [],
+   "s": {
+    "taquic": 5
+   },
+   "r": []
+  },
+  {
+   "id": "taponamiento",
+   "c": "GEN-CAR-468",
+   "n": "Derrame pericárdico / taponamiento cardíaco",
+   "k": [],
+   "s": {
+    "taquic": 10
+   },
+   "r": []
+  },
+  {
+   "id": "hemoabd",
+   "c": "GEN-NEO-442",
+   "n": "Hemoabdomen (masa esplénica / hemangiosarcoma)",
+   "k": [],
+   "s": {
+    "taquic": 10
+   },
+   "r": []
+  },
+  {
+   "id": "tea",
+   "c": "FEL-CAR-469",
+   "n": "Tromboembolismo arterial felino",
+   "k": [],
+   "s": {},
+   "r": []
+  },
+  {
+   "id": "arritmia",
+   "c": "GEN-CAR-006",
+   "n": "Arritmia significativa",
+   "k": [
+    "taquic"
+   ],
+   "s": {
+    "taquic": 15
+   },
+   "r": []
+  },
+  {
+   "id": "ahim",
+   "c": "GEN-HEM-066",
+   "n": "Anemia hemolítica inmunomediada (AHIM)",
+   "k": [],
+   "s": {
+    "taquic": 5
+   },
+   "r": []
+  },
+  {
+   "id": "hemopar",
+   "c": "PER-INF-HEM-003",
+   "n": "Ehrlichiosis / anaplasmosis (hemoparásitos)",
+   "k": [],
+   "s": {
+    "hifema": 10
+   },
+   "r": []
+  },
+  {
+   "id": "myco_f",
+   "c": "FEL-INF-340",
+   "n": "Micoplasmosis hemotrópica felina",
+   "k": [],
+   "s": {},
+   "r": []
+  },
+  {
+   "id": "rodent",
+   "c": "GEN-TOX-196",
+   "n": "Coagulopatía por rodenticida anticoagulante",
+   "k": [],
+   "s": {
+    "hifema": 5
+   },
+   "r": []
+  },
+  {
+   "id": "epilepsia",
+   "c": "GEN-NEU-290",
+   "n": "Epilepsia idiopática (crisis en cluster / estatus)",
+   "k": [],
+   "s": {},
+   "r": []
+  },
+  {
+   "id": "estructural",
+   "c": "GEN-NEU-126",
+   "n": "Meningoencefalitis (infecciosa o inmunomediada)",
+   "k": [],
+   "s": {
+    "miocl": 5,
+    "propio": 5,
+    "ceguera": 5
+   },
+   "r": []
+  },
+  {
+   "id": "moquillo",
+   "c": "PER-INF-RES-002",
+   "n": "Moquillo canino (distemper)",
+   "k": [
+    "miocl"
+   ],
+   "s": {
+    "miocl": 25
+   },
+   "r": []
+  },
+  {
+   "id": "rabia",
+   "c": "GEN-INF-406",
+   "n": "Rabia (sospecha)",
+   "k": [],
+   "s": {},
+   "r": []
+  },
+  {
+   "id": "vestib",
+   "c": "GEN-NEU-346",
+   "n": "Síndrome vestibular periférico / idiopático",
+   "k": [],
+   "s": {
+    "horner": 10
+   },
+   "r": []
+  },
+  {
+   "id": "ivdd",
+   "c": "GEN-NEU-279",
+   "n": "Enfermedad discal intervertebral (IVDD)",
+   "k": [],
+   "s": {
+    "propio": 10,
+    "miocl": -10
+   },
+   "r": []
+  },
+  {
+   "id": "tce",
+   "c": "GEN-TRA-227",
+   "n": "Trauma craneoencefálico",
+   "k": [],
+   "s": {
+    "horner": 5
+   },
+   "r": []
+  },
+  {
+   "id": "anticolin",
+   "c": "GEN-TOX-470",
+   "n": "Intoxicación por carbamatos / organofosforados",
+   "k": [],
+   "s": {},
+   "r": []
+  },
+  {
+   "id": "metilx",
+   "c": "GEN-TOX-234",
+   "n": "Intoxicación por metilxantinas (chocolate, cafeína)",
+   "k": [
+    "taquic"
+   ],
+   "s": {
+    "taquic": 15
+   },
+   "r": []
+  },
+  {
+   "id": "aine_tox",
+   "c": "GEN-TOX-471",
+   "n": "Intoxicación por AINE (ibuprofeno, naproxeno, diclofenaco)",
+   "k": [],
+   "s": {},
+   "r": []
+  },
+  {
+   "id": "paracet",
+   "c": "GEN-TOX-472",
+   "n": "Intoxicación por paracetamol",
+   "k": [],
+   "s": {},
+   "r": []
+  },
+  {
+   "id": "permetrina",
+   "c": "GEN-TOX-473",
+   "n": "Intoxicación por permetrina en gatos",
+   "k": [],
+   "s": {},
+   "r": []
+  },
+  {
+   "id": "xilitol",
+   "c": "GEN-TOX-474",
+   "n": "Intoxicación por xilitol",
+   "k": [],
+   "s": {},
+   "r": []
+  },
+  {
+   "id": "uvas",
+   "c": "GEN-TOX-475",
+   "n": "Intoxicación por uvas o pasas",
+   "k": [],
+   "s": {},
+   "r": []
+  },
+  {
+   "id": "sapo",
+   "c": "GEN-TOX-476",
+   "n": "Intoxicación por sapo (Rhinella marina)",
+   "k": [],
+   "s": {
+    "taquic": 5
+   },
+   "r": []
+  },
+  {
+   "id": "ofidismo",
+   "c": "GEN-TOX-477",
+   "n": "Envenenamiento ofídico (vipéridos)",
+   "k": [],
+   "s": {
+    "taquic": 5
+   },
+   "r": []
+  },
+  {
+   "id": "tox_desc",
+   "c": "GEN-TOX-478",
+   "n": "Exposición tóxica no identificada",
+   "k": [],
+   "s": {
+    "taquic": 5
+   },
+   "r": []
+  },
+  {
+   "id": "politrauma",
+   "c": "PER-TRA-MIS-038",
+   "n": "Politrauma",
+   "k": [],
+   "s": {},
+   "r": []
+  },
+  {
+   "id": "mordedura",
+   "c": "GEN-TRA-479",
+   "n": "Heridas por mordedura",
+   "k": [],
+   "s": {},
+   "r": []
+  },
+  {
+   "id": "fractura",
+   "c": "GEN-TRA-480",
+   "n": "Fractura o luxación",
+   "k": [],
+   "s": {},
+   "r": []
+  },
+  {
+   "id": "golpe_calor",
+   "c": "GEN-SIS-338",
+   "n": "Golpe de calor",
+   "k": [],
+   "s": {
+    "taquic": 10
+   },
+   "r": []
+  },
+  {
+   "id": "ulcera_gi",
+   "c": "GEN-GAS-481",
+   "n": "Úlcera gastroduodenal / sangrado digestivo alto",
+   "k": [],
+   "s": {},
+   "r": []
+  },
+  {
+   "id": "temblor",
+   "c": "GEN-NEU-482",
+   "n": "Síndrome de temblor generalizado / temblores de causa no identificada",
+   "k": [],
+   "s": {},
+   "r": []
+  },
+  {
+   "id": "atresia_anal",
+   "c": "GEN-GAS-019",
+   "n": "Atresia anal (± fístula rectovaginal)",
+   "k": [],
+   "s": {},
+   "r": []
+  },
+  {
+   "id": "estrenimiento",
+   "c": "GEN-GAS-483",
+   "n": "Estreñimiento, obstipación o megacolon",
+   "k": [],
+   "s": {},
+   "r": []
+  },
+  {
+   "id": "hernia_perineal",
+   "c": "GEN-CIR-396",
+   "n": "Hernia perineal",
+   "k": [],
+   "s": {},
+   "r": []
+  },
+  {
+   "id": "miastenia",
+   "c": "GEN-NEU-331",
+   "n": "Miastenia gravis",
+   "k": [],
+   "s": {},
+   "r": []
+  },
+  {
+   "id": "megaesof",
+   "c": "GEN-GAS-210",
+   "n": "Megaesófago",
+   "k": [],
+   "s": {},
+   "r": []
+  },
+  {
+   "id": "esofagitis",
+   "c": "GEN-GAS-318",
+   "n": "Esofagitis (reflujo, fármacos o cáusticos)",
+   "k": [],
+   "s": {},
+   "r": []
+  },
+  {
+   "id": "prostatitis",
+   "c": "GEN-REP-484",
+   "n": "Prostatitis aguda / absceso prostático",
+   "k": [],
+   "s": {
+    "polaq": 5
+   },
+   "r": []
+  },
+  {
+   "id": "hpb",
+   "c": "GEN-REP-310",
+   "n": "Hiperplasia prostática benigna",
+   "k": [],
+   "s": {},
+   "r": []
+  },
+  {
+   "id": "neo_esplen",
+   "c": "GEN-NEO-212",
+   "n": "Neoplasia esplénica / masa abdominal (hemangiosarcoma, linfoma, otros)",
+   "k": [],
+   "s": {
+    "taquic": 5
+   },
+   "r": []
+  },
+  {
+   "id": "linfoma_multi",
+   "c": "GEN-NEO-157",
+   "n": "Linfoma multicéntrico",
+   "k": [],
+   "s": {},
+   "r": []
+  },
+  {
+   "id": "neo_mam",
+   "c": "GEN-NEO-071",
+   "n": "Neoplasia mamaria",
+   "k": [],
+   "s": {},
+   "r": []
+  },
+  {
+   "id": "retro",
+   "c": "FEL-INF-065 / FEL-INF-IMM-031",
+   "n": "Retrovirosis felina (FeLV / FIV)",
+   "k": [],
+   "s": {},
+   "r": []
+  },
+  {
+   "id": "ge_bact",
+   "c": "GEN-GAS-485",
+   "n": "Gastroenteritis bacteriana (Campylobacter, Salmonella, Clostridium)",
+   "k": [],
+   "s": {},
+   "r": []
+  },
+  {
+   "id": "helico",
+   "c": "GEN-GAS-486",
+   "n": "Gastritis por Helicobacter",
+   "k": [],
+   "s": {},
+   "r": []
+  },
+  {
+   "id": "crf",
+   "c": "GEN-INF-281",
+   "n": "Complejo respiratorio felino (herpesvirus, calicivirus)",
+   "k": [
+    "estorn"
+   ],
+   "s": {
+    "estorn": 15
+   },
+   "r": []
+  },
+  {
+   "id": "distocia",
+   "c": "GEN-REP-341",
+   "n": "Distocia",
+   "k": [],
+   "s": {},
+   "r": []
+  },
+  {
+   "id": "mastitis",
+   "c": "GEN-REP-373",
+   "n": "Mastitis",
+   "k": [],
+   "s": {},
+   "r": []
+  },
+  {
+   "id": "proptosis",
+   "c": "GEN-OFT-487",
+   "n": "Proptosis del globo ocular",
+   "k": [],
+   "s": {
+    "hifema": 5
+   },
+   "r": []
+  },
+  {
+   "id": "ulcera_corneal",
+   "c": "GEN-OFT-457",
+   "n": "Úlcera corneal",
+   "k": [],
+   "s": {},
+   "r": []
+  },
+  {
+   "id": "glaucoma",
+   "c": "PER-OFT-GLA-053",
+   "n": "Glaucoma agudo",
+   "k": [
+    "ceguera"
+   ],
+   "s": {
+    "ceguera": 15
+   },
+   "r": []
+  },
+  {
+   "id": "uveitis",
+   "c": "GEN-OFT-404",
+   "n": "Uveítis anterior",
+   "k": [
+    "hifema"
+   ],
+   "s": {
+    "hifema": 20
+   },
+   "r": []
+  },
+  {
+   "id": "tetanos",
+   "c": "GEN-INF-410",
+   "n": "Tétanos",
+   "k": [],
+   "s": {},
+   "r": []
+  },
+  {
+   "id": "prn",
+   "c": "GEN-NEU-488",
+   "n": "Polirradiculoneuritis / parálisis flácida aguda (incluye parálisis por garrapata)",
+   "k": [],
+   "s": {},
+   "r": []
+  },
+  {
+   "id": "ce_esof",
+   "c": "GEN-GAS-489",
+   "n": "Cuerpo extraño esofágico",
+   "k": [],
+   "s": {},
+   "r": []
+  },
+  {
+   "id": "torsion_esp",
+   "c": "GEN-TRA-397",
+   "n": "Torsión esplénica",
+   "k": [],
+   "s": {},
+   "r": []
+  },
+  {
+   "id": "enpc",
+   "c": "GEN-RES-490",
+   "n": "Edema pulmonar no cardiogénico",
+   "k": [],
+   "s": {},
+   "r": []
+  },
+  {
+   "id": "ivermectina",
+   "c": "GEN-TOX-491",
+   "n": "Intoxicación por lactonas macrocíclicas (ivermectina, doramectina)",
+   "k": [],
+   "s": {
+    "ceguera": 15
+   },
+   "r": []
+  },
+  {
+   "id": "thc",
+   "c": "GEN-TOX-492",
+   "n": "Intoxicación por marihuana (THC)",
+   "k": [],
+   "s": {
+    "taquic": 10
+   },
+   "r": []
+  },
+  {
+   "id": "etilenglicol",
+   "c": "GEN-TOX-493",
+   "n": "Intoxicación por etilenglicol (anticongelante)",
+   "k": [],
+   "s": {},
+   "r": []
+  },
+  {
+   "id": "micotox",
+   "c": "GEN-TOX-494",
+   "n": "Intoxicación por micotoxinas tremorgénicas (basura, comida en descomposición)",
+   "k": [],
+   "s": {
+    "taquic": 5
+   },
+   "r": []
+  },
+  {
+   "id": "metaldehido",
+   "c": "GEN-TOX-495",
+   "n": "Intoxicación por metaldehído (cebo para caracoles)",
+   "k": [],
+   "s": {
+    "taquic": 10
+   },
+   "r": []
+  },
+  {
+   "id": "retencion",
+   "c": "GEN-URI-497",
+   "n": "Retención urinaria neurogénica / vejiga neurogénica",
+   "k": [],
+   "s": {},
+   "r": []
+  },
+  {
+   "id": "neo_uri",
+   "c": "GEN-NEO-498",
+   "n": "Neoplasia de vías urinarias (carcinoma urotelial, linfoma)",
+   "k": [
+    "polaq"
+   ],
+   "s": {
+    "polaq": 10
+   },
+   "r": []
+  },
+  {
+   "id": "linfoma_med",
+   "c": "GEN-NEO-496",
+   "n": "Linfoma mediastínico / neoplasia torácica",
+   "k": [],
+   "s": {},
+   "r": []
+  },
+  {
+   "id": "lyme",
+   "c": "GEN-INF-024",
+   "n": "Borreliosis (enfermedad de Lyme) / nefritis de Lyme",
+   "k": [],
+   "s": {},
+   "r": []
+  },
+  {
+   "id": "dirofil",
+   "c": "GEN-PAR-190",
+   "n": "Dirofilariasis (gusano del corazón)",
+   "k": [],
+   "s": {},
+   "r": []
+  },
+  {
+   "id": "periodontal",
+   "c": "GEN-DEN-039",
+   "n": "Enfermedad periodontal (incluye absceso dental y fístula oronasal)",
+   "k": [],
+   "s": {
+    "estorn": 5
+   },
+   "r": []
+  },
+  {
+   "id": "estom_urem",
+   "c": "GEN-DEN-499",
+   "n": "Estomatitis urémica (descartar ERC o IRA)",
+   "k": [],
+   "s": {},
+   "r": []
+  },
+  {
+   "id": "ce_oral",
+   "c": "GEN-DEN-500",
+   "n": "Cuerpo extraño oral o estrangulación lingual",
+   "k": [],
+   "s": {},
+   "r": []
+  },
+  {
+   "id": "quem_oral",
+   "c": "GEN-DEN-501",
+   "n": "Quemadura oral eléctrica o cáustica",
+   "k": [],
+   "s": {},
+   "r": []
+  },
+  {
+   "id": "calici",
+   "c": "GEN-INF-351",
+   "n": "Calicivirus felino (úlceras orales agudas)",
+   "k": [],
+   "s": {
+    "estorn": 10
+   },
+   "r": []
+  },
+  {
+   "id": "gecf",
+   "c": "GEN-DEN-502",
+   "n": "Gingivoestomatitis crónica felina",
+   "k": [],
+   "s": {},
+   "r": []
+  },
+  {
+   "id": "neo_oral",
+   "c": "GEN-NEO-503",
+   "n": "Neoplasia oral (melanoma, carcinoma escamoso, fibrosarcoma, épulis)",
+   "k": [],
+   "s": {},
+   "r": []
+  },
+  {
+   "id": "absceso",
+   "c": "GEN-TRA-436",
+   "n": "Absceso subcutáneo o por mordedura",
+   "k": [],
+   "s": {},
+   "r": []
+  },
+  {
+   "id": "saco_anal",
+   "c": "GEN-DER-176",
+   "n": "Absceso o saculitis de sacos anales (perianal)",
+   "k": [],
+   "s": {},
+   "r": []
+  },
+  {
+   "id": "dapp",
+   "c": "GEN-DER-440",
+   "n": "Dermatitis alérgica por pulgas",
+   "k": [],
+   "s": {},
+   "r": []
+  },
+  {
+   "id": "sarna",
+   "c": "GEN-DER-058",
+   "n": "Sarna sarcóptica",
+   "k": [],
+   "s": {},
+   "r": []
+  },
+  {
+   "id": "pioderma",
+   "c": "GEN-DER-155",
+   "n": "Pioderma (superficial o profunda)",
+   "k": [],
+   "s": {},
+   "r": []
+  },
+  {
+   "id": "alergia_piel",
+   "c": "GEN-DER-034",
+   "n": "Dermatitis alérgica (atópica o alimentaria)",
+   "k": [],
+   "s": {},
+   "r": []
+  },
+  {
+   "id": "tina",
+   "c": "GEN-DER-327",
+   "n": "Dermatofitosis (tiña)",
+   "k": [],
+   "s": {},
+   "r": []
+  },
+  {
+   "id": "miasis",
+   "c": "GEN-DER-348",
+   "n": "Miasis cutánea (gusanera)",
+   "k": [],
+   "s": {},
+   "r": []
+  },
+  {
+   "id": "cruzado",
+   "c": "GEN-MUS-504",
+   "n": "Ruptura de ligamento cruzado craneal",
+   "k": [],
+   "s": {},
+   "r": []
+  },
+  {
+   "id": "artrosis",
+   "c": "GEN-MUS-016",
+   "n": "Artrosis u osteoartritis",
+   "k": [],
+   "s": {},
+   "r": []
+  },
+  {
+   "id": "osteosarcoma",
+   "c": "GEN-NEO-378",
+   "n": "Osteosarcoma (neoplasia ósea)",
+   "k": [],
+   "s": {},
+   "r": []
+  },
+  {
+   "id": "poliartritis",
+   "c": "GEN-MUS-252",
+   "n": "Poliartritis (inmunomediada o infecciosa)",
+   "k": [],
+   "s": {},
+   "r": []
+  },
+  {
+   "id": "artritis_sep",
+   "c": "GEN-MUS-330",
+   "n": "Artritis séptica",
+   "k": [],
+   "s": {},
+   "r": []
+  },
+  {
+   "id": "muerte_fetal",
+   "c": "GEN-REP-505",
+   "n": "Muerte fetal",
+   "k": [],
+   "s": {},
+   "r": []
+  },
+  {
+   "id": "maceracion",
+   "c": "GEN-REP-506",
+   "n": "Maceración fetal (feto muerto con infección uterina)",
+   "k": [],
+   "s": {},
+   "r": []
+  },
+  {
+   "id": "metritis",
+   "c": "GEN-REP-343",
+   "n": "Metritis (posparto, posaborto o tras la monta)",
+   "k": [],
+   "s": {},
+   "r": []
+  },
+  {
+   "id": "abs_carn",
+   "c": "GEN-DEN-507",
+   "n": "Absceso del cuarto premolar superior (muela carnicera)",
+   "k": [],
+   "s": {},
+   "r": []
+  },
+  {
+   "id": "bronq_cron",
+   "c": "GEN-RES-384",
+   "n": "Bronquitis crónica canina",
+   "k": [],
+   "s": {},
+   "r": []
+  },
+  {
+   "id": "barro_biliar",
+   "c": "GEN-HEP-023",
+   "n": "Barro biliar, mucocele o colecistitis",
+   "k": [],
+   "s": {},
+   "r": []
+  },
+  {
+   "id": "urolit_f",
+   "c": "GEN-URI-335",
+   "n": "Urolitiasis vesical o sedimento urinario felino (cristaluria)",
+   "k": [
+    "polaq"
+   ],
+   "s": {
+    "polaq": 10
+   },
+   "r": []
+  },
+  {
+   "id": "isq",
+   "c": "GEN-CIR-508",
+   "n": "Infección del sitio quirúrgico (incisional)",
+   "k": [],
+   "s": {},
+   "r": []
+  },
+  {
+   "id": "dehisc",
+   "c": "GEN-CIR-509",
+   "n": "Dehiscencia de la herida quirúrgica (piel o subcutáneo)",
+   "k": [],
+   "s": {},
+   "r": []
+  },
+  {
+   "id": "evisc",
+   "c": "GEN-CIR-510",
+   "n": "Evisceración (dehiscencia de la pared abdominal)",
+   "k": [],
+   "s": {},
+   "r": []
+  },
+  {
+   "id": "seroma",
+   "c": "GEN-CIR-511",
+   "n": "Seroma de la herida quirúrgica",
+   "k": [],
+   "s": {},
+   "r": []
+  },
+  {
+   "id": "hernia_inc",
+   "c": "GEN-CIR-512",
+   "n": "Hernia incisional (eventración)",
+   "k": [],
+   "s": {},
+   "r": []
+  },
+  {
+   "id": "hem_posq",
+   "c": "GEN-CIR-513",
+   "n": "Hemorragia posquirúrgica (hemoabdomen o sangrado de la herida)",
+   "k": [],
+   "s": {},
+   "r": []
+  },
+  {
+   "id": "vendaje",
+   "c": "GEN-CIR-514",
+   "n": "Lesión por vendaje (isquemia o presión)",
+   "k": [],
+   "s": {},
+   "r": []
+  },
+  {
+   "id": "ovrem",
+   "c": "GEN-REP-515",
+   "n": "Síndrome de ovario remanente",
+   "k": [],
+   "s": {},
+   "r": []
+  },
+  {
+   "id": "piom_munon",
+   "c": "GEN-REP-516",
+   "n": "Piometra del muñón uterino",
+   "k": [],
+   "s": {},
+   "r": []
+  },
+  {
+   "id": "lig_ureter",
+   "c": "GEN-URI-517",
+   "n": "Ligadura o lesión del uréter durante la cirugía",
+   "k": [],
+   "s": {},
+   "r": []
+  },
+  {
+   "id": "tvt",
+   "c": "GEN-NEO-423",
+   "n": "Tumor venéreo transmisible (TVT)",
+   "k": [],
+   "s": {},
+   "r": []
+  },
+  {
+   "id": "ce_gi",
+   "c": "GEN-GAS-518",
+   "n": "Cuerpo extraño gastrointestinal sin obstrucción",
+   "k": [],
+   "s": {},
+   "r": []
+  },
+  {
+   "id": "coral",
+   "c": "GEN-TOX-519",
+   "n": "Envenenamiento por serpiente coral (elápido)",
+   "k": [],
+   "s": {},
+   "r": []
+  },
+  {
+   "id": "escorp",
+   "c": "GEN-TOX-520",
+   "n": "Escorpionismo (picadura de alacrán)",
+   "k": [],
+   "s": {
+    "taquic": 10
+   },
+   "r": []
+  },
+  {
+   "id": "himen",
+   "c": "GEN-TOX-521",
+   "n": "Picaduras de abejas, avispas u hormigas (himenópteros)",
+   "k": [],
+   "s": {},
+   "r": []
+  },
+  {
+   "id": "arana",
+   "c": "GEN-TOX-522",
+   "n": "Araneísmo (viuda negra o araña reclusa)",
+   "k": [],
+   "s": {
+    "taquic": 5
+   },
+   "r": []
+  },
+  {
+   "id": "vaginitis",
+   "c": "GEN-REP-523",
+   "n": "Vaginitis / vulvovaginitis",
+   "k": [],
+   "s": {},
+   "r": []
+  },
+  {
+   "id": "malassezia",
+   "c": "GEN-DER-334",
+   "n": "Dermatitis por Malassezia",
+   "k": [],
+   "s": {},
+   "r": []
+  },
+  {
+   "id": "herida_lac",
+   "c": "GEN-TRA-524",
+   "n": "Herida por corte, laceración o punción (no por mordedura)",
+   "k": [],
+   "s": {},
+   "r": []
+  },
+  {
+   "id": "prolapso_3p",
+   "c": "GEN-OFT-416",
+   "n": "Prolapso de la glándula del tercer párpado («cherry eye»)",
+   "k": [],
+   "s": {},
+   "r": []
+  },
+  {
+   "id": "conjuntivitis",
+   "c": "GEN-OFT-030",
+   "n": "Conjuntivitis",
+   "k": [],
+   "s": {
+    "estorn": 5
+   },
+   "r": []
+  },
+  {
+   "id": "neo_ocular",
+   "c": "GEN-NEO-528",
+   "n": "Neoplasia ocular o periocular (párpado, conjuntiva, tercer párpado u órbita)",
+   "k": [],
+   "s": {},
+   "r": []
+  },
+  {
+   "id": "edema_obs",
+   "c": "GEN-CAR-529",
+   "n": "Edema de miembro por obstrucción linfática o venosa (neoplasia, linfedema, trombosis o vendaje)",
+   "k": [],
+   "s": {},
+   "r": []
+  },
+  {
+   "id": "hipoalb",
+   "c": "GEN-GAS-270",
+   "n": "Edema por hipoalbuminemia (enteropatía o nefropatía perdedora de proteínas, hepatopatía)",
+   "k": [],
+   "s": {},
+   "r": []
+  },
+  {
+   "id": "avulsion",
+   "c": "GEN-TRA-525",
+   "n": "Avulsión de piel («degloving»)",
+   "k": [],
+   "s": {},
+   "r": []
+  },
+  {
+   "id": "quemadura",
+   "c": "GEN-TRA-526",
+   "n": "Quemadura de piel (térmica, química o eléctrica)",
+   "k": [],
+   "s": {},
+   "r": []
+  },
+  {
+   "id": "necrosis_piel",
+   "c": "GEN-DER-527",
+   "n": "Necrosis cutánea (vasculitis, reacción a fármacos, eritema multiforme o necrólisis epidérmica)",
+   "k": [],
+   "s": {},
+   "r": []
+  },
+  {
+   "id": "cistitis",
+   "c": "GEN-URI-027",
+   "n": "Cistitis bacteriana (infección urinaria baja)",
+   "k": [
+    "polaq"
+   ],
+   "s": {
+    "polaq": 20
+   },
+   "r": []
+  },
+  {
+   "id": "babesia",
+   "c": "GEN-HEM-020",
+   "n": "Babesiosis",
+   "k": [],
+   "s": {},
+   "r": []
+  },
+  {
+   "id": "fract_mand",
+   "c": "GEN-TRA-195",
+   "n": "Fractura mandibular o maxilar",
+   "k": [],
+   "s": {},
+   "r": []
+  },
+  {
+   "id": "neo_intracr",
+   "c": "GEN-NEO-530",
+   "n": "Neoplasia intracraneal",
+   "k": [],
+   "s": {
+    "propio": 5,
+    "ceguera": 5
+   },
+   "r": []
+  }
+ ]
+}

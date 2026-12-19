@@ -1,0 +1,1287 @@
+[
+ {
+  "codigo": "GEN-INF-351",
+  "nombre": "Calicivirus Felino",
+  "agregadas": [
+   "estorn"
+  ],
+  "por_columna_Z": [
+   "estorn"
+  ],
+  "por_peso_del_motor": [],
+  "salen_de_Z": [
+   "Estornudos"
+  ],
+  "quedan_en_Z": []
+ },
+ {
+  "codigo": "GEN-INF-281",
+  "nombre": "Complejo Respiratorio Felino",
+  "agregadas": [
+   "estorn"
+  ],
+  "por_columna_Z": [
+   "estorn"
+  ],
+  "por_peso_del_motor": [],
+  "salen_de_Z": [
+   "Estornudos"
+  ],
+  "quedan_en_Z": []
+ },
+ {
+  "codigo": "PER-INF-HEM-003",
+  "nombre": "Ehrlichiosis Canina",
+  "agregadas": [
+   "hifema"
+  ],
+  "por_columna_Z": [
+   "hifema"
+  ],
+  "por_peso_del_motor": [],
+  "salen_de_Z": [
+   "Uveítis o hifema"
+  ],
+  "quedan_en_Z": []
+ },
+ {
+  "codigo": "GEN-INF-359",
+  "nombre": "Histoplasmosis",
+  "agregadas": [
+   "hifema"
+  ],
+  "por_columna_Z": [
+   "hifema"
+  ],
+  "por_peso_del_motor": [],
+  "salen_de_Z": [
+   "Uveítis o coriorretinitis"
+  ],
+  "quedan_en_Z": [
+   "Coriorretinitis"
+  ]
+ },
+ {
+  "codigo": "GEN-INF-432",
+  "nombre": "Micosis Sistémica",
+  "agregadas": [
+   "hifema"
+  ],
+  "por_columna_Z": [
+   "hifema"
+  ],
+  "por_peso_del_motor": [],
+  "salen_de_Z": [
+   "Uveítis o coriorretinitis"
+  ],
+  "quedan_en_Z": [
+   "Coriorretinitis"
+  ]
+ },
+ {
+  "codigo": "PER-INF-RES-002",
+  "nombre": "Moquillo Canino",
+  "agregadas": [
+   "miocl"
+  ],
+  "por_columna_Z": [
+   "miocl"
+  ],
+  "por_peso_del_motor": [],
+  "salen_de_Z": [
+   "Mioclonías (contracciones musculares rítmicas)"
+  ],
+  "quedan_en_Z": []
+ },
+ {
+  "codigo": "FEL-INF-SIS-034",
+  "nombre": "Peritonitis Infecciosa Felina",
+  "agregadas": [
+   "hifema"
+  ],
+  "por_columna_Z": [
+   "hifema"
+  ],
+  "por_peso_del_motor": [],
+  "salen_de_Z": [
+   "Uveítis o precipitados queráticos"
+  ],
+  "quedan_en_Z": []
+ },
+ {
+  "codigo": "FEL-RES-057",
+  "nombre": "Rinotraqueítis Felina",
+  "agregadas": [
+   "estorn"
+  ],
+  "por_columna_Z": [
+   "estorn"
+  ],
+  "por_peso_del_motor": [],
+  "salen_de_Z": [
+   "Estornudos"
+  ],
+  "quedan_en_Z": []
+ },
+ {
+  "codigo": "GEN-PAR-262",
+  "nombre": "Toxoplasmosis",
+  "agregadas": [
+   "hifema"
+  ],
+  "por_columna_Z": [
+   "hifema"
+  ],
+  "por_peso_del_motor": [],
+  "salen_de_Z": [
+   "Uveítis (ojo turbio o cambio de color del iris)"
+  ],
+  "quedan_en_Z": []
+ },
+ {
+  "codigo": "GEN-RES-076",
+  "nombre": "Traqueobronquitis Infecciosa Canina",
+  "agregadas": [
+   "estorn"
+  ],
+  "por_columna_Z": [
+   "estorn"
+  ],
+  "por_peso_del_motor": [],
+  "salen_de_Z": [
+   "Estornudos"
+  ],
+  "quedan_en_Z": []
+ },
+ {
+  "codigo": "GEN-NEO-442",
+  "nombre": "Hemangiosarcoma Esplénico",
+  "agregadas": [
+   "taquic"
+  ],
+  "por_columna_Z": [
+   "taquic"
+  ],
+  "por_peso_del_motor": [],
+  "salen_de_Z": [
+   "Taquicardia"
+  ],
+  "quedan_en_Z": []
+ },
+ {
+  "codigo": "GEN-NEO-498",
+  "nombre": "Neoplasia de vías urinarias",
+  "agregadas": [
+   "polaq"
+  ],
+  "por_columna_Z": [
+   "polaq"
+  ],
+  "por_peso_del_motor": [],
+  "salen_de_Z": [
+   "Polaquiuria"
+  ],
+  "quedan_en_Z": []
+ },
+ {
+  "codigo": "GEN-NEO-212",
+  "nombre": "Neoplasia del Bazo",
+  "agregadas": [
+   "taquic"
+  ],
+  "por_columna_Z": [
+   "taquic"
+  ],
+  "por_peso_del_motor": [],
+  "salen_de_Z": [
+   "Taquicardia"
+  ],
+  "quedan_en_Z": []
+ },
+ {
+  "codigo": "GEN-NEO-419",
+  "nombre": "Neoplasia Nasal",
+  "agregadas": [
+   "estorn"
+  ],
+  "por_columna_Z": [
+   "estorn"
+  ],
+  "por_peso_del_motor": [],
+  "salen_de_Z": [
+   "Estornudos"
+  ],
+  "quedan_en_Z": []
+ },
+ {
+  "codigo": "GEN-HEM-066",
+  "nombre": "Anemia Hemolítica Inmunomediada",
+  "agregadas": [
+   "taquic"
+  ],
+  "por_columna_Z": [
+   "taquic"
+  ],
+  "por_peso_del_motor": [],
+  "salen_de_Z": [
+   "Soplo anémico con taquicardia"
+  ],
+  "quedan_en_Z": [
+   "Soplo anémico"
+  ]
+ },
+ {
+  "codigo": "GEN-HEM-132",
+  "nombre": "Anemia Regenerativa",
+  "agregadas": [
+   "taquic"
+  ],
+  "por_columna_Z": [
+   "taquic"
+  ],
+  "por_peso_del_motor": [],
+  "salen_de_Z": [
+   "Taquicardia"
+  ],
+  "quedan_en_Z": []
+ },
+ {
+  "codigo": "GEN-HEM-326",
+  "nombre": "Trombocitopenia Inmunomediada",
+  "agregadas": [
+   "hifema"
+  ],
+  "por_columna_Z": [
+   "hifema"
+  ],
+  "por_peso_del_motor": [],
+  "salen_de_Z": [
+   "Hemorragias de retina o hifema"
+  ],
+  "quedan_en_Z": [
+   "Hemorragias de retina"
+  ]
+ },
+ {
+  "codigo": "GEN-HEM-302",
+  "nombre": "Trombocitopenia Secundaria",
+  "agregadas": [
+   "hifema"
+  ],
+  "por_columna_Z": [
+   "hifema"
+  ],
+  "por_peso_del_motor": [],
+  "salen_de_Z": [
+   "Uveítis o hemorragias de retina"
+  ],
+  "quedan_en_Z": [
+   "Hemorragias de retina"
+  ]
+ },
+ {
+  "codigo": "GEN-ALR-004",
+  "nombre": "Angioedema",
+  "agregadas": [
+   "taquic"
+  ],
+  "por_columna_Z": [],
+  "por_peso_del_motor": [
+   "taquic"
+  ],
+  "salen_de_Z": [],
+  "quedan_en_Z": []
+ },
+ {
+  "codigo": "GEN-NEU-251",
+  "nombre": "Encefalitis Inmunomediada",
+  "agregadas": [
+   "propio",
+   "ceguera"
+  ],
+  "por_columna_Z": [
+   "ceguera",
+   "propio"
+  ],
+  "por_peso_del_motor": [],
+  "salen_de_Z": [
+   "Déficits propioceptivos",
+   "Ceguera aparente o déficit de amenaza"
+  ],
+  "quedan_en_Z": []
+ },
+ {
+  "codigo": "GEN-SIS-342",
+  "nombre": "Hipertermia Maligna",
+  "agregadas": [
+   "taquic"
+  ],
+  "por_columna_Z": [
+   "taquic"
+  ],
+  "por_peso_del_motor": [],
+  "salen_de_Z": [
+   "Taquicardia"
+  ],
+  "quedan_en_Z": []
+ },
+ {
+  "codigo": "FEL-END-135",
+  "nombre": "Hipertiroidismo",
+  "agregadas": [
+   "taquic"
+  ],
+  "por_columna_Z": [
+   "taquic"
+  ],
+  "por_peso_del_motor": [],
+  "salen_de_Z": [
+   "Taquicardia"
+  ],
+  "quedan_en_Z": []
+ },
+ {
+  "codigo": "GEN-END-253",
+  "nombre": "Hipocalcemia Posparto",
+  "agregadas": [
+   "taquic"
+  ],
+  "por_columna_Z": [
+   "taquic"
+  ],
+  "por_peso_del_motor": [],
+  "salen_de_Z": [
+   "Taquicardia"
+  ],
+  "quedan_en_Z": []
+ },
+ {
+  "codigo": "GEN-END-464",
+  "nombre": "Hipoglucemia",
+  "agregadas": [
+   "ceguera",
+   "miocl"
+  ],
+  "por_columna_Z": [
+   "ceguera",
+   "miocl"
+  ],
+  "por_peso_del_motor": [],
+  "salen_de_Z": [
+   "Mioclonías",
+   "Ceguera transitoria"
+  ],
+  "quedan_en_Z": []
+ },
+ {
+  "codigo": "GEN-NEU-525",
+  "nombre": "Embolismo Fibrocartilaginoso",
+  "agregadas": [
+   "propio",
+   "horner"
+  ],
+  "por_columna_Z": [
+   "horner",
+   "propio"
+  ],
+  "por_peso_del_motor": [],
+  "salen_de_Z": [
+   "Déficits propioceptivos",
+   "Síndrome de Horner"
+  ],
+  "quedan_en_Z": []
+ },
+ {
+  "codigo": "GEN-NEU-126",
+  "nombre": "Encefalitis",
+  "agregadas": [
+   "propio",
+   "ceguera",
+   "miocl"
+  ],
+  "por_columna_Z": [
+   "ceguera",
+   "miocl",
+   "propio"
+  ],
+  "por_peso_del_motor": [],
+  "salen_de_Z": [
+   "Mioclonías rítmicas (moquillo)",
+   "Déficits propioceptivos",
+   "Ceguera aparente o déficit de amenaza"
+  ],
+  "quedan_en_Z": []
+ },
+ {
+  "codigo": "GEN-NEU-279",
+  "nombre": "Herniación de Disco Intervertebral",
+  "agregadas": [
+   "propio"
+  ],
+  "por_columna_Z": [
+   "propio"
+  ],
+  "por_peso_del_motor": [],
+  "salen_de_Z": [
+   "Déficits propioceptivos"
+  ],
+  "quedan_en_Z": []
+ },
+ {
+  "codigo": "GEN-NEU-524",
+  "nombre": "Hidrocefalia",
+  "agregadas": [
+   "ceguera"
+  ],
+  "por_columna_Z": [
+   "ceguera"
+  ],
+  "por_peso_del_motor": [],
+  "salen_de_Z": [
+   "Ceguera aparente o déficit de amenaza"
+  ],
+  "quedan_en_Z": []
+ },
+ {
+  "codigo": "GEN-NEU-218",
+  "nombre": "Mielopatía Degenerativa",
+  "agregadas": [
+   "propio"
+  ],
+  "por_columna_Z": [
+   "propio"
+  ],
+  "por_peso_del_motor": [],
+  "salen_de_Z": [
+   "Déficits propioceptivos"
+  ],
+  "quedan_en_Z": []
+ },
+ {
+  "codigo": "GEN-NEU-482",
+  "nombre": "Síndrome de temblor generalizado",
+  "agregadas": [
+   "ceguera"
+  ],
+  "por_columna_Z": [
+   "ceguera"
+  ],
+  "por_peso_del_motor": [],
+  "salen_de_Z": [
+   "Déficit de amenaza"
+  ],
+  "quedan_en_Z": []
+ },
+ {
+  "codigo": "GEN-NEU-394",
+  "nombre": "Síndrome de Wobbler",
+  "agregadas": [
+   "propio"
+  ],
+  "por_columna_Z": [
+   "propio"
+  ],
+  "por_peso_del_motor": [],
+  "salen_de_Z": [
+   "Déficits propioceptivos"
+  ],
+  "quedan_en_Z": []
+ },
+ {
+  "codigo": "GEN-NEU-346",
+  "nombre": "Síndrome Vestibular Idiopático",
+  "agregadas": [
+   "horner"
+  ],
+  "por_columna_Z": [
+   "horner"
+  ],
+  "por_peso_del_motor": [],
+  "salen_de_Z": [
+   "Síndrome de Horner"
+  ],
+  "quedan_en_Z": []
+ },
+ {
+  "codigo": "GEN-NEU-439",
+  "nombre": "Subluxación Atlantoaxial",
+  "agregadas": [
+   "propio"
+  ],
+  "por_columna_Z": [
+   "propio"
+  ],
+  "por_peso_del_motor": [],
+  "salen_de_Z": [
+   "Déficits propioceptivos"
+  ],
+  "quedan_en_Z": []
+ },
+ {
+  "codigo": "GEN-OFT-026",
+  "nombre": "Cataratas",
+  "agregadas": [
+   "ceguera"
+  ],
+  "por_columna_Z": [
+   "ceguera"
+  ],
+  "por_peso_del_motor": [],
+  "salen_de_Z": [
+   "Pérdida de visión o ceguera"
+  ],
+  "quedan_en_Z": []
+ },
+ {
+  "codigo": "GEN-OFT-030",
+  "nombre": "Conjuntivitis",
+  "agregadas": [
+   "estorn"
+  ],
+  "por_columna_Z": [
+   "estorn"
+  ],
+  "por_peso_del_motor": [],
+  "salen_de_Z": [
+   "Estornudos"
+  ],
+  "quedan_en_Z": []
+ },
+ {
+  "codigo": "GEN-OFT-231",
+  "nombre": "Conjuntivitis Bacteriana",
+  "agregadas": [
+   "estorn"
+  ],
+  "por_columna_Z": [
+   "estorn"
+  ],
+  "por_peso_del_motor": [],
+  "salen_de_Z": [
+   "Estornudos"
+  ],
+  "quedan_en_Z": []
+ },
+ {
+  "codigo": "PER-OFT-GLA-053",
+  "nombre": "Glaucoma Agudo",
+  "agregadas": [
+   "ceguera"
+  ],
+  "por_columna_Z": [
+   "ceguera"
+  ],
+  "por_peso_del_motor": [],
+  "salen_de_Z": [
+   "Ceguera aguda de un ojo"
+  ],
+  "quedan_en_Z": []
+ },
+ {
+  "codigo": "GEN-OFT-487",
+  "nombre": "Proptosis del globo ocular",
+  "agregadas": [
+   "hifema"
+  ],
+  "por_columna_Z": [
+   "hifema"
+  ],
+  "por_peso_del_motor": [],
+  "salen_de_Z": [
+   "Hifema"
+  ],
+  "quedan_en_Z": []
+ },
+ {
+  "codigo": "GEN-OFT-379",
+  "nombre": "Retinopatía",
+  "agregadas": [
+   "ceguera"
+  ],
+  "por_columna_Z": [
+   "ceguera"
+  ],
+  "por_peso_del_motor": [],
+  "salen_de_Z": [
+   "Pérdida de visión o ceguera"
+  ],
+  "quedan_en_Z": []
+ },
+ {
+  "codigo": "GEN-OFT-177",
+  "nombre": "Retinopatía Hipertensiva",
+  "agregadas": [
+   "ceguera",
+   "hifema"
+  ],
+  "por_columna_Z": [
+   "ceguera",
+   "hifema"
+  ],
+  "por_peso_del_motor": [],
+  "salen_de_Z": [
+   "Pérdida de visión o ceguera",
+   "Hifema (sangre en el ojo)"
+  ],
+  "quedan_en_Z": []
+ },
+ {
+  "codigo": "GEN-OFT-062",
+  "nombre": "Traumatismo Ocular",
+  "agregadas": [
+   "hifema"
+  ],
+  "por_columna_Z": [
+   "hifema"
+  ],
+  "por_peso_del_motor": [],
+  "salen_de_Z": [
+   "Hifema (sangre en el ojo)"
+  ],
+  "quedan_en_Z": []
+ },
+ {
+  "codigo": "GEN-OFT-063",
+  "nombre": "Uveítis",
+  "agregadas": [
+   "hifema"
+  ],
+  "por_columna_Z": [
+   "hifema"
+  ],
+  "por_peso_del_motor": [],
+  "salen_de_Z": [
+   "Hifema (sangre en el ojo)"
+  ],
+  "quedan_en_Z": []
+ },
+ {
+  "codigo": "GEN-OFT-404",
+  "nombre": "Uveítis Anterior",
+  "agregadas": [
+   "hifema"
+  ],
+  "por_columna_Z": [
+   "hifema"
+  ],
+  "por_peso_del_motor": [],
+  "salen_de_Z": [
+   "Hipopion o hifema"
+  ],
+  "quedan_en_Z": []
+ },
+ {
+  "codigo": "GEN-OTO-296",
+  "nombre": "Otitis Media Crónica",
+  "agregadas": [
+   "horner"
+  ],
+  "por_columna_Z": [
+   "horner"
+  ],
+  "por_peso_del_motor": [],
+  "salen_de_Z": [
+   "Síndrome de Horner"
+  ],
+  "quedan_en_Z": []
+ },
+ {
+  "codigo": "GEN-CAR-006",
+  "nombre": "Arritmias Cardíacas",
+  "agregadas": [
+   "taquic"
+  ],
+  "por_columna_Z": [
+   "taquic"
+  ],
+  "por_peso_del_motor": [],
+  "salen_de_Z": [
+   "Taquicardia marcada"
+  ],
+  "quedan_en_Z": []
+ },
+ {
+  "codigo": "GEN-CAR-168",
+  "nombre": "Cardiomiopatía Hipertrófica Felina",
+  "agregadas": [
+   "taquic"
+  ],
+  "por_columna_Z": [
+   "taquic"
+  ],
+  "por_peso_del_motor": [],
+  "salen_de_Z": [
+   "Taquicardia marcada"
+  ],
+  "quedan_en_Z": []
+ },
+ {
+  "codigo": "GEN-CAR-468",
+  "nombre": "Derrame pericárdico / taponamiento cardíaco",
+  "agregadas": [
+   "taquic"
+  ],
+  "por_columna_Z": [
+   "taquic"
+  ],
+  "por_peso_del_motor": [],
+  "salen_de_Z": [
+   "Taquicardia con ruidos cardíacos apagados"
+  ],
+  "quedan_en_Z": [
+   "Ruidos cardíacos apagados"
+  ]
+ },
+ {
+  "codigo": "GEN-CAR-424",
+  "nombre": "Endocardiosis Valvular Mitral",
+  "agregadas": [
+   "taquic"
+  ],
+  "por_columna_Z": [
+   "taquic"
+  ],
+  "por_peso_del_motor": [],
+  "salen_de_Z": [
+   "Taquicardia marcada"
+  ],
+  "quedan_en_Z": []
+ },
+ {
+  "codigo": "GEN-CAR-413",
+  "nombre": "Hipertensión Arterial Sistémica",
+  "agregadas": [
+   "ceguera",
+   "hifema"
+  ],
+  "por_columna_Z": [
+   "ceguera",
+   "hifema"
+  ],
+  "por_peso_del_motor": [],
+  "salen_de_Z": [
+   "Ceguera súbita",
+   "Hifema"
+  ],
+  "quedan_en_Z": []
+ },
+ {
+  "codigo": "GEN-CAR-324",
+  "nombre": "Insuficiencia Cardíaca Congestiva",
+  "agregadas": [
+   "taquic"
+  ],
+  "por_columna_Z": [],
+  "por_peso_del_motor": [
+   "taquic"
+  ],
+  "salen_de_Z": [],
+  "quedan_en_Z": []
+ },
+ {
+  "codigo": "PER-CAR-VAL-020",
+  "nombre": "Insuficiencia Mitral",
+  "agregadas": [
+   "taquic"
+  ],
+  "por_columna_Z": [
+   "taquic"
+  ],
+  "por_peso_del_motor": [],
+  "salen_de_Z": [
+   "Taquicardia marcada"
+  ],
+  "quedan_en_Z": []
+ },
+ {
+  "codigo": "FEL-CAR-434",
+  "nombre": "Miocardiopatía Hipertrófica Felina",
+  "agregadas": [
+   "taquic"
+  ],
+  "por_columna_Z": [
+   "taquic"
+  ],
+  "por_peso_del_motor": [],
+  "salen_de_Z": [
+   "Taquicardia marcada"
+  ],
+  "quedan_en_Z": []
+ },
+ {
+  "codigo": "GEN-RES-013",
+  "nombre": "Bordetelosis (Tos de Perreras)",
+  "agregadas": [
+   "estorn"
+  ],
+  "por_columna_Z": [
+   "estorn"
+  ],
+  "por_peso_del_motor": [],
+  "salen_de_Z": [
+   "Estornudos"
+  ],
+  "quedan_en_Z": []
+ },
+ {
+  "codigo": "GEN-RES-041",
+  "nombre": "Estornudo Inverso",
+  "agregadas": [
+   "estorn"
+  ],
+  "por_columna_Z": [
+   "estorn"
+  ],
+  "por_peso_del_motor": [],
+  "salen_de_Z": [
+   "Estornudos"
+  ],
+  "quedan_en_Z": []
+ },
+ {
+  "codigo": "GEN-RES-263",
+  "nombre": "Neumonía Fúngica",
+  "agregadas": [
+   "hifema"
+  ],
+  "por_columna_Z": [
+   "hifema"
+  ],
+  "por_peso_del_motor": [],
+  "salen_de_Z": [
+   "Coriorretinitis o uveítis"
+  ],
+  "quedan_en_Z": [
+   "Coriorretinitis"
+  ]
+ },
+ {
+  "codigo": "GEN-RES-099",
+  "nombre": "Pólipos Nasales",
+  "agregadas": [
+   "horner"
+  ],
+  "por_columna_Z": [
+   "horner"
+  ],
+  "por_peso_del_motor": [],
+  "salen_de_Z": [
+   "Síndrome de Horner"
+  ],
+  "quedan_en_Z": []
+ },
+ {
+  "codigo": "GEN-CIR-429",
+  "nombre": "Fístula Oronasal",
+  "agregadas": [
+   "estorn"
+  ],
+  "por_columna_Z": [
+   "estorn"
+  ],
+  "por_peso_del_motor": [],
+  "salen_de_Z": [
+   "Estornudos"
+  ],
+  "quedan_en_Z": []
+ },
+ {
+  "codigo": "GEN-HEP-307",
+  "nombre": "Encefalopatía Hepática",
+  "agregadas": [
+   "ceguera"
+  ],
+  "por_columna_Z": [
+   "ceguera"
+  ],
+  "por_peso_del_motor": [],
+  "salen_de_Z": [
+   "Ceguera central con reflejos pupilares normales"
+  ],
+  "quedan_en_Z": [
+   "Reflejos pupilares normales (ceguera central)"
+  ]
+ },
+ {
+  "codigo": "GEN-URI-027",
+  "nombre": "Cistitis",
+  "agregadas": [
+   "polaq"
+  ],
+  "por_columna_Z": [
+   "polaq"
+  ],
+  "por_peso_del_motor": [],
+  "salen_de_Z": [
+   "Polaquiuria (micciones frecuentes y escasas)"
+  ],
+  "quedan_en_Z": []
+ },
+ {
+  "codigo": "GEN-URI-451",
+  "nombre": "Cistitis Idiopática Felina",
+  "agregadas": [
+   "polaq"
+  ],
+  "por_columna_Z": [
+   "polaq"
+  ],
+  "por_peso_del_motor": [],
+  "salen_de_Z": [
+   "Polaquiuria (micciones frecuentes y escasas)"
+  ],
+  "quedan_en_Z": []
+ },
+ {
+  "codigo": "FEL-URI-MET-035",
+  "nombre": "FLUTD (Síndrome Urinario Inferior Felino)",
+  "agregadas": [
+   "polaq"
+  ],
+  "por_columna_Z": [
+   "polaq"
+  ],
+  "por_peso_del_motor": [],
+  "salen_de_Z": [
+   "Polaquiuria (micciones frecuentes y escasas)"
+  ],
+  "quedan_en_Z": []
+ },
+ {
+  "codigo": "GEN-URI-153",
+  "nombre": "Infección de Vías Urinarias",
+  "agregadas": [
+   "polaq"
+  ],
+  "por_columna_Z": [
+   "polaq"
+  ],
+  "por_peso_del_motor": [],
+  "salen_de_Z": [
+   "Polaquiuria (micciones frecuentes y escasas)"
+  ],
+  "quedan_en_Z": []
+ },
+ {
+  "codigo": "GEN-REN-067",
+  "nombre": "Insuficiencia Renal Crónica (IRC)",
+  "agregadas": [
+   "ceguera"
+  ],
+  "por_columna_Z": [
+   "ceguera"
+  ],
+  "por_peso_del_motor": [],
+  "salen_de_Z": [
+   "Ceguera aguda o hemorragia retiniana (hipertensión)"
+  ],
+  "quedan_en_Z": [
+   "Hemorragia retiniana (hipertensión)"
+  ]
+ },
+ {
+  "codigo": "GEN-REP-484",
+  "nombre": "Prostatitis aguda / absceso prostático",
+  "agregadas": [
+   "polaq"
+  ],
+  "por_columna_Z": [],
+  "por_peso_del_motor": [
+   "polaq"
+  ],
+  "salen_de_Z": [],
+  "quedan_en_Z": []
+ },
+ {
+  "codigo": "GEN-URI-146",
+  "nombre": "Urolitiasis Uretral",
+  "agregadas": [
+   "polaq"
+  ],
+  "por_columna_Z": [],
+  "por_peso_del_motor": [
+   "polaq"
+  ],
+  "salen_de_Z": [],
+  "quedan_en_Z": []
+ },
+ {
+  "codigo": "GEN-URI-335",
+  "nombre": "Urolitiasis Vesical",
+  "agregadas": [
+   "polaq"
+  ],
+  "por_columna_Z": [
+   "polaq"
+  ],
+  "por_peso_del_motor": [],
+  "salen_de_Z": [
+   "Polaquiuria (micciones frecuentes y escasas)"
+  ],
+  "quedan_en_Z": []
+ },
+ {
+  "codigo": "GEN-DEN-039",
+  "nombre": "Enfermedades Periodontales",
+  "agregadas": [
+   "estorn"
+  ],
+  "por_columna_Z": [
+   "estorn"
+  ],
+  "por_peso_del_motor": [],
+  "salen_de_Z": [
+   "Estornudos al beber (fístula oronasal)"
+  ],
+  "quedan_en_Z": []
+ },
+ {
+  "codigo": "GEN-SIS-467",
+  "nombre": "Dolor agudo no controlado",
+  "agregadas": [
+   "taquic"
+  ],
+  "por_columna_Z": [
+   "taquic"
+  ],
+  "por_peso_del_motor": [],
+  "salen_de_Z": [
+   "Taquicardia"
+  ],
+  "quedan_en_Z": []
+ },
+ {
+  "codigo": "GEN-SIS-338",
+  "nombre": "Golpe de Calor",
+  "agregadas": [
+   "taquic"
+  ],
+  "por_columna_Z": [],
+  "por_peso_del_motor": [
+   "taquic"
+  ],
+  "salen_de_Z": [],
+  "quedan_en_Z": []
+ },
+ {
+  "codigo": "GEN-SIS-217",
+  "nombre": "Shock Hipovolémico",
+  "agregadas": [
+   "taquic"
+  ],
+  "por_columna_Z": [
+   "taquic"
+  ],
+  "por_peso_del_motor": [],
+  "salen_de_Z": [
+   "Taquicardia"
+  ],
+  "quedan_en_Z": []
+ },
+ {
+  "codigo": "GEN-SIS-285",
+  "nombre": "Shock Séptico",
+  "agregadas": [
+   "taquic"
+  ],
+  "por_columna_Z": [
+   "taquic"
+  ],
+  "por_peso_del_motor": [],
+  "salen_de_Z": [
+   "Taquicardia"
+  ],
+  "quedan_en_Z": []
+ },
+ {
+  "codigo": "GEN-TRA-227",
+  "nombre": "Trauma Craneoencefálico",
+  "agregadas": [
+   "horner"
+  ],
+  "por_columna_Z": [],
+  "por_peso_del_motor": [
+   "horner"
+  ],
+  "salen_de_Z": [],
+  "quedan_en_Z": []
+ },
+ {
+  "codigo": "GEN-TOX-522",
+  "nombre": "Araneísmo",
+  "agregadas": [
+   "taquic"
+  ],
+  "por_columna_Z": [
+   "taquic"
+  ],
+  "por_peso_del_motor": [],
+  "salen_de_Z": [
+   "Taquicardia"
+  ],
+  "quedan_en_Z": []
+ },
+ {
+  "codigo": "GEN-TOX-477",
+  "nombre": "Envenenamiento ofídico (vipéridos)",
+  "agregadas": [
+   "taquic"
+  ],
+  "por_columna_Z": [
+   "taquic"
+  ],
+  "por_peso_del_motor": [],
+  "salen_de_Z": [
+   "Taquicardia"
+  ],
+  "quedan_en_Z": []
+ },
+ {
+  "codigo": "GEN-TOX-520",
+  "nombre": "Escorpionismo",
+  "agregadas": [
+   "taquic"
+  ],
+  "por_columna_Z": [
+   "taquic"
+  ],
+  "por_peso_del_motor": [],
+  "salen_de_Z": [
+   "Taquicardia"
+  ],
+  "quedan_en_Z": []
+ },
+ {
+  "codigo": "GEN-TOX-478",
+  "nombre": "Exposición tóxica no identificada",
+  "agregadas": [
+   "taquic"
+  ],
+  "por_columna_Z": [
+   "taquic"
+  ],
+  "por_peso_del_motor": [],
+  "salen_de_Z": [
+   "Taquicardia"
+  ],
+  "quedan_en_Z": []
+ },
+ {
+  "codigo": "GEN-TOX-234",
+  "nombre": "Intoxicación por Alimentos",
+  "agregadas": [
+   "taquic"
+  ],
+  "por_columna_Z": [
+   "taquic"
+  ],
+  "por_peso_del_motor": [],
+  "salen_de_Z": [
+   "Taquicardia"
+  ],
+  "quedan_en_Z": []
+ },
+ {
+  "codigo": "GEN-TOX-491",
+  "nombre": "Intoxicación por lactonas macrocíclicas (ivermectina, doramectina)",
+  "agregadas": [
+   "ceguera"
+  ],
+  "por_columna_Z": [
+   "ceguera"
+  ],
+  "por_peso_del_motor": [],
+  "salen_de_Z": [
+   "Ceguera aguda (sin respuesta de amenaza)"
+  ],
+  "quedan_en_Z": []
+ },
+ {
+  "codigo": "GEN-TOX-492",
+  "nombre": "Intoxicación por marihuana (THC)",
+  "agregadas": [
+   "taquic"
+  ],
+  "por_columna_Z": [
+   "taquic"
+  ],
+  "por_peso_del_motor": [],
+  "salen_de_Z": [
+   "Taquicardia"
+  ],
+  "quedan_en_Z": []
+ },
+ {
+  "codigo": "GEN-TOX-495",
+  "nombre": "Intoxicación por metaldehído",
+  "agregadas": [
+   "taquic"
+  ],
+  "por_columna_Z": [
+   "taquic"
+  ],
+  "por_peso_del_motor": [],
+  "salen_de_Z": [
+   "Taquicardia"
+  ],
+  "quedan_en_Z": []
+ },
+ {
+  "codigo": "GEN-TOX-494",
+  "nombre": "Intoxicación por micotoxinas tremorgénicas",
+  "agregadas": [
+   "taquic"
+  ],
+  "por_columna_Z": [
+   "taquic"
+  ],
+  "por_peso_del_motor": [],
+  "salen_de_Z": [
+   "Taquicardia"
+  ],
+  "quedan_en_Z": []
+ },
+ {
+  "codigo": "GEN-TOX-473",
+  "nombre": "Intoxicación por permetrina en gatos",
+  "agregadas": [
+   "ceguera"
+  ],
+  "por_columna_Z": [
+   "ceguera"
+  ],
+  "por_peso_del_motor": [],
+  "salen_de_Z": [
+   "Ceguera transitoria"
+  ],
+  "quedan_en_Z": []
+ },
+ {
+  "codigo": "GEN-TOX-196",
+  "nombre": "Intoxicación por Rodenticidas",
+  "agregadas": [
+   "hifema"
+  ],
+  "por_columna_Z": [],
+  "por_peso_del_motor": [
+   "hifema"
+  ],
+  "salen_de_Z": [],
+  "quedan_en_Z": []
+ },
+ {
+  "codigo": "GEN-TOX-476",
+  "nombre": "Intoxicación por sapo",
+  "agregadas": [
+   "taquic"
+  ],
+  "por_columna_Z": [
+   "taquic"
+  ],
+  "por_peso_del_motor": [],
+  "salen_de_Z": [
+   "Taquicardia"
+  ],
+  "quedan_en_Z": []
+ }
+]

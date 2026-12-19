@@ -1,5 +1,23 @@
 # Historial de cambios del Motor Clínico
 
+## VetCIE-1 · 19/12/2026 · v3.5: columna Y con los signos nuevos de M67 · 09:44
+
+Pedida por la Dirección General el 19/12/2026 («actualiza la columna Y del Excel con los signos nuevos»). **No cambia el motor.**
+- **Excel:** nueva `VetCIE-1_HVCP_Clasificador_v3.5.xlsx`, subida a OneDrive `Documentos/Motor/` el 19/12/2026. La v3.4 no se editó.
+  - Se genera con `scripts/vetcie/construir_v35.py` sobre la v3.4 y `docs/vetcie/datos/m67_signos_nuevos_motor.json` (pesos de los signos nuevos en el motor 2026-12-19a).
+- **Qué se agregó:** los 8 signos de M67 (`taquic`, `polaq`, `estorn`, `propio`, `ceguera`, `hifema`, `horner`, `miocl`).
+  - Van a la columna Y («Claves del motor») de 84 filas: 91 claves en total (taquicardia 28, hifema o uveítis 15, ceguera 14, estornudos 11, polaquiuria 8, propioceptivos 7, Horner 5, mioclonías 3).
+  - Una clave entra si la columna Z de la fila nombraba el signo, o si el motor le da peso positivo en ese diagnóstico.
+  - Solo por el peso del motor entran 7: anafilaxia, ICC, golpe de calor y taquicardia; prostatitis y urolitiasis uretral, polaquiuria; trauma craneoencefálico, Horner; rodenticidas, hifema.
+- **Columna Z («Signos sin clave en el motor»):** salen los 84 ítems que ahora tienen clave.
+  - Cuando el signo nuevo los cubre solo en parte, queda lo que sigue sin clave. Por ejemplo, «Uveítis o coriorretinitis» → «Coriorretinitis», y «Soplo anémico con taquicardia» → «Soplo anémico».
+  - **No se tocan:**
+    - «Estornudo inverso», que no es el signo estornudos;
+    - la ceguera transitoria de la fase postictal (epilepsia y crisis convulsiva), que llevaría a marcar ceguera en una epilepsia.
+- **Comprobado celda por celda:** solo cambian las columnas Y y Z de esas filas y la versión del título y de la portada. Las demás columnas, hojas, el formato y las combinaciones quedan iguales.
+- **Detalle por fila:** `docs/vetcie/datos/v35_columnaY.json`.
+- `CLAUDE.md` sigue en 3.2 hasta que la Dirección valide la v3.3–v3.5.
+
 ## v8.0 — compilación 2026-12-19a · Propuestas 1–10 de la revisión de signos del VetCIE-1 v3.3 (M67) · 19/12/2026 · 08:33
 
 Autorizada por la Dirección General el 19/12/2026 («aplica las propuestas 1 a 10 al motor»), con publicación en la versión oficial. Las propuestas salen de `docs/vetcie/revision_signos_v3.3.md` (M66).
