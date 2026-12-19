@@ -1,5 +1,12 @@
 # Historial de cambios del Motor Clínico
 
+## VetCIE-1 · 19/12/2026 · v3.5 validada como versión vigente · 10:05
+
+La Dirección General validó la v3.5 el 19/12/2026 («valida la v3.5 y actualiza CLAUDE.md»).
+- `CLAUDE.md` pasa de la v3.2 a `Documentos/Motor/VetCIE-1_HVCP_Clasificador_v3.5.xlsx`, versión vigente 3.5. Es la base del motor desde ahora.
+- El Excel no se modificó: la v3.5 queda tal como se subió.
+- La columna AB («Estado de revisión») conserva los rótulos de la revisión: 87 diagnósticos «para validar por la Dirección» (M66) y GEN-NEO-530 «revisado y para validar» (M67). Cambiarlos exige una versión nueva del Excel.
+
 ## VetCIE-1 · 19/12/2026 · v3.5: columna Y con los signos nuevos de M67 · 09:44
 
 Pedida por la Dirección General el 19/12/2026 («actualiza la columna Y del Excel con los signos nuevos»). **No cambia el motor.**
