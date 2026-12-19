@@ -1,6 +1,6 @@
 # VetCIE-1 v3.3 · Revisión de signos clínicos · Capítulo 09: Enfermedades del Sistema Cardiovascular
 
-M66. 7 diagnósticos: 5 revisado, 2 revisado con poca evidencia.
+M66. 15 diagnósticos: 12 revisado, 3 revisado con poca evidencia.
 Frecuencias: frecuente > 50 %, común 20–50 %, ocasional < 20 %; «sin cifra publicada» cuando la literatura no la da.
 
 ## GEN-CAR-006 · Arritmias Cardíacas
@@ -229,3 +229,252 @@ Frecuencias: frecuente > 50 %, común 20–50 %, ocasional < 20 %; «sin cifra p
 - Smith SA, Tobias AH, Jacob KA, Fine DM, Grumbles PL. Arterial thromboembolism in cats: acute crisis in 127 cases (1992-2001) and long-term management with low-dose aspirin in 24 cases. J Vet Intern Med. 2003;17(1):73-83 · PMID:12564730; DOI:10.1892/0891-6640(2003)017<0073:aticac>2.3.co;2 · 127 gatos: razas, taquipnea 91 %, hipotermia 66 %, ausencia de función motora 66 %, aurícula izquierda grande 93 %, ICC 44 %
 - Borgeat K, Wright J, Garrod O, Payne JR, Fuentes VL. Arterial thromboembolism in 250 cats in general practice: 2004-2012. J Vet Intern Med. 2014;28(1):102-108 · PMID:24237457; PMCID:PMC4895537; DOI:10.1111/jvim.12249 · 250 gatos: sexo, edad, vómito al inicio, miembros afectados, disnea, hallazgos de auscultación, cardiopatía previa
 - Luis Fuentes V, Abbott J, Chetboul V, et al. ACVIM consensus statement guidelines for the classification, diagnosis, and management of cardiomyopathies in cats. J Vet Intern Med. 2020;34(3):1062-1077 · PMID:32243654; PMCID:PMC7255676; DOI:10.1111/jvim.15745 · miocardiopatía como causa subyacente y manejo
+
+## GEN-CAR-168 · Cardiomiopatía Hipertrófica Felina
+
+*fuera del motor · estado: revisado*
+
+**Signos clínicos (columna J nueva).** Dificultad respiratoria y Respiración rápida por insuficiencia cardíaca, la presentación más frecuente (46 %; Rush 2002); Parálisis aguda de posteriores, fríos y dolorosos por tromboembolismo, ocasional (17 %; Rush 2002); Síncope, ocasional (4 %; Rush 2002); Soplo o arritmia y ritmo de galope (soplo con sensibilidad de solo 31 %; Paige 2009); Hipotermia o extremidades frías; Tos, común en el gato con disnea cardíaca (25 %; Dickson 2018); Letargo y Anorexia o hiporexia (sin cifra publicada); un tercio son subclínicos (33 %; Rush 2002); gato adulto, Maine Coon, Ragdoll, Persa y doméstico de pelo corto
+
+**Reseña típica.** Gato adulto (cualquier edad; el riesgo de muerte aumenta con la edad; Rush 2002). Razas predispuestas: Maine Coon, Ragdoll, Persa, British Shorthair y Sphynx, además del doméstico de pelo corto (sin cifra en las fuentes leídas). La miocardiopatía es frecuente en gatos aparentemente sanos: 15.5 % (16/103) en el estudio de Paige 2009.
+
+**Anamnesis clave.** Inicio aparentemente súbito de dificultad respiratoria en un gato que «estaba sano»; desencadenantes descritos antes de la insuficiencia cardíaca: fluidoterapia IV, anestesia, cirugía o corticoides recientes (Rush 2002); episodios de desmayo; parálisis súbita y dolorosa de los posteriores; en gatos con disnea de origen cardíaco, la tos fue referida en 25 % (Dickson 2018). Descartar hipertiroidismo e hipertensión (gato > 10 años).
+
+**Signos de presentación.** Dificultad respiratoria aguda por edema pulmonar o derrame pleural (46 %), parálisis aguda de posteriores por tromboembolismo arterial (17 %), síncope (4 %) o hallazgo de soplo o galope en un gato sin signos (33 %) (Rush 2002).
+
+**Examen físico.** Taquipnea o respiración con boca abierta (FR > 80/min orienta a causa cardíaca), taquicardia (> 200 lpm) o bradicardia en el gato descompensado, ritmo de galope, soplo sistólico (ausente en muchos gatos: el soplo tuvo sensibilidad de 31 % para miocardiopatía; Paige 2009), arritmia, hipotermia (< 37.5 °C orienta a causa cardíaca; Dickson 2018), crepitaciones o silencio ventral por derrame pleural, mucosas pálidas o cianóticas; en tromboembolismo: posteriores fríos, sin pulso femoral, uñas cianóticas y músculos firmes.
+
+**Signos discriminantes.** 1) Gato disneico con hipotermia, galope, FC > 200 lpm o FR > 80/min (orientan a causa cardíaca; Dickson 2018). 2) Parálisis aguda y dolorosa de posteriores sin pulso femoral (tromboembolismo). 3) Aurícula izquierda grande con líneas B o derrame en T-FAST.
+
+**Diferenciales y cómo separarlos.** Asma felina: espiración forzada con sibilancias, normotermia, sin galope; Derrame pleural de otra causa (linfoma mediastínico, PIF, piotórax): fiebre o masa mediastínica, compresión torácica craneal reducida; Hipertiroidismo con cardiopatía tirotóxica: pérdida de peso con polifagia, nódulo tiroideo palpable; Neumonía o neoplasia pulmonar: fiebre o tos crónica, sin galope; Trauma torácico: antecedente de caída o atropello, lesiones externas.
+
+**Laboratorio e imagen esperados.** Ecocardiografía (grosor diastólico del VI ≥ 6 mm, tamaño de la aurícula izquierda, contraste espontáneo o trombo; ACVIM 2020); T-FAST: líneas B, derrame pleural o pericárdico y aurícula izquierda grande; radiografía de tórax (cardiomegalia, edema, derrame); NT-proBNP (prueba rápida felina) y troponina; T4 total y presión arterial para descartar causas secundarias; en tromboembolismo: diferencia de glucosa y lactato entre miembro afectado y sano.
+
+**Claves del motor.** disn, taqp, cian, tos, sinc, colap, pptr, arrit, hipot, letar, anor; patron=mixto|rapsup; ausc=crep|sv; tfast=lineasb|pleural|peric; card=si; temp=bajo; pulsof=aus; perf=hipo; examen: card=galope
+
+**Signos sin clave en el motor.** Ritmo de galope; Respiración con boca abierta; Taquicardia marcada
+
+**Referencias.**
+
+- Luis Fuentes V, Abbott J, Chetboul V, Côté E, Fox PR, Häggström J, Kittleson MD, Schober K, Stern JA. ACVIM consensus statement guidelines for the classification, diagnosis, and management of cardiomyopathies in cats. J Vet Intern Med. 2020;34(3):1062-1077 · PMID:32243654; PMCID:PMC7255676; DOI:10.1111/jvim.15745 · clasificación, diagnóstico ecocardiográfico y presentación (CHF, tromboembolismo, síncope)
+- Rush JE, Freeman LM, Fenollosa NK, Brown DJ. Population and survival characteristics of cats with hypertrophic cardiomyopathy: 260 cases (1990-1999). J Am Vet Med Assoc. 2002;220(2):202-207 · PMID:12126131; DOI:10.2460/javma.2002.220.202 · frecuencia de las presentaciones: insuficiencia cardíaca 46 %, tromboembolismo 17 %, síncope 4 %, subclínicos 33 %; desencadenantes
+- Paige CF, Abbott JA, Elvinger F, Pyle RL. Prevalence of cardiomyopathy in apparently healthy cats. J Am Vet Med Assoc. 2009;234(11):1398-1403 · PMID:19480619; DOI:10.2460/javma.234.11.1398 · prevalencia en gatos aparentemente sanos (15.5 %) y sensibilidad del soplo (31 %)
+- Dickson D, Little CJL, Harris J, Rishniw M. Rapid assessment with physical examination in dyspnoeic cats: the RAPID CAT study. J Small Anim Pract. 2018;59(2):75-84 · PMID:29120036; DOI:10.1111/jsap.12732 · gato disneico: 65 % causa cardíaca, tos en 25 %; galope, T < 37.5 °C, FC > 200 y FR > 80 orientan a causa cardíaca
+- Payne JR, Borgeat K, Connolly DJ, et al. Prognostic indicators in cats with hypertrophic cardiomyopathy. J Vet Intern Med. 2013;27(6):1427-1436 · PMID:24134821; DOI:10.1111/jvim.12215 · galope, arritmia, ausencia de soplo e insuficiencia cardíaca o tromboembolismo como factores pronósticos
+
+## GEN-CAR-424 · Endocardiosis Valvular Mitral
+
+*fuera del motor · estado: revisado*
+
+**Signos clínicos (columna J nueva).** Soplo o arritmia: soplo sistólico apical izquierdo, presente en todos los casos con enfermedad significativa (sin cifra publicada; Keene 2019); Tos (asociada a aurícula izquierda grande más que a la insuficiencia cardíaca; Ferasin 2013; sin cifra en el resumen); Respiración rápida en reposo y Dificultad respiratoria en la insuficiencia cardíaca (estadio C); Debilidad que empeora con el ejercicio; Síncope (ocasional; factor pronóstico; Borgarelli 2008); Ascitis o líquido libre abdominal si hay insuficiencia derecha o hipertensión pulmonar (sin cifra publicada); perro de raza pequeña, adulto o geriátrico, más en machos (OR 1.40; Mattin 2015), Cavalier King Charles, Caniche, Chihuahua, Yorkshire y Dachshund
+
+**Reseña típica.** Perro de raza pequeña o mediana (< 20 kg; los perros ≥ 20 kg tuvieron la mitad de probabilidad; Mattin 2015), adulto o geriátrico (> 8 años se asoció con menor supervivencia; Borgarelli 2008); machos más afectados (OR 1.40; Mattin 2015). Cavalier King Charles Spaniel de inicio precoz (Keene 2019). Rara en gatos. Prevalencia en atención primaria: 0.36 % diagnosticada y 3.54 % con soplo compatible (Mattin 2015).
+
+**Anamnesis clave.** Soplo conocido desde hace meses o años; tos, sobre todo nocturna o con la excitación; cansancio con el paseo; aumento de la frecuencia respiratoria en reposo o durmiendo (> 40/min); desmayos con la tos o el ejercicio; tratamiento previo con pimobendán o furosemida.
+
+**Signos de presentación.** En urgencias: dificultad respiratoria por edema pulmonar cardiogénico (estadio C/D), tos, síncope, ascitis o colapso por rotura de cuerda tendinosa o de la aurícula izquierda con taponamiento (sin cifras publicadas en las fuentes leídas).
+
+**Examen físico.** Soplo sistólico de regurgitación con máxima intensidad en el ápex izquierdo (grado ≥ 3/6 sugiere enfermedad avanzada; Keene 2019); taquicardia sinusal con pérdida de la arritmia sinusal respiratoria en insuficiencia cardíaca (FC > 140 lpm, factor pronóstico; Borgarelli 2008); FR en reposo > 40/min, crepitaciones; arritmias (fibrilación auricular, complejos prematuros); pulso femoral débil o con déficit; mucosas pálidas o cianóticas en edema grave; ascitis, distensión yugular.
+
+**Signos discriminantes.** 1) Soplo sistólico apical izquierdo fuerte en perro pequeño y mayor. 2) Taquicardia con pérdida de arritmia sinusal y FR en reposo elevada (la tos con frecuencia cardíaca baja y arritmia sinusal orienta a enfermedad de vías aéreas). 3) Crepitaciones o líneas B con aurícula izquierda grande.
+
+**Diferenciales y cómo separarlos.** Colapso traqueal: tos en «graznido de ganso», FC normal con arritmia sinusal, sin edema; Bronquitis crónica: tos crónica con sibilancias o crepitaciones, sin taquicardia; Miocardiopatía dilatada: perro grande (Dóberman, Bóxer), soplo suave y arritmias; Neumonía: fiebre y tos húmeda; Hipertensión pulmonar o dirofilariosis: síncope con soplo derecho, 4Dx positivo a Dirofilaria.
+
+**Laboratorio e imagen esperados.** Radiografía de tórax (VHS aumentado, aurícula izquierda grande, edema perihiliar); ecocardiografía (estadio B2: AI/Ao ≥ 1.6 y VI dilatado; Keene 2019; AI/Ao > 1.7 se asoció con peor supervivencia; Borgarelli 2008); NT-proBNP; T-FAST con líneas B; electrocardiograma si hay arritmia; presión arterial; función renal y electrolitos antes de diuréticos.
+
+**Claves del motor.** arrit, tos, disn, taqp, sinc, debej, colap, cian, ascitis, letar; card=si; desenc=tos|ej; epis=sinc; ausc=crep; patron=mixto; tfast=lineasb|peric; tosdur=sem|cron; razar=toy
+
+**Signos sin clave en el motor.** Frecuencia respiratoria en reposo elevada; Taquicardia marcada; Pérdida de la arritmia sinusal respiratoria
+
+**Referencias.**
+
+- Keene BW, Atkins CE, Bonagura JD, Fox PR, Häggström J, Fuentes VL, Oyama MA, Rush JE, Stepien R, Uechi M. ACVIM consensus guidelines for the diagnosis and treatment of myxomatous mitral valve disease in dogs. J Vet Intern Med. 2019;33(3):1127-1140 · PMID:30974015; PMCID:PMC6524084; DOI:10.1111/jvim.15488 · estadios A–D, raza pequeña y Cavalier, soplo sistólico apical izquierdo, criterios de cardiomegalia
+- Mattin MJ, Boswood A, Church DB, et al. Prevalence of and risk factors for degenerative mitral valve disease in dogs attending primary-care veterinary practices in England. J Vet Intern Med. 2015;29(3):847-854 · PMID:25857638; PMCID:PMC4895395; DOI:10.1111/jvim.12591 · prevalencia en atención primaria (0.36 % diagnosticada; 3.54 % con soplo compatible), machos y perros < 20 kg
+- Borgarelli M, Savarino P, Crosara S, et al. Survival characteristics and prognostic variables of dogs with mitral regurgitation attributable to myxomatous valve disease. J Vet Intern Med. 2008;22(1):120-128 · PMID:18289298; DOI:10.1111/j.1939-1676.2007.0008.x · factores pronósticos: edad > 8 años, síncope, FC > 140 lpm, disnea, arritmias, AI/Ao > 1.7
+- Ferasin L, Crews L, Biller DS, Lamb KE, Borgarelli M. Risk factors for coughing in dogs with naturally acquired myxomatous mitral valve disease. J Vet Intern Med. 2013;27(2):286-292 · PMID:23398050; DOI:10.1111/jvim.12039 · la tos se asoció con agrandamiento de la aurícula izquierda y patrón bronquial, no con la insuficiencia cardíaca
+
+## GEN-CAR-368 · Endocarditis Bacteriana
+
+*fuera del motor · estado: revisado*
+
+**Signos clínicos (columna J nueva).** Letargo o debilidad, frecuente (69 %; Berrezaie 2023); Fiebre (>39.5 °C), frecuente (61 %; Berrezaie 2023), a menudo ausente con Bartonella (Sykes 2006b); Soplo o arritmia: soplo nuevo o que empeora, frecuente (61 %; Berrezaie 2023), diastólico si afecta la válvula aórtica; Cojera o dolor en un miembro y Articulación inflamada o caliente (poliartritis o tromboembolismo), frecuente (53 %; Sykes 2006) o común (44 %; Berrezaie 2023); signos neurológicos, común (21–24 %; Berrezaie 2023; Sykes 2006); Colapso o debilidad aguda, ocasional (17 %); Diarrea (14 %) y Pérdida de peso (10 %), ocasionales (Berrezaie 2023); perro de raza grande, > 5 años, macho (61 %), Bóxer; en gatos predominan la dificultad respiratoria y la cojera (Palerme 2016)
+
+**Reseña típica.** Perro: raza grande (52 %; Berrezaie 2023; mayoría de razas grandes, Sykes 2006), más de 5 años (> 75 %; Sykes 2006; edad media 7.3 años, Berrezaie 2023), machos (61 %); Bóxer y estenosis subaórtica como predisponentes; incidencia hospitalaria 0.05 % (Sykes 2006). Gato: muy rara (0.007 %), mediana 9 años, sin predisposición de sexo o raza (Palerme 2016).
+
+**Anamnesis clave.** Fiebre y decaimiento de días a semanas (mediana 7 días antes de la consulta; Berrezaie 2023); cojera que cambia de miembro; infección previa (piel, boca, próstata, urinaria), catéter IV, cirugía o procedimiento dental recientes; antibióticos previos con mejoría parcial; garrapatas o pulgas (Bartonella).
+
+**Signos de presentación.** Fiebre de origen desconocido con letargo, cojera o dolor articular, soplo nuevo, colapso o insuficiencia cardíaca; complicaciones tromboembólicas (44 % sospechadas; Sykes 2006), neurológicas o renales. En gatos: dificultad respiratoria por insuficiencia cardíaca (9 de 13 con ICC al diagnóstico) y cojera (5/13) (Palerme 2016).
+
+**Examen físico.** Fiebre; soplo sistólico mitral o diastólico aórtico (pulso saltón en insuficiencia aórtica); taquicardia, arritmias; cojera, articulaciones inflamadas o dolorosas, miembro frío sin pulso (tromboembolismo); déficits neurológicos; crepitaciones si hay edema; dolor renal o abdominal por infartos.
+
+**Signos discriminantes.** 1) Fiebre con soplo nuevo o diastólico. 2) Cojera o poliartritis con fiebre en perro grande. 3) Evidencia de tromboembolismo (miembro sin pulso, signos neurológicos, infarto renal) con soplo.
+
+**Diferenciales y cómo separarlos.** Poliartritis inmunomediada: fiebre y articulaciones inflamadas sin soplo nuevo; Ehrlichiosis o anaplasmosis: garrapatas, petequias, 4Dx positivo; Discoespondilitis: dolor de columna con fiebre; Enfermedad mixomatosa mitral: soplo crónico, perro pequeño, sin fiebre; Neoplasia con fiebre (linfoma, hemangiosarcoma): masa o linfonodos aumentados.
+
+**Laboratorio e imagen esperados.** Ecocardiografía (vegetaciones u oscilaciones valvulares, insuficiencia aórtica nueva; criterios de Duke modificados); hemocultivos (≥ 2–3 muestras; organismo identificado en 34–58 %; E. coli, Streptococcus canis, Staphylococcus; Bartonella en hemocultivos negativos; Sykes 2006b; Berrezaie 2023); hemograma con neutrofilia y trombocitopenia (asociada a peor supervivencia; Sykes 2006); creatinina y examen general de orina (proteinuria, infarto renal); troponina; serología o PCR para Bartonella.
+
+**Claves del motor.** fieb, letar, arrit, cojera, artinf, colap, pesop, diar, disn, pptr; card=si; temp=alto; leuco=alto; plaq=bajo; dolloc=varios; pulsof=aus
+
+**Signos sin clave en el motor.** Soplo nuevo o diastólico; Pulso saltón
+
+**Referencias.**
+
+- Sykes JE, Kittleson MD, Chomel BB, Macdonald KA, Pesavento PA. Clinicopathologic findings and outcome in dogs with infective endocarditis: 71 cases (1992-2005). J Am Vet Med Assoc. 2006;228(11):1735-1747 · PMID:16740075; DOI:10.2460/javma.228.11.1735 · reseña, cojera 53 %, complicaciones neurológicas 24 %, tromboembolismo 44 %, pronóstico
+- Sykes JE, Kittleson MD, Pesavento PA, Byrne BA, MacDonald KA, Chomel BB. Evaluation of the relationship between causative organisms and clinical characteristics of infective endocarditis in dogs: 71 cases (1992-2005). J Am Vet Med Assoc. 2006;228(11):1723-1734 · PMID:16740074; DOI:10.2460/javma.228.11.1723 · agentes causales y endocarditis por Bartonella con frecuencia afebril
+- Berrezaie M, Connolly D, Cruzado J, Mederska E, Dukes-McEwan J, Humm K. Infective endocarditis in dogs in the UK: 77 cases (2009-2019). J Small Anim Pract. 2023;64(2):78-87 · PMID:36336849; PMCID:PMC10099803; DOI:10.1111/jsap.13561 · frecuencia de signos de presentación (letargo 69 %, fiebre 61 %, soplo nuevo 61 %, locomotor 44 %, neurológico 21 %, colapso 17 %)
+- Reagan KL, Visser LC, Epstein SE, Stern JA, Johnson LR. Outcome and prognostic factors in infective endocarditis in dogs: 113 cases (2005-2020). J Vet Intern Med. 2022;36(2):429-440 · PMID:35261088; PMCID:PMC8965206; DOI:10.1111/jvim.16380 · pronóstico: insuficiencia cardíaca, tromboembolismo y lesión renal aguda
+- Palerme JS, Jones AE, Ward JL, Balakrishnan N, Linder KE, Breitschwerdt EB, Keene BW. Infective endocarditis in 13 cats. J Vet Cardiol. 2016;18(3):213-225 · PMID:27283084; DOI:10.1016/j.jvc.2016.04.003 · endocarditis en gatos: prevalencia, insuficiencia cardíaca y cojera
+
+## GEN-CAR-413 · Hipertensión Arterial Sistémica
+
+*fuera del motor · estado: revisado*
+
+**Signos clínicos (columna J nueva).** Ceguera súbita con midriasis (Ojo rojo, doloroso, protruido o con una masa; Midriasis), motivo de consulta más frecuente en gatos con retinopatía (68 %; Maggio 2000); Soplo o arritmia y galope, frecuente (54 %; Maggio 2000); signos neurológicos (Convulsiones, Ataxia, Inclinación de cabeza o nistagmo, Deprimido, estuporoso o en coma), común (29 %; Maggio 2000); Epistaxis (sin cifra publicada); Poliuria / polidipsia y Pérdida de peso por la enfermedad de base (sin cifra publicada); gato > 10 años con enfermedad renal crónica o hipertiroidismo; perro con enfermedad renal, hiperadrenocorticismo o diabetes
+
+**Reseña típica.** Gato geriátrico (> 10 años), con enfermedad renal crónica, hipertiroidismo, diabetes o hiperaldosteronismo; en 38 de 69 gatos no se identificó una causa clara (Maggio 2000). Perro: casi siempre secundaria (enfermedad renal, hiperadrenocorticismo, diabetes, feocromocitoma), sin predisposición racial clara (Acierno 2018; sin cifra).
+
+**Anamnesis clave.** Pérdida de visión de inicio brusco (choca con objetos, pupilas dilatadas), sangre en el ojo, convulsiones o desorientación recientes; antecedente de enfermedad renal crónica, hipertiroidismo, diabetes o síndrome de Cushing; fármacos (fenilpropanolamina, glucocorticoides, eritropoyetina, toceranib).
+
+**Signos de presentación.** Ceguera aguda (68 % de los gatos con retinopatía hipertensiva; Maggio 2000), signos neurológicos agudos, epistaxis o hifema, o hallazgo de presión alta durante el control de la enfermedad de base.
+
+**Examen físico.** Presión arterial sistólica ≥ 160 mmHg (riesgo moderado) o ≥ 180 mmHg (riesgo alto de daño a órganos diana; Acierno 2018), medida con el paciente tranquilo y repetida; midriasis con reflejo pupilar disminuido, hifema, desprendimiento o hemorragias de retina en el fondo de ojo; soplo, galope o arritmia; déficits neurológicos; riñones pequeños o irregulares a la palpación (gato); nódulo tiroideo.
+
+**Signos discriminantes.** 1) Ceguera súbita con midriasis y desprendimiento o hemorragia retiniana en gato mayor. 2) Presión sistólica ≥ 180 mmHg repetida. 3) Enfermedad renal crónica o hipertiroidismo concurrente.
+
+**Diferenciales y cómo separarlos.** Glaucoma agudo: ojo duro, enrojecido y doloroso, presión intraocular alta; Neuritis óptica o lesión central: fondo de ojo sin desprendimiento, PA normal; Uveítis infecciosa (PIF, FeLV, toxoplasmosis, histoplasmosis en gatos): ojo turbio, fiebre; Encefalopatía hepática o hipoglucemia: amaurosis con PA normal, glucemia baja; Cardiomiopatía hipertrófica primaria: galope y engrosamiento del VI con PA normal.
+
+**Laboratorio e imagen esperados.** Presión arterial (Doppler u oscilometría; protocolo estandarizado; Acierno 2018); fondo de ojo; creatinina, SDMA, examen general de orina y relación proteína/creatinina en orina; T4 total (gato); glucosa; cortisol según sospecha; ecocardiografía (hipertrofia del VI); potasio y aldosterona si hay hipopotasemia.
+
+**Claves del motor.** ojo, midr, conv, atax, vest, ment, epist, arrit, pupd, pesop; pas=alto|salto; crea=l|m|s; hx=renal; card=si; ojoq=duro
+
+**Signos sin clave en el motor.** Ceguera súbita; Hifema; Desprendimiento o hemorragia de retina
+
+**Referencias.**
+
+- Acierno MJ, Brown S, Coleman AE, Jepson RE, Papich M, Stepien RL, Syme HM. ACVIM consensus statement: Guidelines for the identification, evaluation, and management of systemic hypertension in dogs and cats. J Vet Intern Med. 2018;32(6):1803-1822 · PMID:30353952; PMCID:PMC6271319; DOI:10.1111/jvim.15331 · categorías de riesgo por presión sistólica, órganos diana, causas secundarias en perros y gatos
+- Maggio F, DeFrancesco TC, Atkins CE, Pizzirani S, Gilger BC, Davidson MG. Ocular lesions associated with systemic hypertension in cats: 69 cases (1985-1998). J Am Vet Med Assoc. 2000;217(5):695-702 · PMID:10976302; DOI:10.2460/javma.2000.217.695 · gatos con retinopatía hipertensiva: pérdida de visión 68 %, alteraciones cardíacas 37/69, neurológicas 20/69, causas
+
+## PER-CAR-VAL-020 · Insuficiencia Mitral
+
+*fuera del motor · estado: revisado*
+
+**Signos clínicos (columna J nueva).** Soplo o arritmia: soplo sistólico apical izquierdo, presente en todos los casos con enfermedad significativa (sin cifra publicada; Keene 2019); Tos (asociada a aurícula izquierda grande más que a la insuficiencia cardíaca; Ferasin 2013; sin cifra en el resumen); Respiración rápida en reposo y Dificultad respiratoria en la insuficiencia cardíaca (estadio C); Debilidad que empeora con el ejercicio; Síncope (ocasional; factor pronóstico; Borgarelli 2008); Ascitis o líquido libre abdominal si hay insuficiencia derecha o hipertensión pulmonar (sin cifra publicada); perro de raza pequeña, adulto o geriátrico, más en machos (OR 1.40; Mattin 2015), Cavalier King Charles, Caniche, Chihuahua, Yorkshire y Dachshund
+
+**Reseña típica.** Perro de raza pequeña o mediana (< 20 kg; los perros ≥ 20 kg tuvieron la mitad de probabilidad; Mattin 2015), adulto o geriátrico (> 8 años se asoció con menor supervivencia; Borgarelli 2008); machos más afectados (OR 1.40; Mattin 2015). Cavalier King Charles Spaniel de inicio precoz (Keene 2019). Rara en gatos. Prevalencia en atención primaria: 0.36 % diagnosticada y 3.54 % con soplo compatible (Mattin 2015).
+
+**Anamnesis clave.** Soplo conocido desde hace meses o años; tos, sobre todo nocturna o con la excitación; cansancio con el paseo; aumento de la frecuencia respiratoria en reposo o durmiendo (> 40/min); desmayos con la tos o el ejercicio; tratamiento previo con pimobendán o furosemida.
+
+**Signos de presentación.** En urgencias: dificultad respiratoria por edema pulmonar cardiogénico (estadio C/D), tos, síncope, ascitis o colapso por rotura de cuerda tendinosa o de la aurícula izquierda con taponamiento (sin cifras publicadas en las fuentes leídas).
+
+**Examen físico.** Soplo sistólico de regurgitación con máxima intensidad en el ápex izquierdo (grado ≥ 3/6 sugiere enfermedad avanzada; Keene 2019); taquicardia sinusal con pérdida de la arritmia sinusal respiratoria en insuficiencia cardíaca (FC > 140 lpm, factor pronóstico; Borgarelli 2008); FR en reposo > 40/min, crepitaciones; arritmias (fibrilación auricular, complejos prematuros); pulso femoral débil o con déficit; mucosas pálidas o cianóticas en edema grave; ascitis, distensión yugular.
+
+**Signos discriminantes.** 1) Soplo sistólico apical izquierdo fuerte en perro pequeño y mayor. 2) Taquicardia con pérdida de arritmia sinusal y FR en reposo elevada (la tos con frecuencia cardíaca baja y arritmia sinusal orienta a enfermedad de vías aéreas). 3) Crepitaciones o líneas B con aurícula izquierda grande.
+
+**Diferenciales y cómo separarlos.** Colapso traqueal: tos en «graznido de ganso», FC normal con arritmia sinusal, sin edema; Bronquitis crónica: tos crónica con sibilancias o crepitaciones, sin taquicardia; Miocardiopatía dilatada: perro grande (Dóberman, Bóxer), soplo suave y arritmias; Neumonía: fiebre y tos húmeda; Hipertensión pulmonar o dirofilariosis: síncope con soplo derecho, 4Dx positivo a Dirofilaria; Endocarditis infecciosa: fiebre, soplo nuevo, perro grande.
+
+**Laboratorio e imagen esperados.** Radiografía de tórax (VHS aumentado, aurícula izquierda grande, edema perihiliar); ecocardiografía (estadio B2: AI/Ao ≥ 1.6 y VI dilatado; Keene 2019; AI/Ao > 1.7 se asoció con peor supervivencia; Borgarelli 2008); NT-proBNP; T-FAST con líneas B; electrocardiograma si hay arritmia; presión arterial; función renal y electrolitos antes de diuréticos.
+
+**Claves del motor.** arrit, tos, disn, taqp, sinc, debej, colap, cian, ascitis, letar; card=si; desenc=tos|ej; epis=sinc; ausc=crep; patron=mixto; tfast=lineasb|peric; tosdur=sem|cron; razar=toy
+
+**Signos sin clave en el motor.** Frecuencia respiratoria en reposo elevada; Taquicardia marcada; Pérdida de la arritmia sinusal respiratoria
+
+**Referencias.**
+
+- Keene BW, Atkins CE, Bonagura JD, Fox PR, Häggström J, Fuentes VL, Oyama MA, Rush JE, Stepien R, Uechi M. ACVIM consensus guidelines for the diagnosis and treatment of myxomatous mitral valve disease in dogs. J Vet Intern Med. 2019;33(3):1127-1140 · PMID:30974015; PMCID:PMC6524084; DOI:10.1111/jvim.15488 · estadios A–D, raza pequeña y Cavalier, soplo sistólico apical izquierdo, criterios de cardiomegalia
+- Mattin MJ, Boswood A, Church DB, et al. Prevalence of and risk factors for degenerative mitral valve disease in dogs attending primary-care veterinary practices in England. J Vet Intern Med. 2015;29(3):847-854 · PMID:25857638; PMCID:PMC4895395; DOI:10.1111/jvim.12591 · prevalencia en atención primaria (0.36 % diagnosticada; 3.54 % con soplo compatible), machos y perros < 20 kg
+- Borgarelli M, Savarino P, Crosara S, et al. Survival characteristics and prognostic variables of dogs with mitral regurgitation attributable to myxomatous valve disease. J Vet Intern Med. 2008;22(1):120-128 · PMID:18289298; DOI:10.1111/j.1939-1676.2007.0008.x · factores pronósticos: edad > 8 años, síncope, FC > 140 lpm, disnea, arritmias, AI/Ao > 1.7
+- Ferasin L, Crews L, Biller DS, Lamb KE, Borgarelli M. Risk factors for coughing in dogs with naturally acquired myxomatous mitral valve disease. J Vet Intern Med. 2013;27(2):286-292 · PMID:23398050; DOI:10.1111/jvim.12039 · la tos se asoció con agrandamiento de la aurícula izquierda y patrón bronquial, no con la insuficiencia cardíaca
+
+## GEN-CAR-268 · Miocardiopatía Dilatada
+
+*fuera del motor · estado: revisado*
+
+**Signos clínicos (columna J nueva).** Dificultad respiratoria, frecuente (67 %; Martin 2009); Tos, frecuente (64 %; Martin 2009); Soplo o arritmia: arritmia al examen, frecuente (89 %; Martin 2009), fibrilación auricular o taquicardia ventricular; Debilidad que empeora con el ejercicio, Síncope y muerte súbita (sin cifra en el resumen); Ascitis o líquido libre abdominal y Pérdida de peso (sin cifra publicada); Pulso débil / TLLC >2 s; perro de raza grande (> 15 kg en > 95 %), macho (73 %), Dóberman y Bóxer (Martin 2009); gato con dieta deficiente en taurina
+
+**Reseña típica.** Perro de raza pura mediana a grande (> 95 % pesaron > 15 kg), machos (73 %); Dóberman y Bóxer los más afectados, también Gran Danés, Cocker Spaniel y Terranova (Martin 2009). Gato: rara hoy, asociada a deficiencia de taurina (dietas caseras o vegetarianas); antes de 1987 fue la causa más común de ascitis en gatos (Wright 1999).
+
+**Anamnesis clave.** Duración corta de los signos antes de la consulta (mediana 3 semanas; Martin 2009): cansancio, tos, respiración agitada, pérdida de peso, abdomen abultado; desmayos o muerte súbita en familiares (Dóberman); dieta sin cereales o casera (perro) o sin taurina (gato).
+
+**Signos de presentación.** Insuficiencia cardíaca congestiva (65 % en clase III al llegar; Martin 2009) con disnea, tos o ascitis; síncope o colapso por arritmias; muerte súbita.
+
+**Examen físico.** Arritmia (89 %; Martin 2009) con déficit de pulso (fibrilación auricular: ritmo irregular rápido); soplo sistólico suave de regurgitación mitral o tricuspídea; galope; taquipnea, crepitaciones o silencio ventral por derrame pleural; pulso femoral débil, TLLC prolongado, extremidades frías; ascitis, distensión yugular; caquexia.
+
+**Signos discriminantes.** 1) Perro grande (Dóberman, Bóxer) con arritmia y déficit de pulso. 2) Insuficiencia cardíaca con soplo suave o sin soplo. 3) Evolución corta (semanas).
+
+**Diferenciales y cómo separarlos.** Enfermedad mixomatosa mitral: perro pequeño, soplo fuerte apical; Derrame pericárdico: ruidos cardíacos apagados, pulso paradójico, sin soplo; Miocarditis (Chagas, parvovirus, moquillo): perro joven, fiebre o antecedente infeccioso; Neumonía: fiebre, sin arritmia ni cardiomegalia; Hipotiroidismo: obesidad, alopecia, bradicardia.
+
+**Laboratorio e imagen esperados.** Radiografía de tórax con edema o derrame en 74 % (Martin 2009) y cardiomegalia; ecocardiografía (VI dilatado con fracción de acortamiento baja); electrocardiograma y Holter; NT-proBNP y troponina; taurina en sangre (Cocker, Golden y dietas no convencionales; gatos); T4 total.
+
+**Claves del motor.** disn, tos, taqp, arrit, sinc, colap, debej, tlc, ascitis, pesop, letar; card=si; ausc=crep|sv; tfast=lineasb|pleural; perf=hipo; razag=si; razar=grande_ger; desenc=ej; examen: pulso femoral=def
+
+**Signos sin clave en el motor.** Déficit de pulso femoral; Ritmo irregular a la auscultación; Caquexia cardíaca
+
+**Referencias.**
+
+- Martin MW, Stafford Johnson MJ, Celona B. Canine dilated cardiomyopathy: a retrospective study of signalment, presentation and clinical findings in 369 cases. J Small Anim Pract. 2009;50(1):23-29 · PMID:19037887; DOI:10.1111/j.1748-5827.2008.00659.x · reseña, duración, clase de insuficiencia cardíaca y frecuencias de disnea, tos, arritmia y hallazgos radiográficos en 369 perros
+- Wright KN, Gompf RE, DeNovo RC. Peritoneal effusion in cats: 65 cases (1981-1997). J Am Vet Med Assoc. 1999;214(3):375-381 · PMID:10023401; DOI:10.2460/javma.1999.214.03.375 · miocardiopatía dilatada como causa histórica de ascitis en gatos
+- Ettinger SJ, Feldman EC, Côté E. Textbook of Veterinary Internal Medicine, 9.ª ed. Elsevier; 2024 · libro (capítulo no verificado) · deficiencia de taurina y razas predispuestas (sin cifras)
+
+## FEL-CAR-434 · Miocardiopatía Hipertrófica Felina
+
+*fuera del motor · estado: revisado*
+
+**Signos clínicos (columna J nueva).** Dificultad respiratoria y Respiración rápida por insuficiencia cardíaca, la presentación más frecuente (46 %; Rush 2002); Parálisis aguda de posteriores, fríos y dolorosos por tromboembolismo, ocasional (17 %; Rush 2002); Síncope, ocasional (4 %; Rush 2002); Soplo o arritmia y ritmo de galope (soplo con sensibilidad de solo 31 %; Paige 2009); Hipotermia o extremidades frías; Tos, común en el gato con disnea cardíaca (25 %; Dickson 2018); Letargo y Anorexia o hiporexia (sin cifra publicada); un tercio son subclínicos (33 %; Rush 2002); gato adulto, Maine Coon, Ragdoll, Persa y doméstico de pelo corto
+
+**Reseña típica.** Gato adulto (cualquier edad; el riesgo de muerte aumenta con la edad; Rush 2002). Razas predispuestas: Maine Coon, Ragdoll, Persa, British Shorthair y Sphynx, además del doméstico de pelo corto (sin cifra en las fuentes leídas). La miocardiopatía es frecuente en gatos aparentemente sanos: 15.5 % (16/103) en el estudio de Paige 2009.
+
+**Anamnesis clave.** Inicio aparentemente súbito de dificultad respiratoria en un gato que «estaba sano»; desencadenantes descritos antes de la insuficiencia cardíaca: fluidoterapia IV, anestesia, cirugía o corticoides recientes (Rush 2002); episodios de desmayo; parálisis súbita y dolorosa de los posteriores; en gatos con disnea de origen cardíaco, la tos fue referida en 25 % (Dickson 2018). Descartar hipertiroidismo e hipertensión (gato > 10 años).
+
+**Signos de presentación.** Dificultad respiratoria aguda por edema pulmonar o derrame pleural (46 %), parálisis aguda de posteriores por tromboembolismo arterial (17 %), síncope (4 %) o hallazgo de soplo o galope en un gato sin signos (33 %) (Rush 2002).
+
+**Examen físico.** Taquipnea o respiración con boca abierta (FR > 80/min orienta a causa cardíaca), taquicardia (> 200 lpm) o bradicardia en el gato descompensado, ritmo de galope, soplo sistólico (ausente en muchos gatos: el soplo tuvo sensibilidad de 31 % para miocardiopatía; Paige 2009), arritmia, hipotermia (< 37.5 °C orienta a causa cardíaca; Dickson 2018), crepitaciones o silencio ventral por derrame pleural, mucosas pálidas o cianóticas; en tromboembolismo: posteriores fríos, sin pulso femoral, uñas cianóticas y músculos firmes.
+
+**Signos discriminantes.** 1) Gato disneico con hipotermia, galope, FC > 200 lpm o FR > 80/min (orientan a causa cardíaca; Dickson 2018). 2) Parálisis aguda y dolorosa de posteriores sin pulso femoral (tromboembolismo). 3) Aurícula izquierda grande con líneas B o derrame en T-FAST.
+
+**Diferenciales y cómo separarlos.** Asma felina: espiración forzada con sibilancias, normotermia, sin galope; Derrame pleural de otra causa (linfoma mediastínico, PIF, piotórax): fiebre o masa mediastínica, compresión torácica craneal reducida; Hipertiroidismo con cardiopatía tirotóxica: pérdida de peso con polifagia, nódulo tiroideo palpable; Neumonía o neoplasia pulmonar: fiebre o tos crónica, sin galope; Trauma torácico: antecedente de caída o atropello, lesiones externas.
+
+**Laboratorio e imagen esperados.** Ecocardiografía (grosor diastólico del VI ≥ 6 mm, tamaño de la aurícula izquierda, contraste espontáneo o trombo; ACVIM 2020); T-FAST: líneas B, derrame pleural o pericárdico y aurícula izquierda grande; radiografía de tórax (cardiomegalia, edema, derrame); NT-proBNP (prueba rápida felina) y troponina; T4 total y presión arterial para descartar causas secundarias; en tromboembolismo: diferencia de glucosa y lactato entre miembro afectado y sano.
+
+**Claves del motor.** disn, taqp, cian, tos, sinc, colap, pptr, arrit, hipot, letar, anor; patron=mixto|rapsup; ausc=crep|sv; tfast=lineasb|pleural|peric; card=si; temp=bajo; pulsof=aus; perf=hipo; examen: card=galope
+
+**Signos sin clave en el motor.** Ritmo de galope; Respiración con boca abierta; Taquicardia marcada
+
+**Referencias.**
+
+- Luis Fuentes V, Abbott J, Chetboul V, Côté E, Fox PR, Häggström J, Kittleson MD, Schober K, Stern JA. ACVIM consensus statement guidelines for the classification, diagnosis, and management of cardiomyopathies in cats. J Vet Intern Med. 2020;34(3):1062-1077 · PMID:32243654; PMCID:PMC7255676; DOI:10.1111/jvim.15745 · clasificación, diagnóstico ecocardiográfico y presentación (CHF, tromboembolismo, síncope)
+- Rush JE, Freeman LM, Fenollosa NK, Brown DJ. Population and survival characteristics of cats with hypertrophic cardiomyopathy: 260 cases (1990-1999). J Am Vet Med Assoc. 2002;220(2):202-207 · PMID:12126131; DOI:10.2460/javma.2002.220.202 · frecuencia de las presentaciones: insuficiencia cardíaca 46 %, tromboembolismo 17 %, síncope 4 %, subclínicos 33 %; desencadenantes
+- Paige CF, Abbott JA, Elvinger F, Pyle RL. Prevalence of cardiomyopathy in apparently healthy cats. J Am Vet Med Assoc. 2009;234(11):1398-1403 · PMID:19480619; DOI:10.2460/javma.234.11.1398 · prevalencia en gatos aparentemente sanos (15.5 %) y sensibilidad del soplo (31 %)
+- Dickson D, Little CJL, Harris J, Rishniw M. Rapid assessment with physical examination in dyspnoeic cats: the RAPID CAT study. J Small Anim Pract. 2018;59(2):75-84 · PMID:29120036; DOI:10.1111/jsap.12732 · gato disneico: 65 % causa cardíaca, tos en 25 %; galope, T < 37.5 °C, FC > 200 y FR > 80 orientan a causa cardíaca
+- Payne JR, Borgeat K, Connolly DJ, et al. Prognostic indicators in cats with hypertrophic cardiomyopathy. J Vet Intern Med. 2013;27(6):1427-1436 · PMID:24134821; DOI:10.1111/jvim.12215 · galope, arritmia, ausencia de soplo e insuficiencia cardíaca o tromboembolismo como factores pronósticos
+
+## GEN-CAR-158 · Miocarditis
+
+*fuera del motor · estado: revisado con poca evidencia; para validar por la Dirección*
+
+**Signos clínicos (columna J nueva).** Muerte súbita o curso fulminante (< 1 semana), frecuente en la miocarditis chagásica (79 %; Hodo 2025); Soplo o arritmia (arritmias ventriculares, bloqueos; sin cifra publicada); Letargo, Anorexia o hiporexia y Fiebre (sin cifra publicada; Szaluś-Jordanow 2021); Dificultad respiratoria por insuficiencia cardíaca; Síncope y Colapso o debilidad aguda; Ascitis o líquido libre abdominal (sin cifra publicada); perro joven (< 1 año en 63 % de los casos fatales de Chagas; Hodo 2025), cachorro no vacunado (parvovirus, moquillo); gato con PIF
+
+**Reseña típica.** Perro joven: la miocarditis por Trypanosoma cruzi fatal afectó a menores de 1 año en 63 %, sin diferencia de sexo (Hodo 2025); cachorros de semanas por moquillo (4–7 semanas; Kim 2021) o parvovirus (neonatos). Gato: miocarditis en 4 de 40 gatos con PIF (Buchta 2025); casos aislados de miocarditis linfocítica idiopática.
+
+**Anamnesis clave.** Contexto de El Salvador: enfermedad de Chagas (chinche picuda, Triatoma) en perros de zonas rurales o casas de bahareque; cachorro no vacunado con parvovirus o moquillo (actual o previo); infección sistémica, sepsis, trauma o golpe de calor recientes; fármacos cardiotóxicos (doxorrubicina); garrapatas (Ehrlichia, Babesia) o Brucella canis en el criadero.
+
+**Signos de presentación.** Muerte súbita o insuficiencia cardíaca de evolución rápida (< 1 semana en 79 % de casos fatales de Chagas; Hodo 2025), síncope o colapso por arritmias, letargo con fiebre.
+
+**Examen físico.** Arritmias (complejos ventriculares prematuros, taquicardia ventricular, bloqueo AV), taquicardia o bradicardia, pulso débil o con déficit, TLLC prolongado, crepitaciones o derrame pleural, ascitis, hepatomegalia; fiebre en las formas infecciosas; signos digestivos o respiratorios de la enfermedad de base.
+
+**Signos discriminantes.** 1) Arritmia o insuficiencia cardíaca en perro joven sin cardiopatía previa. 2) Antecedente de Chagas (zona endémica), parvovirus o moquillo. 3) Fiebre o infección sistémica con arritmia de inicio reciente.
+
+**Diferenciales y cómo separarlos.** Miocardiopatía dilatada: perro adulto de raza grande, evolución de semanas sin fiebre; Endocarditis: soplo nuevo con fiebre y cojera; Derrame pericárdico: ruidos apagados, sin arritmia ventricular; Intoxicación por sapo (Rhinella marina): exposición, sialorrea y arritmias; Hiperpotasemia (hipoadrenocorticismo, obstrucción urinaria): bradicardia, Na/K < 27 o K⁺ > 6 mEq/L.
+
+**Laboratorio e imagen esperados.** Troponina I muy elevada (Buchta 2025; Szaluś-Jordanow 2021); electrocardiograma (arritmias ventriculares, bloqueos); ecocardiografía (disfunción sistólica, engrosamiento o derrame pericárdico); serología o PCR para T. cruzi, Toxoplasma, Neospora, Bartonella, Ehrlichia y Brucella canis; prueba de parvovirus o moquillo; histopatología post mortem.
+
+**Claves del motor.** arrit, sinc, colap, letar, anor, fieb, disn, ascitis, tlc, brad; card=si; contagio=si; virq=ppos|dpos; garr=si; nak=hiperk (diferencial); perf=hipo
+
+**Signos sin clave en el motor.** Muerte súbita; Arritmia ventricular; Chinche picuda en el entorno (Chagas)
+
+**Referencias.**
+
+- Hodo CL, Auckland LD, Curtis-Robles R, Lewis BC, Hamer SA. Trypanosoma cruzi DTU TcI disproportionately associated with fatal T. cruzi myocarditis in dogs in Texas, USA. Vet Parasitol Reg Stud Reports. 2025;63:101293 · PMID:40803812; PMCID:PMC13241061; DOI:10.1016/j.vprsr.2025.101293 · miocarditis chagásica fatal en perros: 63 % < 1 año, 79 % muerte súbita o signos < 1 semana
+- Kim DY, Zinn MM, Odemuyiwa SO, Mitchell WJ, Johnson GC. Myocarditis caused by naturally acquired canine distemper virus infection in 4 dogs. J Vet Diagn Invest. 2021;33(1):167-169 · PMID:33164720; PMCID:PMC7758698; DOI:10.1177/1040638720971828 · miocarditis por moquillo en cachorros de 4–7 semanas
+- Buchta K, Friederich J, Zuzzi-Krebitz AM, et al. Myocarditis in Cats with Feline Infectious Peritonitis Can Be Cured with GS-441524 and Symptomatic Cardiovascular Treatment. Animals (Basel). 2025;15(11):1660 · PMID:40509126; PMCID:PMC12153921; DOI:10.3390/ani15111660 · miocarditis en 4 de 40 gatos con PIF, troponina I elevada
+- Szaluś-Jordanow O, Stabińska-Smolarz M, Czopowicz M, et al. Focused Cardiac Ultrasound Examination as a Tool for Diagnosis of Infective Endocarditis and Myocarditis in Dogs and Cats. Animals (Basel). 2021;11(11):3162 · PMID:34827894; PMCID:PMC8614417; DOI:10.3390/ani11113162 · signos inespecíficos (fiebre, apatía, anorexia) y ecocardiografía focalizada en endocarditis y miocarditis
+- Sykes JE. Greene's Infectious Diseases of the Dog and Cat, 5.ª ed. Elsevier; 2021 · libro (capítulo no verificado) · agentes infecciosos de miocarditis (Trypanosoma cruzi, parvovirus, moquillo; sin cifras)
