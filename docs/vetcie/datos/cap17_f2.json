@@ -1,0 +1,30 @@
+[
+ {
+  "codigo": "GEN-GEN-022",
+  "nombre": "Balanopostitis",
+  "J_nueva": "Secreción prepucial purulenta o abundante, sin cifra publicada; Secreción prepucial o sangre por uretra sin orinar, sin cifra publicada; se lame el prepucio con frecuencia, sin cifra publicada; prepucio o pene enrojecido o inflamado, sin cifra publicada; dolor al exponer el pene, sin cifra publicada; perro macho entero adulto",
+  "resena": "Perro macho, sobre todo entero y adulto (sin cifra publicada). En 20 perros no hubo diferencia en la carga bacteriana entre perros con y sin secreción (Kühn 2024).",
+  "anamnesis": "Lamido del prepucio, secreción que mancha la cama, monta o servicio reciente, celo de hembras en casa, trauma o cuerpo extraño (espigas), dermatitis o alergia.",
+  "presentacion": "Secreción prepucial abundante o con sangre, lamido; no es urgencia salvo parafimosis o sangrado (sin cifra publicada).",
+  "examen": "Exposición del pene: mucosa enrojecida, folículos linfoides, úlceras o cuerpo extraño; secreción purulenta en el orificio prepucial; buscar masas (TVT), fimosis o parafimosis; palpación prostática rectal; orina normal.",
+  "discriminantes": "1) Secreción prepucial purulenta abundante con mucosa peneana o prepucial inflamada. 2) Sin masa genital. 3) Próstata normal a la palpación y orina sin sangre.",
+  "diferenciales": "Tumor venéreo transmisible: masa friable y sangrante en el pene, monta con perros callejeros, citología con células redondas vacuoladas; Prostatitis: próstata aumentada y dolorosa, fiebre, sangre por la uretra; Cuerpo extraño prepucial (espigas): lesión focal; Parafimosis: pene expuesto que no regresa; Secreción prepucial fisiológica: escasa, sin inflamación.",
+  "lab_imagen": "Citología de la secreción (neutrófilos, bacterias; descartar TVT); cultivo de poco valor porque la flora prepucial normal incluye E. coli, Staphylococcus pseudintermedius, Streptococcus canis y Mycoplasma (Kühn 2024); urianálisis; ecografía prostática si hay dudas.",
+  "lab_retirados_de_J": [],
+  "claves_motor": "prep, masagen; prost=n; citoq=inflam; sexo=me",
+  "sin_clave": [
+   "Se lame el prepucio",
+   "Pene o prepucio enrojecido"
+  ],
+  "notas_motor": "No está en el motor. «prep» mezcla secreción prepucial con sangre por uretra; conviene separar la secreción purulenta.",
+  "referencias": [
+   {
+    "cita": "Kühn K, Meyer-Lindenberg A, Reese S, Wolf G, Walter B, Leykam C, et al. [Flushing the canine prepuce before mating, useful or not?]. Tierarztl Prax Ausg K Kleintiere Heimtiere. 2024;52(6):346-358",
+    "id": "PMID:39637917; DOI:10.1055/a-2461-8756",
+    "verificado": "pubmed",
+    "uso": "flora prepucial normal y secreción en perros sanos"
+   }
+  ],
+  "estado": "revisado con poca evidencia; para validar por la Dirección"
+ }
+]

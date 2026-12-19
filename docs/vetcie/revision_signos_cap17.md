@@ -1,6 +1,6 @@
 # VetCIE-1 v3.3 · Revisión de signos clínicos · Capítulo 17: Traumatismos, Urgencias y Condiciones Diversas
 
-M66. 17 diagnósticos: 9 revisado, 8 revisado con poca evidencia.
+M66. 18 diagnósticos: 9 revisado, 9 revisado con poca evidencia.
 Frecuencias: frecuente > 50 %, común 20–50 %, ocasional < 20 %; «sin cifra publicada» cuando la literatura no la da.
 
 ## GEN-TRA-525 · Avulsión de Piel (Degloving)
@@ -550,3 +550,33 @@ Frecuencias: frecuente > 50 %, común 20–50 %, ocasional < 20 %; «sin cifra p
 - Wedig HM, Talbot CT, Raffe MR, Boller M, Edwards M, Zersen KM, Hall KE. ACVECC Veterinary Committee on Trauma Registry Report 2022-2023. J Vet Emerg Crit Care (San Antonio). 2025;35(5):471-479 · PMID:40898826; PMCID:PMC12614406; DOI:10.1111/vec.70026 · causas de trauma, edad y supervivencia en perros y gatos
 - Simpson SA, Syring R, Otto CM. Severe blunt trauma in dogs: 235 cases (1997-2003). J Vet Emerg Crit Care (San Antonio). 2009;19(6):588-602 · PMID:20017765; DOI:10.1111/j.1476-4431.2009.00468.x · politrauma, tórax como región más afectada y factores de mal pronóstico
 - Vnuk D, Pirkić B, Maticić D, et al. Feline high-rise syndrome: 119 cases (1998-2001). J Feline Med Surg. 2004;6(5):305-312 · PMID:15363762; PMCID:PMC10822212; DOI:10.1016/j.jfms.2003.07.001 · fracturas y trauma torácico en gatos por caída
+
+## GEN-GEN-022 · Balanopostitis
+
+*fuera del motor · estado: revisado con poca evidencia; para validar por la Dirección*
+
+**Signos clínicos (columna J nueva).** Secreción prepucial purulenta o abundante, sin cifra publicada; Secreción prepucial o sangre por uretra sin orinar, sin cifra publicada; se lame el prepucio con frecuencia, sin cifra publicada; prepucio o pene enrojecido o inflamado, sin cifra publicada; dolor al exponer el pene, sin cifra publicada; perro macho entero adulto
+
+**Reseña típica.** Perro macho, sobre todo entero y adulto (sin cifra publicada). En 20 perros no hubo diferencia en la carga bacteriana entre perros con y sin secreción (Kühn 2024).
+
+**Anamnesis clave.** Lamido del prepucio, secreción que mancha la cama, monta o servicio reciente, celo de hembras en casa, trauma o cuerpo extraño (espigas), dermatitis o alergia.
+
+**Signos de presentación.** Secreción prepucial abundante o con sangre, lamido; no es urgencia salvo parafimosis o sangrado (sin cifra publicada).
+
+**Examen físico.** Exposición del pene: mucosa enrojecida, folículos linfoides, úlceras o cuerpo extraño; secreción purulenta en el orificio prepucial; buscar masas (TVT), fimosis o parafimosis; palpación prostática rectal; orina normal.
+
+**Signos discriminantes.** 1) Secreción prepucial purulenta abundante con mucosa peneana o prepucial inflamada. 2) Sin masa genital. 3) Próstata normal a la palpación y orina sin sangre.
+
+**Diferenciales y cómo separarlos.** Tumor venéreo transmisible: masa friable y sangrante en el pene, monta con perros callejeros, citología con células redondas vacuoladas; Prostatitis: próstata aumentada y dolorosa, fiebre, sangre por la uretra; Cuerpo extraño prepucial (espigas): lesión focal; Parafimosis: pene expuesto que no regresa; Secreción prepucial fisiológica: escasa, sin inflamación.
+
+**Laboratorio e imagen esperados.** Citología de la secreción (neutrófilos, bacterias; descartar TVT); cultivo de poco valor porque la flora prepucial normal incluye E. coli, Staphylococcus pseudintermedius, Streptococcus canis y Mycoplasma (Kühn 2024); urianálisis; ecografía prostática si hay dudas.
+
+**Claves del motor.** prep, masagen; prost=n; citoq=inflam; sexo=me
+
+**Notas para el motor.** No está en el motor. «prep» mezcla secreción prepucial con sangre por uretra; conviene separar la secreción purulenta.
+
+**Signos sin clave en el motor.** Se lame el prepucio; Pene o prepucio enrojecido
+
+**Referencias.**
+
+- Kühn K, Meyer-Lindenberg A, Reese S, Wolf G, Walter B, Leykam C, et al. [Flushing the canine prepuce before mating, useful or not?]. Tierarztl Prax Ausg K Kleintiere Heimtiere. 2024;52(6):346-358 · PMID:39637917; DOI:10.1055/a-2461-8756 · flora prepucial normal y secreción en perros sanos
