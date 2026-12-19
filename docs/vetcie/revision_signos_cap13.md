@@ -1,6 +1,6 @@
 # VetCIE-1 v3.3 · Revisión de signos clínicos · Capítulo 13: Enfermedades del Aparato Urogenital
 
-M66. 23 diagnósticos: 12 revisado, 11 revisado con poca evidencia.
+M66. 27 diagnósticos: 14 revisado, 13 revisado con poca evidencia.
 Frecuencias: frecuente > 50 %, común 20–50 %, ocasional < 20 %; «sin cifra publicada» cuando la literatura no la da.
 
 ## GEN-URI-027 · Cistitis
@@ -732,3 +732,128 @@ Frecuencias: frecuente > 50 %, común 20–50 %, ocasional < 20 %; «sin cifra p
 
 - Johnson CA. Diagnosis and treatment of chronic vaginitis in the bitch. Vet Clin North Am Small Anim Pract. 1991;21(3):523-531 · PMID:1858247; DOI:10.1016/s0195-5616(91)50058-9 · presentación, frecuencia del lamido y causas en adultas
 - Chmurska-Gąsowska M, Bojarski B, Sowińska N, Strus M. Changes in Leukogram and Erythrogram Results in Bitches with Vaginitis. Animals (Basel). 2021;11(5):1403 · PMID:34069046; PMCID:PMC8156665; DOI:10.3390/ani11051403 · cambios hematológicos leves
+
+## GEN-URI-186 · Estenosis Uretral
+
+*fuera del motor · estado: revisado con poca evidencia; para validar por la Dirección*
+
+**Signos clínicos (columna J nueva).** Esfuerzo para orinar con chorro fino, interrumpido o en gotas (sin cifra publicada), polaquiuria y disuria persistentes o que reaparecen tras resolver una obstrucción (sin cifra publicada), goteo de orina o incontinencia (sin cifra publicada), hematuria (sin cifra publicada), vejiga grande y difícil de vaciar si la estrechez es marcada (sin cifra publicada), resistencia al paso de la sonda uretral (sin cifra publicada); macho (perro o gato) con antecedente de obstrucción, sondaje, uretrostomía, cálculos o trauma pélvico
+
+**Reseña típica.** Perros y gatos, casi siempre machos. Gato macho joven a mediano tras obstrucciones repetidas, sondajes o uretrostomía perineal (3 gatos de 9 meses a 2.3 años; Hammond 2023; estenosis en 5 de 140 gatos tras uretrostomía perineal; Odunayo 2026). Perro: estenosis benigna tras urolitos, cirugía uretral o trauma (8 perros; Gin 2020). Sin predisposición racial verificada.
+
+**Anamnesis clave.** Antecedente de obstrucción uretral, sondajes repetidos o traumáticos, uretrostomía, uretrotomía, extracción de urolitos uretrales, fractura de pelvis o atropello con rotura uretral (estrechez radiográfica en 11 de 25 roturas uretrales manejadas de forma conservadora, a los 4–28 días; Toh 2025). Evolución de semanas: signos urinarios bajos que no ceden con el tratamiento habitual o que reaparecen; infecciones urinarias recurrentes.
+
+**Signos de presentación.** Esfuerzo para orinar con poca orina, chorro débil o goteo; a veces llega como obstrucción parcial o completa. Sin cifras de frecuencia publicadas en las fuentes verificadas.
+
+**Examen físico.** Vejiga normal o distendida según el grado de obstrucción, a veces se vacía con dificultad a la compresión; resistencia focal al avance de la sonda uretral; en gatos con uretrostomía, estoma pequeño o cicatrizado; palpación rectal de la uretra pélvica (engrosamiento) en perros; dermatitis por orina en el periné si hay goteo; constantes normales salvo obstrucción completa (bradicardia, hipotermia por hiperpotasemia).
+
+**Signos discriminantes.** 1) Antecedente de obstrucción, sondaje, uretrostomía o trauma uretral; 2) resistencia focal y repetible al paso de la sonda sin cálculo palpable; 3) signos urinarios bajos persistentes tras tratar la causa original.
+
+**Diferenciales y cómo separarlos.** Urolitiasis uretral: cálculo palpable o visible en radiografía, sin antecedente de cirugía; Obstrucción uretral felina por tapón: tapón en la punta del pene, se resuelve con sonda; Neoplasia uretral o prostática: perro mayor, masa en palpación rectal o hematuria persistente; Cistitis idiopática o bacteriana: vejiga pequeña y sonda que pasa sin resistencia; Vejiga neurógena o disinergia refleja: déficits neurológicos o chorro que se corta con vejiga grande y sin estrechez.
+
+**Laboratorio e imagen esperados.** Uretrocistografía retrógrada con contraste positivo o uretroscopia: estrechez focal (examen diagnóstico); fluoroscopia para dilatación con balón; urianálisis y urocultivo (bacteriuria recurrente frecuente; 4 de 8 perros tras dilatación; Gin 2020); creatinina, urea y potasio si hay obstrucción; ecografía: vejiga distendida, pared engrosada.
+
+**Claves del motor.** estr, incont, hemu, olig; vejiga=grande; orinq=obst; ant=obsu; eco=pared; nak=hiperk (si obstruye)
+
+**Signos sin clave en el motor.** Chorro de orina débil o interrumpido; Resistencia al paso de la sonda uretral; Uretrostomía o cirugía uretral previa
+
+**Referencias.**
+
+- Gin TE, Secoura P, Harris T, Vaden S. Outcomes Following Balloon Dilation of Benign Urethral Strictures in Dogs: Eight Cases (2005-2018). J Am Anim Hosp Assoc. 2020;56(1):23-29 · PMID:31715110; DOI:10.5326/jaaha-ms-6935 · perros con estenosis benigna; bacteriuria e incontinencia tras dilatación
+- Hammond TN, King RG, Danielson KC. Successful management of pelvic urethral strictures with balloon dilation in 3 cats. J Vet Emerg Crit Care (San Antonio). 2023;33(3):371-379 · PMID:36943170; DOI:10.1111/vec.13288 · gatos jóvenes con estenosis pélvica tras obstrucción, sondaje o uretrostomía
+- Toh CSL, Rossanese M, Cook SD. Successful conservative management of urinary tract rupture in dogs and cats: 52 cases (2003-2024). J Small Anim Pract. 2025;66(10):732-738 · PMID:40451264; PMCID:PMC12489524; DOI:10.1111/jsap.13882 · estrechez uretral tras rotura uretral (11/25)
+- Odunayo A, Solari F, Mickelson M, et al. Multi-Institutional, Retrospective Evaluation of Risk Factors Predicting Complications Associated With Perineal Urethrostomy in Cats With Urethral Obstruction (2009-2019): 140 Cases. J Vet Emerg Crit Care (San Antonio). 2026;36(3):372-377 · PMID:42226656; PMCID:PMC13350223; DOI:10.1111/vec.70121 · estenosis como complicación de uretrostomía perineal (5/140)
+
+## FEL-URI-MET-035 · FLUTD (Síndrome Urinario Inferior Felino)
+
+*fuera del motor · estado: revisado*
+
+**Signos clínicos (columna J nueva).** Polaquiuria (sin cifra publicada), disuria o estranguria (sin cifra publicada), hematuria (sin cifra publicada), micción fuera del arenero (periuria) (sin cifra publicada), vocaliza o se lame los genitales al orinar (sin cifra publicada), obstrucción uretral al llegar: frecuente en series de referencia (58 %; Gerber 2005) y común en atención primaria (28.6 %; Sævik 2011); gato joven a mediano, macho, de interior, con sobrepeso y dieta seca
+
+**Reseña típica.** Solo gatos. Síndrome, no diagnóstico: cistitis idiopática 55.5–57 %, tapones uretrales 10–21 %, urolitiasis 11.8–22 %, infección bacteriana 8–11.8 % (Gerber 2005; Sævik 2011). Más en machos (67 de 77; Gerber 2005) y gatos de interior estricto (Sævik 2011; Longstaff 2017). Obstruidos: más jóvenes y pesados, más de interior y con dieta solo seca (Segev 2011). Infección bacteriana más probable en gato mayor.
+
+**Anamnesis clave.** Gato de interior; cambio de dieta reciente (Longstaff 2017), mudanza u otro estrés ambiental (Defauw 2011), conflicto con otros gatos, arenero sucio o poco accesible; episodios previos; consumo de alimento seco; tiempo sin orinar y si produce orina (dato clave para descartar obstrucción).
+
+**Signos de presentación.** Visitas frecuentes al arenero con poca orina, orina con sangre, orina fuera del arenero, dolor o maullido al orinar; en machos, llegada por «no puede orinar». Prevalencia de signos referidos por el propietario: 4.3 % de gatos a los 18 meses (Longstaff 2017).
+
+**Examen físico.** Sin obstrucción: gato alerta, constantes normales, vejiga pequeña, a veces dolorosa o de pared engrosada. Con obstrucción: vejiga grande, firme, dolorosa y no exprimible, pene congestivo o con tapón; en casos graves bradicardia, hipotermia, pulso débil y depresión. Valorar condición corporal (sobrepeso).
+
+**Signos discriminantes.** 1) Tamaño de la vejiga a la palpación (pequeña = no obstructivo; grande y firme = obstrucción, urgencia); 2) sexo macho con esfuerzo sin producir orina; 3) edad: gato joven a mediano orienta a cistitis idiopática; gato mayor a infección o urolitos.
+
+**Diferenciales y cómo separarlos.** Obstrucción uretral: vejiga grande y dura, macho, sin orina; Urolitiasis vesical: cálculo radiopaco, hematuria persistente; Cistitis bacteriana: gato mayor, diabético o con enfermedad renal; Estreñimiento: el propietario confunde el esfuerzo, colon lleno de heces y vejiga pequeña; Marcaje urinario: orina en superficies verticales sin disuria.
+
+**Laboratorio e imagen esperados.** Urianálisis por cistocentesis: hematuria, proteinuria, cristales de estruvita (más obstrucción con cristaluria de estruvita; Defauw 2011); urocultivo (bacteriuria 15.1 %; Sævik 2011); radiografía (urolitos radiopacos) y ecografía (pared vesical, sedimento, urolitos). Si obstrucción: hiperpotasemia, azotemia, acidosis metabólica e hipocalcemia (ver Obstrucción Urinaria).
+
+**Claves del motor.** estr, hemu, olig, incont; vejiga=peq o vejiga=grande; orinq=obst; palp=caudal; crist=estru o crist=oxal; eco=vej; ant=obsu; especie=c
+
+**Signos sin clave en el motor.** Polaquiuria (micciones frecuentes y escasas); Micción fuera del lugar habitual (periuria); Vocaliza al orinar; Lamido genital; Estrés ambiental reciente (mudanza, gato nuevo)
+
+**Referencias.**
+
+- Gerber B, Boretti FS, Kley S, Laluha P, Müller C, Sieber N, Unterer S, Wenger M, Flückiger M, Glaus T, Reusch CE. Evaluation of clinical signs and causes of lower urinary tract disease in European cats. J Small Anim Pract. 2005;46(12):571-577 · PMID:16355731; DOI:10.1111/j.1748-5827.2005.tb00288.x · causas y proporción de obstrucción en gatos con signos de vías bajas
+- Sævik BK, Trangerud C, Ottesen N, Sørum H, Eggertsdóttir AV. Causes of lower urinary tract disease in Norwegian cats. J Feline Med Surg. 2011;13(6):410-417 · PMID:21440473; PMCID:PMC10832705; DOI:10.1016/j.jfms.2010.12.012 · causas en atención primaria, obstrucción 28.6 %, bacteriuria 15.1 %, machos y de interior
+- Longstaff L, Gruffydd-Jones TJ, Buffington CT, Casey RA, Murray JK. Owner-reported lower urinary tract signs in a cohort of young cats. J Feline Med Surg. 2017;19(6):609-618 · PMID:27102690; PMCID:PMC11128815; DOI:10.1177/1098612x16643123 · prevalencia de signos referidos por el propietario y factores (interior, cambio de dieta)
+- Defauw PA, Van de Maele I, Duchateau L, Polis IE, Saunders JH, Daminet S. Risk factors and clinical presentation of cats with feline idiopathic cystitis. J Feline Med Surg. 2011;13(12):967-975 · PMID:22075439; PMCID:PMC10832981; DOI:10.1016/j.jfms.2011.08.001 · factores de riesgo (mudanza) y obstrucción con cristaluria de estruvita
+- Segev G, Livne H, Ranen E, Lavy E. Urethral obstruction in cats: predisposing factors, clinical, clinicopathological characteristics and prognosis. J Feline Med Surg. 2011;13(2):101-108 · PMID:21145768; PMCID:PMC10822313; DOI:10.1016/j.jfms.2010.10.006 · perfil de los gatos obstruidos
+
+## GEN-URI-083 · Obstrucción Urinaria
+
+*fuera del motor · estado: revisado*
+
+**Signos clínicos (columna J nueva).** Esfuerzo repetido para orinar sin resultado (sin cifra publicada), poca o ninguna orina (sin cifra publicada), vejiga grande, firme y dolorosa (sin cifra publicada), vocaliza o se lame el pene (sin cifra publicada), vómito (sin cifra publicada), letargo o depresión (sin cifra publicada), bradicardia e hipotermia en casos graves (sin cifra publicada); gato macho joven con sobrepeso, de interior y dieta seca; perro macho con urolitos, en mayores neoplasia uretral o prostática
+
+**Reseña típica.** Gato macho (castrado o entero): obstruidos al llegar el 58 % de los gatos con signos de vías bajas de una serie de referencia (Gerber 2005) y el 28.6 % en atención primaria (Sævik 2011); más jóvenes y pesados que los controles, más de interior y con dieta solo seca (Segev 2011). Perro: macho, por urolitos uretrales (razas pequeñas; uratos en Dálmata y Bulldog; Lulich 2016); en perros mayores, carcinoma uretral o prostático. Hembras: rara (neoplasia, urolitos).
+
+**Anamnesis clave.** Episodios previos de obstrucción o de signos urinarios bajos (recurrencia 22 % a los 6 meses y 24 % a los 2 años en gatos; Segev 2011); urolitos conocidos; dieta seca; horas desde la última micción eficaz; el propietario puede confundirlo con estreñimiento; vómito y decaimiento cuando lleva más de 24–48 h.
+
+**Signos de presentación.** No puede orinar (va y viene del arenero o adopta postura sin producir orina), maúlla o se queja, vómito, decaimiento o colapso. Sin cifras de frecuencia de signos de consulta en las fuentes verificadas.
+
+**Examen físico.** Vejiga grande, firme, dolorosa y no exprimible; pene congestivo o con tapón en la punta (gato); cálculo palpable en uretra perineal o detrás del hueso peneano (perro); deshidratación; en obstrucción prolongada: bradicardia, arritmia, pulso débil, hipotermia, depresión (hiperpotasemia y uremia); aliento urémico.
+
+**Signos discriminantes.** 1) Vejiga grande, dura y no exprimible con esfuerzo para orinar; 2) macho; 3) bradicardia o hipotermia en un gato con esfuerzo urinario (hiperpotasemia).
+
+**Diferenciales y cómo separarlos.** Cistitis idiopática o bacteriana: vejiga pequeña, produce poca orina pero orina; Estreñimiento u obstipación: colon con heces duras y vejiga normal; Rotura vesical o uretral (uroabdomen): vejiga pequeña o no palpable con líquido abdominal tras trauma u obstrucción; Lesión de lumbares o médula (vejiga neurógena): déficits neurológicos, vejiga grande que se exprime; Lesión renal aguda oligúrica: sin esfuerzo, vejiga pequeña.
+
+**Laboratorio e imagen esperados.** En 386 gatos obstruidos: hiperpotasemia 58.5 %, urea alta 82.9 % y creatinina alta 77.1 %, acidosis metabólica 69.3 %, hipocalcemia (ionizado) 85.7 %, trombocitopenia 65.5 %, urocultivo positivo 19.5 % (de Moraes 2024). Hipocalcemia ionizada más frecuente en no supervivientes (Segev 2011). ECG por hiperpotasemia; radiografía (urolitos radiopacos) y ecografía (vejiga distendida, sedimento, urolitos, masa); urianálisis: hematuria, cristales.
+
+**Claves del motor.** estr, olig, vom, dabd, letar, brad, hipot, alurem; vejiga=grande; orinq=obst; orina=aus o orina=dis; nak=hiperk; crea=m o crea=s; eco=vej; crist=estru o crist=oxal; ant=obsu; palp=caudal; temp=bajo
+
+**Signos sin clave en el motor.** Vocaliza al orinar; Lamido genital; Pene congestivo o con tapón visible; Cálculo palpable en la uretra; Confundido con estreñimiento por el propietario
+
+**Referencias.**
+
+- Gerber B, Boretti FS, Kley S, Laluha P, Müller C, Sieber N, Unterer S, Wenger M, Flückiger M, Glaus T, Reusch CE. Evaluation of clinical signs and causes of lower urinary tract disease in European cats. J Small Anim Pract. 2005;46(12):571-577 · PMID:16355731; DOI:10.1111/j.1748-5827.2005.tb00288.x · proporción de gatos obstruidos (58 %)
+- Sævik BK, Trangerud C, Ottesen N, Sørum H, Eggertsdóttir AV. Causes of lower urinary tract disease in Norwegian cats. J Feline Med Surg. 2011;13(6):410-417 · PMID:21440473; PMCID:PMC10832705; DOI:10.1016/j.jfms.2010.12.012 · obstrucción en atención primaria (28.6 %)
+- Segev G, Livne H, Ranen E, Lavy E. Urethral obstruction in cats: predisposing factors, clinical, clinicopathological characteristics and prognosis. J Feline Med Surg. 2011;13(2):101-108 · PMID:21145768; PMCID:PMC10822313; DOI:10.1016/j.jfms.2010.10.006 · factores de riesgo, recurrencia, hipocalcemia y mortalidad en gatos
+- de Moraes RS, Ribeiro D, Melchert A, et al. A retrospective description of blood and urine alterations in 386 male cats with urethral obstruction in Botucatu, São Paulo, Brazil. Open Vet J. 2024;14(11):2901-2910 · PMID:39737037; PMCID:PMC11682748; DOI:10.5455/ovj.2024.v14.i11.19 · frecuencia de alteraciones de laboratorio en gatos obstruidos
+- Lulich JP, Berent AC, Adams LG, Westropp JL, Bartges JW, Osborne CA. ACVIM Small Animal Consensus Recommendations on the Treatment and Prevention of Uroliths in Dogs and Cats. J Vet Intern Med. 2016;30(5):1564-1574 · PMID:27611724; PMCID:PMC5032870; DOI:10.1111/jvim.14559 · urolitos como causa de obstrucción en perros y gatos; razas
+
+## GEN-REP-192 · Torsión Testicular
+
+*fuera del motor · estado: revisado con poca evidencia; para validar por la Dirección*
+
+**Signos clínicos (columna J nueva).** Dolor abdominal agudo (sin cifra publicada), masa abdominal palpable en el criptórquido (sin cifra publicada), anorexia o hiporexia (sin cifra publicada), vómito (sin cifra publicada), letargo (sin cifra publicada), testículo escrotal aumentado, firme y doloroso si es escrotal (sin cifra publicada), ausencia de uno o ambos testículos en el escroto (sin cifra publicada); perro macho entero criptórquido, a menudo con tumor testicular (sertolinoma o seminoma); raro en gato
+
+**Reseña típica.** Perro macho entero. Factor de riesgo principal: criptorquidia abdominal y neoplasia del testículo retenido (4 de 6 torsiones intraabdominales eran neoplásicas: 2 seminomas y 2 sertolinomas; Kallis 2026). Puede ocurrir en cachorros criptórquidos (14 semanas; Slaughter 2022). La torsión escrotal es rara. Gato: no se encontraron reportes en las fuentes verificadas.
+
+**Anamnesis clave.** Macho no castrado con uno o ambos testículos no descendidos (criptorquidia conocida o no detectada por el propietario); signos de feminización (ginecomastia, atracción de otros machos, alopecia) sugieren sertolinoma (Quartuccio 2012; Kallis 2026); inicio agudo de dolor abdominal, decaimiento y anorexia.
+
+**Signos de presentación.** Dolor abdominal agudo, decaimiento, anorexia y vómito; en la torsión escrotal, testículo inflamado y doloroso. Series pequeñas, sin porcentajes de signos (Kallis 2026).
+
+**Examen físico.** Escroto con un solo testículo o vacío; masa abdominal caudal o media palpable y dolorosa; dolor abdominal; fiebre o taquicardia según la necrosis; si es escrotal: testículo aumentado, firme, doloroso, escroto edematoso y a veces violáceo. Buscar ginecomastia y prepucio péndulo (hiperestrogenismo).
+
+**Signos discriminantes.** 1) Macho entero con escroto vacío o con un solo testículo y dolor abdominal agudo; 2) masa abdominal caudal palpable y dolorosa; 3) signos de feminización.
+
+**Diferenciales y cómo separarlos.** Orquitis o epididimitis: testículo escrotal doloroso con fiebre, sin criptorquidia, a veces tras herida o Brucella; Hernia inguinal o escrotal estrangulada: aumento de volumen inguinal, a veces reducible, con vómito; Prostatitis o absceso prostático: próstata dolorosa a la palpación rectal, fiebre, secreción uretral; Cuerpo extraño u obstrucción intestinal: vómito, asas dilatadas, sin criptorquidia; Hemoabdomen por masa esplénica: mucosas pálidas, onda de fluido, perro mayor.
+
+**Laboratorio e imagen esperados.** Ecografía: testículo aumentado e hipoecoico sin flujo Doppler, cordón espermático en espiral; tomografía: masa con «signo del remolino» del pedículo vascular, testículo, plexo pampiniforme y epidídimo aumentados y líquido peritoneal en 6 de 6 casos (Kallis 2026); hemograma por hiperestrogenismo (anemia, trombocitopenia) si hay sertolinoma; histopatología del testículo.
+
+**Claves del motor.** dabd, anor, vom, letar, masaab; palp=medio o palp=caudal o palp=masa; eco=masaorg o eco=efus; sexo=me
+
+**Signos sin clave en el motor.** Criptorquidia (testículo no descendido); Testículo aumentado y doloroso; Signos de feminización (ginecomastia, atrae machos)
+
+**Referencias.**
+
+- Kallis G, Whitlock J, Griffin S, Hughes J. Computed Tomographic Features of Intra-Abdominal Testicular Torsion in Cryptorchid Dogs. Vet Radiol Ultrasound. 2026;67(5):e70247 · PMID:42751978; PMCID:PMC13584234; DOI:10.1111/vru.70247 · signos, criptorquidia y neoplasia como factores, hallazgos de tomografía
+- Slaughter SA, Eitzer AD, Tolliver SE, Holman SN, Colopy SA, Hoey SE, Loeber SJ. Computed tomography of testicular torsion in a juvenile dog with unilateral cryptorchidism. Can Vet J. 2022;63(5):515-520 · PMID:35502260; PMCID:PMC9009733 · torsión intraabdominal en cachorro criptórquido: letargo y dolor abdominal
+- Quartuccio M, Marino G, Garufi G, Cristarella S, Zanghì A. Sertoli cell tumors associated with feminizing syndrome and spermatic cord torsion in two cryptorchid dogs. J Vet Sci. 2012;13(2):207-209 · PMID:22705745; PMCID:PMC3386348; DOI:10.4142/jvs.2012.13.2.207 · sertolinoma con feminización y torsión del cordón en criptórquidos
