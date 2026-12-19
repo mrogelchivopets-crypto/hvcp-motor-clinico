@@ -3,7 +3,7 @@
 ## VetCIE-1 · 18/12/2026 · v3.3: revisión de signos clínicos con la literatura (M66) · 23:15
 
 Pedida por la Dirección General el 18/12/2026. **No cambia el motor** (`index.html`, `MC_BUILD` y `version.json` sin cambios); los ajustes del motor quedan como propuestas.
-- **Excel:** nueva `VetCIE-1_HVCP_Clasificador_v3.3.xlsx`, subida a OneDrive `Documentos/Motor/` el 18/12/2026 (copia en `docs/vetcie/`). La v3.2 no se editó y sigue siendo la versión vigente en `CLAUDE.md` hasta que la Dirección valide la v3.3.
+- **Excel:** nueva `VetCIE-1_HVCP_Clasificador_v3.3.xlsx`, subida a OneDrive `Documentos/Motor/` el 18/12/2026; el repositorio no guarda archivos `.xlsx` (`.gitignore`), se regenera con `scripts/vetcie/construir_v33.py`. La v3.2 no se editó y sigue siendo la versión vigente en `CLAUDE.md` hasta que la Dirección valide la v3.3.
   - Columna J reescrita con signos de consulta (sin laboratorio ni imagen): promedio 3.26 → 10.23 signos (conteo automático; perro y gato por separado cuando difieren).
   - 11 columnas nuevas (R–AB): reseña típica, anamnesis clave, signos de presentación, examen físico, signos discriminantes, diferenciales, laboratorio e imagen esperados, claves del motor, signos sin clave en el motor, referencias y estado de revisión.
   - Sin cambios en códigos, nombres oficiales, tratamientos (P), pruebas (Q), las demás hojas ni el formato (comprobado celda por celda); cambia la versión del título y de la portada.

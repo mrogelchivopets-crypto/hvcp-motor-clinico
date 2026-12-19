@@ -479,6 +479,6 @@ Comparación de cada diagnóstico del motor con la literatura (claves que faltan
 
 ## Archivos
 
-- Excel: `VetCIE-1_HVCP_Clasificador_v3.3.xlsx` (OneDrive `Documentos/Motor/`; copia en `docs/vetcie/`). La v3.2 no se modificó y sigue siendo la versión vigente en `CLAUDE.md` hasta la validación de la Dirección.
+- Excel: `VetCIE-1_HVCP_Clasificador_v3.3.xlsx` (OneDrive `Documentos/Motor/`; se regenera con `scripts/vetcie/construir_v33.py` a partir de la v3.2 y de `docs/vetcie/datos/`). La v3.2 no se modificó y sigue siendo la versión vigente en `CLAUDE.md` hasta la validación de la Dirección.
 - Fichas por capítulo: `docs/vetcie/revision_signos_cap01.md` … `cap18.md`; datos en `docs/vetcie/datos/capNN_f1.json` (motor) y `capNN_f2.json` (fuera del motor).
 - Scripts: `scripts/vetcie/verificar_referencias.py`, `revision_md.py`, `construir_v33.py`, `informe_v33.py`, `mapa_signos.py`, `sim_casos.py`, `sim_proxy.mjs`.
