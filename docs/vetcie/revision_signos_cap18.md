@@ -1,6 +1,6 @@
 # VetCIE-1 v3.3 · Revisión de signos clínicos · Capítulo 18: Intoxicaciones y Envenenamientos
 
-M66. 20 diagnósticos: 15 revisado, 5 revisado con poca evidencia.
+M66. 21 diagnósticos: 16 revisado, 5 revisado con poca evidencia.
 Frecuencias: frecuente > 50 %, común 20–50 %, ocasional < 20 %; «sin cifra publicada» cuando la literatura no la da.
 
 ## GEN-TOX-522 · Araneísmo
@@ -655,3 +655,36 @@ Frecuencias: frecuente > 50 %, común 20–50 %, ocasional < 20 %; «sin cifra p
 - Nagy AL, Ardelean S, Chapuis RJJ, et al. Zootoxins and Domestic Animals: A European View. Toxins (Basel). 2024;16(1):48 · PMID:38251264; PMCID:PMC10818608; DOI:10.3390/toxins16010048 · signos locales y dosis por picaduras múltiples
 - Lee JM, Lee SK, Lee ST. Case Report: Multi organ dysfunction in a dog following massive paper wasp (Polistes rothneyi) envenomation. Front Vet Sci. 2025;12:1558937 · PMID:40134764; PMCID:PMC11933012; DOI:10.3389/fvets.2025.1558937 · envenenación masiva (reporte de caso)
 - Yokota S, Taira H, Ikezawa H, Ishii S, Yuki M. Mastoparan as a Potential Cause of Hemolytic Anemia Due to a Suspected Single Wasp Sting in a Dog. J Vet Emerg Crit Care. 2026;36(1):132-137 · PMID:41582904; DOI:10.1111/vec.70091 · hemólisis tras una picadura
+
+## GEN-TOX-325 · Intoxicación por Metales Pesados
+
+*fuera del motor · estado: revisado*
+
+**Signos clínicos (columna J nueva).** Plomo, perro: signos digestivos (Vómito, Diarrea, Anorexia o hiporexia, Dolor abdominal), frecuente (94 %; Prescott 1983); signos nerviosos (Convulsiones, Temblores, Ataxia, cambios de conducta), frecuente (67,6 %; Prescott 1983). Zinc, perro: Vómito, frecuente (74 %, 14/19; Gurnee 2007); orina oscura (pigmenturia), frecuente (63 %, 12/19); Mucosas pálidas, Ictericia y Letargo por hemólisis, sin cifra publicada; perro joven de raza pequeña que ingirió monedas u objetos metálicos (zinc: mediana 1,3 años y 5,6 kg; Gurnee 2007); rara en gato
+
+**Reseña típica.** Perro joven y de raza pequeña en la intoxicación por zinc (mediana 1,3 años, 5,6 kg; Gurnee 2007); perros jóvenes que mastican objetos con plomo (pintura vieja, plomos de pesca, perdigones, baterías). Gato rara vez (3 de 71 casos de plomo; Prescott 1983).
+
+**Anamnesis clave.** Ingestión de monedas (en EE. UU., centavos acuñados después de 1982 fueron la fuente en 67,3 %; Henke 2023), tuercas, cierres o piezas galvanizadas; pintura vieja en remodelaciones, plomos de pesca, perdigones, baterías; acceso a basura; duración de la enfermedad antes de consultar mediana 48 h (Henke 2023).
+
+**Signos de presentación.** Zinc: vómito agudo, orina oscura, debilidad y mucosas pálidas o amarillas. Plomo: vómito, diarrea, dolor abdominal y signos nerviosos (convulsiones, temblores, cambios de conducta).
+
+**Examen físico.** Mucosas pálidas o ictéricas, taquicardia, soplo anémico (zinc); dolor abdominal; en plomo, convulsiones, ataxia, temblores o cambios de conducta; temperatura normal o alta; valorar cuerpo extraño palpable.
+
+**Signos discriminantes.** 1) Ingestión de monedas, objetos metálicos o pintura vieja. 2) Zinc: vómito con hemólisis (orina oscura, mucosas pálidas o ictéricas) y objeto metálico radiopaco en el estómago. 3) Plomo: signos digestivos con signos nerviosos en perro joven.
+
+**Diferenciales y cómo separarlos.** Anemia hemolítica inmunomediada: sin objeto metálico, autoaglutinación o esferocitos; Babesiosis o micoplasmosis: garrapatas, organismos en el frotis; Intoxicación por cebolla o ajo: cuerpos de Heinz, antecedente dietético; Moquillo o encefalitis (plomo): signos respiratorios u oculares, no vacunado; Intoxicación por carbamatos u organofosforados: miosis, sialorrea, fasciculaciones.
+
+**Laboratorio e imagen esperados.** Zinc: anemia (87 %), lesión hepática aguda (82 %), coagulopatía (71 %), trombocitopenia (30,5 %), lesión renal aguda (26,9 %) y pancreatitis (5,5 %) (Henke 2023); anemia en 19/19 e hiperbilirrubinemia en 12/19 (Gurnee 2007); radiografía con cuerpo extraño metálico; zinc sérico. Plomo: plomo en sangre > 0,3 ppm con signos compatibles (Prescott 1983); eritrocitos nucleados y punteado basófilo (sin cifra en los resúmenes revisados).
+
+**Claves del motor.** vom, diar, anor, dabd, pali, icter, letar, conv, temb, atax, ingobj, expt; objeto=si/pos; basura=si; toxt=otro; hto=low/vlow; edad=e1
+
+**Notas para el motor.** No está en el motor. El motor no tiene una opción de toxt para metales (zinc o plomo).
+
+**Signos sin clave en el motor.** Orina oscura (pigmenturia); Objeto metálico radiopaco en la radiografía; Cambios de conducta (plomo)
+
+**Referencias.**
+
+- Gurnee CM, Drobatz KJ. Zinc intoxication in dogs: 19 cases (1991-2003). J Am Vet Med Assoc. 2007;230(8):1174-1179 · PMID:17501656; DOI:10.2460/javma.230.8.1174 · zinc: frecuencia de vómito y pigmenturia, anemia, edad y peso
+- Henke CS, Beal MW, Walton RAL, Finstad JB, Newmans BK, Sliman MP, et al. Retrospective evaluation of the clinical course and outcome of zinc toxicosis due to metallic foreign bodies in dogs (2005-2021): 55 cases. J Vet Emerg Crit Care (San Antonio). 2023;33(6):676-684 · PMID:37846884; DOI:10.1111/vec.13330 · zinc: fuente, duración y frecuencias de complicaciones
+- Prescott CW. Clinical findings in dogs and cats with lead poisoning. Aust Vet J. 1983;60(9):270-271 · PMID:6651685; DOI:10.1111/j.1751-0813.1983.tb07102.x · plomo: frecuencia de signos digestivos y nerviosos, umbral de plomo en sangre
+- Morgan RV, Moore FM, Pearce LK, Rossi T. Clinical and laboratory findings in small companion animals with lead poisoning: 347 cases (1977-1986). J Am Vet Med Assoc. 1991;199(1):93-97 · PMID:1885338 · plomo: serie de 347 casos en pequeños animales
