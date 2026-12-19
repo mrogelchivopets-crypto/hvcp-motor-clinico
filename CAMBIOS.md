@@ -1,5 +1,22 @@
 # Historial de cambios del Motor Clínico
 
+## VetCIE-1 · 19/12/2026 · v3.6: diagnósticos «para validar» validados por la Dirección · 12:58
+
+Pedida por la Dirección General el 19/12/2026 («Sí, crea la v3.6 con los 88 validados»). **No cambia el motor.**
+- **Excel:** nueva `VetCIE-1_HVCP_Clasificador_v3.6.xlsx`, subida a OneDrive `Documentos/Motor/` el 19/12/2026. La v3.5 no se editó.
+  - Se genera con `scripts/vetcie/construir_v36.py` sobre la v3.5.
+- **Qué cambia:** la columna AB («Estado de revisión») de 88 diagnósticos pasa de «para validar» a «validado por la Dirección (19/12/2026)»:
+  - 22 «revisado; para validar por la Dirección» de M66;
+  - 65 «revisado con poca evidencia; para validar por la Dirección» de M66;
+  - GEN-NEO-530 «revisado y para validar» de M67.
+- **Estados resultantes (357):**
+  - revisado: 181;
+  - revisado con poca evidencia: 88;
+  - revisado; validado por la Dirección: 23;
+  - revisado con poca evidencia; validado por la Dirección: 65.
+- **Comprobado celda por celda:** solo cambian esas 88 celdas y la versión del título y de la portada. Las demás columnas, hojas, el formato y las combinaciones quedan iguales.
+- `CLAUDE.md`: la versión vigente pasa a la 3.6.
+
 ## VetCIE-1 · 19/12/2026 · v3.5 validada como versión vigente · 10:05
 
 La Dirección General validó la v3.5 el 19/12/2026 («valida la v3.5 y actualiza CLAUDE.md»).

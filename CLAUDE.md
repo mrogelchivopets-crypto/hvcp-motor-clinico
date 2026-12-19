@@ -20,7 +20,7 @@
 7. **Actualizar el Excel VetCIE-1** (ver «Excel VetCIE-1: base del motor») si el cambio toca diagnósticos, códigos, sinónimos, tratamientos o formulario.
 
 ## Excel VetCIE-1: base del motor
-- El clasificador VetCIE-1 en OneDrive (`Documentos/Motor/VetCIE-1_HVCP_Clasificador_v3.5.xlsx`, versión vigente 3.5, validada por la Dirección General el 19/12/2026) es la **base del motor**: códigos, nombres, sinónimos y tratamientos deben coincidir con `index.html`. Al subir una versión nueva, las anteriores no se editan.
+- El clasificador VetCIE-1 en OneDrive (`Documentos/Motor/VetCIE-1_HVCP_Clasificador_v3.6.xlsx`, versión vigente 3.6, validada por la Dirección General el 19/12/2026) es la **base del motor**: códigos, nombres, sinónimos y tratamientos deben coincidir con `index.html`. Al subir una versión nueva, las anteriores no se editan.
 - Si un cambio agrega o modifica un código del catálogo de cierre (`VCIE`) o un diagnóstico (`DX`): agregar o corregir la fila del Excel (con todas sus columnas), el índice alfabético y la portada.
 - Si un cambio toca tratamientos, dosis o el formulario: regenerar la columna P («Tratamiento disponible en HVCP») con el motor ya actualizado:
   1. `node scripts/servir.mjs 5174`
