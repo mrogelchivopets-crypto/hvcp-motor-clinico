@@ -1,5 +1,117 @@
 # Historial de cambios del Motor Clínico
 
+## v8.0 — compilación 2026-12-19b-piloto · parvovirosis frente a gastroenteritis parasitaria en cachorros sin vacunas; vacunación en el registro (M68) · 19/12/2026 · 16:40 · prueba piloto
+
+Pedida por la Dirección General el 19/12/2026. La tarea pide publicar directo solo con autorización expresa; sin ella, **se publica como prueba piloto** en https://mrogelchivopets-crypto.github.io/hvcp-motor-clinico/piloto/
+- Los archivos del piloto son `piloto/index.html` (con `../config.js`) y `piloto/version.json`.
+- El `index.html` oficial y su `version.json` (2026-12-19a) **no cambian**.
+- Los casos del piloto van al mismo registro, con la compilación «2026-12-19b-piloto».
+
+**Caso de origen:** MC-CPMP3P (19/12/2026, compilación 2026-12-18a).
+- Paciente: canino < 6 meses, 2.5 kg, deprimido u obnubilado.
+- Signos: vómito, diarrea, dolor abdominal, anorexia y letargo; sin desparasitación reciente ni contacto con enfermos.
+- El motor dio 1.º gastroenteritis parasitaria (95) y 2.º parvovirosis (88). El cierre fue parvovirosis, confirmada por SNAP positivo.
+
+**Evaluación**
+- La vacunación sí se tomó en cuenta: parvovirosis +35 «Sin protección vacunal» y +30 «Cachorro < 6 meses». Perdió porque:
+  - la gastroenteritis parasitaria sumó +10 «Paciente estable» pese a la depresión;
+  - la parvovirosis no ganaba puntos por la depresión ni por su cuadro clásico.
+- **Reconstrucción:** el caso no está en la exportación disponible (18/12), y leerlo en línea exige iniciar sesión en el registro de producción. Se reconstruyó con los datos de la tarea, un examen físico normal y la respuesta «Pasiva, sin esfuerzo (regurgitación)» a «¿Cómo expulsa la comida?».
+  - Con la compilación 2026-12-18a reproduce exactamente los puntajes registrados: 95/88 con «Sin vacunas», «Antirrábica sola» o «Más de 1 año sin vacunas», y 95/73 con «Esquema al día».
+  - Con 2026-12-19a queda empatado 95/95, con la parvovirosis 1.ª.
+- **Registro:** todos los casos guardan la vacunación en `ent.vac` (619 de 619 en la exportación del 18/12). Lo que faltaba era exportarla.
+
+**Reglas** (bloque IIFE «M68», antes de `const ST = {`)
+- **Claves derivadas** (envoltura de `answers()`):
+  - `m68_conc`: estado de conciencia, o «nr» si no se registró;
+  - `m68_vda`: vómito + diarrea + anorexia o letargo, en < 1 año;
+  - `m68_cnv`: < 1 año (`e0`/`e1`), sin protección vacunal (`vp` o `vpl` = `noprot`), con vómito y diarrea;
+  - `m68_ddep`: deprimido u obnubilado o estupor, con vómito y diarrea;
+  - `m68_djov`: lo mismo que `m68_ddep`, en < 1 año.
+- **Parvovirosis:**
+  - `m68_djov` +15 «Depresión del estado de conciencia: compromiso sistémico»;
+  - `m68_vda` +10 «Vómito y diarrea con anorexia o letargo: cuadro de parvovirosis»;
+  - `m68_cnv` +10 «Cachorro sin vacunas con vómito y diarrea: parvovirosis hasta descartarla con SNAP».
+- **Panleucopenia felina:** las mismas tres reglas, con `vpl` y gatitos.
+- **Gastroenteritis parasitaria:**
+  - «Paciente estable» +10 solo si el paciente está alerta o no se registró la conciencia;
+  - `m68_ddep` −10 «Depresión con vómito y diarrea: descartar parvovirosis primero»;
+  - no cambian las reglas de desparasitación ni de edad.
+- **Alerta roja** con `m68_cnv`:
+  - perro: «Cachorro sin vacunas con vómito y diarrea: realizar SNAP parvo antes de dar el alta; manejar en el área de aislamiento hasta tener el resultado»;
+  - gato: la misma alerta con la prueba rápida de panleucopenia.
+- **Ajustes respecto de la tarea** (medidos en el registro):
+  - La depresión (+15) se limita a < 1 año con vómito y diarrea. Sin esa condición, la parvovirosis pasaba a 1.ª en adultos con ERC o shock y en un juvenil que solo vomitaba: MC-WGSB74 (ERC 1.º → 2.º), MC-6VPVW7, MC-SK83FH y MC-8RLVLC.
+  - «Vómito y diarrea con anorexia o letargo» (+10) también se limita a < 1 año. En el perro adulto MC-M4A78Q sacaba la gastroenteritis aguda del top-3.
+  - El estado de conciencia «estupor» se llama `estupor` en el motor, no `est`.
+- **Desempate (punto 4) — no se cambia:**
+  - Con igual puntaje, el motor ya desempata por hallazgos a favor y luego por gravedad (`prio`). No hay tope de puntaje: el puntaje visible es el mismo que el interno.
+  - Se probó poner la gravedad primero. En el registro bajaba el top-1 de 234 a 230 y el top-3 de 294 a 293:
+    - pierden MC-5GJPWF (gastroenteritis aguda), MC-ZX78HR (ERC frente a piometra), MC-HAQ7YA (IVDD frente a tétanos), MC-PSB3AV (hemoparásitos frente a sepsis) y MC-QM5CCC (gastroenteritis parasitaria frente a panleucopenia);
+    - gana MC-5RFTUJ.
+  - Por eso queda el orden actual.
+
+**Vacunación en el registro y en el Excel** (`regLibro()`; la exportación diaria `scripts/exportar_registro.mjs` usa la misma función)
+- **Hoja «Casos»:** columnas «Vacunación» (opciones marcadas, p. ej. «Sin vacunas») y «Protección vacunal» (Protegido, Incompleta, Sin protección o Desconocida, según `vp` en el perro y `vpl` en el gato), después de «Estado de conciencia».
+- **«Matriz ML»:** columnas `vac` (claves de `ST.vac` unidas por «+»), `vp`, `vpl` y `vr`, al final, para no mover las columnas existentes.
+- **«Diccionario»:** tres entradas nuevas.
+- La protección se calcula desde `ent.vac` con la misma lógica que `vacStatus()`. Si un caso no guardó la vacunación, las columnas quedan vacías.
+- **Exportación de prueba** con el registro del 18/12: 619 casos con vacunación.
+  - «Sin protección» 386, «Protegido» 157, «Incompleta» 76.
+  - Sin errores en la página.
+- El tablero solo muestra la especie del paciente, así que no se le agregaron columnas.
+- **Importante:** la exportación diaria de la PC usa el `index.html` oficial. Las columnas de vacunación aparecerán en el Excel del registro cuando M68 pase a la versión oficial.
+
+**Verificación** (antes del commit, contra `HEAD` 2026-12-19a)
+1. **Código:** `node --check` del script inline: OK.
+2. **MC-CPMP3P reconstruido:**
+
+   | Vacunación | 2026-12-18a | 2026-12-19a | M68 |
+   |---|---|---|---|
+   | Sin vacunas | gastroenteritis parasitaria 95, parvovirosis 88, coccidiosis 70 | parvovirosis 95, gastroenteritis parasitaria 95, coccidiosis 70 | parvovirosis 130, gastroenteritis parasitaria 75, coccidiosis 70 (margen 55) |
+   | Esquema al día | gastroenteritis parasitaria 95, parvovirosis 73 | gastroenteritis parasitaria 95, parvovirosis 80 | parvovirosis 105, gastroenteritis parasitaria 75 |
+
+   La alerta roja aparece con «Sin vacunas» en el cachorro y en el gatito. No aparece con «Esquema al día» ni en el adulto.
+3. **Registro completo** (exportación del 18/12, 619 casos y 383 evaluables):
+   - top-1 236 → 236, top-3 297 → 296.
+   - Parvovirosis: 9 de 9 en el top-1, antes y después.
+   - Gastroenteritis parasitaria: 6 de 9 en el top-1, antes y después; top-3 de 9 a 8.
+   - Panleucopenia: 19 de 22 en el top-1, igual.
+   - MC-CPMP3P y los casos posteriores al 18/12 no están en esta exportación.
+   - **Revisados uno por uno:**
+     - MC-8RLVLC 1.º → 1.º;
+     - MC-U3Q5VV 1.º → 1.º;
+     - MC-XEL4XD 1.º → 1.º;
+     - MC-ZQ33QB 1.º → 1.º;
+     - MC-QM5CCC 1.º → 1.º, empatada con la panleucopenia en 90;
+     - MC-25375V 3.º → 4.º. Es un cachorro sin vacunas, deprimido, con diarrea hemorrágica y shock compensado, sin SNAP parvo en el cierre. La regla −10 pedida actúa como se buscaba.
+   - **Cambian de 1.º:**
+     - MC-KDBDUF, sin cierre: gastroenteritis parasitaria → parvovirosis;
+     - MC-3MLE88: leptospirosis → parvovirosis. El cierre es hemoparásitos y sigue 6.º; no gana ni pierde.
+4. **`tests/equivalencia.spec.js`** (800 casos, `EQ_REPORTE=1`):
+   - los 800 difieren solo en «respuestas», por las claves derivadas `m68_*`, y 1 caso en el puntaje;
+   - top-5, 1.er lugar, lista de alta probabilidad y alertas: sin cambios.
+5. **Simulación del VetCIE-1:**
+   - Sin los archivos de M64, se usó la sustituta de M66: `scripts/vetcie/sim_proxy.mjs`, 504 casos.
+   - Top-3 sin cambios: v3.2 D 87, v3.3 D 92, v3.3 E 160.
+   - Top-1 sin cambios, salvo E 135 → 134: intususcepción 1.º → 2.º.
+6. **Casos publicados (34):** top-1 20 → 20, top-3 25 → 25.
+7. **`tests/escenarios_dx.mjs`:**
+   - típicos: top-1 94.5 → 94.3 %, top-3 99.8 % igual;
+   - sin preguntas: top-1 66.4 → 66.2 %.
+   - Bajan en top-1, por el cachorro deprimido con vómito y diarrea, que ahora da parvovirosis:
+     - típico: gastroenteritis parasitaria 100 → 83.3 % y SHGA 100 → 88.9 %;
+     - sin preguntas: pancreatitis 100 → 83.3 % y Addison 58.3 → 50 %.
+   - Top-3: igual en todos, salvo gastroenteritis parasitaria sin preguntas, 41.7 → 36.1 %.
+   - 0 errores de página.
+8. **Suite de interfaz** (`v8.spec.js`, `flujo.spec.js`, `sesion.spec.js`, Chromium): 44 aprobadas, 5 omitidas.
+9. **Piloto:** `/piloto/` carga `../config.js`, muestra la compilación 2026-12-19b-piloto y no tiene errores.
+
+- El Excel VetCIE-1 no requiere cambios: no cambian códigos, nombres, sinónimos ni tratamientos.
+- **Para pasar a la versión oficial**, con autorización de la Dirección General:
+  - copiar el motor del piloto a `index.html`, con `config.js` y `MC_BUILD` 2026-12-19b, y actualizar `version.json`;
+  - volver a dejar `piloto/` como redirección, como en M63.
+
 ## VetCIE-1 · 19/12/2026 · v3.6: diagnósticos «para validar» validados por la Dirección · 12:58
 
 Pedida por la Dirección General el 19/12/2026 («Sí, crea la v3.6 con los 88 validados»). **No cambia el motor.**
