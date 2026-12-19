@@ -1,5 +1,124 @@
 # Historial de cambios del Motor Clínico
 
+## v8.0 — compilación 2026-12-19a · Propuestas 1–10 de la revisión de signos del VetCIE-1 v3.3 (M67) · 19/12/2026 · 08:33
+
+Autorizada por la Dirección General el 19/12/2026 («aplica las propuestas 1 a 10 al motor»), con publicación en la versión oficial. Las propuestas salen de `docs/vetcie/revision_signos_v3.3.md` (M66).
+- **Dónde va:** bloque IIFE «M67», antes de `const ST = {`.
+- **Mecanismos del bloque:** signos nuevos, pesos `s`, signos de entrada `k`, reglas `r` y `need`. Incluye:
+  - envoltura de `exDerive()`, que deriva la taquicardia de la FC;
+  - envoltura de `scoreDx()` en la primera llamada, para los ajustes de leptospirosis y miastenia que el código redefine después de `const ST`.
+- **Fuera del bloque:**
+  - `EXCTRL.taquic`;
+  - código nuevo GEN-NEO-530 en `VCIE` (357 códigos);
+  - alerta amarilla de fractura de pelvis en `renderAlerts`.
+
+**Cambios**
+- **P1 · Signo «taquicardia» (`taquic`).**
+  - Se deriva de la FC (gato > 220; cachorro > 220; perro < 10 kg > 180; otros > 160) y queda bloqueado por el examen, como la bradicardia.
+  - Pesa en 25 diagnósticos: metilxantinas, THC, escorpionismo, metaldehído, otros tóxicos, shock, sepsis, dolor, hemoabdomen, hipertiroidismo, arritmia, taponamiento, ICC, golpe de calor, anafilaxia y otros.
+  - THC `brad` baja de 10 a 5.
+- **P2 · Reglas repetidas unidas en una con el peso neto:**
+  - Addison (especie gato);
+  - lipidosis (duración y condición corporal);
+  - micoplasmosis felina (garrapatas);
+  - CIRDC (duración de la tos).
+  - **Se dejan:** «4Dx positivo» de hemoparásitos (+40 y −10), porque el +40 es el que deja entrar al diagnóstico por un examen decisivo (regla M24 de ≥ 40; unirlas a +30 sacaba a MC-YMDNZK de la lista). Tampoco se tocan las tres reglas de ictericia de leptospirosis, que tienen condiciones distintas.
+- **P3 · Cistitis separada de la pielonefritis; signo «polaquiuria» (`polaq`) separado de `estr`.**
+  - `itu` pasa a «Infección urinaria alta / pielonefritis»:
+    - la fiebre deja de ser signo de entrada (+15);
+    - `need` de fiebre, PU/PD, letargo, anorexia, vómito, azotemia o temperatura alta (−15);
+    - tratamiento: enrofloxacina en el perro; en el gato, ceftriaxona o cefovecina (bloque M60).
+  - Diagnóstico nuevo `cistitis` (GEN-URI-027, ISCAID 2019):
+    - tratamiento: amoxicilina-clavulanato 3–5 días y meloxicam;
+    - resta en gatos menores de 7 años (cistitis idiopática más probable) y con fiebre o azotemia.
+  - `polaq` entra también en CIF, urolitiasis canina y felina, neoplasia urinaria y prostatitis.
+- **P4 · Hemoparásitos separados.**
+  - `hemopar` pasa a «Ehrlichiosis / anaplasmosis (hemoparásitos)»: sin imidocarb, con hifema y signos oculares.
+  - Diagnóstico nuevo `babesia` (GEN-HEM-020, solo perros):
+    - entra con ictericia, orina oscura, fiebre o palidez;
+    - `need` de ictericia, orina oscura o anemia;
+    - tratamiento: imidocarb.
+- **P5 · Gato: hipotermia y bradicardia relativa** en pancreatitis, ICC, TEA, sepsis (+5 cada una) y eclampsia.
+  - **Ajuste:** se quitó la bradicardia en peritonitis, porque pasaba a 1.º en MC-RJCFDW (panleucopenia).
+- **P6 · Ajustes de signos de entrada.**
+  - IVDD: sin `pptr` (resta −10).
+  - Megaesófago: sin vómito como signo de entrada.
+  - Miastenia: `debej` 25 y `regurg` 30; en el gato no exige megaesófago.
+- **P7 · Signo «estornudos» (`estorn`)** en complejo respiratorio felino, calicivirus, CIRDC, conjuntivitis y periodontal.
+- **P8 · Pesos.**
+  - Neumonía `fieb` 10.
+  - Vaginitis: `lamv` 10, `desv` 25.
+  - Barro biliar: ecografía de vesícula +45 → +25, `vom` 15, `dabd` 10.
+  - Parvovirosis `letar` 10.
+  - Leptospirosis `letar` y `anor` 10.
+  - Sin la resta por `agua=si` en IRA e insuficiencia hepática.
+- **P9 · Fracturas.**
+  - `fractura`: entra con `noapoya` (15) y `dolmanip` (5).
+  - Diagnóstico nuevo `fract_mand` (GEN-TRA-195): trauma con sangrado oral o dificultad para comer.
+  - Alerta amarilla «Posible fractura de pelvis: descartar lesión urinaria» con trauma por atropello o caída y dolor posterior, sin apoyo o paresia (Godart 2025).
+- **P10 · Signos neurológicos y oculares nuevos:**
+  - déficits propioceptivos (`propio`), ceguera (`ceguera`), hifema (`hifema`), Horner (`horner`) y mioclonías (`miocl`);
+  - se agregaron a glaucoma, uveítis, vestibular, moquillo, IVDD, ivermectina y otros.
+  - `estructural` pasa a «Meningoencefalitis (infecciosa o inmunomediada)»: adulto joven +5, fiebre +10.
+  - Diagnóstico nuevo `neo_intracr`, **código nuevo GEN-NEO-530 «Neoplasia intracraneal»**: mayor de 10 años +25, joven −20, fiebre −10.
+- **Indicadores:** las equivalencias de `DX_EQUIV` no cambian:
+  - cistitis sigue contando como infección urinaria (GEN-URI-153);
+  - babesiosis sigue contando como hemoparásitos (PER-INF-HEM-003);
+  - fractura mandibular sigue contando como fractura o luxación (GEN-TRA-480).
+- **Seguridad (corregido antes del commit):** al cambiar el tratamiento de `itu`, el gato volvía a recibir enrofloxacina, porque la sustitución felina de M60 estaba ligada a la lista anterior.
+  - Ahora la lista se modifica en su lugar.
+  - Verificado: ningún diagnóstico propone enrofloxacina en gatos.
+
+**Verificación, antes del commit, contra `HEAD` (2026-12-18a)**
+1. **Código:** `node --check` del script inline: OK. 173 diagnósticos y 357 códigos.
+2. **Registro desde el 28/11** (exportación del 18/12, 382 casos y 271 evaluables):
+   - top-1 163 → 164 y top-3 209 → 210.
+   - Cambia la posición del cierre o el 1.º en 23 evaluables.
+   - **Ganan:**
+     - MC-XJ67UF (fractura mandibular) 99 → 9;
+     - MC-VNWU2K (arritmia) 2 → 1;
+     - MC-BZ66VN, MC-FAGU4B, MC-U58EX4, MC-ZC4WWG, MC-7Q3H4T, MC-38VGBW y MC-QVT8LE, un puesto cada uno.
+   - **Pierden:**
+     - MC-APGS6E (infección urinaria; gata de 1–3 años con oliguria y esfuerzo): 4 → fuera. En gatas jóvenes la causa probable es la cistitis idiopática, que sigue 1.ª.
+     - MC-LNAQAW (micoplasmosis felina, gata hipotérmica y bradicárdica): 2 → 4; sube la sepsis.
+     - MC-CWJ4T9 (traumatismo) 2 → 3; la fractura mandibular queda 1.ª.
+     - MC-WR2QA9, MC-ZMNM42, MC-QE284V, MC-38CNT2 y MC-534HEV, un puesto cada uno.
+     - MC-9LPTXF, MC-N5Z6T5 y MC-CAP4V6 cambian de 1.º sin cambiar la posición del cierre.
+3. **Casos publicados (34):** top-1 20 → 20, top-3 23 → 25. Cambian:
+   - neoplasia urinaria 4 → 3;
+   - meningoencefalitis 5 → 2;
+   - colangitis 5 → 6;
+   - ligadura de uréter 2 → 3.
+4. **`tests/equivalencia.spec.js`** (800 casos sintéticos, `EQ_REPORTE=1`): 708 con alguna diferencia, todas esperadas.
+   - La mayoría son de vista, por los chips nuevos de los motivos.
+   - Top-5 distinto en 277 casos y 1.er lugar en 54. Pierde sobre todo hemoparásitos (23), y ganan babesiosis (10) y sepsis (11).
+   - Lista de alta probabilidad distinta en 207 casos.
+   - **Alertas:**
+     - cambian las informativas «Pregunta que más ayuda a diferenciar» y «Resultados que pueden cambiar el diagnóstico»;
+     - aparece la nueva de fractura de pelvis en 6 casos;
+     - ninguna otra alerta de triaje cambia.
+5. **`tests/escenarios_dx.mjs`:**
+   - típicos: top-1 95.2 → 94.5 %, top-3 99.8 % igual;
+   - sin preguntas: top-1 65.4 → 66.4 %.
+   - Los nuevos quedan en el top-3 en el 100 % de los típicos: cistitis, babesiosis, fractura mandibular y neoplasia intracraneal.
+   - Bajan en top-1 típico:
+     - barro biliar 100 → 75 %, por la baja del peso de la ecografía;
+     - prostatitis 100 → 91.7 %;
+     - vaginitis 55.6 → 50 %.
+6. **Pruebas:**
+   - `tests/auditoria_catalogo.mjs`: 1 error, que ya estaba en `HEAD` («tea: regla pulsof=deb», de M65).
+   - Suite de interfaz (`v8.spec.js`, `flujo.spec.js`, `sesion.spec.js`, Chromium): 44 aprobadas, 5 omitidas.
+
+**Excel VetCIE-1 v3.4** (OneDrive `Documentos/Motor/VetCIE-1_HVCP_Clasificador_v3.4.xlsx`, subido el 19/12/2026; se genera con `scripts/vetcie/construir_v34.py` sobre la v3.3 y `alinear_columnaP.py`). La v3.3 y la v3.2 no se editaron.
+- **Fila nueva GEN-NEO-530 «Neoplasia Intracraneal»** (capítulo 02), con todas sus columnas:
+  - referencias Snyder 2006, Troxel 2003 y Bagley 1999, verificadas en Europe PMC;
+  - estado «revisado y para validar».
+- También se actualizaron el índice alfabético (renumerado, 357) y la portada (capítulo 02: 32; total 357; versión 3.4).
+- **Columna P regenerada con el motor:** cambian 7 códigos: PER-INF-HEM-003, GEN-HEM-020, GEN-NEU-126, GEN-URI-027, GEN-URI-153, GEN-TRA-195 y GEN-NEO-530.
+- Comprobado celda por celda: las demás hojas, celdas y formatos no cambian.
+- `CLAUDE.md` sigue en 3.2 hasta que la Dirección valide la v3.3/v3.4.
+- La columna Y («Claves del motor») de las filas existentes describe el motor de la v3.3; no se actualizó con los signos nuevos.
+
 ## VetCIE-1 · 18/12/2026 · v3.3: revisión de signos clínicos con la literatura (M66) · 23:15
 
 Pedida por la Dirección General el 18/12/2026. **No cambia el motor** (`index.html`, `MC_BUILD` y `version.json` sin cambios); los ajustes del motor quedan como propuestas.
