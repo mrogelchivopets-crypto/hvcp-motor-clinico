@@ -2366,7 +2366,7 @@ ADD({id:"urolit_f",n:"Urolitiasis vesical o sedimento urinario felino (cristalur
 // (MC-4EAY72, MC-CUTRND, MC-CFCABE, MC-PY3M3H, MC-PS4XJ2, MC-XVPFSA; MC-782BSM, MC-2TVB5F, MC-HJURA4, MC-DC4FQ4, MC-PWTG2Z).
 // No bloquea: se puede guardar sin el resultado. El texto de «Otros resultados» cuenta como resultado. No cambia puntajes.
 (function(){
-const IMG=["eco","rxt","rxa","rxcab","rxcad","tfast","afast"],PRU=["parvo","4dx","felv","frotis","autoag","uri","hg","egh"]; // M49: hemograma y heces
+const IMG=["eco","rxt","rxa","rxcab","rxcad","tfast","afast"],PRU=["parvo","moq","4dx","felv","frotis","autoag","uri","hg","egh"]; // M49: hemograma y heces
 const NOM={img:["Imagen diagnóstica","ningún examen de imagen (ecografía, radiografía, T-FAST o A-FAST)"],
   lab:["Prueba de laboratorio específica","ningún valor de laboratorio ni prueba (SNAP, FeLV/FIV, frotis, autoaglutinación, urianálisis, hemograma o heces)"]};
 window.m10Texto=f=>f.map(b=>`La base de la confirmación es «${NOM[b][0]}», pero no registró ${NOM[b][1]}.`);
@@ -4161,7 +4161,7 @@ const VCAP={"14":"Enfermedades de la Piel y Tejido Subcutáneo","01":"Enfermedad
 // ═══════════════════════════════════════════════════════════════
 // V6 (v8.0): única fuente de la versión. Se usa en el título, el encabezado, la nota SOAP, el pie y el registro.
 // version.json (raíz del repositorio) debe tener los mismos valores: «Nuevo paciente» lo compara para actualizar.
-const MC_VERSION="8.0", MC_BUILD="2026-12-19b";
+const MC_VERSION="8.0", MC_BUILD="2026-12-19c";
 const MOTOR_VER=MC_VERSION; // nombre anterior (registro, scripts de catálogo, exportación y retroalimentación)
 document.title="HVCP ER Motor Clínico v"+MC_VERSION+" · registro en línea";
 {const h=document.getElementById("htitle");if(h)h.textContent="Motor Clínico de Urgencias v"+MC_VERSION+" · registro en línea";}
@@ -4181,7 +4181,7 @@ const LABN=[["lact","Lactato","mmol/L"],["glu","Glucosa","mg/dL"],["hto","Hemato
 // M46 (08/12/2026): valores improbables en los laboratorios del cierre. Solo pide confirmar antes de guardar; no cambia el motor.
 const LAB_RANGO={na:[120,180],k:[2,9],glu:[20,800],hto:[5,80],crea:[null,20]};
 function labsImprobables(L){return Object.entries(LAB_RANGO).filter(([id,[lo,hi]])=>L&&L[id]!=null&&((lo!=null&&L[id]<lo)||(hi!=null&&L[id]>hi))).map(([id])=>{const r=LABN.find(x=>x[0]===id);return `${r[1]} ${L[id]} ${r[2]}`})}
-const LABT=[["parvo","SNAP parvovirus",["pos","neg"]],["4dx","SNAP 4Dx",["pos","neg"]],["felv","FeLV / FIV",["pos","neg"]],["frotis","Frotis de hemoparásitos",["pos","neg"]],["autoag","Autoaglutinación",["pos","neg"]],["afast","AFAST: líquido libre",["pos","neg"]],["tfast","TFAST",["anormal","normal"]],["rxt","Radiografía de tórax",["anormal","normal"]],["rxa","Radiografía de abdomen",["anormal","normal"]],["rxcab","Radiografía de cabeza",["anormal","normal"]],["rxcad","Radiografía de cadera",["anormal","normal"]],["eco","Ecografía abdominal",["anormal","normal"]],["uri","Urianálisis",["anormal","normal"]],["hg","Hemograma",["anormal","normal"]],["egh","Examen general de heces",["pos","neg"]]];
+const LABT=[["parvo","SNAP parvovirus",["pos","neg"]],["moq","SNAP moquillo (distemper)",["pos","neg"]],["4dx","SNAP 4Dx",["pos","neg"]],["felv","FeLV / FIV",["pos","neg"]],["frotis","Frotis de hemoparásitos",["pos","neg"]],["autoag","Autoaglutinación",["pos","neg"]],["afast","AFAST: líquido libre",["pos","neg"]],["tfast","TFAST",["anormal","normal"]],["rxt","Radiografía de tórax",["anormal","normal"]],["rxa","Radiografía de abdomen",["anormal","normal"]],["rxcab","Radiografía de cabeza",["anormal","normal"]],["rxcad","Radiografía de cadera",["anormal","normal"]],["eco","Ecografía abdominal",["anormal","normal"]],["uri","Urianálisis",["anormal","normal"]],["hg","Hemograma",["anormal","normal"]],["egh","Examen general de heces",["pos","neg"]]];
 const TLBL={pos:"Positivo",neg:"Negativo",anormal:"Anormal",normal:"Normal"};
 // Hallazgo específico de los exámenes del cierre (24/11/2026). Hasta la compilación 2026-12-08a usaba las opciones de la pregunta
 // equivalente del motor, con una sola respuesta, y se guardaba en tests como «<id>_h» (p. ej., tests.eco="anormal" y tests.eco_h="utero").
@@ -4249,6 +4249,10 @@ function regDatosCierre(k,ent){
   ["eco_h","rxa_h","tfast_h","rxt_h","uri_h"].forEach(x=>{if(t[x]!=null&&!valido(x==="uri_h"?"crist":x==="eco_h"||x==="rxa_h"?"eco":"tfast",t[x]))delete t[x]});
   const put=(q,v)=>{if(v!=null&&A[q]===undefined&&o[q]===undefined)o[q]=v};
   if(t.parvo)put("virq",t.parvo==="pos"?"ppos":"pneg");
+  // M69 (19/12/2026): SNAP moquillo del cierre → «Moquillo positivo/negativo» en virq (selección múltiple con parvovirus). Solo perros;
+  // se suma a lo que ya tenga virq (respuesta del caso o parvovirus del cierre) si el par de moquillo no estaba respondido.
+  if(t.moq&&!f){const cur=[].concat(o.virq!==undefined?o.virq:A.virq!==undefined?A.virq:[]);
+    if(!cur.some(x=>x==="dpos"||x==="dneg")){const n=[...cur,t.moq==="pos"?"dpos":"dneg"];o.virq=n.length===1?n[0]:n}}
   if(t["4dx"])put("snap4",t["4dx"]==="neg"?"neg":(t["4dx_h"]||"pos"));
   if(t.felv&&f)put("felvq",t.felv==="neg"?"neg":"pos"); // M20
   put("eco",t.eco_h||(t.afast==="pos"?"efus":null)||t.rxa_h||(t.eco==="normal"?"n":null));
@@ -4732,7 +4736,7 @@ function regAviso4dx(x,E){
 // ═══ M49 (15/12/2026): formulario de cierre más corto ═══
 // Exámenes del caso primero: los de LABT que el motor recomendó en la nota SOAP del caso (diagnósticos de la nota, como «Exámenes por
 // realizar») y los que ya tienen resultado; con base «Imagen» o «Laboratorio» suben todos los de ese tipo. El resto, en «+ Agregar examen».
-const LB_LABT={snap_parvo:"parvo",snap_panleuco:"parvo",snap_4dx:"4dx",snap_felv:"felv",frotis_hp:"frotis",autoag:"autoag",afast:"afast",tfast:"tfast",
+const LB_LABT={snap_parvo:"parvo",snap_panleuco:"parvo",snap_distemper:"moq",snap_4dx:"4dx",snap_felv:"felv",frotis_hp:"frotis",autoag:"autoag",afast:"afast",tfast:"tfast",
   rx_torax:"rxt",rx_abd:"rxa",rx_uro:"rxa",eco_abd:"eco",uro:"uri",cetonas:"uri",hemograma:"hg",copro:"egh",snap_giardia:"egh"};
 const LB_LABN=["quimica","electrolitos","hemograma","lactato","glucosa","hto_pt","renal"]; // abren «Valores de laboratorio»
 const LABT_IMG=["afast","tfast","rxt","rxa","rxcab","rxcad","eco"];
@@ -4743,11 +4747,13 @@ function regRecomendados(x){
   if((e.signsAll||[]).includes("icter")&&cods.size)ids.add("uri");
   return {x:LABT.map(t=>t[0]).filter(id=>ids.has(id)),labs};
 }
+const LABT_SP={moq:"c"}; // M69: exámenes del cierre propios de una especie (se muestran igual si ya tienen resultado)
 function regExamenes(x,E){
-  const U=regUI(),T=E.tests,bases=[E.conf,E.conf2],img=bases.includes("img"),lab=bases.includes("lab");
-  const arriba=LABT.map(t=>t[0]).filter(id=>U.rec.includes(id)||T[id]||(img&&LABT_IMG.includes(id))||(lab&&!LABT_IMG.includes(id)));
+  const U=regUI(),T=E.tests,bases=[E.conf,E.conf2],img=bases.includes("img"),lab=bases.includes("lab"),esp=x&&x.ent&&x.ent.esp;
+  const labtIds=LABT.map(t=>t[0]).filter(id=>!LABT_SP[id]||!esp||LABT_SP[id]===esp||T[id]);
+  const arriba=labtIds.filter(id=>U.rec.includes(id)||T[id]||(img&&LABT_IMG.includes(id))||(lab&&!LABT_IMG.includes(id)));
   const orden=arriba.sort((a,b)=>(img?LABT_IMG.includes(b)-LABT_IMG.includes(a):lab?LABT_IMG.includes(a)-LABT_IMG.includes(b):0)||LABT.findIndex(t=>t[0]===a)-LABT.findIndex(t=>t[0]===b));
-  const resto=LABT.map(t=>t[0]).filter(id=>!arriba.includes(id));
+  const resto=labtIds.filter(id=>!arriba.includes(id));
   const fila=id=>{const [,n,vals]=LABT.find(t=>t[0]===id);
     return `<div class="reg-test" data-x="${id}"><span>${esc(n)}</span><span class="opts">${vals.map(v=>`<button class="opt ${T[id]===v?"on "+(v==="pos"||v==="anormal"?"r":"g"):""}" onclick="regTest('${id}','${v}')">${TLBL[v]}</button>`).join("")}</span></div>${regHallazgos(id,T)}`};
   const fuera=labsImprobables(E.labs).length,abierto=U.labs||fuera;
@@ -5136,6 +5142,7 @@ function regLibro(etq){
       ...LABT.filter(t=>["rxa","rxcab","rxcad"].includes(t[0])).map(t=>[t[1],"Hoja Casos: resultado de la "+t[1].toLowerCase()+" registrado en el cierre: «Anormal» o «Normal»; vacía si no se registró."]),
       ["Hemograma","Hoja Casos: resultado del hemograma registrado en el cierre: «Anormal» o «Normal»; vacía si no se registró (desde el 15/12/2026, M49)."],
       ["Examen general de heces","Hoja Casos: resultado del examen general de heces registrado en el cierre: «Positivo» o «Negativo»; vacía si no se registró (desde el 15/12/2026, M49)."],
+      ["SNAP moquillo (distemper)","Hoja Casos: resultado de la prueba rápida de moquillo registrado en el cierre (solo perros): «Positivo» o «Negativo»; vacía si no se registró (desde el 19/12/2026, M69)."],
       ["Compilación","Hoja Casos: publicación exacta de la página con que se registró el caso (fecha y letra, p. ej. 2026-11-24b). Vacía en los casos anteriores al 24/11/2026. Si un caso nuevo trae una compilación vieja, esa tableta usa una página en caché."],
       ["Hallazgos específicos","Hoja Casos: hallazgos de cada examen anormal (o 4Dx y heces positivos), separados por coma; «Otro: …» es el texto que escribió el médico. Del 24/11/2026 al cambio M49 (15/12/2026) era un solo hallazgo obligatorio, con «No determinado» cuando no se pudo precisar o no existía la opción; desde M49 son opcionales, de selección múltiple y con listas propias de cada examen."],
       ["conf2","Hoja Matriz ML: segunda base de la confirmación (código; vacía si no hay)."],

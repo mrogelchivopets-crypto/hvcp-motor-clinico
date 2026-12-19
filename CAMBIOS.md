@@ -1,5 +1,22 @@
 # Historial de cambios del Motor Clínico
 
+## v8.0 — compilación 2026-12-19c · SNAP moquillo (distemper) en los exámenes del cierre (M69) · 19/12/2026 · 17:50
+
+Autorizada por la Dirección General el 19/12/2026 («Aprueba M69» y luego «Publica»; propuesta de la tarea programada de las 16:35, numerada M69 porque M68 ya estaba usada). Caso de origen: MC-UQDKVD (moquillo confirmado por laboratorio; el resultado solo pudo escribirse en «Otros» como «DISTEMPER»). **No cambia ningún puntaje.**
+- **Cierre:** nuevo examen «SNAP moquillo (distemper)» (`tests.moq`, Positivo/Negativo) en `LABT`, después del SNAP parvovirus.
+  - Solo se ofrece en perros (`LABT_SP`); en un gato aparece solo si ya tiene resultado.
+  - Sube a «Exámenes del caso» cuando el motor lo recomendó (`snap_distemper` en `LB_LABT`) o con base «Laboratorio»; cuenta como prueba para el aviso M10 (`PRU`).
+- **`regDatosCierre()`:** el resultado pasa al motor como «Moquillo positivo/negativo» (`virq` = `dpos`/`dneg`), sumado a lo que ya tenga `virq` si el par de moquillo no estaba respondido. En gatos no se envía.
+- **Exportación:** columna «SNAP moquillo (distemper)» en la hoja «Casos» (sale de `LABT`) y su fila en «Diccionario».
+- El Excel VetCIE-1 no requiere cambios: no cambian códigos, nombres, sinónimos ni tratamientos.
+
+**Verificación, antes del commit**
+- `node --check` del script inline: OK.
+- **Registro (437 casos desde el 27/11/2026, 2026-12-19b frente a 2026-12-19c):** sin diferencias en la lista ordenada, la lista de alta probabilidad ni la simulación con los datos del cierre.
+- **Prueba funcional:** MC-UQDKVD con SNAP moquillo positivo en el cierre → `virq` = [«Parvovirus positivo», «Moquillo positivo»] y moquillo pasa de 2.º a 1.º. Con parvo positivo y moquillo negativo → [`ppos`, `dneg`]. En gato no se envía nada. El examen aparece en el cierre de un perro y no en el de un gato.
+- **`tests/equivalencia.spec.js` contra HEAD (2026-12-19b; 800 casos, `EQ_REPORTE=1`):** 800 idénticos, 0 distintos.
+- **`tests/v8.spec.js` y `tests/m49.spec.js`:** 55 de 56 pasan. Falla solo «Excel: columnas nuevas…», porque en la nube no se puede descargar la biblioteca XLSX de cdnjs; falla igual con la compilación 2026-12-19b.
+
 ## v8.0 — compilación 2026-12-19b · M68 pasa a la versión oficial: parvovirosis frente a gastroenteritis parasitaria en cachorros sin vacunas; vacunación en el registro · 19/12/2026 · 17:00
 
 La Dirección General autorizó el 19/12/2026 publicar como versión oficial la prueba piloto 2026-12-19b-piloto (sección siguiente). Caso de origen: MC-CPMP3P.
