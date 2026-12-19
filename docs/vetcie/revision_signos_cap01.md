@@ -1,6 +1,6 @@
 # VetCIE-1 v3.3 · Revisión de signos clínicos · Capítulo 01: Enfermedades Infecciosas y Parasitarias
 
-M66. 21 diagnósticos: 17 revisado, 4 revisado con poca evidencia.
+M66. 40 diagnósticos: 29 revisado, 11 revisado con poca evidencia.
 Frecuencias: frecuente > 50 %, común 20–50 %, ocasional < 20 %; «sin cifra publicada» cuando la literatura no la da.
 
 ## PER-INF-HEM-004 · Anaplasmosis Canina
@@ -672,3 +672,614 @@ Frecuencias: frecuente > 50 %, común 20–50 %, ocasional < 20 %; «sin cifra p
 - Reagan KL, Sykes JE. Canine infectious respiratory disease. Vet Clin North Am Small Anim Pract. 2020;50(2):405-418 · PMID:31813556; PMCID:PMC7132485; DOI:10.1016/j.cvsm.2019.10.009 · signos, curso y agentes
 - Ouyang Z, Joffe D, Weese JS, et al. Risk factors for canine infectious respiratory disease complex and the pathogens associated with the disease. Can Vet J. 2024;65(11):1172-1179 · PMID:39494180; PMCID:PMC11486139 · factores de riesgo y patógenos
 - Lappin MR, Blondeau J, Boothe D, et al. Antimicrobial use guidelines for treatment of respiratory tract disease in dogs and cats: Antimicrobial Guidelines Working Group of the International Society for Companion Animal Infectious Diseases. J Vet Intern Med. 2017;31(2):279-294 · PMID:28185306; PMCID:PMC5354050; DOI:10.1111/jvim.14627 · manejo antimicrobiano de enfermedad respiratoria
+
+## GEN-PAR-002 · Amebiasis
+
+*fuera del motor · estado: revisado con poca evidencia; para validar por la Dirección*
+
+**Signos clínicos (columna J nueva).** Diarrea con sangre (colitis), sin cifra publicada (reportes de casos aislados; Shimada 1992); moco en heces y tenesmo propios de la colitis, sin cifra publicada; dolor abdominal, sin cifra publicada; letargo, sin cifra publicada; perro o gato de cualquier edad, infección excepcional
+
+**Reseña típica.** Perro y gato, sin predisposición de edad, sexo ni raza descrita. En gatos solo hay un reporte de colitis necrótica espontánea en un persa de 3 años (Shimada 1992); en perros, reportes aislados (Wittnich 1976; Steele 1997).
+
+**Anamnesis clave.** Contacto con heces humanas o agua no potable (Entamoeba histolytica es un parásito humano); evolución de días a semanas; sin desparasitación eficaz (los antihelmínticos habituales no la cubren).
+
+**Signos de presentación.** Diarrea con sangre o moco de intestino grueso, sin cifra publicada.
+
+**Examen físico.** Sin hallazgos específicos descritos; esperables los de una colitis: temperatura normal o levemente alta, dolor a la palpación del abdomen caudal, deshidratación leve. Sin cifras publicadas.
+
+**Signos discriminantes.** Diarrea de intestino grueso con sangre en un animal con contacto con heces humanas o agua no potable y flotación fecal negativa para helmintos.
+
+**Diferenciales y cómo separarlos.** Giardiasis o coccidiosis: diarrea de intestino delgado, cachorro, prueba fecal positiva; Tricuriasis: perro con acceso a tierra, diarrea de intestino grueso, huevos en flotación; Balantidiosis: contacto con cerdos; Síndrome de diarrea hemorrágica aguda (AHDS): inicio brusco con vómito y hematocrito alto; Cuerpo extraño o intususcepción: vómito, dolor y masa o asa engrosada palpable.
+
+**Laboratorio e imagen esperados.** Examen directo de heces frescas (trofozoítos móviles con eritrocitos fagocitados); PCR para separar E. histolytica de especies no patógenas (E. dispar); histopatología de colon con colitis necrótica y trofozoítos invasivos (Shimada 1992).
+
+**Claves del motor.** diar, hemq, dabd, nodef, letar; dur=d2, dur=d3; agua=si; palp=caudal
+
+**Notas para el motor.** No está en el motor (fase 2). Solo hay reportes de casos antiguos; la amebiasis invasiva es excepcional en perros y gatos. Valorar si conviene mantener el código o agruparlo en Enteritis Parasitarias (GEN-GAS-220).
+
+**Signos sin clave en el motor.** Diarrea con moco (colitis); Contacto con heces humanas o agua no potable
+
+**Referencias.**
+
+- Shimada A, Muraki Y, Awakura T, et al. Necrotic colitis associated with Entamoeba histolytica infection in a cat. J Comp Pathol. 1992;106(2):195-199 · PMID:1597535; DOI:10.1016/0021-9975(92)90048-y · presentación en gato: diarrea con sangre y colitis necrótica
+- Wittnich C. Entamoeba histolytica infection in a German shepherd dog. Can Vet J. 1976;17(10):259-263 · PMID:184910; PMCID:PMC1697359 · reporte de caso en perro (existencia de la infección)
+- Steele KE, Visvesvera GS, Bradley GA, Lipscomb TP, Gardiner CH. Amebiasis in a dog with gastric ulcers and adenocarcinoma. J Vet Diagn Invest. 1997;9(1):91-93 · PMID:9087935; DOI:10.1177/104063879700900119 · reporte de caso en perro
+
+## GEN-MIC-018 · Aspergilosis
+
+*fuera del motor · estado: revisado*
+
+**Signos clínicos (columna J nueva).** Perro: secreción nasal serosa a purulenta, frecuente (100 %; Rösch 2025), unilateral en 84 %; epistaxis, frecuente (57 %); estornudos, común (50 %); estornudo inverso, ocasional (10 %); dolor a la manipulación de la cabeza, ocasional (13 %); despigmentación o ulceración del plano nasal, sin cifra publicada. Gato: secreción nasal crónica y, en la forma sino-orbitaria, exoftalmia o masa orbitaria, sin cifra publicada; perro meso o dolicocéfalo adulto (media 5.4 años); gato con frecuencia braquicéfalo
+
+**Reseña típica.** Perro: razas mesocéfalas o dolicocéfalas (los 30 perros de Rösch 2025 eran normocéfalos); retrievers 42 % en la aspergilosis primaria; edad media 64.5 meses, 17 % menores de 2 años (casi todos con otra enfermedad nasal), 33 % mayores de 8 años; machos 60 % (Rösch 2025). Gato: 1.5 a 13 años; 9 de 23 gatos braquicéfalos (Barrs 2012). Rara en gatos.
+
+**Anamnesis clave.** Secreción nasal crónica (mediana 3 meses de evolución; 31 % más de 6 meses) que no responde a antibióticos (97 % ya tratados; Rösch 2025); epistaxis intermitente; en el gato, signos nasales crónicos que empeoran con corticoides (Wang 2023). Posible cuerpo extraño, enfermedad dental o fractura previa (aspergilosis secundaria, 37 %; Rösch 2025).
+
+**Signos de presentación.** Secreción nasal crónica con epistaxis (motivo de consulta habitual); en el gato, exoftalmia o aumento de volumen orbitario en la forma sino-orbitaria.
+
+**Examen físico.** Temperatura normal (fiebre solo en 3 %; Rösch 2025); secreción nasal unilateral o bilateral (16 % bilateral); dolor a la manipulación de la cabeza en 13 %; sin signos neurológicos (0 de 30); despigmentación del plano nasal (sin cifra); gato: exoftalmia, masa en el paladar o en la órbita (sin cifra).
+
+**Signos discriminantes.** Secreción nasal crónica unilateral con epistaxis en perro meso o dolicocéfalo que no responde a antibióticos; despigmentación o ulceración del plano nasal; en gato braquicéfalo, exoftalmia con signos nasales crónicos.
+
+**Diferenciales y cómo separarlos.** Neoplasia nasal: perro mayor, deformidad facial, flujo de aire disminuido y epistaxis; Cuerpo extraño nasal: inicio agudo con estornudos paroxísticos; Rinitis linfoplasmocítica: secreción bilateral sin destrucción de cornetes; Enfermedad dental o fístula oronasal: diente afectado y secreción del mismo lado; Ehrlichiosis o trombocitopatía: epistaxis con petequias y garrapatas (frecuente en El Salvador). Gato: criptococosis nasal (aumento de volumen del puente nasal), linfoma nasal y rinitis por herpesvirus.
+
+**Laboratorio e imagen esperados.** TC: destrucción de cornetes y afectación del seno frontal; rinoscopia con placas fúngicas (hallazgo diagnóstico), citología o histología con hifas, cultivo y PCR. En gatos, A. fumigatus queda en la cavidad sinonasal y las especies crípticas (A. felis, Neosartorya) invaden la órbita (Barrs 2012; Barrs 2014).
+
+**Claves del motor.** secnas, epist, ojo, hinch; secr=muco, secr=sang; ojoq=prop, ojoq=masa (gato); temp=n
+
+**Notas para el motor.** No está en el motor (fase 2). Si se agrega, el peso principal debería ir a secnas + epist con duración crónica; el motor no tiene pregunta de duración de signos respiratorios altos ni de lateralidad de la secreción.
+
+**Signos sin clave en el motor.** Despigmentación o ulceración del plano nasal; Secreción nasal unilateral crónica; Estornudo inverso; Exoftalmia
+
+**Referencias.**
+
+- Rösch S, Oechtering GU. Primary and Secondary Sinonasal Aspergillosis in Dogs. Animals (Basel). 2025;15(19):2880 · PMID:41096475; PMCID:PMC12524304; DOI:10.3390/ani15192880 · frecuencias de signos, reseña y examen en 30 perros (texto completo)
+- Sharman MJ, Mansfield CS. Sinonasal aspergillosis in dogs: a review. J Small Anim Pract. 2012;53(8):434-444 · PMID:22788729; DOI:10.1111/j.1748-5827.2012.01245.x · revisión general (diagnóstico y forma no invasiva)
+- Barrs VR, Halliday C, Martin P, et al. Sinonasal and sino-orbital aspergillosis in 23 cats: aetiology, clinicopathological features and treatment outcomes. Vet J. 2012;191(1):58-64 · PMID:21388842; DOI:10.1016/j.tvjl.2011.02.009 · reseña felina, braquicefalia y formas
+- Barrs VR, Beatty JA, Dhand NK, et al. Computed tomographic features of feline sino-nasal and sino-orbital aspergillosis. Vet J. 2014;201(2):215-222 · PMID:24685469; DOI:10.1016/j.tvjl.2014.02.020 · especie fúngica y extensión orbitaria
+- Wang Z, Daniels JB, Lappin M, Aboellail T, Shropshire S. Sino-orbital aspergillosis with obstructive cervical lymphadenopathy in a cat caused by Aspergillus viridinutans complex. JFMS Open Rep. 2023;9(2):20551169231181863 · PMID:37434987; PMCID:PMC10331201; DOI:10.1177/20551169231181863 · exoftalmia y signos nasales crónicos en el gato
+
+## GEN-PAR-021 · Balantidiosis
+
+*fuera del motor · estado: revisado con poca evidencia; para validar por la Dirección*
+
+**Signos clínicos (columna J nueva).** Diarrea crónica, sin cifra publicada; pérdida de peso, sin cifra publicada; tenesmo, sin cifra publicada; sangre o moco en heces, sin cifra publicada; perro con contacto con cerdos, a menudo con tricurosis concurrente (Ewing 1966); muy rara en gatos
+
+**Reseña típica.** Perro de cualquier edad; excepcional en gatos. Sin predisposición de raza o sexo descrita.
+
+**Anamnesis clave.** Contacto con cerdos, porquerizas o agua y alimentos contaminados con heces de cerdo (el cerdo es el reservorio principal; Giarratana 2021); zona rural; diarrea de semanas que no responde al tratamiento habitual.
+
+**Signos de presentación.** Diarrea crónica con pérdida de peso, sin cifra publicada.
+
+**Examen físico.** Sin hallazgos específicos descritos; esperables pérdida de condición corporal y dolor leve en abdomen caudal. Sin cifras publicadas.
+
+**Signos discriminantes.** Diarrea crónica de intestino grueso en perro con contacto con cerdos.
+
+**Diferenciales y cómo separarlos.** Tricuriasis: diarrea de intestino grueso con huevos en flotación (puede coexistir; Ewing 1966); Giardiasis: diarrea de intestino delgado, prueba de antígeno positiva; Amebiasis: contacto con heces humanas; Enteropatía crónica o neoplasia intestinal: perro adulto sin exposición, asa engrosada; Histoplasmosis digestiva: pérdida de peso marcada y diarrea de intestino grueso.
+
+**Laboratorio e imagen esperados.** Trofozoítos ciliados grandes o quistes en examen directo de heces frescas; PCR; histopatología de colon.
+
+**Claves del motor.** diar, hemq, pesop, nodef; dur=d3; agua=si; palp=caudal
+
+**Notas para el motor.** No está en el motor (fase 2). Evidencia limitada a reportes de casos de los años 1940 a 1960 (solo títulos disponibles). Valorar agruparla en Enteritis Parasitarias (GEN-GAS-220).
+
+**Signos sin clave en el motor.** Contacto con cerdos o porquerizas; Diarrea con moco (colitis)
+
+**Referencias.**
+
+- Ewing SA, Bull RW. Severe chronic canine diarrhea associated with Balantidium-Trichuris infection. J Am Vet Med Assoc. 1966;149(5):519-520 · PMID:6008242 · diarrea crónica grave en perro con coinfección por Trichuris (solo título)
+- Giarratana F, Nalbone L, Napoli E, Lanzo V, Panebianco A. Prevalence of Balantidium coli (Malmsten, 1857) infection in swine reared in South Italy: A widespread neglected zoonosis. Vet World. 2021;14(4):1044-1049 · PMID:34083958; PMCID:PMC8167529; DOI:10.14202/vetworld.2021.1044-1049 · cerdo como reservorio y transmisión fecal-oral
+
+## GEN-INF-028 · Clamidiasis
+
+*fuera del motor · estado: revisado*
+
+**Signos clínicos (columna J nueva).** Conjuntivitis, unilateral al inicio y luego bilateral, con hiperemia intensa de la membrana nictitante, sin cifra publicada (Gruffydd-Jones 2009); secreción ocular serosa a mucopurulenta, sin cifra publicada; blefaroespasmo y molestia ocular, sin cifra publicada; estornudos y secreción nasal leves, sin cifra publicada; fiebre transitoria, hiporexia y pérdida de peso al inicio, sin cifra publicada; gato menor de 1 año, en colectividades
+
+**Reseña típica.** Solo gatos. La mayoría de los casos en menores de 1 año (Gruffydd-Jones 2009); el riesgo disminuye con la edad y los de raza británica tuvieron más del triple de probabilidad que el europeo de pelo corto (Szymańska-Czerwińska 2025).
+
+**Anamnesis clave.** Gato joven de refugio, criadero o casa con varios gatos; contacto estrecho con gatos con conjuntivitis; vacunación incompleta. La mayoría sigue comiendo y está activa (Gruffydd-Jones 2009).
+
+**Signos de presentación.** Ojo rojo con secreción (motivo de consulta habitual), sin cifra publicada.
+
+**Examen físico.** Conjuntivitis con hiperemia intensa de la membrana nictitante y blefaroespasmo; córnea clara (sin úlcera dendrítica) y pupila normal; temperatura normal o fiebre leve transitoria; signos respiratorios altos leves. Sin cifras publicadas.
+
+**Signos discriminantes.** Conjuntivitis marcada con córnea sin úlcera en un gato joven, con signos respiratorios leves o ausentes; inicio unilateral que pasa al otro ojo.
+
+**Diferenciales y cómo separarlos.** Rinotraqueítis por herpesvirus felino (FHV-1): estornudos intensos, fiebre y queratitis ulcerativa dendrítica; Calicivirus felino: úlceras en lengua o paladar, cojera; Mycoplasma felis: cuadro similar, solo se separa por PCR; Cuerpo extraño o trauma ocular: unilateral, agudo y doloroso; Uveítis (PIF, toxoplasmosis, FeLV/FIV): ojo turbio, miosis o cambio de color del iris.
+
+**Laboratorio e imagen esperados.** PCR de hisopo conjuntival (prueba de elección); citología conjuntival con cuerpos de inclusión (poco sensible); serología solo en no vacunados. En gatos con conjuntivitis de España se detectó C. felis en 19.5 %, frente a 2.0 % de los controles (Fernandez 2017).
+
+**Claves del motor.** secoc, ojo, secnas, fieb, anor; ojoq=conj; secr=ser, secr=muco; especie=f; edad=e0, edad=e1; contagio=si
+
+**Notas para el motor.** No está en el motor (fase 2). La pregunta ojoq=conj («conjuntiva roja con secreción, córnea clara») es el discriminante que mejor la representa.
+
+**Signos sin clave en el motor.** Hiperemia de la membrana nictitante; Blefaroespasmo; Conjuntivitis que pasa de un ojo al otro
+
+**Referencias.**
+
+- Gruffydd-Jones T, Addie D, Belák S, et al. Chlamydophila felis infection. ABCD guidelines on prevention and management. J Feline Med Surg. 2009;11(7):605-609 · PMID:19481040; PMCID:PMC11132279; DOI:10.1016/j.jfms.2009.05.009 · signos, edad, transmisión y diagnóstico
+- Szymańska-Czerwińska M, Zaręba-Marchewka K, Woś M, et al. Prevalence, risk factors and genetic diversity of Chlamydia felis in cats. J Vet Res. 2025;69(4):511-518 · PMID:41497455; PMCID:PMC12767159; DOI:10.2478/jvetres-2025-0074 · lateralidad, edad y raza como factores de riesgo
+- Fernandez M, Manzanilla EG, Lloret A, León M, Thibault JC. Prevalence of feline herpesvirus-1, feline calicivirus, Chlamydophila felis and Mycoplasma felis DNA and associated risk factors in cats in Spain with upper respiratory tract disease, conjunctivitis and/or gingivostomatitis. J Feline Med Surg. 2017;19(4):461-469 · PMID:26919892; PMCID:PMC11119635; DOI:10.1177/1098612x16634387 · prevalencia en conjuntivitis frente a controles
+
+## GEN-GAS-031 · Coronavírus Canino
+
+*fuera del motor · estado: revisado*
+
+**Signos clínicos (columna J nueva).** Diarrea líquida, sin cifra publicada; vómito, sin cifra publicada; anorexia, sin cifra publicada; deshidratación, sin cifra publicada; en la variante pantrópica: fiebre (39.5–40 °C), letargo, diarrea con sangre y signos neurológicos (ataxia, convulsiones), sin cifra publicada (Buonavoglia 2006); cachorro, sobre todo de criadero o tienda de mascotas
+
+**Reseña típica.** Solo perros. Cachorros; la forma pantrópica se describió en cachorros de 45 a 56 días y fue más grave en los de 2.5 meses que en los de 6 meses (Decaro 2008).
+
+**Anamnesis clave.** Cachorro de criadero, tienda de mascotas o refugio; contacto con otros perros con diarrea; con frecuencia coinfección con parvovirus u otros virus (87.2 % de los positivos en Mira 2024); vacunación incompleta.
+
+**Signos de presentación.** Diarrea aguda leve a moderada con o sin vómito, autolimitada; mortalidad baja salvo coinfección o variante pantrópica (Decaro 2008).
+
+**Examen físico.** Deshidratación leve a moderada; temperatura normal en la forma entérica; fiebre, depresión y signos neurológicos en la pantrópica. Sin cifras publicadas.
+
+**Signos discriminantes.** Cachorro con diarrea aguda leve, buen estado general y prueba rápida de parvovirus negativa; la fiebre alta o los signos neurológicos sugieren variante pantrópica o coinfección.
+
+**Diferenciales y cómo separarlos.** Parvovirus: diarrea con sangre grave, leucopenia y prueba rápida positiva; Moquillo: secreción oculonasal, tos y mioclonías en no vacunado; Giardiasis o coccidiosis: diarrea persistente, prueba fecal positiva; Indiscreción alimentaria: acceso a basura; Cuerpo extraño: vómito persistente con dolor abdominal.
+
+**Laboratorio e imagen esperados.** RT-PCR en heces (diagnóstico); en la variante pantrópica, leucopenia o linfopenia (Decaro 2008). Buscar coinfección con parvovirus (prueba rápida y PCR).
+
+**Claves del motor.** diar, vom, anor, letar, hemq, fieb, atax, conv; edad=e0; contagio=si; desp=cri; virq=pneg; dur=d0, dur=d1; leuco=bajo (pantrópico)
+
+**Notas para el motor.** No está en el motor (fase 2). En la práctica se diagnostica junto con parvovirus; el motor podría tratarlo como diferencial de parvovirus con virq=pneg y cuadro leve.
+
+**Signos sin clave en el motor.** Procedencia de criadero o tienda de mascotas
+
+**Referencias.**
+
+- Decaro N, Buonavoglia C. An update on canine coronaviruses: viral evolution and pathobiology. Vet Microbiol. 2008;132(3-4):221-234 · PMID:18635322; PMCID:PMC7117484; DOI:10.1016/j.vetmic.2008.06.007 · signos de la forma entérica y pantrópica (texto completo)
+- Buonavoglia C, Decaro N, Martella V, et al. Canine coronavirus highly pathogenic for dogs. Emerg Infect Dis. 2006;12(3):492-494 · PMID:16704791; PMCID:PMC3291441; DOI:10.3201/eid1203.050839 · brote de la variante pantrópica: fiebre, diarrea con sangre, ataxia y convulsiones
+- Mira F, Schirò G, Lanave G, et al. Molecular Screening and Characterization of Canine Coronavirus Types I and II Strains from Domestic Dogs in Southern Italy, 2019-2021. Transbound Emerg Dis. 2024;2024:7272785 · PMID:40303143; PMCID:PMC12016997; DOI:10.1155/2024/7272785 · frecuencia de coinfección
+
+## GEN-GAS-220 · Enteritis Parasitarias
+
+*fuera del motor · estado: revisado con poca evidencia; para validar por la Dirección*
+
+**Signos clínicos (columna J nueva).** Diarrea (mucoide, o con sangre en anquilostomiasis), sin cifra publicada; vómito, sin cifra publicada; abdomen distendido en cachorros, sin cifra publicada; pérdida de peso o retraso del crecimiento, sin cifra publicada; mucosas pálidas por anquilostomas, sin cifra publicada; infección subclínica frecuente en adultos (Giardia; Aoki 2026); cachorro o gatito menor de 4 meses sin desparasitar
+
+**Reseña típica.** Perro y gato. Cachorros y gatitos: la mayoría de los casos clínicos de Cystoisospora se diagnostican en menores de 4 meses (Porter 2026); ascáridos y anquilostomas causan enfermedad grave sobre todo en cachorros (Traversa 2012). Los adultos suelen ser portadores subclínicos (Giardia en 74.6 % de gatos sin diarrea en Brasil; Aoki 2026).
+
+**Anamnesis clave.** Sin desparasitación o procedente de criadero o refugio; madre no desparasitada (transmisión transplacentaria y por la leche de Toxocara canis y por la leche de Ancylostoma; Traversa 2012); acceso a tierra o heces; clima cálido y húmedo favorable a los parásitos.
+
+**Signos de presentación.** Diarrea en cachorro o gatito, con o sin vómito, abdomen abultado o retraso del crecimiento; en anquilostomiasis grave, debilidad y palidez.
+
+**Examen físico.** Condición corporal baja, pelo opaco, abdomen distendido; mucosas pálidas y TLLC prolongado si hay anemia por anquilostomas; temperatura normal. Sin cifras publicadas.
+
+**Signos discriminantes.** Cachorro o gatito sin desparasitar con diarrea y abdomen distendido; palidez en cachorro con diarrea con sangre sugiere anquilostomas.
+
+**Diferenciales y cómo separarlos.** Parvovirus o panleucopenia: fiebre, leucopenia y prueba rápida positiva; Coronavirus canino: diarrea leve en cachorro de criadero, prueba de parvovirus negativa; Indiscreción alimentaria o cambio de dieta: antecedente claro; Cuerpo extraño o intususcepción: vómito persistente y masa o dolor; Moquillo: signos respiratorios y neurológicos.
+
+**Laboratorio e imagen esperados.** Flotación fecal con centrifugación (huevos de nematodos, ooquistes de Cystoisospora, quistes de Giardia); antígeno fecal de Giardia o Cystoisospora; hemograma con anemia ferropénica en anquilostomiasis (Traversa 2012).
+
+**Claves del motor.** diar, hemq, vom, dist, pesop, pali, letar, anor; desp=no, desp=cri; edad=e0; dur=d2, dur=d3; hto=low
+
+**Notas para el motor.** No está en el motor (fase 2). Código genérico que se superpone con Parasitosis por Nematodos (PER-PAR-GAS-009), Parasitosis por Cestodos (PER-PAR-GAS-008), Toxocariosis (GEN-PAR-319), Amebiasis y Balantidiosis. Conviene que la Dirección defina cuál usar en el cierre.
+
+**Signos sin clave en el motor.** Vermes en heces o vómito; Retraso del crecimiento y pelo opaco
+
+**Referencias.**
+
+- Traversa D. Pet roundworms and hookworms: a continuing need for global worming. Parasit Vectors. 2012;5:91 · PMID:22574783; PMCID:PMC3418564; DOI:10.1186/1756-3305-5-91 · signos de ascáridos y anquilostomas en cachorros y gatitos; transmisión
+- Porter AL, Hanna R, Saucier J, et al. Analytical validation of an immunoassay for the detection of Cystoisospora spp. coproantigen in canine and feline fecal samples. J Vet Diagn Invest. 2026;38(1):130-134 · PMID:41185539; PMCID:PMC12586363; DOI:10.1177/10406387251385940 · edad de los casos clínicos de Cystoisospora
+- Aoki LRS, de Souza Rodrigues F, Aoki GCJS, et al. High prevalence of Giardia spp. in cats without diarrhea and agreement between diagnostic techniques in the municipality of Londrina, Paraná, Brazil. Vet Res Commun. 2026;50(5):467 · PMID:42474547; PMCID:PMC13384987; DOI:10.1007/s11259-026-11409-8 · infección subclínica por Giardia
+
+## GEN-INF-358 · Enterotoxemia
+
+*fuera del motor · estado: revisado; para validar por la Dirección*
+
+**Signos clínicos (columna J nueva).** Diarrea con sangre fresca de inicio agudo (< 3 días), sin cifra publicada (criterio de inclusión; Mortier 2015); vómito antes de la diarrea, frecuente (80 %); hematemesis en la mitad de los que vomitan; letargo y anorexia, sin cifra publicada; deshidratación o hipovolemia, sin cifra publicada; dolor abdominal, sin cifra publicada; perro adulto de raza pequeña (mediana 5 años y 9.8 kg; Yorkshire terrier, pinscher miniatura, schnauzer miniatura, maltés)
+
+**Reseña típica.** Perro: menor peso (mediana 9.8 kg) y edad (mediana 5 años) que la población hospitalaria; razas predispuestas Yorkshire terrier, pinscher miniatura, schnauzer miniatura y maltés (Mortier 2015). En gatos no hay series en las fuentes leídas.
+
+**Anamnesis clave.** Inicio brusco en horas a menos de 3 días; vómito que precede a la diarrea con sangre; perro previamente sano; ocasionalmente ingestión de basura o cuerpos extraños contaminados.
+
+**Signos de presentación.** Diarrea con sangre fresca abundante («jalea de frambuesa») con vómito; urgencia por hipovolemia.
+
+**Examen físico.** Deshidratación o hipovolemia (taquicardia, pulso débil, TLLC prolongado); dolor abdominal; temperatura normal o alterada (en Dupont 2021, 7 % a 36 % según el grupo tenían ≥ 2 criterios de SIRS, que mejoraron con la rehidratación).
+
+**Signos discriminantes.** Perro adulto de raza pequeña con diarrea con sangre aguda precedida de vómito y hematocrito alto; mejoría rápida en 48 horas con fluidos (Mortier 2015; Dupont 2021).
+
+**Diferenciales y cómo separarlos.** Parvovirus: cachorro no vacunado, leucopenia y prueba rápida positiva; Cuerpo extraño u obstrucción: vómito persistente y asas dilatadas; Hipoadrenocorticismo: bradicardia relativa, Na/K bajo; Intoxicación por rodenticida anticoagulante: sangrados en otros sitios; Intususcepción: masa tubular palpable.
+
+**Laboratorio e imagen esperados.** Hematocrito alto (mediana 57.1 %; por encima del rango en 48.1 % y > 60 % en 31.4 %); neutrofilia (59.6 %), cayados (45.2 %) y monocitosis (50.0 %) (Mortier 2015). Clostridium perfringens con gen netF (toxina NetF) asociado al síndrome (Mehdizadeh Gohari 2020); proteína C reactiva relacionada con la gravedad (Dupont 2021).
+
+**Claves del motor.** hemq, diar, vom, hemat, letar, anor, dabd, tlc; dur=d0; vomtipo=sangre; hto=high; perf=hipo; virq=pneg
+
+**Notas para el motor.** No está en el motor (fase 2). En la literatura actual este cuadro es el síndrome de diarrea hemorrágica aguda (AHDS) asociado a C. perfringens NetF; «enterotoxemia» no es el término usado. Valorar agregar «AHDS» o «gastroenteritis hemorrágica» como sinónimo; la fiebre que figura en la columna J no aparece en las fuentes leídas.
+
+**Signos sin clave en el motor.** Raza pequeña o miniatura
+
+**Referencias.**
+
+- Mortier F, Strohmeyer K, Hartmann K, Unterer S. Acute haemorrhagic diarrhoea syndrome in dogs: 108 cases. Vet Rec. 2015;176(24):627 · PMID:26023146; DOI:10.1136/vr.103090 · reseña, razas, vómito, hematemesis y laboratorio
+- Dupont N, Jessen LR, Moberg F, et al. A retrospective study of 237 dogs hospitalized with suspected acute hemorrhagic diarrhea syndrome: Disease severity, treatment, and outcome. J Vet Intern Med. 2021;35(2):867-877 · PMID:33638574; PMCID:PMC7995406; DOI:10.1111/jvim.16084 · SIRS, supervivencia y respuesta a fluidos
+- Mehdizadeh Gohari I, Unterer S, Whitehead AE, Prescott JF. NetF-producing Clostridium perfringens and its associated diseases in dogs and foals. J Vet Diagn Invest. 2020;32(2):230-238 · PMID:32081091; PMCID:PMC7081511; DOI:10.1177/1040638720904714 · etiología por C. perfringens NetF
+- Marks SL, Rankin SC, Byrne BA, Weese JS. Enteropathogenic bacteria in dogs and cats: diagnosis, epidemiology, treatment, and control. J Vet Intern Med. 2011;25(6):1195-1208 · PMID:22092607; DOI:10.1111/j.1939-1676.2011.00821.x · consenso ACVIM: interpretación de pruebas para clostridios
+
+## GEN-INF-387 · Hepatitis Infecciosa Canina
+
+*fuera del motor · estado: revisado con poca evidencia*
+
+**Signos clínicos (columna J nueva).** Fiebre, sin cifra publicada; letargo e hiporexia, sin cifra publicada; vómito y diarrea (a veces con sangre), sin cifra publicada; dolor abdominal, sin cifra publicada; petequias o hemorragias difusas, sin cifra publicada; ictericia, sin cifra publicada; forma hiperaguda con hipotermia, ascitis y shock en < 24 h (Herbst 2026); opacidad corneal azulada 1–3 semanas después de la recuperación, sin cifra publicada; cachorro no vacunado
+
+**Reseña típica.** Solo perros (y cánidos silvestres). Más grave en cachorros que en adultos (Decaro 2007); brotes en cachorros de 3 a 9 meses y en refugios; casos esporádicos en cachorros de 11 semanas (Herbst 2026).
+
+**Anamnesis clave.** Cachorro no vacunado o con esquema incompleto; refugio, tienda de mascotas o importado; contacto con perros enfermos; coinfección frecuente con moquillo, parvovirus o coronavirus (Decaro 2007).
+
+**Signos de presentación.** Cachorro decaído con fiebre, vómito y diarrea, a veces con sangrados; forma hiperaguda con shock y muerte en horas.
+
+**Examen físico.** Fiebre (o hipotermia en la forma hiperaguda), dolor abdominal, ascitis, petequias, mucosas ictéricas o pálidas, signos neurológicos (convulsiones) en algunos casos, conjuntivitis; edema corneal tardío. Sin cifras publicadas.
+
+**Signos discriminantes.** Cachorro no vacunado con fiebre, dolor abdominal y sangrados (petequias); opacidad corneal azulada en la recuperación.
+
+**Diferenciales y cómo separarlos.** Parvovirus: diarrea con sangre grave, leucopenia, prueba rápida positiva, sin ictericia; Leptospirosis: agua estancada o época lluviosa, azotemia e ictericia, más en adultos; Moquillo: secreción oculonasal, tos y mioclonías; Ehrlichiosis: garrapatas, trombocitopenia y epistaxis, adulto; Hepatotoxicidad (xilitol, aflatoxinas): exposición conocida e hipoglucemia sin fiebre.
+
+**Laboratorio e imagen esperados.** Trombocitopenia grave, tiempos de coagulación prolongados (CID), hipoproteinemia, ALT y bilirrubina elevadas, hipoglucemia, acidosis metabólica e hiperlactatemia; ecografía con líquido libre abdominal (Herbst 2026). PCR o aislamiento de CAV-1; histopatología con cuerpos de inclusión intranucleares.
+
+**Claves del motor.** fieb, letar, anor, vom, diar, hemq, dabd, petq, icter, ojo, conv, hipot, ascitis, colap; edad=e0; contagio=si; palp=craneal; plaq=bajo; hep_lab=alta; gluc=lo; eco=efus
+
+**Notas para el motor.** No está en el motor (fase 2). Enfermedad rara en perros vacunados; útil como diferencial de parvovirus y leptospirosis en cachorros no vacunados con petequias o ictericia.
+
+**Signos sin clave en el motor.** Opacidad corneal azulada («ojo azul»)
+
+**Referencias.**
+
+- Decaro N, Campolo M, Elia G, et al. Infectious canine hepatitis: an "old" disease reemerging in Italy. Res Vet Sci. 2007;83(2):269-273 · PMID:17197003; PMCID:PMC7111792; DOI:10.1016/j.rvsc.2006.11.009 · signos, brotes, edad y coinfecciones (texto completo)
+- Herbst AR, Barth KM, Fecht GM. Peracute infectious canine hepatitis in a Canadian puppy. Can Vet J. 2026;67(12):1294-1300 · PMID:43101807 · forma hiperaguda y laboratorio
+- Mira F, Puleio R, Schirò G, et al. Study on the Canine Adenovirus Type 1 (CAdV-1) Infection in Domestic Dogs in Southern Italy. Pathogens. 2022;11(11):1254 · PMID:36365005; PMCID:PMC9693395; DOI:10.3390/pathogens11111254 · circulación actual y coinfección
+
+## GEN-PAR-323 · Hepatozoonosis
+
+*fuera del motor · estado: revisado*
+
+**Signos clínicos (columna J nueva).** Infección subclínica frecuente (64.4 % de perros PCR positivos sin signos; Harvey 2016); fiebre, sin cifra publicada (temperatura mayor que en perros negativos; Baneth 1997); adelgazamiento o caquexia y letargo en parasitemia alta, sin cifra publicada; mucosas pálidas, sin cifra publicada; perro con garrapatas Rhipicephalus, a menudo con otra enfermedad concurrente (parvovirus, ehrlichiosis)
+
+**Reseña típica.** Perro de cualquier edad, sexo y raza (ninguna variable clínica ni epidemiológica se asoció a la infección; Harvey 2016). En gatos (Hepatozoon felis) la infección es casi siempre subclínica. En Centroamérica la especie esperable es H. canis; H. americanum está confinado a Estados Unidos (Dubey 2025).
+
+**Anamnesis clave.** Garrapatas (Rhipicephalus sanguineus) o sin control de ectoparásitos; la infección se adquiere al ingerir la garrapata (acicalamiento, caza); zona rural o periurbana; enfermedad concurrente o inmunosupresión (parvovirus, ehrlichiosis).
+
+**Signos de presentación.** Perro decaído, con fiebre y adelgazamiento; muchas veces hallazgo del frotis en un perro con otra enfermedad.
+
+**Examen físico.** Fiebre, mucosas pálidas, mala condición corporal, linfonodos aumentados o esplenomegalia posibles; garrapatas. Sin cifras publicadas.
+
+**Signos discriminantes.** Perro con garrapatas, fiebre y adelgazamiento, con gamontes en neutrófilos o coinfección con otros hemoparásitos.
+
+**Diferenciales y cómo separarlos.** Ehrlichiosis: garrapatas, trombocitopenia y sangrados (prueba 4Dx positiva); Babesiosis: anemia hemolítica, ictericia y hemoglobinuria (piroplasmas en frotis); Anaplasmosis: trombocitopenia cíclica; Leishmaniosis: lesiones cutáneas, onicogrifosis e hiperglobulinemia; Parvovirus: cachorro con diarrea con sangre (coinfección frecuente; Baneth 1997).
+
+**Laboratorio e imagen esperados.** Anemia, trombocitopenia (hemoglobina y plaquetas bajas son los mejores predictores; Baneth 1997); en parasitemia alta, neutrofilia, hiperglobulinemia, hipoalbuminemia, FA y CK elevadas. Gamontes en neutrófilos en frotis (poco sensible: 0.7 % frente a 15.1 % por PCR; Ramirez 2025).
+
+**Claves del motor.** fieb, letar, pesop, pali, anor, linfad, masaab; garr=si; snap4=pos (coinfección); virq=ppos (coinfección); plaq=bajo; hto=low; pt=alta
+
+**Notas para el motor.** No está en el motor (fase 2). El motor no tiene opción de Hepatozoon en frotisq (gamontes en neutrófilos); si se agrega el diagnóstico, convendría añadirla.
+
+**Salen de la columna J (laboratorio o imagen).** anemia
+
+**Signos sin clave en el motor.** Ingestión de garrapatas (acicalamiento o caza)
+
+**Referencias.**
+
+- Baneth G, Weigler B. Retrospective case-control study of hepatozoonosis in dogs in Israel. J Vet Intern Med. 1997;11(6):365-370 · PMID:9470163; DOI:10.1111/j.1939-1676.1997.tb00482.x · signos en parasitemia alta, temperatura, predictores y coinfección con parvovirus
+- Harvey TV, Guedes PE, Oliveira TN, et al. Canine hepatozoonosis in southeastern Bahia, Brazil. Genet Mol Res. 2016;15(3) · PMID:27706560; DOI:10.4238/gmr.15038623 · proporción de perros asintomáticos en zona tropical
+- Ramirez C, León D, Jara LM. First Evidence of Hepatozoon canis in Dogs With Clinical Signs in the North of Lima, Peru. J Parasitol Res. 2025;2025:5430576 · PMID:40895132; PMCID:PMC12393935; DOI:10.1155/japr/5430576 · sensibilidad del frotis frente a PCR en Latinoamérica
+- Dubey JP, Baneth G. Hepatozoon infections in dogs and cats in USA: History, life cycle, and suggestions for uniform terminology for hepatozoonosis in endotherms and ectotherms. Vet Parasitol. 2025;334:110408 · PMID:39919528; DOI:10.1016/j.vetpar.2025.110408 · distribución de H. canis y H. americanum; vector
+
+## GEN-INF-359 · Histoplasmosis
+
+*fuera del motor · estado: revisado*
+
+**Signos clínicos (columna J nueva).** Perro: diarrea crónica con pérdida de peso marcada, anorexia y vómito en la forma digestiva, sin cifra publicada (Chávez-Peón Berle 2021); dificultad respiratoria en la forma pulmonar o diseminada, sin cifra publicada. Gato: debilidad, linfonodos aumentados, pérdida de peso y anorexia como motivos más comunes, sin cifra publicada (Aulakh 2012); lesiones oculares activas (uveítis, coriorretinitis), frecuente (82 %; Pucket 2022); signos respiratorios en menos de la mitad; cojera, ocasional; perro de raza de trabajo (diseminada) o toy (digestiva); gato adulto (mediana 9 años)
+
+**Reseña típica.** Perro: cualquier raza; las de trabajo y pastoreo tuvieron sobre todo forma diseminada y las toy la digestiva (Wilson 2018). Gato: mediana 9 años, más en hembras de pelo corto doméstico (Aulakh 2012).
+
+**Anamnesis clave.** Exposición a suelos con excremento de aves o murciélagos (gallineros, cuevas, edificios abandonados); evolución de semanas a meses; pérdida de peso progresiva; mala respuesta a antibióticos o desparasitantes.
+
+**Signos de presentación.** Perro con diarrea crónica de intestino grueso y adelgazamiento; gato con decaimiento, adelgazamiento y linfonodos grandes, a veces ceguera o cojera.
+
+**Examen físico.** Mala condición corporal, linfonodos aumentados, fiebre posible, crepitaciones o aumento del esfuerzo respiratorio, hepatomegalia o esplenomegalia palpable, mucosas pálidas o ictéricas; en gatos, uveítis y desprendimiento de retina en el fondo de ojo (80 % con lesiones del segmento posterior; Pucket 2022). La disnea, la ictericia y la organomegalia palpable fueron factores de mal pronóstico en perros (Wilson 2018).
+
+**Signos discriminantes.** Diarrea crónica de intestino grueso con adelgazamiento marcado en perro (raspado rectal con levaduras); en gato, adelgazamiento con linfonodos aumentados y lesiones en el fondo de ojo.
+
+**Diferenciales y cómo separarlos.** Enteropatía crónica o linfoma intestinal: sin exposición, sin lesiones oculares, asas engrosadas; Linfoma multicéntrico: linfonodos muy grandes, citología con linfoblastos; Toxoplasmosis (gato): fiebre, disnea y uveítis, serología; Criptococosis: aumento de volumen del puente nasal o nódulos cutáneos; Leishmaniosis (perro): lesiones cutáneas y onicogrifosis.
+
+**Laboratorio e imagen esperados.** Citología de raspado rectal (diagnóstica en 24 de 79 perros) o frotis de sangre (15 de 79) con levaduras intracelulares (Wilson 2018); anemia e hipoalbuminemia frecuentes en gatos (Aulakh 2012); trombocitopenia, hipercalcemia, FA y bilirrubina elevadas como factores de mal pronóstico en perros; antígeno en orina (EIA); radiografía con patrón intersticial en la forma pulmonar.
+
+**Claves del motor.** diar, pesop, anor, vom, disn, taqp, tos, linfad, fieb, letar, icter, masaab, cojera, ojo, pali; dur=d3; tfast=consol; pt=baja; hto=low
+
+**Notas para el motor.** No está en el motor (fase 2). Hongo endémico en el continente americano; no se encontraron series veterinarias de El Salvador.
+
+**Signos sin clave en el motor.** Uveítis o coriorretinitis; Exposición a excremento de aves o murciélagos
+
+**Referencias.**
+
+- Wilson AG, KuKanich KS, Hanzlicek AS, Payton ME. Clinical signs, treatment, and prognostic factors for dogs with histoplasmosis. J Am Vet Med Assoc. 2018;252(2):201-209 · PMID:29319442; DOI:10.2460/javma.252.2.201 · razas, formas y diagnóstico por raspado rectal en 79 perros
+- Chávez-Peón Berle E, KuKanich K, Biller D. Ultrasonographic findings of gastrointestinal histoplasmosis in dogs. Vet Radiol Ultrasound. 2021;62(1):108-115 · PMID:33146920; DOI:10.1111/vru.12921 · signos de la forma digestiva en perros
+- Aulakh HK, Aulakh KS, Troy GC. Feline histoplasmosis: a retrospective study of 22 cases (1986-2009). J Am Anim Hosp Assoc. 2012;48(3):182-187 · PMID:22474046; DOI:10.5326/jaaha-ms-5758 · reseña y motivos de consulta en gatos
+- Pucket JD, Fentiman KE, McCool ES, Hanzlicek AS. Prevalence of ocular lesions in cats newly diagnosed with histoplasmosis: 55 cases (2015-2022). J Am Vet Med Assoc. 2022;260(11):1330-1333 · PMID:35594204; DOI:10.2460/javma.22.03.0142 · frecuencia de lesiones oculares en gatos
+- Fielder SE, Meinkoth JH, Rizzi TE, Hanzlicek AS, Hallman RM. Feline histoplasmosis presenting with bone and joint involvement: clinical and diagnostic findings in 25 cats. J Feline Med Surg. 2019;21(10):887-892 · PMID:30407138; PMCID:PMC11132238; DOI:10.1177/1098612x18806706 · cojera como presentación en gatos
+
+## GEN-INF-329 · Leishmaniosis Canina
+
+*fuera del motor · estado: revisado*
+
+**Signos clínicos (columna J nueva).** Linfonodos aumentados, frecuente (generalizada 56.7 % y simétrica 32 %; Ciaramella 1997); mucosas pálidas, frecuente (58 %); dermatitis exfoliativa seca, frecuente (56 %); esplenomegalia, frecuente (53.3 %); úlceras cutáneas, común (40 %); pérdida de peso, común (32 %); onicogrifosis, común (24 %); alopecia periocular («lentes»), ocasional (18 %); signos oculares, ocasional (16 %); epistaxis, ocasional (sin cifra; Koutinas 1999); perro adulto de 3 a 7 años (64.7 %), más machos (64.7 %) y perros que viven fuera de casa (60 %)
+
+**Reseña típica.** Perro de 9 meses a 15 años; 64.7 % de 3 a 7 años; machos 64.7 %; mestizos 43.3 %; 60 % viven al aire libre (Ciaramella 1997); relación macho:hembra 1.3 (Koutinas 1999). Raramente gatos.
+
+**Anamnesis clave.** Evolución gradual y progresiva (Ciaramella 1997); perro que duerme fuera (exposición a flebótomos); procedencia de zona endémica o viajes. En Centroamérica hay casos humanos de leishmaniasis visceral y cutánea en El Salvador, pero los datos caninos son escasos (Dantas-Torres 2024); hay casos caninos autóctonos por L. infantum en Costa Rica (Montenegro 2025).
+
+**Signos de presentación.** Lesiones de piel crónicas con adelgazamiento y linfonodos grandes; insuficiencia renal (poliuria, polidipsia, vómito) en fases avanzadas; epistaxis.
+
+**Examen físico.** Linfadenomegalia, esplenomegalia palpable, mucosas pálidas, dermatitis exfoliativa, úlceras, onicogrifosis, atrofia de músculos masticatorios, queratoconjuntivitis o uveítis (Koutinas 1999); fiebre solo en la forma aguda (6 de 150 perros; Ciaramella 1997).
+
+**Signos discriminantes.** Dermatitis exfoliativa seca con alopecia periocular y onicogrifosis en un perro con linfonodos aumentados; adelgazamiento con hiperglobulinemia.
+
+**Diferenciales y cómo separarlos.** Ehrlichiosis: garrapatas, trombocitopenia y sangrados, sin lesiones cutáneas típicas (prueba 4Dx); Linfoma multicéntrico: linfonodos muy aumentados sin dermatitis exfoliativa; Pénfigo foliáceo: pústulas y costras en cara y almohadillas; Demodicosis: alopecia con o sin prurito, ácaros en raspado; Enfermedad renal crónica de otra causa: sin lesiones de piel ni linfonodos grandes.
+
+**Laboratorio e imagen esperados.** Hipergammaglobulinemia, hipoalbuminemia, hiperproteinemia y anemia no regenerativa; proteinuria glomerular y azotemia (Ciaramella 1997; Koutinas 1999); serología por IFI (más sensible que la citología de linfonodo; Koutinas 1999), PCR y citología de linfonodo o médula ósea; estadificación LeishVet (Solano-Gallego 2011).
+
+**Claves del motor.** linfad, pali, erup, alop, masaab, pesop, epist, ojo, pupd, ulcoral; especie=c; pt=alta; hto=low; crea=l, crea=m
+
+**Notas para el motor.** No está en el motor (fase 2). En El Salvador la probabilidad previa es baja (pocos datos caninos); preguntar por procedencia o viajes. La columna J actual omite los linfonodos y la palidez, que son los signos más frecuentes.
+
+**Signos sin clave en el motor.** Onicogrifosis (uñas largas y curvas); Alopecia periocular («lentes»); Dermatitis exfoliativa seca (descamación); Atrofia de músculos masticatorios
+
+**Referencias.**
+
+- Ciaramella P, Oliva G, Luna RD, et al. A retrospective clinical study of canine leishmaniasis in 150 dogs naturally infected by Leishmania infantum. Vet Rec. 1997;141(21):539-543 · PMID:9413121; DOI:10.1136/vr.141.21.539 · frecuencias de signos y reseña
+- Koutinas AF, Polizopoulou ZS, Saridomichelakis MN, et al. Clinical considerations on canine visceral leishmaniasis in Greece: a retrospective study of 158 cases (1989-1996). J Am Anim Hosp Assoc. 1999;35(5):376-383 · PMID:10493412; DOI:10.5326/15473317-35-5-376 · manifestaciones clínicas y sensibilidad de la IFI
+- Solano-Gallego L, Miró G, Koutinas A, et al. LeishVet guidelines for the practical management of canine leishmaniosis. Parasit Vectors. 2011;4:86 · PMID:21599936; PMCID:PMC3125381; DOI:10.1186/1756-3305-4-86 · guía de diagnóstico y estadificación
+- Dantas-Torres F. Canine leishmaniasis in the Americas: etiology, distribution, and clinical and zoonotic importance. Parasit Vectors. 2024;17(1):198 · PMID:38689318; PMCID:PMC11061994; DOI:10.1186/s13071-024-06282-w · situación en El Salvador y Centroamérica (texto completo)
+- Montenegro VM, Cajal-Omella L, Campos-Camacho J, et al. Emergence of autochthonous Leishmania infantum infection in dogs from Costa Rica confirmed by multimodal diagnostics: a case series. Front Vet Sci. 2025;12:1704403 · PMID:41647429; PMCID:PMC12870656; DOI:10.3389/fvets.2025.1704403 · casos autóctonos en Centroamérica
+
+## GEN-INF-432 · Micosis Sistémica
+
+*fuera del motor · estado: revisado con poca evidencia; para validar por la Dirección*
+
+**Signos clínicos (columna J nueva).** Pérdida de peso, sin cifra publicada; fiebre, sin cifra publicada; dificultad respiratoria o tos, sin cifra publicada; linfonodos aumentados, sin cifra publicada; diarrea crónica (histoplasmosis), sin cifra publicada; gato: signos nasales crónicos con aumento de volumen del puente nasal, nódulos cutáneos o signos neurológicos u oculares (criptococosis; Pennisi 2013), sin cifra publicada; perro o gato adulto con exposición a suelos o excremento de aves
+
+**Reseña típica.** Perro y gato. La criptococosis es la micosis sistémica más común del gato (Pennisi 2013); la histoplasmosis afecta a perros y gatos adultos (Wilson 2018; Aulakh 2012).
+
+**Anamnesis clave.** Exposición a excremento de palomas, aves o murciélagos y a vegetación en descomposición (Pennisi 2013); evolución de semanas a meses; sin respuesta a antibióticos; inmunosupresión o corticoides.
+
+**Signos de presentación.** Animal adelgazado con fiebre y signos respiratorios, digestivos, nasales, cutáneos u oculares de curso crónico.
+
+**Examen físico.** Mala condición corporal, linfonodos aumentados, fiebre, crepitaciones, masa o deformidad nasal, nódulos o úlceras cutáneas, uveítis o coriorretinitis, déficits neurológicos. Sin cifras publicadas.
+
+**Signos discriminantes.** Curso crónico con afectación de varios órganos (linfonodos, pulmón, piel, ojos) sin respuesta a antibióticos; en gato, aumento de volumen del puente nasal.
+
+**Diferenciales y cómo separarlos.** Neoplasia (linfoma, carcinoma): sin fiebre, citología tumoral; Tuberculosis o micobacteriosis: nódulos cutáneos que drenan; Leishmaniosis: lesiones cutáneas exfoliativas y onicogrifosis; Toxoplasmosis: fiebre, disnea y uveítis en gato joven; Neumonía bacteriana: curso agudo y respuesta a antibióticos.
+
+**Laboratorio e imagen esperados.** Citología o histopatología con levaduras (aspirado de linfonodo, nódulo, raspado rectal); antígeno capsular de Cryptococcus en suero o LCR (prueba fácil y fiable; Pennisi 2013); antígeno de Histoplasma en orina; cultivo y PCR; radiografía de tórax con patrón intersticial o nodular.
+
+**Claves del motor.** pesop, fieb, disn, tos, taqp, linfad, diar, secnas, hinch, bulto, ojo, conv, atax, letar; dur=d3; tfast=consol; hx=cort
+
+**Notas para el motor.** No está en el motor (fase 2). Código genérico que se superpone con Histoplasmosis (GEN-INF-359) y Aspergilosis (GEN-MIC-018), y no tiene un código propio de criptococosis. Conviene que la Dirección decida si se subdivide (criptococosis) o se reserva para micosis sin agente identificado.
+
+**Signos sin clave en el motor.** Aumento de volumen del puente nasal (gato); Exposición a excremento de aves o murciélagos; Uveítis o coriorretinitis
+
+**Referencias.**
+
+- Pennisi MG, Hartmann K, Lloret A, et al. Cryptococcosis in cats: ABCD guidelines on prevention and management. J Feline Med Surg. 2013;15(7):611-618 · PMID:23813826; PMCID:PMC11148960; DOI:10.1177/1098612x13489224 · formas clínicas de criptococosis felina
+- Wilson AG, KuKanich KS, Hanzlicek AS, Payton ME. Clinical signs, treatment, and prognostic factors for dogs with histoplasmosis. J Am Vet Med Assoc. 2018;252(2):201-209 · PMID:29319442; DOI:10.2460/javma.252.2.201 · razas, formas y diagnóstico por raspado rectal en 79 perros
+- Aulakh HK, Aulakh KS, Troy GC. Feline histoplasmosis: a retrospective study of 22 cases (1986-2009). J Am Anim Hosp Assoc. 2012;48(3):182-187 · PMID:22474046; DOI:10.5326/jaaha-ms-5758 · reseña y motivos de consulta en gatos
+
+## GEN-PAR-129 · Neosporosis
+
+*fuera del motor · estado: revisado*
+
+**Signos clínicos (columna J nueva).** Paresia o ataxia de miembros posteriores como signo inicial, frecuente (21 de 27, 78 %; Barber 1996); atrofia muscular, el signo más constante, sin cifra publicada; hiperextensión rígida de los posteriores, común (aproximadamente la mitad); ataxia de anteriores, temblores de cabeza con tetraparesia y colapso súbito por miocarditis, ocasional, sin cifra publicada; fiebre y anorexia raras; cachorro de 2 días a meses (forma clásica) o adulto con miopatía o encefalitis multifocal (Kennedy 2024)
+
+**Reseña típica.** Perro de 2 días a 7 años, de cualquier raza y sexo; en la mayoría de los casos los hermanos de camada permanecen normales (Barber 1996). En adultos (> 6 meses) es poco común y variable (Kennedy 2024). Rara en gatos.
+
+**Anamnesis clave.** Cachorro con debilidad progresiva de los posteriores en semanas; perro que come placentas, abortos o carne cruda de bovinos (zona rural, ganado); en adultos, inmunosupresión o corticoides.
+
+**Signos de presentación.** Cachorro que arrastra los posteriores o camina con los posteriores rígidos; adulto con debilidad generalizada, convulsiones o signos cerebelosos.
+
+**Examen físico.** Paraparesia de neurona motora inferior con atrofia muscular y, con el tiempo, hiperextensión rígida de los posteriores (contractura); nocicepción conservada; temperatura normal; en adultos, debilidad generalizada con mialgia, déficits intracraneales multifocales, tetraparesia (Kennedy 2024).
+
+**Signos discriminantes.** Cachorro con paraparesia progresiva, atrofia muscular e hiperextensión rígida de los posteriores, sin dolor de columna y sin fiebre.
+
+**Diferenciales y cómo separarlos.** Toxoplasmosis: cuadro casi idéntico, se separa por serología; Moquillo: secreción oculonasal, tos y mioclonías en no vacunado; Trauma o hernia discal: inicio agudo con dolor de columna; Polirradiculoneuritis o botulismo: parálisis flácida ascendente sin contractura; Malformación congénita medular: presente desde el nacimiento, no progresiva.
+
+**Laboratorio e imagen esperados.** CK muy elevada (mediana 3369 U/L en adultos; Kennedy 2024); IFI para N. caninum ≥ 1:800 (Barber 1996); RM con alteraciones intracraneales multifocales o musculares; biopsia muscular; LCR.
+
+**Claves del motor.** paresia, atax, temb, colap, conv, vest, pesop; edad=e0; paresq=otra; nocic=pres; dolinicio=gradual
+
+**Notas para el motor.** No está en el motor (fase 2). La hiperextensión rígida de los posteriores en un cachorro es muy característica y el motor no la tiene (rigid se refiere a tétanos).
+
+**Signos sin clave en el motor.** Atrofia muscular de miembros posteriores; Hiperextensión rígida de miembros posteriores; Come placentas o carne cruda de bovinos
+
+**Referencias.**
+
+- Barber JS, Trees AJ. Clinical aspects of 27 cases of neosporosis in dogs. Vet Rec. 1996;139(18):439-443 · PMID:8931299; DOI:10.1136/vr.139.18.439 · frecuencia de paresia inicial, atrofia, hiperextensión y serología
+- Kennedy A, White JD, Child G. Neosporosis in 21 adult dogs, 2010-2023. J Vet Intern Med. 2024;38(6):3079-3086 · PMID:39441649; PMCID:PMC11586566; DOI:10.1111/jvim.17219 · formas en adultos, CK y RM
+
+## PER-PAR-GAS-008 · Parasitosis por Cestodos
+
+*fuera del motor · estado: revisado con poca evidencia*
+
+**Signos clínicos (columna J nueva).** Infección casi siempre subclínica (Schneider 2025); segmentos (proglótides) en heces o en el pelo perianal, sin cifra publicada, a menudo no observados (Elsemore 2023); se arrastra o se lame la zona anal, sin cifra publicada; pulgas (Dipylidium), sin cifra publicada; diarrea o pérdida de peso solo en infecciones intensas, sin cifra publicada; perro o gato de cualquier edad con pulgas o que caza o come vísceras crudas
+
+**Reseña típica.** Perro y gato de cualquier edad, sin predisposición de raza o sexo.
+
+**Anamnesis clave.** Pulgas o sin control de ectoparásitos (Dipylidium caninum se adquiere al ingerir la pulga); caza de roedores o consumo de vísceras crudas (Taenia, Echinococcus); el propietario ve «granos de arroz» en las heces o la cama.
+
+**Signos de presentación.** Hallazgo de segmentos en heces o alrededor del ano; prurito anal.
+
+**Examen físico.** Habitualmente normal; pulgas o heces de pulga; segmentos en el pelo perianal. Sin cifras publicadas.
+
+**Signos discriminantes.** Segmentos blancos móviles en heces o pelo perianal en un animal con pulgas.
+
+**Diferenciales y cómo separarlos.** Saculitis anal: arrastre con sacos anales llenos o dolorosos; Dermatitis alérgica a pulgas: prurito dorsolumbar con pulgas; Nematodos: vermes cilíndricos en heces o vómito; Giardiasis: diarrea de intestino delgado sin segmentos.
+
+**Laboratorio e imagen esperados.** La flotación fecal detecta poco los huevos de Dipylidium; antígeno fecal o PCR de hisopo perianal más sensibles (Elsemore 2023); identificación de proglótides.
+
+**Claves del motor.** arrastre, prur, diar, pesop; garr=si; desp=no; zonap=perianal
+
+**Notas para el motor.** No está en el motor (fase 2). Rara vez motivo de urgencia; zoonosis (Dipylidium en niños; Echinococcus).
+
+**Signos sin clave en el motor.** Segmentos de tenia en heces o pelo perianal; Pulgas
+
+**Referencias.**
+
+- Elsemore D, Bezold T, Geng J, et al. Immunoassay for detection of Dipylidium caninum coproantigen in dogs and cats. J Vet Diagn Invest. 2023;35(6):671-678 · PMID:37491878; PMCID:PMC10621563; DOI:10.1177/10406387231189193 · baja observación de proglótides y sensibilidad de las pruebas
+- Schneider A, Moré G, Pewsner M, Frey CF, Basso W. Cestodes in Eurasian wolves (Canis lupus lupus) and domestic dogs (Canis lupus familiaris) in Switzerland. Int J Parasitol Parasites Wildl. 2025;26:101027 · PMID:39802582; PMCID:PMC11719854; DOI:10.1016/j.ijppaw.2024.101027 · infección por cestodos adultos habitualmente subclínica
+
+## PER-PAR-GAS-009 · Parasitosis por Nematodos
+
+*fuera del motor · estado: revisado; para validar por la Dirección*
+
+**Signos clínicos (columna J nueva).** Cachorro con ascáridos: vómito y diarrea (enteritis mucoide), abdomen distendido, retraso del crecimiento, pelo opaco, tos y secreción nasal por migración larvaria, sin cifra publicada (Traversa 2012); anquilostomas: diarrea con sangre y moco, mucosas pálidas, debilidad y colapso en cachorros, sin cifra publicada; vermes en heces o vómito; cachorro o gatito sin desparasitar
+
+**Reseña típica.** Perro y gato; enfermedad grave sobre todo en cachorros y gatitos. Toxocara canis se transmite por placenta y leche (signos desde la 2.ª o 3.ª semana de vida); T. cati por leche, no por placenta; Ancylostoma sobre todo por leche (Traversa 2012).
+
+**Anamnesis clave.** Sin desparasitación o madre no desparasitada; criadero o refugio; acceso a tierra o pasto contaminado; clima cálido y húmedo.
+
+**Signos de presentación.** Cachorro con diarrea, vómito y barriga abultada; en anquilostomiasis grave, cachorro pálido y débil con diarrea con sangre.
+
+**Examen físico.** Abdomen distendido, condición corporal baja, pelo opaco; mucosas pálidas y TLLC prolongado en anemia por anquilostomas; crepitaciones o tos en migración larvaria. Sin cifras publicadas.
+
+**Signos discriminantes.** Cachorro sin desparasitar con abdomen distendido y retraso del crecimiento; palidez con diarrea con sangre (anquilostomas).
+
+**Diferenciales y cómo separarlos.** Parvovirus: fiebre, leucopenia y prueba rápida positiva; Coccidiosis o giardiasis: diarrea sin abdomen distendido, prueba fecal específica; Neumonía (aspiración, moquillo): fiebre y crepitaciones sin signos digestivos; Cuerpo extraño u obstrucción por vermes: vómito persistente y dolor; Anemia por pulgas o garrapatas: ectoparásitos abundantes.
+
+**Laboratorio e imagen esperados.** Flotación fecal con huevos de ascáridos o anquilostomas; anemia microcítica hipocrómica e hipoalbuminemia en anquilostomiasis (Traversa 2012); eosinofilia posible.
+
+**Claves del motor.** diar, vom, dist, pesop, hemq, pali, tos, secnas, colap, letar; desp=no, desp=cri; edad=e0; hto=low, hto=vlow; pt=baja
+
+**Notas para el motor.** No está en el motor (fase 2). Se superpone con Toxocariosis (GEN-PAR-319) y Enteritis Parasitarias (GEN-GAS-220).
+
+**Signos sin clave en el motor.** Vermes en heces o vómito; Retraso del crecimiento y pelo opaco
+
+**Referencias.**
+
+- Traversa D. Pet roundworms and hookworms: a continuing need for global worming. Parasit Vectors. 2012;5:91 · PMID:22574783; PMCID:PMC3418564; DOI:10.1186/1756-3305-5-91 · signos de ascáridos y anquilostomas en cachorros y gatitos; transmisión
+
+## FEL-RES-057 · Rinotraqueítis Felina
+
+*fuera del motor · estado: revisado*
+
+**Signos clínicos (columna J nueva).** Estornudos y secreción nasal (rinitis aguda), sin cifra publicada; conjuntivitis con secreción ocular, sin cifra publicada; fiebre, decaimiento y anorexia, sin cifra publicada (Thiry 2009); queratitis ulcerativa dendrítica con ojo doloroso, sin cifra publicada; recaídas con estrés o corticoides; gatito o gato joven, de colectividad o no vacunado
+
+**Reseña típica.** Solo gatos. Gatitos y gatos jóvenes con mayor riesgo de enfermedad primaria aguda (Gould 2011); casi todos quedan portadores latentes de por vida (Thiry 2009).
+
+**Anamnesis clave.** Gato de refugio, criadero o casa con varios gatos; vacunación incompleta; contacto con gatos con signos respiratorios; estrés reciente (mudanza, parto, hospitalización) o corticoides que reactivan el virus (Thiry 2009).
+
+**Signos de presentación.** Gato con estornudos, secreción nasal y ocular, decaído y sin comer.
+
+**Examen físico.** Fiebre, secreción nasal serosa a mucopurulenta, conjuntivitis, úlcera corneal dendrítica con fluoresceína, deshidratación por anorexia. Sin cifras publicadas.
+
+**Signos discriminantes.** Rinitis y conjuntivitis agudas con fiebre en gato joven; la úlcera corneal dendrítica es propia del herpesvirus.
+
+**Diferenciales y cómo separarlos.** Calicivirus felino: úlceras en lengua o paladar y cojera; Clamidiasis: conjuntivitis marcada con pocos signos respiratorios; Mycoplasma felis: cuadro similar, se separa por PCR; Pólipo nasofaríngeo o cuerpo extraño nasal: secreción unilateral crónica y ruido inspiratorio; Criptococosis nasal: curso crónico con aumento de volumen del puente nasal.
+
+**Laboratorio e imagen esperados.** PCR de hisopos conjuntivales, corneales u orofaríngeos (interpretar con cautela: latencia y vacuna viva; Thiry 2009); FHV-1 en 28.3 % de gatos con enfermedad respiratoria alta frente a 6.1 % de los controles (Fernandez 2017). Tinción con fluoresceína para la úlcera dendrítica.
+
+**Claves del motor.** secnas, secoc, fieb, anor, letar, ojo; secr=ser, secr=muco; ojoq=opac, ojoq=conj; especie=f; edad=e0, edad=e1; contagio=si; hx=cort
+
+**Notas para el motor.** No está en el motor (fase 2). El motor no tiene el signo «estornudos», que es el más característico del complejo respiratorio felino.
+
+**Signos sin clave en el motor.** Estornudos; Úlcera corneal dendrítica; Gato de refugio, criadero o con varios gatos
+
+**Referencias.**
+
+- Thiry E, Addie D, Belák S, et al. Feline herpesvirus infection. ABCD guidelines on prevention and management. J Feline Med Surg. 2009;11(7):547-555 · PMID:19481034; PMCID:PMC7129359; DOI:10.1016/j.jfms.2009.05.003 · signos, latencia, reactivación y diagnóstico
+- Gould D. Feline herpesvirus-1: ocular manifestations, diagnosis and treatment options. J Feline Med Surg. 2011;13(5):333-346 · PMID:21515221; PMCID:PMC11107991; DOI:10.1016/j.jfms.2011.03.010 · edad de riesgo y signos oculares
+- Fernandez M, Manzanilla EG, Lloret A, León M, Thibault JC. Prevalence of feline herpesvirus-1, feline calicivirus, Chlamydophila felis and Mycoplasma felis DNA and associated risk factors in cats in Spain with upper respiratory tract disease, conjunctivitis and/or gingivostomatitis. J Feline Med Surg. 2017;19(4):461-469 · PMID:26919892; PMCID:PMC11119635; DOI:10.1177/1098612x16634387 · prevalencia en gatos enfermos frente a controles
+
+## GEN-INF-402 · Sepsis Neonatal
+
+*fuera del motor · estado: revisado con poca evidencia*
+
+**Signos clínicos (columna J nueva).** Débil, no mama o no gana peso, sin cifra publicada; hipotermia, sin cifra publicada (temperatura menor que en sanos; Pereira 2026); frecuencia cardíaca y reflejos disminuidos, sin cifra publicada; diarrea, sin cifra publicada; enrojecimiento cutáneo difuso, onfalitis, equimosis abdominal, cianosis o necrosis de extremidades, cola u orejas, sin cifra publicada (Pereira 2022); curso hiperagudo con muertes en la camada; neonato en las primeras 3 semanas de vida
+
+**Reseña típica.** Perro y gato neonatos; la sepsis es la principal causa de muerte en cachorros en las primeras 3 semanas (Pereira 2022). Escherichia coli es la causa bacteriana más común de mortalidad neonatal canina (Furman 2026).
+
+**Anamnesis clave.** Neonato que dejó de mamar o de ganar peso; falta de calostro; parto distócico o cesárea; madre con mastitis o metritis; ambiente frío o sucio; varias crías afectadas o muertas en la camada.
+
+**Signos de presentación.** Cachorro o gatito débil, frío y que no mama, con deterioro rápido.
+
+**Examen físico.** Hipotermia, bradicardia relativa, reflejos (succión, búsqueda) disminuidos, deshidratación, hiperemia cutánea, ombligo inflamado, equimosis abdominal, cianosis o necrosis de extremidades. Sin cifras publicadas.
+
+**Signos discriminantes.** Neonato hipotérmico que no mama con onfalitis, hiperemia cutánea o necrosis de extremidades; varias crías afectadas.
+
+**Diferenciales y cómo separarlos.** Hipotermia e hipoglucemia por manejo (sin foco infeccioso): ambiente frío o madre ausente, mejora al calentar y alimentar; Herpesvirus canino: cachorro de 1 a 3 semanas con llanto y petequias, muerte de la camada; Neumonía por aspiración: alimentado con biberón, leche por la nariz; Malformación congénita (paladar hendido, cardiopatía): presente desde el nacimiento; Isoeritrólisis neonatal (gatito): ictericia y orina oscura tras mamar.
+
+**Laboratorio e imagen esperados.** Leucopenia, hipoglucemia, lactato y troponina I aumentados (Pereira 2026); hemocultivo y cultivo de órganos (E. coli, estreptococos β-hemolíticos; Furman 2026).
+
+**Claves del motor.** letar, hipot, brad, diar, cian, ment, colap, pesop; edad=e0; temp=bajo; alim=biber, alim=tose; gluc=lo; leuco=bajo; partoq=ret; mastit
+
+**Notas para el motor.** No está en el motor (fase 2). La columna J dice «fiebre o hipotermia»; en neonatos la literatura describe hipotermia, no fiebre.
+
+**Signos sin clave en el motor.** No mama o reflejo de succión débil; Onfalitis (ombligo inflamado); Necrosis de cola, orejas o extremidades; Enrojecimiento cutáneo difuso
+
+**Referencias.**
+
+- Pereira KHNP, Fuchs KDM, Corrêa JV, Chiacchio SB, Lourenço MLG. Neonatology: Topics on Puppies and Kittens Neonatal Management to Improve Neonatal Outcome. Animals (Basel). 2022;12(23):3426 · PMID:36496947; PMCID:PMC9739440; DOI:10.3390/ani12233426 · signos inespecíficos y específicos de sepsis neonatal (texto completo)
+- Pereira KHNP, Fuchs KDM, Xavier GM, et al. Efficacy of fresh frozen plasma immunotherapy as an adjuvant treatment of neonatal sepsis in puppies. Res Vet Sci. 2026;202:106085 · PMID:41576601; DOI:10.1016/j.rvsc.2026.106085 · parámetros clínicos y de laboratorio en cachorros sépticos
+- Furman S, McIntosh JM, Fisk EA, et al. Case Report: The Endemic Spread of Escherichia coli Positive for Cytotoxic Necrotizing Factor Type 1 in a Canine Research Facility and Impact of Infection in Neonatal Puppies. J Am Assoc Lab Anim Sci. 2026;65(1):25-32 · PMID:41213508; PMCID:PMC12878999; DOI:10.30802/aalas-jaalas-25-074 · agentes bacterianos y presentación en camadas
+
+## GEN-PAR-319 · Toxocariosis
+
+*fuera del motor · estado: revisado; para validar por la Dirección*
+
+**Signos clínicos (columna J nueva).** Cachorro: vómito y diarrea (enteritis mucoide) desde la 2.ª o 3.ª semana de vida, abdomen distendido, retraso del crecimiento, pelo opaco y adelgazamiento, sin cifra publicada (Traversa 2012); tos y secreción nasal espumosa por migración larvaria, sin cifra publicada; gatito: vómito tras comer y diarrea alternada con estreñimiento, sin cifra publicada; vermes en heces o vómito; infección leve sin signos; cachorro o gatito de madre no desparasitada
+
+**Reseña típica.** Perro (Toxocara canis) y gato (T. cati); enfermedad clínica sobre todo en cachorros y gatitos. T. canis pasa por placenta y leche; T. cati solo por leche (Traversa 2012).
+
+**Anamnesis clave.** Madre no desparasitada durante la gestación o lactancia; cachorro de criadero o refugio sin desparasitar; acceso a tierra contaminada; caza de roedores (hospedadores paraténicos).
+
+**Signos de presentación.** Cachorro con barriga abultada, vómito y diarrea, a veces con tos.
+
+**Examen físico.** Abdomen distendido, condición corporal baja, pelo opaco, mucosas pálidas leves; crepitaciones en la migración larvaria intensa. Sin cifras publicadas.
+
+**Signos discriminantes.** Cachorro sin desparasitar con abdomen distendido y vermes cilíndricos en heces o vómito.
+
+**Diferenciales y cómo separarlos.** Anquilostomiasis: diarrea con sangre y anemia marcada; Parvovirus: fiebre, leucopenia, prueba rápida positiva; Coccidiosis o giardiasis: diarrea sin abdomen distendido; Obstrucción intestinal por vermes o cuerpo extraño: vómito persistente y dolor; Neumonía por moquillo o aspiración: fiebre y crepitaciones.
+
+**Laboratorio e imagen esperados.** Flotación fecal con huevos de Toxocara; anemia e hipoalbuminemia posibles; radiografía con patrón intersticial en migración larvaria.
+
+**Claves del motor.** vom, diar, dist, pesop, tos, secnas, pali, letar; desp=no, desp=cri; edad=e0
+
+**Notas para el motor.** No está en el motor (fase 2). Duplica en buena parte a Parasitosis por Nematodos (PER-PAR-GAS-009); conviene que la Dirección defina cuál se usa en el cierre. Zoonosis (larva migrans visceral y ocular).
+
+**Signos sin clave en el motor.** Vermes en heces o vómito; Retraso del crecimiento y pelo opaco
+
+**Referencias.**
+
+- Traversa D. Pet roundworms and hookworms: a continuing need for global worming. Parasit Vectors. 2012;5:91 · PMID:22574783; PMCID:PMC3418564; DOI:10.1186/1756-3305-5-91 · signos de ascáridos y anquilostomas en cachorros y gatitos; transmisión
+
+## GEN-PAR-262 · Toxoplasmosis
+
+*fuera del motor · estado: revisado*
+
+**Signos clínicos (columna J nueva).** Gato: fiebre (40.0–41.7 °C), frecuente (49 de 67, 73 %; Dubey 1993); dificultad respiratoria y respiración rápida, sin cifra publicada (descritas como frecuentes); dolor abdominal, sin cifra publicada; uveítis, sin cifra clínica (inflamación intraocular en 81.5 % de los gatos examinados en necropsia); letargo y anorexia, sin cifra publicada; signos neurológicos, ocasional (7 de 100 con forma neurológica). Perro: signos neuromusculares, respiratorios u oculares, sin cifra publicada; gato joven (mediana 2 años) o inmunosuprimido
+
+**Reseña típica.** Gato de 2 semanas a 16 años (mediana 2 años), 65 % machos (Dubey 1993); la enfermedad clínica es rara y aparece sobre todo en inmunosuprimidos (Hartmann 2013). Perro: menos frecuente, a menudo con inmunosupresión (Calero-Bernal 2019).
+
+**Anamnesis clave.** Gato que caza o come carne cruda; FeLV/FIV positivo, corticoides o ciclosporina; gatitos de madre infectada (forma neonatal); en perros, inmunosupresión o moquillo concurrente.
+
+**Signos de presentación.** Gato con fiebre, dificultad respiratoria y decaimiento; forma generalizada (36 %), pulmonar (26 %) o abdominal (16 %) en la serie de necropsias (Dubey 1993); ojo turbio o cambio de color del iris.
+
+**Examen físico.** Fiebre, taquipnea con crepitaciones, dolor abdominal, ictericia posible, uveítis anterior o coriorretinitis, déficits neurológicos o dolor muscular; en perros, paresia, ataxia o convulsiones. Sin cifras clínicas fuera de la fiebre.
+
+**Signos discriminantes.** Gato joven o inmunosuprimido con fiebre alta, disnea y uveítis.
+
+**Diferenciales y cómo separarlos.** Peritonitis infecciosa felina (PIF): gato joven con fiebre, uveítis y efusión; Neumonía bacteriana: crepitaciones y respuesta a antibióticos, sin uveítis; Linfoma: sin fiebre alta, masa mediastínica o linfonodos; Histoplasmosis o criptococosis: curso crónico, linfonodos aumentados; Neosporosis (perro): cuadro neuromuscular similar, se separa por serología.
+
+**Laboratorio e imagen esperados.** Serología IgG e IgM (títulos ≥ 1:1024 en algunos gatos; un título negativo no la descarta: 6 de 15 sin anticuerpos en la prueba de Sabin-Feldman; Dubey 1993); taquizoítos en aspirado traqueal, líquido pleural o biopsia; radiografía de tórax con patrón intersticial o alveolar.
+
+**Claves del motor.** fieb, disn, taqp, dabd, letar, anor, ojo, icter, conv, atax, paresia, temb; patron=mixto; ausc=crep; felvq=pos; hx=cort; tfast=consol; temp=alto
+
+**Notas para el motor.** No está en el motor (fase 2). La columna J menciona «signos neurológicos» como signo principal, pero en gatos la fiebre y la disnea son mucho más frecuentes que la forma neurológica (7 %).
+
+**Signos sin clave en el motor.** Uveítis (ojo turbio o cambio de color del iris); Caza o come carne cruda
+
+**Referencias.**
+
+- Dubey JP, Carpenter JL. Histologically confirmed clinical toxoplasmosis in cats: 100 cases (1952-1990). J Am Vet Med Assoc. 1993;203(11):1556-1566 · PMID:8288479; DOI:10.2460/javma.1993.203.11.1556 · frecuencia de fiebre, formas clínicas, reseña, lesiones oculares y serología
+- Hartmann K, Addie D, Belák S, et al. Toxoplasma gondii infection in cats: ABCD guidelines on prevention and management. J Feline Med Surg. 2013;15(7):631-637 · PMID:23813830; PMCID:PMC11148961; DOI:10.1177/1098612x13489228 · inmunosupresión y órganos afectados
+- Calero-Bernal R, Gennari SM. Clinical Toxoplasmosis in Dogs and Cats: An Update. Front Vet Sci. 2019;6:54 · PMID:30863754; PMCID:PMC6399377; DOI:10.3389/fvets.2019.00054 · formas clínicas en perros y gatos
