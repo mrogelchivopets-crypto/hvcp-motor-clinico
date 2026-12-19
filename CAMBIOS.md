@@ -1,5 +1,20 @@
 # Historial de cambios del Motor Clínico
 
+## VetCIE-1 · 18/12/2026 · v3.3: revisión de signos clínicos con la literatura (M66) · 23:15
+
+Pedida por la Dirección General el 18/12/2026. **No cambia el motor** (`index.html`, `MC_BUILD` y `version.json` sin cambios); los ajustes del motor quedan como propuestas.
+- **Excel:** nueva `VetCIE-1_HVCP_Clasificador_v3.3.xlsx`, subida a OneDrive `Documentos/Motor/` el 18/12/2026 (copia en `docs/vetcie/`). La v3.2 no se editó y sigue siendo la versión vigente en `CLAUDE.md` hasta que la Dirección valide la v3.3.
+  - Columna J reescrita con signos de consulta (sin laboratorio ni imagen): promedio 3.26 → 10.23 signos (conteo automático; perro y gato por separado cuando difieren).
+  - 11 columnas nuevas (R–AB): reseña típica, anamnesis clave, signos de presentación, examen físico, signos discriminantes, diferenciales, laboratorio e imagen esperados, claves del motor, signos sin clave en el motor, referencias y estado de revisión.
+  - Sin cambios en códigos, nombres oficiales, tratamientos (P), pruebas (Q), las demás hojas ni el formato (comprobado celda por celda); cambia la versión del título y de la portada.
+- **Estados (356 diagnósticos):** revisado 181; revisado; para validar por la Dirección 22; revisado con poca evidencia 88; revisado con poca evidencia; para validar por la Dirección 65. 87 quedan para validar por la Dirección.
+- **Referencias:** 1098 citas a 799 fuentes, verificadas en Europe PMC o PubMed. 19 hallazgos de laboratorio o diagnósticos salieron de la columna J.
+- **Simulación sustituta** (motor `HEAD`, 168 diagnósticos del motor con fila en el Excel; los archivos de M64 no estaban disponibles):
+  - modo D (texto de J): top-1 55 → 57, top-3 87 → 94;
+  - modo E (claves de la revisión): top-1 135, top-3 161; 7 diagnósticos fallan aun con las claves completas (fallas del motor).
+- **Detalle:** `docs/vetcie/revision_signos_v3.3.md` (informe, lista para validar y propuestas para el motor) y `docs/vetcie/revision_signos_cap01.md` … `cap18.md`.
+- Sin códigos de caso: la revisión parte del catálogo, no de casos del registro.
+
 ## v8.0 — compilación 2026-12-18a · P1–P6 de la simulación integral: picaduras y mordeduras venenosas, Addison, edema cardiogénico frente a neumotórax y hernia, TEA felino, AHIM y golpe de calor (M65) · 18/12/2026 · 14:29
 
 Autorizada por la Dirección General el 18/12/2026 («aplica las propuestas de p1 a p6»), con publicación en la versión oficial.
