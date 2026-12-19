@@ -1,6 +1,6 @@
 # VetCIE-1 v3.3 · Revisión de signos clínicos · Capítulo 16: Enfermedades de Cavidad Oral y Dental
 
-M66. 6 diagnósticos: 1 revisado, 5 revisado con poca evidencia.
+M66. 8 diagnósticos: 2 revisado, 6 revisado con poca evidencia.
 Frecuencias: frecuente > 50 %, común 20–50 %, ocasional < 20 %; «sin cifra publicada» cuando la literatura no la da.
 
 ## GEN-DEN-507 · Absceso del Cuarto Premolar Superior
@@ -197,3 +197,67 @@ Frecuencias: frecuente > 50 %, común 20–50 %, ocasional < 20 %; «sin cifra p
 
 - Drobatz KJ, Saunders HM, Pugh CR, Hendricks JC. Noncardiogenic pulmonary edema in dogs and cats: 26 cases (1987-1993). J Am Vet Med Assoc. 1995;206(11):1732-1736 · PMID:7782246; DOI:10.2460/javma.1995.206.11.1732 · electrocución, edad y edema pulmonar
 - Mandell DC, Thawley VJ, Burkitt-Creedon JM, Fletcher DJ, Boller M, Fausak E. RECOVER Guidelines: First Aid for Dogs and Cats. Clinical Guidelines. J Vet Emerg Crit Care (San Antonio). 2026;36 Suppl 1:S36-S62 · PMID:42640813; PMCID:PMC13505871; DOI:10.1111/vec.70138 · primeros auxilios en quemaduras
+
+## GEN-DEN-222 · Gingivitis
+
+*fuera del motor · estado: revisado*
+
+**Signos clínicos (columna J nueva).** Encías enrojecidas o inflamadas en el margen gingival (signo que define la enfermedad), sin cifra publicada; Halitosis (mal aliento), sin cifra publicada; Sangrado oral al comer o al sondar, sin cifra publicada; Dientes con mucho sarro, sin cifra publicada; Dolor o dificultad para comer, ocasional y en casos avanzados, sin cifra publicada; perro adulto a mayor de raza pequeña o toy; gato adulto
+
+**Reseña típica.** Perro y gato. En perros de clima subtropical (Yucatán) 78,8 % tenía algún grado de gingivitis y 30,4 % periodontitis, más en perros viejos y pequeños (Villegas-Ferre 2025). La enfermedad periodontal es más frecuente en Toy Poodle, King Charles, Galgo, Cavalier King Charles y braquicéfalos, y menos con mayor peso adulto (O'Neill 2021). Gato: considerar gingivoestomatitis crónica felina si la inflamación sobrepasa la encía.
+
+**Anamnesis clave.** Mal aliento, sangrado al morder juguetes o al cepillar, sin limpieza dental previa ni cepillado; dieta blanda; en gato, FeLV/FIV o calicivirus.
+
+**Signos de presentación.** Halitosis o encías rojas detectadas por el propietario; no es motivo de urgencia (sin cifra publicada).
+
+**Examen físico.** Examen oral: margen gingival rojo, edematoso, que sangra al sondar, con placa y sarro; sin pérdida de inserción ni movilidad dental (si la hay, es periodontitis); linfonodos submandibulares normales o aumentados; dolor leve.
+
+**Signos discriminantes.** 1) Inflamación limitada al margen gingival con sangrado al sondar. 2) Sin movilidad dental ni pérdida de inserción. 3) Placa y sarro asociados.
+
+**Diferenciales y cómo separarlos.** Enfermedad periodontal (periodontitis): movilidad dental, bolsas, retracción gingival; Gingivoestomatitis crónica felina: inflamación de fauces y mucosa más allá de la encía, dolor intenso; Estomatitis urémica: úlceras en punta y bordes de la lengua, aliento urémico, azotemia; Hiperplasia gingival: encía engrosada que cubre la corona; Neoplasia oral: masa focal, perro mayor.
+
+**Laboratorio e imagen esperados.** Sondaje periodontal y radiografía dental bajo anestesia para estadificar (guía AAHA 2019); en gato, prueba FeLV/FIV; bioquímica si se sospecha uremia.
+
+**Claves del motor.** halit, sangoral, dfloj, disfag, linfad; lesloc=encia; curso=cr; razar=toy; edad=e3/e4/e5
+
+**Notas para el motor.** No está en el motor. Estadio inicial de Enfermedades Periodontales (GEN-DEN-039); considerar tratarla dentro de ese código.
+
+**Signos sin clave en el motor.** Sangrado de encías al sondar; Placa bacteriana
+
+**Referencias.**
+
+- Villegas-Ferre AG, Gutierrez-Blanco E, Martínez-Aguilar VM, Hernandez-Chan GS, Jiménez-Coello M, Ortega-Pacheco A. Periodontal Disease in Dogs From Mexico: Description of Most Commonly Affected Teeth and Associated Factors. Vet Med Int. 2025;2025:6628061 · PMID:40224251; PMCID:PMC11986946; DOI:10.1155/vmi/6628061 · prevalencia de gingivitis en perros de clima subtropical (México), factores edad y tamaño
+- O'Neill DG, Mitchell CE, Humphrey J, Church DB, Brodbelt DC, Pegram C. Epidemiology of periodontal disease in dogs in the UK primary-care veterinary setting. J Small Anim Pract. 2021;62(12):1051-1061 · PMID:34374104; PMCID:PMC9291557; DOI:10.1111/jsap.13405 · razas predispuestas a enfermedad periodontal
+- Bellows J, Berg ML, Dennis S, Harvey R, Lobprise HB, Snyder CJ, et al. 2019 AAHA Dental Care Guidelines for Dogs and Cats. J Am Anim Hosp Assoc. 2019;55(2):49-69 · PMID:30776257; DOI:10.5326/JAAHA-MS-6933 · examen oral y estadificación periodontal
+
+## GEN-ORA-398 · Hiperplasia Gingival
+
+*fuera del motor · estado: revisado con poca evidencia; para validar por la Dirección*
+
+**Signos clínicos (columna J nueva).** Engrosamiento de la encía que cubre parcial o totalmente las coronas, sin cifra publicada; Halitosis (mal aliento), sin cifra publicada; Sangrado oral, sin cifra publicada; Masa en la boca (forma focal), sin cifra publicada; Dolor o dificultad para comer en casos extensos, sin cifra publicada; perro adulto a mayor, sobre todo tratado con amlodipino o ciclosporina; rara en gato
+
+**Reseña típica.** Perro. Forma focal (hiperplasia fibrosa focal): 24 de 152 lesiones odontogénicas o de aspecto odontogénico, más frecuente en el maxilar rostral, sin predisposición de raza ni sexo y en perros mayores (Fiani 2011). Forma generalizada inducida por fármacos: 7 de 82 perros (8,5 %) con amlodipino tras al menos 5 meses (Thomason 2009); también descrita con ciclosporina en perros (Nam 2008). La predisposición del Boxer del Excel no se verificó con artículos en esta revisión. Rara en gato.
+
+**Anamnesis clave.** Uso prolongado de amlodipino (cardiopatía, hipertensión) o ciclosporina (dermatitis atópica, fístula perianal); encías que crecen lentamente durante meses; mal aliento; sangrado al morder.
+
+**Signos de presentación.** Crecimiento de encías o masa en la boca notado por el propietario; no es urgencia.
+
+**Examen físico.** Encía engrosada, firme, rosada, que forma pseudobolsas y cubre las coronas; placa y sarro asociados; en la forma focal, masa firme de base ancha; linfonodos normales; sin dientes desplazados ni lisis ósea (sugeriría neoplasia).
+
+**Signos discriminantes.** 1) Engrosamiento gingival firme y generalizado. 2) Uso prolongado de amlodipino o ciclosporina. 3) Sin desplazamiento dental ni lisis ósea.
+
+**Diferenciales y cómo separarlos.** Épulis/ameloblastoma acantomatoso: masa focal invasiva con lisis ósea, Golden Retriever, Akita, Cocker (Fiani 2011); Fibroma odontogénico periférico: masa focal, maxilar rostral; Melanoma o carcinoma oral: masa pigmentada o ulcerada, perro mayor, linfonodo aumentado; Gingivitis: inflamación del margen sin engrosamiento; Granuloma por masticación: lesión en mucosa bucal por mordida.
+
+**Laboratorio e imagen esperados.** Biopsia incisional con radiografía dental para diferenciar de neoplasia (Fiani 2011); la hiperplasia por amlodipino se resolvió al suspenderlo (Thomason 2009).
+
+**Claves del motor.** masaor, halit, sangoral, disfag, dfloj; curso=cr; edad=e3/e4/e5
+
+**Notas para el motor.** No está en el motor. El motor no tiene la pregunta de fármacos de uso crónico (amlodipino, ciclosporina) que orienta esta causa.
+
+**Signos sin clave en el motor.** Encía engrosada que cubre los dientes; Uso de amlodipino o ciclosporina
+
+**Referencias.**
+
+- Fiani N, Verstraete FJ, Kass PH, Cox DP. Clinicopathologic characterization of odontogenic tumors and focal fibrous hyperplasia in dogs: 152 cases (1995-2005). J Am Vet Med Assoc. 2011;238(4):495-500 · PMID:21320020; DOI:10.2460/javma.238.4.495 · hiperplasia fibrosa focal: frecuencia, localización, edad, sin raza predispuesta
+- Thomason JD, Fallaw TL, Carmichael KP, Radlinsky MA, Calvert CA. Gingival hyperplasia associated with the administration of amlodipine to dogs with degenerative valvular disease (2004-2008). J Vet Intern Med. 2009;23(1):39-42 · PMID:19175718; DOI:10.1111/j.1939-1676.2008.0212.x · hiperplasia gingival por amlodipino: 8,5 %, tiempo de aparición y resolución
+- Nam HS, McAnulty JF, Kwak HH, Yoon BI, Hyun C, Kim WH. Gingival overgrowth in dogs associated with clinically relevant cyclosporine blood levels: observations in a canine renal transplantation model. Vet Surg. 2008;37(3):247-253 · PMID:18394071; DOI:10.1111/j.1532-950X.2008.00373.x · hiperplasia gingival asociada a ciclosporina en perros
