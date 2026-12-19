@@ -1,5 +1,21 @@
 # Historial de cambios del Motor Clínico
 
+## v8.0 — compilación 2026-12-19b · M68 pasa a la versión oficial: parvovirosis frente a gastroenteritis parasitaria en cachorros sin vacunas; vacunación en el registro · 19/12/2026 · 17:00
+
+La Dirección General autorizó el 19/12/2026 publicar como versión oficial la prueba piloto 2026-12-19b-piloto (sección siguiente). Caso de origen: MC-CPMP3P.
+- El `index.html` oficial es idéntico al del piloto; solo cambian la compilación y la ruta de `config.js`.
+- `version.json` pasa a 2026-12-19b; «Nuevo paciente» actualiza los dispositivos.
+- `piloto/index.html` vuelve a ser una página que redirige a la versión oficial; se eliminó `piloto/version.json`.
+- Desde ahora la exportación diaria de la PC (`scripts/exportar_registro.mjs`, que usa el `index.html` oficial) incluye «Vacunación» y «Protección vacunal» en «Casos», y `vac`, `vp`, `vpl`, `vr` en «Matriz ML».
+
+**Verificación, antes del commit**
+- `node --check` del script inline: OK.
+- **`tests/equivalencia.spec.js` contra HEAD (2026-12-19a; 800 casos, `EQ_REPORTE=1`):** el mismo resultado que en el piloto.
+  - Los 800 difieren solo en «respuestas» (claves `m68_*`), y 1 caso además en el puntaje.
+  - Top-5, lista de alta probabilidad y alertas: sin cambios.
+- Las demás pruebas son las del piloto (sección siguiente).
+- El Excel VetCIE-1 no requiere cambios: no cambian códigos, nombres, sinónimos ni tratamientos.
+
 ## v8.0 — compilación 2026-12-19b-piloto · parvovirosis frente a gastroenteritis parasitaria en cachorros sin vacunas; vacunación en el registro (M68) · 19/12/2026 · 16:40 · prueba piloto
 
 Pedida por la Dirección General el 19/12/2026. La tarea pide publicar directo solo con autorización expresa; sin ella, **se publica como prueba piloto** en https://mrogelchivopets-crypto.github.io/hvcp-motor-clinico/piloto/

@@ -3336,6 +3336,34 @@ R("pioderma","citop",["cocos"],15,"Cocos en la citología de piel");
       const m=D("miastenia"); if(m&&m.need&&m.need.a&&!m.need.a.some(a=>a[0]==="especie")) m.need.a.push(["especie",["f"]])}
     return _sd.apply(this,arguments);};}
 })();
+// ═══ 19/12/2026 · M68 · Parvovirosis frente a gastroenteritis parasitaria en cachorros sin vacunas; vacunación en el registro ═══
+// Origen: MC-CPMP3P (parvovirosis confirmada por SNAP; el motor dio 1.º gastroenteritis parasitaria). Pedido por la Dirección General.
+// Claves derivadas en answers(): m68_conc (conciencia o «nr»), m68_vda (vómito + diarrea + anorexia o letargo en < 1 año; en adultos
+// subía la parvovirosis sobre la gastroenteritis aguda, MC-M4A78Q),
+// m68_cnv (cachorro o gatito < 1 año sin protección vacunal con vómito y diarrea), m68_ddep (deprimido o estupor con vómito y diarrea),
+// m68_djov (lo mismo en < 1 año). La depresión suma solo en < 1 año con vómito y diarrea: sin esa condición subía la parvovirosis en
+// adultos (ERC, shock) y en un juvenil que solo vomitaba (MC-WGSB74, MC-6VPVW7, MC-SK83FH, MC-8RLVLC).
+(()=>{const D=id=>DX.find(x=>x.id===id), R=(id,q,v,dl,t,c)=>{const d=D(id); if(d) d.r.push(c?[q,v,dl,t,c]:[q,v,dl,t])};
+  {const _a=answers; answers=function(){const A=_a.apply(this,arguments), G=SG(), vd=G.has("vom")&&G.has("diar");
+    A.m68_conc=ST.conc||"nr";
+    A.m68_vda=vd&&(G.has("anor")||G.has("letar"))&&["e0","e1"].includes(ST.edad)?"si":"no";
+    A.m68_cnv=vd&&["e0","e1"].includes(ST.edad)&&((ST.esp==="c"&&A.vp==="noprot")||(ST.esp==="f"&&A.vpl==="noprot"))?"si":"no";
+    A.m68_ddep=vd&&["dep","estupor"].includes(ST.conc)?"si":"no";
+    A.m68_djov=A.m68_ddep==="si"&&["e0","e1"].includes(ST.edad)?"si":"no";
+    return A;};}
+  // 1 y 3 · Parvovirosis y panleucopenia (simetría)
+  R("parvo","m68_djov",["si"],15,"Depresión del estado de conciencia: compromiso sistémico");
+  R("parvo","m68_vda",["si"],10,"Vómito y diarrea con anorexia o letargo: cuadro de parvovirosis");
+  R("parvo","m68_cnv",["si"],10,"Cachorro sin vacunas con vómito y diarrea: parvovirosis hasta descartarla con SNAP");
+  R("panleuco","m68_djov",["si"],15,"Depresión del estado de conciencia: compromiso sistémico");
+  R("panleuco","m68_vda",["si"],10,"Vómito y diarrea con anorexia o letargo: cuadro de panleucopenia");
+  R("panleuco","m68_cnv",["si"],10,"Gatito sin vacunas con vómito y diarrea: panleucopenia hasta descartarla con la prueba rápida");
+  // 2 · Gastroenteritis parasitaria: «Paciente estable» solo si está alerta o sin conciencia registrada; resta con depresión + vómito + diarrea
+  {const d=D("ge_parasit"); const r=d&&d.r.find(x=>x[0]==="hemo"&&x[1].length===1&&x[1][0]==="est"&&x[2]===10); if(r) r[4]=["m68_conc",["alerta","nr"]];}
+  R("ge_parasit","m68_ddep",["si"],-10,"Depresión con vómito y diarrea: descartar parvovirosis primero");
+  // 4 · Desempate: el motor ya desempata a igual puntaje por hallazgos a favor y luego por gravedad (prio). Probado poner la gravedad
+  //     primero: en el registro perdía 4 aciertos en el top-1 (MC-5GJPWF, MC-ZX78HR, MC-HAQ7YA, MC-PSB3AV), así que no se cambia.
+})();
 const ST = {hxs:new Set(),motivo2:null,soapSel:new Set(),openSys:new Set(),motivo:null,esp:null,peso:null,edad:null,sexo:null,hemo:null,vac:new Set(),signs:new Set(),ans:{},open:new Set(),
   fl:{tipo:"rl",desh:"0",horas:"24",perd:0,form:"b",ped:false,na:"",iris:{crea:"",sdma:"",upc:"",pas:""}}};
 
@@ -3750,6 +3778,10 @@ function renderAlerts(){
     :"En la perra, una FC fetal menor de 180 lpm indica estrés, y menor de 150 lpm indica sufrimiento fetal: considerar cesárea de urgencia."]);
   // M67 · Trauma contuso con miembro posterior sin apoyo: la fractura de pelvis aumenta 6.4 veces la lesión urinaria (Godart 2025)
   if(s.has("traum")&&["atrop","caida"].includes(A.traumt)&&(A.dolloc==="post"||s.has("noapoya")||s.has("paresia"))) al.push(["y","Posible fractura de pelvis: descartar lesión urinaria","Palpe la vejiga y confirme que orina. Si no orina, hay hematuria o la vejiga no se palpa: AFAST y uretrocistografía o creatinina del líquido abdominal."]);
+  // M68 · Cachorro o gatito sin vacunas con vómito y diarrea: prueba rápida antes del alta y aislamiento
+  if(A.m68_cnv==="si") al.push(["r",ST.esp==="f"?"Gatito sin vacunas con vómito y diarrea":"Cachorro sin vacunas con vómito y diarrea",ST.esp==="f"
+    ?"Realizar la prueba rápida de panleucopenia antes de dar el alta; manejar en el área de aislamiento hasta tener el resultado."
+    :"Realizar SNAP parvo antes de dar el alta; manejar en el área de aislamiento hasta tener el resultado."]);
   ST._al=al;
   document.getElementById("alerts").innerHTML = al.length? al.map(a=>`<div class="alert ${a[0]}"><b>${esc(a[1])}</b>${esc(a[2])}</div>`).join("")
     : `<div class="empty">Sin alertas críticas con los datos actuales.</div>`;
@@ -4129,7 +4161,7 @@ const VCAP={"14":"Enfermedades de la Piel y Tejido Subcutáneo","01":"Enfermedad
 // ═══════════════════════════════════════════════════════════════
 // V6 (v8.0): única fuente de la versión. Se usa en el título, el encabezado, la nota SOAP, el pie y el registro.
 // version.json (raíz del repositorio) debe tener los mismos valores: «Nuevo paciente» lo compara para actualizar.
-const MC_VERSION="8.0", MC_BUILD="2026-12-19a";
+const MC_VERSION="8.0", MC_BUILD="2026-12-19b";
 const MOTOR_VER=MC_VERSION; // nombre anterior (registro, scripts de catálogo, exportación y retroalimentación)
 document.title="HVCP ER Motor Clínico v"+MC_VERSION+" · registro en línea";
 {const h=document.getElementById("htitle");if(h)h.textContent="Motor Clínico de Urgencias v"+MC_VERSION+" · registro en línea";}
@@ -5044,11 +5076,20 @@ function regIndicadores(){
 
 // ─── Exportación a Excel ───
 function cargarXLSX(){return window.XLSX?Promise.resolve():new Promise((res,rej)=>{const s=document.createElement("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js";s.onload=res;s.onerror=()=>rej(new Error("xlsx"));document.head.appendChild(s)})}
+// M68 · Vacunación del caso en el registro, desde lo que guarda ent.vac (misma lógica que vacStatus). Vacío si el caso no la guardó.
+const VAC_PROT={prot:"Protegido",parc:"Incompleta",noprot:"Sin protección",desc:"Desconocida"};
+function vacEnt(e,key){const V=new Set(e.vac||[]); if(!V.size) return "desc";
+  if(V.has("aldia")||V.has(key)) return (key!=="rabia"&&e.edad==="e0")?"parc":"prot";
+  if(V.has("vencida")&&e.edad!=="e0") return "parc";
+  return "noprot";}
+function vacReg(e){if(!e||!Array.isArray(e.vac)||!["c","f"].includes(e.esp)) return {txt:"",prot:"",vac:"",vp:"",vpl:"",vr:""};
+  const L=VAC[e.esp], vp=e.esp==="c"?vacEnt(e,"octuple"):"", vpl=e.esp==="f"?vacEnt(e,"triple"):"";
+  return {txt:e.vac.map(k=>(L.find(o=>o[0]===k)||[k,k])[1]).join("; "),prot:VAC_PROT[vp||vpl]||"",vac:e.vac.join("+"),vp,vpl,vr:vacEnt(e,"rabia")};}
 function regLibro(etq){
     const st=regStats(),evm=new Map(st.ev.map(r=>[r.c.id,r])),wb=XLSX.utils.book_new();
     const filas=REG.casos.map(c=>{const e=c.ent,s=c.sal,x=e.ex||{},k=REG.cierres.get(c.id)||{},r=evm.get(c.id),o={
       "Código":c.id,"Fecha":fIso(c.f),"Versión motor":String(c.v||"").split("+")[0],"Compilación":String(c.v||"").split("+")[1]||"","Veterinario":c.vet||"","Médico":c.medico||"","Estado del caso":{pend:"Pendiente",cerr:"Cerrado",venc:"Cerrado por tiempo"}[estadoCaso(c.f,REG.cierres.get(c.id))],"Cerrado por":k.cerradoPor||"",
-      "Especie":lab(P_ESP,e.esp),"Peso (kg)":e.peso,"Edad":lab(P_EDAD,e.edad),"Sexo":lab(P_SEXO,e.sexo),"Estado hemodinámico":lab(P_HEMO,e.hemo),"Estado hemodinámico analizado":e.hemoEf?lab(P_HEMO,e.hemoEf):"","Estado de conciencia":e.conc?lab(P_CONC,e.conc):"",
+      "Especie":lab(P_ESP,e.esp),"Peso (kg)":e.peso,"Edad":lab(P_EDAD,e.edad),"Sexo":lab(P_SEXO,e.sexo),"Estado hemodinámico":lab(P_HEMO,e.hemo),"Estado hemodinámico analizado":e.hemoEf?lab(P_HEMO,e.hemoEf):"","Estado de conciencia":e.conc?lab(P_CONC,e.conc):"","Vacunación":vacReg(e).txt,"Protección vacunal":vacReg(e).prot,
       "Crítico ER":e.critico==null?"":e.critico?"Sí":"No","Completó el examen después":e.critico?(e.conc&&e.conc!=="crit"?"Sí":"No"):"","RCP":e.rcp==null?"":e.rcp?"Sí":"No",
       "FC":numX(x.fc),"FR":numX(x.fr),"Temperatura":numX(x.temp),"Mucosas":lab(EX_MUC,x.muc),"TLLC":lab(EX_TLLC,x.tllc),"Pulso":lab(EX_PULSO,x.pulso),"Deshidratación":lab(EX_DH,x.dh),"CC (1-5)":numX(x.cc),
       "Ausc. cardíaca":lab(EX_CARD,x.card),"Ausc. pulmonar":lab(EX_PULM,x.pulm),"Vejiga":lab(EX_VEJ,x.vej),
@@ -5086,9 +5127,9 @@ function regLibro(etq){
     XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([["Diagnóstico","Código","En el motor","n","Top-1","Top-3"],...st.dx.map(r=>[r.n,r.c,r.inM?"Sí":"No",r.cnt,r.h1,r.h3])]),"Por diagnóstico");
     XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([["Diagnóstico","Código VetCIE-1","Casos","Como principal"],...st.fuera.map(r=>[r.n,r.c||"No está en VetCIE-1",r.cnt,r.prin])]),"Fuera del motor");
     const sk=Object.keys(SIGNS),qk=QS.map(q=>q.id);
-    XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([["codigo","especie","edad","sexo","peso","hemo","fc","fr","temp","mucosas","tllc","pulso","dh","cc","motivo","conciencia","critico","rcp","medico","estado",...sk.map(z=>"s_"+z),...qk.map(q=>"q_"+q),"dx_def","conf","conf2"],
+    XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([["codigo","especie","edad","sexo","peso","hemo","fc","fr","temp","mucosas","tllc","pulso","dh","cc","motivo","conciencia","critico","rcp","medico","estado",...sk.map(z=>"s_"+z),...qk.map(q=>"q_"+q),"dx_def","conf","conf2","vac","vp","vpl","vr"],
       ...REG.casos.map(c=>{const e=c.ent,x=e.ex||{},k=REG.cierres.get(c.id)||{},S=new Set(e.signsAll||[]);
-        return [c.id,e.esp||"",e.edad||"",e.sexo||"",e.peso??"",e.hemo||"",numX(x.fc),numX(x.fr),numX(x.temp),x.muc||"",x.tllc||"",x.pulso||"",x.dh||"",numX(x.cc),e.motivo||"",e.conc||"",e.critico==null?"":e.critico?1:0,e.rcp==null?"":e.rcp?1:0,c.medico||"",estadoCaso(c.f,REG.cierres.get(c.id)),...sk.map(z=>S.has(z)?1:0),...qk.map(q=>(e.ans||{})[q]??""),k.dx?k.dx.c||"NUEVO":"",k.conf||"",k.conf2||""]})]),"Matriz ML");
+        return [c.id,e.esp||"",e.edad||"",e.sexo||"",e.peso??"",e.hemo||"",numX(x.fc),numX(x.fr),numX(x.temp),x.muc||"",x.tllc||"",x.pulso||"",x.dh||"",numX(x.cc),e.motivo||"",e.conc||"",e.critico==null?"":e.critico?1:0,e.rcp==null?"":e.rcp?1:0,c.medico||"",estadoCaso(c.f,REG.cierres.get(c.id)),...sk.map(z=>S.has(z)?1:0),...qk.map(q=>(e.ans||{})[q]??""),k.dx?k.dx.c||"NUEVO":"",k.conf||"",k.conf2||"",...(v=>[v.vac,v.vp,v.vpl,v.vr])(vacReg(e))]})]),"Matriz ML");
     XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([["Columna","Significado"],...sk.map(z=>["s_"+z,SIGNS[z][0]]),...QS.map(q=>["q_"+q.id,q.t+" — "+q.o.map(o=>o[0]+"="+o[1]).join("; ")]),
       ["Confirmación 2","Hoja Casos: segunda base de la confirmación del diagnóstico definitivo (opcional; vacía en los cierres que solo tienen una). Mismos valores que «Confirmación»: "+CONF.map(c=>c[1]).join("; ")+"."],
       ["Confirmación objetiva","Hoja Casos: «Sí» si «Confirmación» o «Confirmación 2» es histopatología o necropsia, prueba de laboratorio específica, imagen diagnóstica o hallazgo quirúrgico; «No» en otro caso; vacía si el caso no tiene confirmación."],
@@ -5098,6 +5139,9 @@ function regLibro(etq){
       ["Compilación","Hoja Casos: publicación exacta de la página con que se registró el caso (fecha y letra, p. ej. 2026-11-24b). Vacía en los casos anteriores al 24/11/2026. Si un caso nuevo trae una compilación vieja, esa tableta usa una página en caché."],
       ["Hallazgos específicos","Hoja Casos: hallazgos de cada examen anormal (o 4Dx y heces positivos), separados por coma; «Otro: …» es el texto que escribió el médico. Del 24/11/2026 al cambio M49 (15/12/2026) era un solo hallazgo obligatorio, con «No determinado» cuando no se pudo precisar o no existía la opción; desde M49 son opcionales, de selección múltiple y con listas propias de cada examen."],
       ["conf2","Hoja Matriz ML: segunda base de la confirmación (código; vacía si no hay)."],
+      ["Vacunación / vac","Opciones de vacunación marcadas en el caso (Matriz ML: claves separadas por «+»: "+[...new Set([...VAC.c,...VAC.f].map(o=>o[0]+" = "+o[1]))].join("; ")+"). Vacía en los casos que no guardaron la vacunación (M68, 19/12/2026)."],
+      ["Protección vacunal / vp / vpl","Protección que el motor calcula con la vacunación y la edad: vp (perro, polivalente) o vpl (gato, triple felina): prot = Protegido, parc = Incompleta (esquema en curso < 6 meses o vencido), noprot = Sin protección, desc = Desconocida (sin marcar). Vacía si el caso no guardó la vacunación."],
+      ["vr","Hoja Matriz ML: protección antirrábica con los mismos valores que vp/vpl."],
       ["Médico / medico","Perfil del médico que generó la nota SOAP (v8.0). Vacío en los casos anteriores a la v8.0."],
       ["Estado del caso / estado","Pendiente (pend): sin cierre y menos de "+VENCE_H+" h desde la nota SOAP. Cerrado (cerr): el médico registró el diagnóstico definitivo o «sin diagnóstico definitivo». Cerrado por tiempo (venc): más de "+VENCE_H+" h sin cierre."],
       ["Cerrado por","Perfil del médico que registró el cierre (v8.0)."],
