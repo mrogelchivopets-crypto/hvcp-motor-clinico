@@ -29,5 +29,7 @@ for r in range(4, ws.max_row + 1):
     d = D.get(cod)
     if d:
         C.append({"id": cod, "ver": "3.3", "modo": "D", "dx": lid, "esp": esp, "signs": sorted(claves(d.get("J_nueva")))})
-        s, ans, ex = parse(d.get("claves_motor")); C.append({"id": cod, "ver": "3.3", "modo": "E", "dx": lid, "esp": esp, "signs": sorted(s), "ans": ans, "ex": ex})
+        s, ans, ex = parse(d.get("claves_motor")); top = {k: ans.pop(k) for k in ("edad", "sexo", "hemo") if k in ans}
+        if ans.get("especie") in ("c", "f"): esp = ans.pop("especie")
+        C.append({"id": cod, "ver": "3.3", "modo": "E", "dx": lid, "esp": esp, "signs": sorted(s), "ans": ans, "ex": ex, **top})
 json.dump(C, open(OUT, "w"), ensure_ascii=False); print(len(C), "casos")

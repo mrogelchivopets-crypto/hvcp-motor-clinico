@@ -11,7 +11,7 @@ const p = await ctx.newPage(); const err = []; p.on("pageerror", (e) => err.push
 await p.goto(process.env.MOTOR_URL || "http://127.0.0.1:5174/index.html"); await p.waitForTimeout(300);
 const R = await p.evaluate((C) => C.map((c) => {
   ["edad","sexo","hemo","peso","motivo","motivo2","conc"].forEach((k) => (ST[k] = null));
-  ST.esp = c.esp; ST.edad = c.edad || null; ST.signs = new Set((c.signs || []).filter((s) => SIGNS[s])); ST.hxs = new Set(); ST.vac = new Set();
+  ST.esp = c.esp; ST.edad = c.edad || null; ST.sexo = c.sexo || null; ST.hemo = c.hemo || null; ST.signs = new Set((c.signs || []).filter((s) => SIGNS[s])); ST.hxs = new Set(); ST.vac = new Set();
   ST.ans = { ...(c.ans || {}) }; ST.ex = { ...(c.ex || {}) };
   let l; try { l = scoreDx().map((x) => x.d.id); } catch (e) { return { id: c.id, ver: c.ver, modo: c.modo, err: String(e) }; }
   const i = l.findIndex((x) => c.dx.includes(x));
