@@ -1,0 +1,894 @@
+[
+ {
+  "codigo": "GEN-URI-027",
+  "nombre": "Cistitis",
+  "J_nueva": "Polaquiuria con micciones de poco volumen (sin cifra publicada), esfuerzo o dolor al orinar (disuria/estranguria; sin cifra publicada), hematuria (sin cifra publicada), micción fuera de lugar o urgencia (sin cifra publicada), lamido genital (sin cifra publicada); sin fiebre ni decaimiento en la cistitis bacteriana esporádica; perra adulta más que macho; en gatos con signos de vías bajas la causa bacteriana es minoritaria (8–12 %; Gerber 2005, Sævik 2011)",
+  "resena": "Perros y gatos. Perro: más en hembras (uretra corta); en machos enteros pensar en prostatitis. Gato: la cistitis bacteriana es poco frecuente en el gato joven (la mayoría de los signos de vías bajas son cistitis idiopática: 55–57 %; bacteriana 8–12 %; Gerber 2005, Sævik 2011); más probable en gato mayor o con factores de complicación (diabetes, enfermedad renal, sondaje previo). Sin predisposición racial verificada.",
+  "anamnesis": "Inicio agudo de micciones frecuentes y escasas, orina con sangre, orina en sitios no habituales; episodios previos; diabetes, hiperadrenocorticismo, corticoides, sondaje o cirugía urinaria reciente; incontinencia o vulva retraída en perras. Pregunta clave: ¿orina aunque sea poco? (descarta obstrucción).",
+  "presentacion": "Consulta por polaquiuria, disuria y hematuria con paciente alerta y comiendo; urgencia solo si hay duda de obstrucción. Sin cifras de frecuencia publicadas en las fuentes verificadas.",
+  "examen": "Constantes normales; temperatura normal (fiebre orienta a pielonefritis o prostatitis — ISCAID). Vejiga pequeña, a veces dolorosa o de pared engrosada a la palpación; no distendida. Abdomen caudal levemente doloroso. Revisar vulva (retraída, pliegue perivulvar con dermatitis) y en machos tacto rectal de próstata.",
+  "discriminantes": "1) Vejiga pequeña o vacía con micciones frecuentes (no hay obstrucción); 2) paciente sin fiebre ni signos sistémicos (separa de pielonefritis/prostatitis); 3) en gato joven sin factores de riesgo, la causa más probable es idiopática, no bacteriana.",
+  "diferenciales": "Cistitis idiopática felina: gato joven, estrés, cultivo negativo; Urolitiasis vesical: urolitos palpables o en imagen, recurrencia; Obstrucción uretral: vejiga grande y dura, no sale orina; Pielonefritis: fiebre, dolor lumbar, PU/PD, azotemia; Neoplasia vesical (carcinoma urotelial): perro mayor, hematuria persistente, masa en trígono; Prostatitis: macho entero, fiebre, próstata dolorosa.",
+  "lab_imagen": "Urianálisis por cistocentesis con sedimento (piuria, hematuria, bacteriuria) y urocultivo cuantitativo (estándar diagnóstico según ISCAID); ecografía si es recurrente (urolitos, pared, masa). Hemograma y bioquímica normales en la forma esporádica.",
+  "lab_retirados_de_J": [],
+  "claves_motor": "hemu, estr, incont; vejiga=peq; palp=caudal; temp=n; dm=si (factor de complicación)",
+  "sin_clave": [
+   "Polaquiuria (micciones frecuentes y escasas)",
+   "Micción fuera del lugar habitual (periuria)",
+   "Lamido genital"
+  ],
+  "notas_motor": "El motor (itu) puntúa fieb (10) y pupd (5) como signos de entrada: en la cistitis bacteriana esporádica la fiebre y la PU/PD no se esperan (orientan a pielonefritis o prostatitis; ISCAID 2019); conviene separar cistitis de pielonefritis o pesar fieb solo para pielonefritis. La clave estr («esfuerzo para orinar sin resultado») describe obstrucción, no la polaquiuria de la cistitis; falta un signo «polaquiuria/micciones escasas y frecuentes».",
+  "referencias": [
+   {
+    "cita": "Weese JS, Blondeau J, Boothe D, et al. International Society for Companion Animal Infectious Diseases (ISCAID) guidelines for the diagnosis and management of bacterial urinary tract infections in dogs and cats. Vet J. 2019;247:8-25",
+    "id": "PMID:30971357; DOI:10.1016/j.tvjl.2019.02.008",
+    "verificado": "europepmc",
+    "uso": "definiciones de cistitis esporádica, recurrente y pielonefritis; urocultivo"
+   },
+   {
+    "cita": "Gerber B, Boretti FS, Kley S, et al. Evaluation of clinical signs and causes of lower urinary tract disease in European cats. J Small Anim Pract. 2005;46(12):571-577",
+    "id": "PMID:16355731; DOI:10.1111/j.1748-5827.2005.tb00288.x",
+    "verificado": "europepmc",
+    "uso": "proporción de causas de signos de vías bajas en gatos"
+   },
+   {
+    "cita": "Sævik BK, Trangerud C, Ottesen N, Sørum H, Eggertsdóttir AV. Causes of lower urinary tract disease in Norwegian cats. J Feline Med Surg. 2011;13(6):410-417",
+    "id": "PMID:21440473; PMCID:PMC10832705; DOI:10.1016/j.jfms.2010.12.012",
+    "verificado": "europepmc",
+    "uso": "proporción de cistitis bacteriana en gatos"
+   }
+  ],
+  "estado": "revisado"
+ },
+ {
+  "codigo": "GEN-URI-451",
+  "nombre": "Cistitis Idiopática Felina",
+  "J_nueva": "Polaquiuria (sin cifra publicada), disuria/estranguria (sin cifra publicada), hematuria (sin cifra publicada), periuria: orina fuera del arenero (sin cifra publicada), vocaliza o se lame los genitales al orinar (sin cifra publicada); puede complicarse con obstrucción en machos; gato joven a mediano (<10 años), sobrepeso, nervioso, de interior",
+  "resena": "Solo gatos. Causa más frecuente de signos de vías urinarias bajas en gatos menores de 10 años (Longstaff 2017; 55–57 % de los casos de vías bajas: Gerber 2005, Sævik 2011). Factores: sobrepeso y temperamento nervioso (Lund 2016), vida exclusiva de interior (Sævik 2011; Longstaff 2017), mudanza (Defauw 2011). Machos y hembras; la obstrucción es casi exclusiva de machos.",
+  "anamnesis": "Estrés reciente: mudanza, gato nuevo, conflicto entre gatos, cambio de arenero o de rutina; cambio de dieta (Longstaff 2017); alimentación seca; episodios previos que se resolvieron solos en días; gato de interior. Pregunta clave: ¿sale orina? (en macho que no orina = obstrucción).",
+  "presentacion": "Consulta por micciones frecuentes y escasas, sangre en la orina y orinar fuera del arenero; signos autolimitados en días y recurrentes. En machos puede presentarse ya obstruido (ver Obstrucción uretral). Sin frecuencias por signo verificadas.",
+  "examen": "Gato alerta, constantes normales y sin fiebre. Vejiga pequeña, a veces dolorosa o de pared engrosada; NO distendida (si está grande y firme = obstrucción). Puede haber sobrepeso (condición corporal 4–5/5).",
+  "discriminantes": "1) Vejiga pequeña en gato joven con signos de vías bajas; 2) desencadenante de estrés o recurrencia previa autolimitada; 3) ausencia de fiebre y de factores de complicación (separa de cistitis bacteriana).",
+  "diferenciales": "Obstrucción uretral: macho, vejiga grande y dura, vómito y letargo; Urolitiasis vesical: urolitos en radiografía/ecografía; Cistitis bacteriana: gato mayor, diabetes o ERC, piuria y cultivo positivo; Tapón uretral: macho obstruido con cristaluria de estruvita (Defauw 2011); Problema de conducta de eliminación: orina normal en el sedimento y sin disuria.",
+  "lab_imagen": "Diagnóstico de exclusión: urianálisis (hematuria, proteinuria; cultivo negativo), radiografía y ecografía sin urolitos ni masa; en machos obstruidos la cristaluria de estruvita se asocia a obstrucción (Defauw 2011).",
+  "lab_retirados_de_J": [],
+  "claves_motor": "estr, hemu; vejiga=peq o vejiga=n; palp=caudal; edad=e1–e3; crist=estru; ant=obsu",
+  "sin_clave": [
+   "Polaquiuria (micciones frecuentes y escasas)",
+   "Micción fuera del lugar habitual (periuria)",
+   "Vocaliza al orinar",
+   "Lamido genital",
+   "Estrés ambiental reciente (mudanza, gato nuevo)"
+  ],
+  "notas_motor": "Las k del motor (estr, hemu) coinciden con la literatura, pero estr está redactado como obstructivo («sin resultado»). La literatura destaca polaquiuria, periuria y estrés como datos de consulta que el motor no tiene. No hay pregunta de estrés/cambio de ambiente ni de sobrepeso como factor (cc existe pero no se usa en cif).",
+  "referencias": [
+   {
+    "cita": "Gerber B, Boretti FS, Kley S, et al. Evaluation of clinical signs and causes of lower urinary tract disease in European cats. J Small Anim Pract. 2005;46(12):571-577",
+    "id": "PMID:16355731; DOI:10.1111/j.1748-5827.2005.tb00288.x",
+    "verificado": "europepmc",
+    "uso": "proporción de idiopática y de obstrucción en gatos con signos de vías bajas"
+   },
+   {
+    "cita": "Sævik BK, Trangerud C, Ottesen N, Sørum H, Eggertsdóttir AV. Causes of lower urinary tract disease in Norwegian cats. J Feline Med Surg. 2011;13(6):410-417",
+    "id": "PMID:21440473; PMCID:PMC10832705; DOI:10.1016/j.jfms.2010.12.012",
+    "verificado": "europepmc",
+    "uso": "proporción de causas; interior"
+   },
+   {
+    "cita": "Defauw PA, Van de Maele I, Duchateau L, et al. Risk factors and clinical presentation of cats with feline idiopathic cystitis. J Feline Med Surg. 2011;13(12):967-975",
+    "id": "PMID:22075439; PMCID:PMC10832981; DOI:10.1016/j.jfms.2011.08.001",
+    "verificado": "europepmc",
+    "uso": "factores de riesgo (mudanza) y estruvita en obstruidos"
+   },
+   {
+    "cita": "Lund HS, Sævik BK, Finstad ØW, et al. Risk factors for idiopathic cystitis in Norwegian cats: a matched case-control study. J Feline Med Surg. 2016;18(6):483-491",
+    "id": "PMID:26018550; PMCID:PMC11185226; DOI:10.1177/1098612x15587955",
+    "verificado": "europepmc",
+    "uso": "sobrepeso y temperamento nervioso"
+   },
+   {
+    "cita": "Longstaff L, Gruffydd-Jones TJ, Buffington CT, Casey RA, Murray JK. Owner-reported lower urinary tract signs in a cohort of young cats. J Feline Med Surg. 2017;19(6):609-618",
+    "id": "PMID:27102690; PMCID:PMC11128815; DOI:10.1177/1098612x16643123",
+    "verificado": "europepmc",
+    "uso": "causa más frecuente en <10 años; interior y cambio de dieta"
+   },
+   {
+    "cita": "Buffington CA, Westropp JL, Chew DJ, Bolus RR. Clinical evaluation of multimodal environmental modification (MEMO) in the management of cats with idiopathic cystitis. J Feline Med Surg. 2006;8(4):261-268",
+    "id": "PMID:16616567; PMCID:PMC10822542; DOI:10.1016/j.jfms.2006.02.002",
+    "verificado": "europepmc",
+    "uso": "manejo ambiental (MEMO) y signos asociados"
+   }
+  ],
+  "estado": "revisado"
+ },
+ {
+  "codigo": "GEN-REP-341",
+  "nombre": "Distocia",
+  "J_nueva": "Contracciones fuertes >30 min sin expulsar cría (sin cifra publicada), >2–4 h entre crías o descarga verde oscura sin nacimientos (sin cifra publicada), gestación prolongada sin inicio del parto (sin cifra publicada), cría visible atascada en la vulva (sin cifra publicada), decaimiento y dolor de la madre (sin cifra publicada); perra de raza miniatura o pequeña (59 %; Münnich 2009) o braquicefálica; gata de raza pura o braquicefálica",
+  "resena": "Perras y gatas gestantes a término. Perra: razas miniatura y pequeñas concentran el 59,4 % de las distocias (Münnich 2009); predisposición racial (p. ej., Scottish terrier; Bergström 2006), braquicefálicos; primíparas mayores de 6 años con más complicaciones obstétricas (Münnich 2009). Gata: raza pura (OR 2,53) y braquicefálica (OR 3,27); Devon Rex, Tonkinés, Birmano, Exótico, British Shorthair (Leicester 2026).",
+  "anamnesis": "Fecha de monta/ovulación (días de gestación), número de crías esperado (camada de una cría o camada muy grande), hora de inicio del parto y de la última cría, descenso de temperatura previo, descarga verde sin crías, oxitocina ya administrada, distocias o cesáreas previas, gestación no planificada.",
+  "presentacion": "Parto que no progresa: esfuerzo improductivo, intervalo prolongado entre crías, descarga anormal o gestación pasada de fecha. Causas principales: inercia uterina, malposición fetal y tamaño de camada (Münnich 2009). Hipoglucemia (5 %) e hipocalcemia iónica (1 %) son raras al ingreso (Zhu 2024).",
+  "examen": "Constantes de la madre (FC, temperatura, mucosas, TLLC); palpación abdominal (útero, fetos); tacto vaginal estéril: cría en el canal, reflejo de Ferguson; descarga vulvar (verde = separación placentaria). Valorar agotamiento, deshidratación y dolor.",
+  "discriminantes": "1) Contracciones fuertes >30 min o >2–4 h entre crías; 2) descarga verde sin cría; 3) frecuencia cardíaca fetal baja en la ecografía (estrés fetal).",
+  "diferenciales": "Parto normal en fase 1 (inquietud, sin contracciones visibles, <24 h); Muerte fetal: ecografía sin latido; Eclampsia: temblores y tetania tras el parto, no durante; Torsión o ruptura uterina: dolor intenso y shock; Seudogestación: sin fetos en imagen.",
+  "lab_imagen": "Radiografía (número, tamaño y posición fetal, desproporción) y ecografía (viabilidad y frecuencia cardíaca fetal). Glucosa y calcio iónico antes de oxitocina (alteraciones poco frecuentes; Zhu 2024).",
+  "lab_retirados_de_J": [],
+  "claves_motor": "parto, letar, temb; partoq=cont/inter/sin; desvq=verde; diasg=gt65; eco=fbrad; sexo=he/hl",
+  "sin_clave": [
+   "Cría visible atascada en la vulva",
+   "Camada de una sola cría o muy numerosa",
+   "Raza braquicefálica o miniatura"
+  ],
+  "notas_motor": "Concordante: parto (50) + partoq/desvq/diasg/eco=fbrad. La raza (miniatura, braquicefálica) y el tamaño de camada, que la literatura identifica como factores, no están en el motor.",
+  "referencias": [
+   {
+    "cita": "Münnich A, Küchenmeister U. Dystocia in numbers - evidence-based parameters for intervention in the dog: causes for dystocia and treatment recommendations. Reprod Domest Anim. 2009;44 Suppl 2:141-147",
+    "id": "PMID:19754554; DOI:10.1111/j.1439-0531.2009.01405.x",
+    "verificado": "europepmc",
+    "uso": "causas y razas en 530 perras"
+   },
+   {
+    "cita": "Bergström A, Nødtvedt A, Lagerstedt AS, Egenvall A. Incidence and breed predilection for dystocia and risk factors for cesarean section in a Swedish population of insured dogs. Vet Surg. 2006;35(8):786-791",
+    "id": "PMID:17187641; DOI:10.1111/j.1532-950x.2006.00223.x",
+    "verificado": "europepmc",
+    "uso": "incidencia y predisposición racial"
+   },
+   {
+    "cita": "Leicester L, O'Neill DG. Dystocia in cats under UK primary emergency veterinary care: epidemiology, clinical management and outcomes. J Small Anim Pract. 2026;67(8):709-720",
+    "id": "PMID:42031563; PMCID:PMC13448734; DOI:10.1111/jsap.70120",
+    "verificado": "europepmc",
+    "uso": "factores de riesgo en gatas"
+   },
+   {
+    "cita": "Zhu C, Timothy CL, McCobb E, Rozanski EA, Schoeffler GL. Resource setting impacts neonatal but not maternal survival in bitches treated for dystocia: 243 cases (2015-2020). J Am Vet Med Assoc. 2024;262(6):818-824",
+    "id": "PMID:38452478; DOI:10.2460/javma.23.09.0516",
+    "verificado": "europepmc",
+    "uso": "hipoglucemia e hipocalcemia al ingreso"
+   }
+  ],
+  "estado": "revisado"
+ },
+ {
+  "codigo": "GEN-REP-111",
+  "nombre": "Eclampsia",
+  "J_nueva": "Temblores y fasciculaciones musculares (sin cifra publicada), rigidez o tetania (sin cifra publicada), jadeo/respiración rápida (sin cifra publicada), hipertermia por actividad muscular (sin cifra publicada), inquietud, ataxia, convulsiones (sin cifra publicada); 19 % sin signos típicos (Drobatz 2000); perra pequeña lactando una camada grande, primeras semanas de lactancia; gata: antes del parto (raro)",
+  "resena": "Perra de raza pequeña, con camada grande en relación con su peso (Drobatz 2000), en lactancia (primeras semanas de lactancia); 39 % había tenido camadas previas (Drobatz 2000). Gata: rara; descrita antes del parto, 3–17 días previos (Fascetti 1999).",
+  "anamnesis": "Parto reciente o lactando; camada numerosa; suplementación de calcio durante la gestación; dieta casera; inicio agudo de inquietud, jadeo y temblores; episodios previos (recurrencia 1–3 semanas después; Drobatz 2000).",
+  "presentacion": "Urgencia por temblores, rigidez, marcha rígida, jadeo, inquietud o convulsiones en perra lactante. 19 % no muestra los signos típicos (Drobatz 2000). En gatas: depresión, debilidad, taquipnea y temblores leves, luego vómito y anorexia (Fascetti 1999).",
+  "examen": "Temperatura, FC y FR más altas que en perras con distocia (Drobatz 2000); fasciculaciones, rigidez, midriasis posible; mucosas normales o congestivas. Gata: hipotermia, prolapso del tercer párpado, deshidratación, palidez (Fascetti 1999).",
+  "discriminantes": "1) Perra lactante (sexo=hl) con temblores/tetania; 2) hipertermia con FC y FR altas; 3) respuesta rápida a gluconato de calcio IV.",
+  "diferenciales": "Intoxicación con temblores (metaldehído, organofosforados, micotoxinas): exposición, sialorrea, sin lactancia; Golpe de calor: exposición a calor, sin lactancia; Hipoglucemia: glucosa baja; Epilepsia: interictal normal; Metritis: descarga vulvar fétida y fiebre sin tetania.",
+  "lab_imagen": "Calcio iónico ≤0,8 mmol/L en todas menos una (Drobatz 2000); sólidos totales más bajos que controles; glucemia para descartar hipoglucemia.",
+  "lab_retirados_de_J": [],
+  "claves_motor": "temb, fasc, conv, taqp, atax, fieb; sexo=hl; temp=alto/vhi",
+  "sin_clave": [
+   "Rigidez o tetania muscular",
+   "Inquietud o jadeo en lactancia",
+   "Camada grande para el tamaño de la madre"
+  ],
+  "notas_motor": "Concordante. En gatas la presentación es preparto y puede cursar con hipotermia (Fascetti 1999), y el motor penaliza !hl/!he con -60 y suma temp alta: una gata gestante (he) con hipotermia quedaría poco favorecida. El 19 % sin signos típicos limita la entrada por k.",
+  "referencias": [
+   {
+    "cita": "Drobatz KJ, Casey KK. Eclampsia in dogs: 31 cases (1995-1998). J Am Vet Med Assoc. 2000;217(2):216-219",
+    "id": "PMID:10909462; DOI:10.2460/javma.2000.217.216",
+    "verificado": "europepmc",
+    "uso": "reseña, constantes y calcio iónico en 31 perras"
+   },
+   {
+    "cita": "Fascetti AJ, Hickman MA. Preparturient hypocalcemia in four cats. J Am Vet Med Assoc. 1999;215(8):1127-1129",
+    "id": "PMID:10530327; DOI:10.2460/javma.1999.215.08.1127",
+    "verificado": "europepmc",
+    "uso": "presentación en gatas"
+   }
+  ],
+  "estado": "revisado"
+ },
+ {
+  "codigo": "GEN-REP-343",
+  "nombre": "Endometritis",
+  "J_nueva": "Descarga vulvar fétida marrón-rojiza o purulenta (sin cifra publicada), fiebre (sin cifra publicada), letargo (sin cifra publicada), anorexia (sin cifra publicada), descuido de las crías o baja producción de leche (sin cifra publicada); hembra en los primeros días tras parto, aborto o monta",
+  "resena": "Perras y gatas enteras en el posparto inmediato (primera semana), tras aborto o tras monta/inseminación. Incidencia de metritis 15 % por ciclo en una población de perras reproductoras (Ahmed 2026). Factores: distocia, manipulación obstétrica, retención de placenta o feto.",
+  "anamnesis": "Parto, aborto o monta en las últimas semanas; distocia o maniobras obstétricas; placentas no contadas; crías que no ganan peso o mueren; descarga que cambió de loquio normal (rojo oscuro sin olor) a fétida o purulenta.",
+  "presentacion": "Madre decaída, febril, que no come y descuida la camada, con descarga vulvar maloliente. Sin frecuencias publicadas verificadas.",
+  "examen": "Fiebre, taquicardia, deshidratación; mucosas congestivas o signos de sepsis en casos graves; útero palpable engrosado y doloroso; descarga fétida; revisar glándulas mamarias (mastitis concurrente).",
+  "discriminantes": "1) Descarga fétida o purulenta (no loquio) en los primeros días posparto; 2) fiebre y decaimiento; 3) útero grande y doloroso tras el parto.",
+  "diferenciales": "Loquios normales: sin olor, madre alerta; Feto retenido / maceración: ecografía con feto; Piometra: diestro, sin parto reciente; Mastitis: glándula caliente y dolorosa; Eclampsia: temblores sin descarga fétida.",
+  "lab_imagen": "Citología vaginal (neutrófilos degenerados y bacterias), cultivo; ecografía (útero con líquido, restos o fetos retenidos); hemograma con leucocitosis o leucopenia en sepsis.",
+  "lab_retirados_de_J": [],
+  "claves_motor": "desv, fieb, letar, anor, dabd; desvq=marron/pus; gestq=parida; partoq=ret; antrep=aborto/monta",
+  "sin_clave": [
+   "Descuida a las crías o no produce leche",
+   "Crías que no ganan peso"
+  ],
+  "notas_motor": "Concordante con la presentación clásica. Sin frecuencias publicadas verificadas: evidencia escasa.",
+  "referencias": [
+   {
+    "cita": "Ahmed AK, Cheong SH, Kelleman AA. Serum Ionized Calcium Concentrations in Breeding Bitches Over Time in Relation to Mastitis, Metritis and Dystocia in a Guide Dog Population. Vet Med Sci. 2026;12(2):e70870",
+    "id": "PMID:41801107; PMCID:PMC12970165; DOI:10.1002/vms3.70870",
+    "verificado": "europepmc",
+    "uso": "incidencia de metritis en perras reproductoras"
+   }
+  ],
+  "estado": "revisado con poca evidencia; para validar por la Dirección"
+ },
+ {
+  "codigo": "GEN-REP-310",
+  "nombre": "Hiperplasia Prostática Benigna",
+  "J_nueva": "Secreción uretral serosa a sanguinolenta, el signo más común (sin cifra publicada; Cunto 2022), hematuria o sangre al inicio de la micción (sin cifra publicada), tenesmo o heces aplanadas (sin cifra publicada), esfuerzo para orinar (sin cifra publicada); a menudo asintomática; sin fiebre ni dolor; perro macho entero de mediana edad o mayor",
+  "resena": "Solo perros machos enteros; es la enfermedad prostática más frecuente y forma parte del envejecimiento (Cunto 2022); mediana edad a mayores. No ocurre en castrados.",
+  "anamnesis": "Macho entero; gotas de sangre en el prepucio sin orinar; sangre en el semen (reproductores); esfuerzo al defecar; sin decaimiento ni anorexia.",
+  "presentacion": "Consulta por sangre por el prepucio o en la orina en un perro sano; frecuentemente hallazgo incidental (Cunto 2022).",
+  "examen": "Constantes normales, sin fiebre. Tacto rectal: próstata aumentada, simétrica, lisa, NO dolorosa. Puede haber secreción prepucial serosanguinolenta.",
+  "discriminantes": "1) Próstata aumentada, simétrica y no dolorosa; 2) ausencia de fiebre y de dolor; 3) macho entero.",
+  "diferenciales": "Prostatitis aguda/absceso: fiebre, dolor a la palpación, decaimiento; Neoplasia prostática: puede ocurrir en castrados, próstata asimétrica, firme o mineralizada (Lea 2022); Cistitis o urolitiasis: sin agrandamiento prostático; Quiste paraprostático: masa caudal grande.",
+  "lab_imagen": "Ecografía: próstata aumentada, simétrica, con quistes intraparenquimatosos pequeños; urianálisis con hematuria; citología/cultivo de líquido prostático para descartar infección.",
+  "lab_retirados_de_J": [],
+  "claves_motor": "prep, hemu, nodef, estr; sexo=me; prost=aum; edad=e3–e5",
+  "sin_clave": [
+   "Sangre en el semen",
+   "Heces aplanadas (en cinta)"
+  ],
+  "notas_motor": "Concordante (prep, hemu, nodef; fieb −15; prost=aum +40). La literatura indica que el signo más común es la secreción uretral; el motor la representa con prep.",
+  "referencias": [
+   {
+    "cita": "Cunto M, Ballotta G, Zambelli D. Benign prostatic hyperplasia in the dog. Anim Reprod Sci. 2022;247:107096",
+    "id": "PMID:36279818; DOI:10.1016/j.anireprosci.2022.107096",
+    "verificado": "europepmc",
+    "uso": "signo más común, frecuencia y asintomática"
+   },
+   {
+    "cita": "Lea C, Walker D, Blazquez CA, et al. Prostatitis and prostatic abscessation in dogs: retrospective study of 82 cases. Aust Vet J. 2022;100(6):223-229",
+    "id": "PMID:35176814; DOI:10.1111/avj.13150",
+    "verificado": "europepmc",
+    "uso": "diferencial con prostatitis y mineralización"
+   }
+  ],
+  "estado": "revisado con poca evidencia"
+ },
+ {
+  "codigo": "GEN-URI-153",
+  "nombre": "Infección de Vías Urinarias",
+  "J_nueva": "Vías bajas: polaquiuria, disuria/estranguria, hematuria, micción fuera de lugar (sin cifras publicadas). Vías altas (pielonefritis): fiebre, decaimiento, anorexia, dolor lumbar, PU/PD (sin cifras publicadas); bacteriuria subclínica sin signos no es infección clínica (ISCAID 2019); perra adulta; gato mayor con ERC o diabetes",
+  "resena": "Perros y gatos. Más en perras. En gatos, la infección es causa minoritaria de signos de vías bajas (8–12 %; Gerber 2005, Sævik 2011) y es más probable con factores de complicación (diabetes, enfermedad renal crónica, sondaje).",
+  "anamnesis": "Signos urinarios agudos o recurrentes; diabetes, hiperadrenocorticismo, corticoides, sondaje urinario, cirugía urinaria, incontinencia; en pielonefritis: decaimiento, vómito, sed aumentada; en machos enteros: secreción prepucial (prostatitis).",
+  "presentacion": "Cistitis: signos urinarios con paciente alerta. Pielonefritis o prostatitis: fiebre y signos sistémicos (ISCAID 2019). Sin cifras de frecuencia verificadas.",
+  "examen": "Cistitis: constantes normales, vejiga pequeña y dolorosa. Pielonefritis: fiebre, dolor a la palpación renal o lumbar, deshidratación. Tacto rectal en machos.",
+  "discriminantes": "1) Signos de vías bajas con vejiga pequeña (no obstrucción); 2) fiebre + dolor lumbar → pielonefritis; 3) cultivo cuantitativo positivo por cistocentesis.",
+  "diferenciales": "Cistitis idiopática felina: gato joven, cultivo negativo; Urolitiasis: urolitos en imagen; Pielonefritis vs. IRA de otra causa: fiebre, cultivo y ecografía renal; Prostatitis: macho entero, próstata dolorosa; Neoplasia vesical: perro mayor, masa en trígono.",
+  "lab_imagen": "Urianálisis y urocultivo por cistocentesis (ISCAID); en pielonefritis: azotemia posible, leucocitosis, ecografía con pielectasia; hemocultivo en sepsis.",
+  "lab_retirados_de_J": [],
+  "claves_motor": "hemu, estr, incont, fieb, pupd, dabd; vejiga=peq; palp=caudal; dm=si; crea=l/m",
+  "sin_clave": [
+   "Polaquiuria (micciones frecuentes y escasas)",
+   "Micción fuera del lugar habitual (periuria)",
+   "Dolor lumbar a la palpación renal"
+  ],
+  "notas_motor": "El motor usa una sola entrada (itu) para cistitis y pielonefritis: fieb y pupd en k favorecen cistitis sin fiebre de forma indebida. Propuesta: separar cistitis bacteriana (sin fiebre) de pielonefritis (fiebre, dolor lumbar, azotemia).",
+  "referencias": [
+   {
+    "cita": "Weese JS, Blondeau J, Boothe D, et al. International Society for Companion Animal Infectious Diseases (ISCAID) guidelines for the diagnosis and management of bacterial urinary tract infections in dogs and cats. Vet J. 2019;247:8-25",
+    "id": "PMID:30971357; DOI:10.1016/j.tvjl.2019.02.008",
+    "verificado": "europepmc",
+    "uso": "clasificación (cistitis esporádica, recurrente, pielonefritis, bacteriuria subclínica) y diagnóstico"
+   },
+   {
+    "cita": "Gerber B, Boretti FS, Kley S, et al. Evaluation of clinical signs and causes of lower urinary tract disease in European cats. J Small Anim Pract. 2005;46(12):571-577",
+    "id": "PMID:16355731; DOI:10.1111/j.1748-5827.2005.tb00288.x",
+    "verificado": "europepmc",
+    "uso": "frecuencia de infección en gatos con signos de vías bajas"
+   },
+   {
+    "cita": "Sævik BK, Trangerud C, Ottesen N, Sørum H, Eggertsdóttir AV. Causes of lower urinary tract disease in Norwegian cats. J Feline Med Surg. 2011;13(6):410-417",
+    "id": "PMID:21440473; PMCID:PMC10832705; DOI:10.1016/j.jfms.2010.12.012",
+    "verificado": "europepmc",
+    "uso": "frecuencia de infección en gatos"
+   }
+  ],
+  "estado": "revisado"
+ },
+ {
+  "codigo": "PER-REN-SIS-013",
+  "nombre": "Insuficiencia Renal Aguda",
+  "J_nueva": "Orina poco o nada: oliguria/anuria en 56 % de gatos (Worwag 2008), vómito (sin cifra publicada), anorexia (sin cifra publicada), letargo/depresión (sin cifra publicada), deshidratación (sin cifra publicada), aliento urémico y úlceras orales en casos graves (sin cifra publicada); inicio agudo (<7 días) en animal previamente sano; perro macho entero más afectado (Vaden 1997)",
+  "resena": "Perros y gatos de cualquier edad. Perros: los machos enteros tuvieron más probabilidad de IRA en un estudio de referencia (Vaden 1997). Gatos: nefrotóxicos en 18/32 casos (Worwag 2008).",
+  "anamnesis": "Exposición a nefrotóxicos: uvas o pasas, AINE humanos, etilenglicol, lirios (gatos); aminoglucósidos o anestesia reciente con hipotensión; agua estancada, roedores o inundaciones en época lluviosa (leptospirosis, importante en El Salvador); garrapatas; mordedura de serpiente; obstrucción o trauma urinario. Inicio de signos en menos de 7 días.",
+  "presentacion": "Decaimiento agudo, vómito, anorexia y disminución de la orina. 18/32 gatos oligúricos (Worwag 2008). Potasio alto al ingreso empeora el pronóstico (Worwag 2008).",
+  "examen": "Deshidratación, mucosas normales o congestivas, posible bradicardia si hay hiperpotasemia, hipotermia o fiebre (leptospirosis); riñones normales o aumentados y dolorosos; vejiga pequeña o normal (no distendida); aliento urémico; buena condición corporal (a diferencia de la ERC).",
+  "discriminantes": "1) Oliguria/anuria con vejiga pequeña (separa de obstrucción); 2) historia de tóxico, agua contaminada o hipotensión reciente; 3) buena condición corporal y sin historia de PU/PD crónica (separa de ERC).",
+  "diferenciales": "Obstrucción uretral: vejiga grande y dura; Uroabdomen: líquido libre, trauma; ERC agudizada: pérdida de peso, PU/PD previa, riñones pequeños; Hipoadrenocorticismo: puede imitar IRA (Roșca 2026), Na/K bajo; Leptospirosis: fiebre, ictericia, época lluviosa.",
+  "lab_imagen": "Azotemia con densidad urinaria <1,025 o anuria (Worwag 2008); hiperpotasemia, acidosis metabólica, hiperfosfatemia; hipoalbuminemia y bicarbonato bajo de mal pronóstico en gatos (Worwag 2008); hipocalcemia, proteinuria y creatinina >10 mg/dL de mal pronóstico en perros (Vaden 1997); cristales de oxalato (etilenglicol); serología/PCR de leptospira; ecografía renal.",
+  "lab_retirados_de_J": [],
+  "claves_motor": "olig, vom, anor, letar, alurem, ulcoral; orina=dis/aus; orinq=oligo; crea=m/s; nak=hiperk; toxt=uva/aine/eg; agua=si; vejiga=peq",
+  "sin_clave": [
+   "Riñones aumentados o dolorosos a la palpación",
+   "Buena condición corporal (inicio agudo)"
+  ],
+  "notas_motor": "Concordante. El motor da agua=si −10 y no tiene toxt=eg en r: la leptospirosis (agua estancada, época lluviosa) y el etilenglicol son causas de IRA relevantes en El Salvador; conviene revisar ese signo negativo. Falta un dato de duración (<7 días) para separar de ERC.",
+  "referencias": [
+   {
+    "cita": "Worwag S, Langston CE. Acute intrinsic renal failure in cats: 32 cases (1997-2004). J Am Vet Med Assoc. 2008;232(5):728-732",
+    "id": "PMID:18312180; DOI:10.2460/javma.232.5.728",
+    "verificado": "europepmc",
+    "uso": "causas, oliguria y pronóstico en 32 gatos"
+   },
+   {
+    "cita": "Vaden SL, Levine J, Breitschwerdt EB. A retrospective case-control of acute renal failure in 99 dogs. J Vet Intern Med. 1997;11(2):58-64",
+    "id": "PMID:9127291; DOI:10.1111/j.1939-1676.1997.tb00074.x",
+    "verificado": "europepmc",
+    "uso": "reseña y pronóstico en 99 perros"
+   },
+   {
+    "cita": "Roșca Ș, Solcan G, Moroz M, et al. Addisonian Crisis Mimicking Acute Kidney Injury in Dogs: A Retrospective Study of 34 Dogs Diagnosed with Acute Kidney Injury in Romania. Life (Basel). 2026;16(1):127",
+    "id": "PMID:41598282; PMCID:PMC12842947",
+    "verificado": "europepmc",
+    "uso": "hipoadrenocorticismo como diferencial"
+   }
+  ],
+  "estado": "revisado"
+ },
+ {
+  "codigo": "GEN-REN-067",
+  "nombre": "Insuficiencia Renal Crónica (IRC)",
+  "J_nueva": "Poliuria/polidipsia (sin cifra publicada), pérdida de peso y mala condición corporal (sin cifra publicada), hiporexia (sin cifra publicada), vómito (sin cifra publicada), letargo (sin cifra publicada), aliento urémico y úlceras orales en fase urémica (sin cifra publicada), ceguera aguda por hipertensión (ocasional); gato mayor sobre todo, también perro mayor",
+  "resena": "Perros y gatos, sobre todo de edad media a avanzada; más frecuente en gatos. En gatos, al diagnóstico: compensados 15/80, urémicos 39/80, terminales 26/80 (Elliott & Barber 1998).",
+  "anamnesis": "Sed y orina aumentadas desde hace semanas o meses; pérdida de peso progresiva; apetito selectivo; vómito intermitente; diagnóstico previo de ERC o creatinina alta; hipertiroidismo tratado (gatos).",
+  "presentacion": "Consulta por PU/PD, adelgazamiento o, en urgencias, por crisis urémica (vómito, anorexia, depresión) o ceguera hipertensiva. Hipertensión sistólica en 19,4 % de gatos con ERC al diagnóstico (Syme 2002).",
+  "examen": "Condición corporal baja, pelo descuidado, deshidratación, mucosas pálidas (anemia), riñones pequeños e irregulares (gatos), aliento urémico, úlceras orales; fondo de ojo (retinopatía hipertensiva); presión arterial.",
+  "discriminantes": "1) Historia de PU/PD y pérdida de peso de semanas a meses; 2) riñones pequeños e irregulares y mala condición corporal; 3) anemia no regenerativa (mal pronóstico; Elliott & Barber 1998).",
+  "diferenciales": "IRA: inicio agudo, buena condición corporal, riñones normales o grandes; Hipertiroidismo (gato): polifagia, nódulo tiroideo, taquicardia; Diabetes mellitus: glucosuria, polifagia; Pielonefritis: fiebre, dolor lumbar; Hipercalcemia: calcio alto.",
+  "lab_imagen": "Azotemia con densidad urinaria baja (pérdida de concentración incluso antes de los signos; Elliott & Barber 1998); anemia no regenerativa; hiperfosfatemia; proteinuria; estadificación IRIS por creatinina/SDMA y subestadificación por proteinuria y presión; ecografía con riñones pequeños.",
+  "lab_retirados_de_J": [],
+  "claves_motor": "pupd, pesop, vom, anor, letar, alurem, ulcoral, pali; hx=renal; ant=erc; edad=e3–e5; pas=alto/salto; cc=del; orina=aum",
+  "sin_clave": [
+   "Riñones pequeños o irregulares a la palpación",
+   "Ceguera aguda o hemorragia retiniana (hipertensión)",
+   "Pelo descuidado o seborrea"
+  ],
+  "notas_motor": "Concordante. Falta en k la anemia de consulta (pali solo derivado de mucosas) y los riñones pequeños a la palpación, que separan ERC de IRA.",
+  "referencias": [
+   {
+    "cita": "Elliott J, Barber PJ. Feline chronic renal failure: clinical findings in 80 cases diagnosed between 1992 and 1995. J Small Anim Pract. 1998;39(2):78-85",
+    "id": "PMID:9513888; DOI:10.1111/j.1748-5827.1998.tb03598.x",
+    "verificado": "europepmc",
+    "uso": "presentación clínica y estadios en 80 gatos"
+   },
+   {
+    "cita": "Syme HM, Barber PJ, Markwell PJ, Elliott J. Prevalence of systolic hypertension in cats with chronic renal failure at initial evaluation. J Am Vet Med Assoc. 2002;220(12):1799-1804",
+    "id": "PMID:12092951; DOI:10.2460/javma.2002.220.1799",
+    "verificado": "europepmc",
+    "uso": "prevalencia de hipertensión"
+   }
+  ],
+  "estado": "revisado"
+ },
+ {
+  "codigo": "GEN-URI-517",
+  "nombre": "Ligadura o Lesión Iatrogénica del Uréter",
+  "J_nueva": "No se recupera normalmente o empeora tras la esterilización: 58 % desde el despertar y 32 % con inicio a una mediana de 3 días (Plater 2020); anuria en lesión bilateral (5 de 7; Plater 2020); dolor abdominal o lumbar, vómito, decaimiento, fiebre (sin cifra publicada); goteo constante de orina si hay fístula ureterovaginal (sin cifra publicada); perra o gata recién esterilizada (sobre todo gata)",
+  "resena": "Hembras recién esterilizadas: más gatas que perras en la serie publicada (14 gatas y 5 perras; Plater 2020).",
+  "anamnesis": "Ovariohisterectomía reciente (horas a días; rango 1–16 días hasta los signos; Plater 2020), complicación o sangrado durante la cirugía; desde la cirugía gotea orina de forma constante (fístula) o no orina.",
+  "presentacion": "Paciente que no se recupera bien de la esterilización, con vómito, dolor y poca orina; anuria si es bilateral (Plater 2020).",
+  "examen": "Dolor abdominal o lumbar, riñón aumentado (hidronefrosis), deshidratación, fiebre; onda de fluido si hay uroabdomen o urinoma retroperitoneal; perineo húmedo de orina si hay fístula.",
+  "discriminantes": "1) Signos que empiezan al despertar o pocos días tras la OVH; 2) anuria o goteo constante de orina desde la cirugía; 3) hidronefrosis/hidrouréter en la ecografía.",
+  "diferenciales": "Hemorragia posquirúrgica: mucosas pálidas, líquido hemorrágico; Peritonitis séptica: fiebre, líquido séptico; Incontinencia por esfinter (tardía): meses o años después, al dormir; IRA de otra causa: sin relación con cirugía, sin hidronefrosis; Uroabdomen por vejiga: líquido con creatinina alta.",
+  "lab_imagen": "Azotemia (marcada si es bilateral), hiperpotasemia; ecografía: hidronefrosis, hidrouréter, líquido retroperitoneal; urografía excretora o pielografía anterógrada; creatinina y potasio del líquido abdominal frente a sangre.",
+  "lab_retirados_de_J": [],
+  "claves_motor": "olig, incont, dabd, vom, fieb, posq; cxtipo=ovh; incpost=post; cxdias=d0–d14; palp=fluido",
+  "sin_clave": [
+   "No se recupera bien de la anestesia o cirugía",
+   "Riñón aumentado o doloroso a la palpación"
+  ],
+  "notas_motor": "Concordante. cxdias=d0 y d2 no suman en r aunque el 58 % presenta signos desde el despertar (Plater 2020): conviene incluirlos.",
+  "referencias": [
+   {
+    "cita": "Plater BL, Lipscomb VJ. Treatment and outcomes of ureter injuries due to ovariohysterectomy complications in cats and dogs. J Small Anim Pract. 2020;61(3):170-176",
+    "id": "PMID:31960426; DOI:10.1111/jsap.13100",
+    "verificado": "europepmc",
+    "uso": "presentación, tiempos y anuria en 19 casos"
+   }
+  ],
+  "estado": "revisado con poca evidencia"
+ },
+ {
+  "codigo": "GEN-REP-506",
+  "nombre": "Maceración Fetal",
+  "J_nueva": "Descarga vulvar marrón-rojiza y fétida, a veces con restos fetales (sin cifra publicada), fiebre (sin cifra publicada), decaimiento y anorexia (sin cifra publicada), dolor abdominal (sin cifra publicada), signos de sepsis en casos avanzados (sin cifra publicada); hembra gestante que no parió en la fecha esperada",
+  "resena": "Perras y gatas gestantes, segunda mitad de la gestación (la muerte fetal tardía produce aborto, enfisema, maceración o momificación; Mantziaras 2025).",
+  "anamnesis": "Gestación confirmada o monta conocida; no hubo parto en la fecha; descarga maloliente; infecciones en el criadero (Brucella canis, herpesvirus), fármacos durante la gestación, trauma.",
+  "presentacion": "Hembra gestante decaída con descarga fétida y sin parto. Sin cifras publicadas.",
+  "examen": "Fiebre, deshidratación, taquicardia; útero palpable con contenido irregular; descarga fétida con restos; signos de sepsis.",
+  "discriminantes": "1) Descarga marrón-rojiza fétida en gestante sin parto; 2) fetos sin latido con gas o desestructurados en imagen; 3) fiebre y decaimiento.",
+  "diferenciales": "Muerte fetal reciente (sin infección): madre estable, descarga verde; Metritis posparto: ya parió; Piometra: no gestante; Distocia con fetos vivos: latidos fetales presentes.",
+  "lab_imagen": "Ecografía y radiografía (fetos sin latido, gas intrauterino o huesos desarticulados); leucocitosis o leucopenia; serología/PCR de Brucella canis.",
+  "lab_retirados_de_J": [],
+  "claves_motor": "desv, fieb, letar, dabd, anor; desvq=marron; eco=feto; gestq=conf/prob; diasg=gt65",
+  "sin_clave": [
+   "Restos fetales en la descarga vulvar"
+  ],
+  "notas_motor": "Concordante con la descripción clínica; sin datos de frecuencia publicados.",
+  "referencias": [
+   {
+    "cita": "Mantziaras G, Zakosek Pipan M. \"My Bitch Is Empty!\" An Overview of the Reasons for Pregnancy Loss in Dogs. Vet Sci. 2025;12(2):127",
+    "id": "PMID:40005887; PMCID:PMC11860774; DOI:10.3390/vetsci12020127",
+    "verificado": "europepmc",
+    "uso": "evolución de la muerte fetal tardía a maceración"
+   },
+   {
+    "cita": "Verstegen J, Dhaliwal G, Verstegen-Onclin K. Canine and feline pregnancy loss due to viral and non-infectious causes: a review. Theriogenology. 2008;70(3):304-319",
+    "id": "PMID:18547635; PMCID:PMC7103120; DOI:10.1016/j.theriogenology.2008.05.035",
+    "verificado": "europepmc",
+    "uso": "causas virales y no infecciosas de pérdida gestacional"
+   },
+   {
+    "cita": "Pretzer SD. Bacterial and protozoal causes of pregnancy loss in the bitch and queen. Theriogenology. 2008;70(3):320-326",
+    "id": "PMID:18495236; DOI:10.1016/j.theriogenology.2008.04.035",
+    "verificado": "europepmc",
+    "uso": "causas bacterianas y protozoarias"
+   }
+  ],
+  "estado": "revisado con poca evidencia; para validar por la Dirección"
+ },
+ {
+  "codigo": "GEN-REP-373",
+  "nombre": "Mastitis",
+  "J_nueva": "Glándula mamaria caliente, dolorosa, aumentada y edematosa (sin cifra publicada; Ververidis 2007), secreción marrón o purulenta con grumos (sin cifra publicada), fiebre (sin cifra publicada), decaimiento y anorexia (sin cifra publicada), crías que no maman o no ganan peso (sin cifra publicada), absceso o necrosis de la glándula en casos graves; hembra lactante",
+  "resena": "Perras y gatas en lactancia (o seudogestación). Incidencia 21 % por ciclo en una población de perras reproductoras (Ahmed 2026).",
+  "anamnesis": "Parto reciente o lactancia; destete brusco; camada numerosa o muerte de crías; higiene deficiente del nido; crías que lloran o no ganan peso.",
+  "presentacion": "Madre con una o varias mamas inflamadas y dolorosas, que no deja mamar, con o sin fiebre. Sin cifras de frecuencia en casos clínicos verificadas.",
+  "examen": "Mama caliente, firme, dolorosa, eritematosa o violácea; secreción anormal a la expresión; fiebre; en abscedación o gangrena: necrosis, fluctuación, sepsis.",
+  "discriminantes": "1) Glándula caliente y dolorosa con secreción anormal; 2) lactancia o seudogestación; 3) fiebre con foco mamario.",
+  "diferenciales": "Galactostasis: mama ingurgitada, leche normal, sin fiebre; Carcinoma mamario inflamatorio: no lactante, edema difuso, mayor edad; Metritis: descarga vulvar fétida; Eclampsia: temblores sin foco mamario.",
+  "lab_imagen": "Citología de la leche (neutrófilos degenerados, bacterias), cultivo; leucocitosis (Ververidis 2007); ecografía de la glándula (abscesos).",
+  "lab_retirados_de_J": [],
+  "claves_motor": "mastit, fieb, letar, anor; sexo=hl",
+  "sin_clave": [
+   "Crías que no maman o no ganan peso",
+   "Necrosis o absceso mamario"
+  ],
+  "notas_motor": "Concordante (mastit 45).",
+  "referencias": [
+   {
+    "cita": "Ververidis HN, Mavrogianni VS, Fragkou IA, et al. Experimental staphylococcal mastitis in bitches: clinical, bacteriological, cytological, haematological and pathological features. Vet Microbiol. 2007;124(1-2):95-106",
+    "id": "PMID:17481831; DOI:10.1016/j.vetmic.2007.03.029",
+    "verificado": "europepmc",
+    "uso": "signos clínicos de la glándula (modelo experimental)"
+   },
+   {
+    "cita": "Ahmed AK, Cheong SH, Kelleman AA. Serum Ionized Calcium Concentrations in Breeding Bitches Over Time in Relation to Mastitis, Metritis and Dystocia in a Guide Dog Population. Vet Med Sci. 2026;12(2):e70870",
+    "id": "PMID:41801107; PMCID:PMC12970165; DOI:10.1002/vms3.70870",
+    "verificado": "europepmc",
+    "uso": "incidencia en perras reproductoras"
+   }
+  ],
+  "estado": "revisado con poca evidencia"
+ },
+ {
+  "codigo": "GEN-REP-505",
+  "nombre": "Muerte Fetal",
+  "J_nueva": "Descarga vulvar verde oscura sin nacimientos (sin cifra publicada), contracciones que cesan o gestación prolongada sin parto (sin cifra publicada), descarga hemorrágica o aborto (sin cifra publicada), decaimiento leve (sin cifra publicada), abdomen que deja de crecer (sin cifra publicada); hembra gestante",
+  "resena": "Perras y gatas gestantes. Antes del día 35 hay reabsorción embrionaria; después, aborto, enfisema, maceración o momificación (Mantziaras 2025).",
+  "anamnesis": "Gestación conocida y fecha de monta; contracciones que se detuvieron; descarga verde sin crías; fármacos o tóxicos durante la gestación; infecciones en el criadero (Brucella canis, herpesvirus canino; en gatas, panleucopenia o leucemia); trauma; enfermedad materna.",
+  "presentacion": "Gestante con descarga anormal, parto que no progresa o pasada de fecha. Sin cifras publicadas.",
+  "examen": "Madre a menudo estable; útero palpable; descarga verde o hemorrágica; fiebre solo si hay infección (pasa a maceración/metritis).",
+  "discriminantes": "1) Ecografía sin latido fetal; 2) descarga verde sin nacimientos; 3) gestación >65 días sin parto.",
+  "diferenciales": "Distocia con fetos vivos: latidos presentes; Maceración: descarga fétida y fiebre; Seudogestación: sin fetos; Parto normal (fase 1): sin descarga verde.",
+  "lab_imagen": "Ecografía (ausencia de latido, gas fetal); radiografía (gas intrafetal, superposición ósea); serología de Brucella canis; necropsia fetal y placentaria (Lamm 2012).",
+  "lab_retirados_de_J": [],
+  "claves_motor": "desv, parto, dabd, anor, letar; eco=feto; desvq=verde; diasg=gt65; partoq=inter/sin; gestq=conf/prob",
+  "sin_clave": [
+   "Abdomen que deja de crecer o disminuye",
+   "Aborto o expulsión de fetos muertos"
+  ],
+  "notas_motor": "Concordante; sin datos de frecuencia publicados.",
+  "referencias": [
+   {
+    "cita": "Mantziaras G, Zakosek Pipan M. \"My Bitch Is Empty!\" An Overview of the Reasons for Pregnancy Loss in Dogs. Vet Sci. 2025;12(2):127",
+    "id": "PMID:40005887; PMCID:PMC11860774; DOI:10.3390/vetsci12020127",
+    "verificado": "europepmc",
+    "uso": "evolución y causas de pérdida gestacional"
+   },
+   {
+    "cita": "Verstegen J, Dhaliwal G, Verstegen-Onclin K. Canine and feline pregnancy loss due to viral and non-infectious causes: a review. Theriogenology. 2008;70(3):304-319",
+    "id": "PMID:18547635; PMCID:PMC7103120; DOI:10.1016/j.theriogenology.2008.05.035",
+    "verificado": "europepmc",
+    "uso": "causas virales y no infecciosas"
+   },
+   {
+    "cita": "Pretzer SD. Bacterial and protozoal causes of pregnancy loss in the bitch and queen. Theriogenology. 2008;70(3):320-326",
+    "id": "PMID:18495236; DOI:10.1016/j.theriogenology.2008.04.035",
+    "verificado": "europepmc",
+    "uso": "causas bacterianas (Brucella canis) y protozoarias"
+   },
+   {
+    "cita": "Lamm CG, Njaa BL. Clinical approach to abortion, stillbirth, and neonatal death in dogs and cats. Vet Clin North Am Small Anim Pract. 2012;42(3):501-513",
+    "id": "PMID:22482815; PMCID:PMC7124254; DOI:10.1016/j.cvsm.2012.01.015",
+    "verificado": "europepmc",
+    "uso": "estudio diagnóstico de feto y placenta"
+   }
+  ],
+  "estado": "revisado con poca evidencia; para validar por la Dirección"
+ },
+ {
+  "codigo": "GEN-URI-353",
+  "nombre": "Obstrucción Uretral",
+  "J_nueva": "Esfuerzo repetido para orinar sin producir orina (sin cifra publicada), vocaliza o se lame el pene (sin cifra publicada), vómito (sin cifra publicada), letargo o depresión (sin cifra publicada), anorexia (sin cifra publicada), vejiga grande, dura y dolorosa (sin cifra publicada), bradicardia e hipotermia en casos graves (sin cifra publicada); gato macho joven, con sobrepeso, de interior, con dieta seca; perro macho con urolitos",
+  "resena": "Gato macho (castrado o entero): 58 % de los gatos con signos de vías bajas llegaron obstruidos en una serie europea (67 de 77 eran machos; Gerber 2005). Gatos obstruidos más jóvenes y más pesados que los controles, más de interior y con dieta solo seca (Segev 2011). Perro: macho, por urolitos (ver Urolitiasis uretral) o, en mayores, neoplasia uretral/prostática.",
+  "anamnesis": "Entra y sale del arenero sin orinar, llora; signos de cistitis previos; obstrucciones previas (recurrencia 22 % a 6 meses; Segev 2011); dieta seca; estrés; tiempo desde la última micción observada (a menudo confundido con estreñimiento).",
+  "presentacion": "Urgencia: esfuerzo improductivo para orinar, que el propietario suele interpretar como estreñimiento, con vómito y depresión a medida que se instala la azotemia. Mortalidad global 8,5 % (Segev 2011).",
+  "examen": "Vejiga grande, firme, dolorosa, no exprimible; pene congestivo o con tapón en la punta; deshidratación; en casos graves bradicardia, arritmia, hipotermia, pulso débil (hiperpotasemia y uremia).",
+  "discriminantes": "1) Vejiga grande y dura que no se vacía; 2) macho con esfuerzo improductivo; 3) bradicardia con hipotermia en un gato con signos urinarios (hiperpotasemia).",
+  "diferenciales": "Cistitis idiopática no obstructiva: vejiga pequeña; Estreñimiento: colon lleno de heces, vejiga normal; Retención neurogénica: vejiga grande pero se exprime fácil, déficit neurológico; IRA: vejiga pequeña con oliguria; Uroabdomen: vejiga no palpable y líquido libre.",
+  "lab_imagen": "Gatos machos obstruidos (de Moraes 2024): urea alta 82,9 %, creatinina alta 77,1 %, acidosis metabólica 69,3 %, hiperpotasemia 58,5 %, hipocalcemia 85,7 %, trombocitopenia 65,5 %, leucocitosis neutrofílica 52,4 %, urocultivo positivo 19,5 %; calcio iónico bajo asociado a mortalidad (Segev 2011). ECG: bradicardia, ondas T picudas. Radiografía/ecografía para urolitos.",
+  "lab_retirados_de_J": [],
+  "claves_motor": "estr, olig, vom, dabd, letar, brad, hipot; vejiga=grande; sexo=me/mc; nak=hiperk; orinq=obst; eco=vej; ant=obsu; palp=caudal",
+  "sin_clave": [
+   "Vocaliza al orinar",
+   "Lamido genital",
+   "Pene congestivo o con tapón visible",
+   "Confundido con estreñimiento por el propietario"
+  ],
+  "notas_motor": "La entrada del motor para este código es solo felina (obs_uret_f); en perros la obstrucción depende de urolit_c. La literatura respalda vejiga=grande como discriminante (40) y estr (40). Hipotermia (hipot) no está en s aunque es dato de gravedad; nodef en k con peso 0 refleja la confusión con estreñimiento.",
+  "referencias": [
+   {
+    "cita": "Gerber B, Boretti FS, Kley S, et al. Evaluation of clinical signs and causes of lower urinary tract disease in European cats. J Small Anim Pract. 2005;46(12):571-577",
+    "id": "PMID:16355731; DOI:10.1111/j.1748-5827.2005.tb00288.x",
+    "verificado": "europepmc",
+    "uso": "proporción de obstrucción y de machos"
+   },
+   {
+    "cita": "Segev G, Livne H, Ranen E, Lavy E. Urethral obstruction in cats: predisposing factors, clinical, clinicopathological characteristics and prognosis. J Feline Med Surg. 2011;13(2):101-108",
+    "id": "PMID:21145768; PMCID:PMC10822313; DOI:10.1016/j.jfms.2010.10.006",
+    "verificado": "europepmc",
+    "uso": "factores predisponentes, recurrencia y mortalidad"
+   },
+   {
+    "cita": "de Moraes RS, Ribeiro D, Melchert A, et al. A retrospective description of blood and urine alterations in 386 male cats with urethral obstruction in Botucatu, São Paulo, Brazil. Open Vet J. 2024;14(11):2901-2910",
+    "id": "PMID:39737037; PMCID:PMC11682748; DOI:10.5455/ovj.2024.v14.i11.19",
+    "verificado": "europepmc",
+    "uso": "frecuencia de alteraciones de laboratorio en 386 gatos"
+   },
+   {
+    "cita": "Nivy R, Segev G, Rimer D, et al. A prospective randomized study of efficacy of 2 treatment protocols in preventing recurrence of clinical signs in 51 male cats with obstructive idiopathic cystitis. J Vet Intern Med. 2019;33(5):2117-2123",
+    "id": "PMID:31400046; PMCID:PMC6766499; DOI:10.1111/jvim.15594",
+    "verificado": "europepmc",
+    "uso": "recurrencia de obstrucción tras alta"
+   }
+  ],
+  "estado": "revisado"
+ },
+ {
+  "codigo": "GEN-REP-245",
+  "nombre": "Piometra",
+  "J_nueva": "Descarga vulvar purulenta o hemorrágica en la piometra abierta (65 % de los casos: 72/111; Jitpean 2017), anorexia (frecuente, 54–62 %), polidipsia (frecuente, 54–62 %) y poliuria (frecuente, 51–56 %; Jitpean 2017), dolor abdominal a la palpación (≈50 %; Jitpean 2017), vómito (común, 19–25 %; Jitpean 2017), depresión moderada a grave (30 % abierta, 56 % cerrada; Jitpean 2017), fiebre (sin cifra publicada); perra entera de mediana edad (mediana 9 años), en las semanas o meses tras el celo; gata entera",
+  "resena": "Perras y gatas enteras. Perra: mediana de 9,0–9,6 años (Jitpean 2017); diagnóstico habitual dentro de los 4 meses posteriores al celo (Hagman 2022). Gata: menos frecuente (incidencia en gatas aseguradas; Hagman 2014). Progestágenos exógenos aumentan el riesgo.",
+  "anamnesis": "Celo en las últimas semanas a 4 meses; hembra entera; anticonceptivos inyectables (progestágenos); sed y orina aumentadas; descarga vulvar (si el cuello está abierto); camadas previas o nulípara.",
+  "presentacion": "Hembra entera decaída, con PU/PD, anorexia y descarga vulvar; la piometra cerrada (sin descarga) llega más enferma y con más sepsis (SIRS 77 % cerrada vs. 51 % abierta; Jitpean 2017).",
+  "examen": "Fiebre o normotermia (la hipotermia indica sepsis grave); deshidratación moderada a grave (56–63 %; Jitpean 2017); útero palpable aumentado; dolor abdominal; mucosas congestivas o pálidas; taquicardia; descarga vulvar purulenta.",
+  "discriminantes": "1) Hembra entera con celo en los últimos 4 meses; 2) descarga vulvar purulenta o PU/PD + útero aumentado; 3) ecografía con útero lleno de líquido.",
+  "diferenciales": "Mucometra/hidrometra: útero con líquido sin signos sistémicos; Metritis posparto: parto reciente; Vaginitis: sin PU/PD, fiebre ni útero aumentado; Gestación: fetos en ecografía; Peritonitis por ruptura uterina: abdomen agudo y shock.",
+  "lab_imagen": "Leucocitosis (62 % abierta, 89 % cerrada), neutrofilia y monocitosis (Jitpean 2017); anemia; azotemia, proteinuria, hipoalbuminemia, fosfatasa alcalina alta (Jitpean 2017); ecografía: útero distendido con líquido.",
+  "lab_retirados_de_J": [],
+  "claves_motor": "desv, pupd, vom, dabd, fieb, letar, anor, dist, hipot; sexo=he; celo=si; desvq=pus; eco=utero; leuco=alto; palp=caudal; edad=e3–e4",
+  "sin_clave": [
+   "Útero aumentado a la palpación"
+  ],
+  "notas_motor": "Concordante. El motor incluye nodef en k (10) sin respaldo en la literatura revisada. La piometra cerrada (35 % en Jitpean 2017) no tiene descarga: depende de pupd, dabd y eco=utero; la depresión más marcada en la cerrada no está reflejada. Pregunta de progestágenos (hormq=prog) solo en piom_munon, no en piometra.",
+  "referencias": [
+   {
+    "cita": "Jitpean S, Ambrosen A, Emanuelson U, Hagman R. Closed cervix is associated with more severe illness in dogs with pyometra. BMC Vet Res. 2017;13(1):11",
+    "id": "PMID:28056957; PMCID:PMC5217653; DOI:10.1186/s12917-016-0924-0",
+    "verificado": "europepmc",
+    "uso": "frecuencias de signos en 111 perras (abierta vs. cerrada)"
+   },
+   {
+    "cita": "Hagman R. Pyometra in Small Animals 2.0. Vet Clin North Am Small Anim Pract. 2022;52(3):631-657",
+    "id": "PMID:35465903; DOI:10.1016/j.cvsm.2022.01.004",
+    "verificado": "europepmc",
+    "uso": "reseña, momento tras el celo, diagnóstico"
+   },
+   {
+    "cita": "Hagman R. Pyometra in Small Animals 3.0. Vet Clin North Am Small Anim Pract. 2023;53(5):1223-1254",
+    "id": "PMID:37270345; DOI:10.1016/j.cvsm.2023.04.009",
+    "verificado": "europepmc",
+    "uso": "complicaciones (peritonitis, sepsis)"
+   },
+   {
+    "cita": "Hagman R, Ström Holst B, Möller L, Egenvall A. Incidence of pyometra in Swedish insured cats. Theriogenology. 2014;82(1):114-120",
+    "id": "PMID:24726694; DOI:10.1016/j.theriogenology.2014.03.007",
+    "verificado": "europepmc",
+    "uso": "incidencia en gatas"
+   }
+  ],
+  "estado": "revisado"
+ },
+ {
+  "codigo": "GEN-REP-516",
+  "nombre": "Piometra del Muñón Uterino",
+  "J_nueva": "Descarga vulvar purulenta o sanguinolenta (sin cifra publicada), signos de celo en hembra esterilizada (sin cifra publicada), PU/PD (sin cifra publicada), vómito (sin cifra publicada), letargo y anorexia (sin cifra publicada), dolor abdominal caudal y fiebre (sin cifra publicada); perra o gata esterilizada con ovario remanente o expuesta a hormonas",
+  "resena": "Perras y gatas esterilizadas (meses a años antes). Asociada a síndrome de ovario remanente (Zambelli 2025; Demirel 2012 en gatas) o a hormonas exógenas: progestágenos, estrógenos tópicos de una persona de la casa (Sterman 2019), tamoxifeno (Ehrhardt 2023).",
+  "anamnesis": "Esterilización previa; signos de celo después de la cirugía; uso de anticonceptivos (progestágenos); cremas, geles o parches de estrógenos de los propietarios; tamoxifeno; descarga vulvar.",
+  "presentacion": "Hembra esterilizada con descarga vulvar y signos sistémicos similares a piometra. Evidencia limitada a series de ovario remanente y reportes de casos.",
+  "examen": "Fiebre o normotermia, dolor en abdomen caudal, masa caudal a la vejiga (muñón distendido) en ecografía o palpación; descarga vulvar; vulva aumentada si hay estrógenos.",
+  "discriminantes": "1) Hembra esterilizada con descarga vulvar purulenta; 2) signos de celo tras la esterilización o exposición a hormonas; 3) colección entre vejiga y colon en la ecografía.",
+  "diferenciales": "Vaginitis: sin colección uterina ni signos sistémicos; Ovario remanente sin infección: celo sin descarga purulenta ni fiebre; Cistitis: sin descarga vulvar; Neoplasia vaginal o del muñón: masa, sangrado; Granuloma del muñón.",
+  "lab_imagen": "Ecografía: estructura con líquido caudal a la vejiga; citología vaginal (neutrófilos, bacterias; células cornificadas si hay estrógenos); progesterona alta si hay ovario remanente en diestro; leucocitosis.",
+  "lab_retirados_de_J": [],
+  "claves_motor": "desv, celoc, vom, pupd, dabd, fieb, letar; hormq=prog; espcuando=m24/ant; eco=utero",
+  "sin_clave": [
+   "Colección o masa caudal a la vejiga"
+  ],
+  "notas_motor": "El motor solo suma hormq=prog; la literatura describe piometra del muñón por estrógenos tópicos (Sterman 2019) y tamoxifeno (Ehrhardt 2023): considerar sumar hormq=estr. eco=utero no está en r de piom_munon.",
+  "referencias": [
+   {
+    "cita": "Zambelli D, Ballotta G, Guerra D, Cunto M. Ovarian Remnant Syndrome in Bitches and Queens: Clinical Aspects and Potential Neoplastic Transformations. Animals (Basel). 2025;15(21):3106",
+    "id": "PMID:41227437; PMCID:PMC12609093; DOI:10.3390/ani15213106",
+    "verificado": "europepmc",
+    "uso": "secuela del ovario remanente"
+   },
+   {
+    "cita": "Demirel MA, Acar DB. Ovarian remnant syndrome and uterine stump pyometra in three queens. J Feline Med Surg. 2012;14(12):913-918",
+    "id": "PMID:22706446; PMCID:PMC11108022; DOI:10.1177/1098612x12451373",
+    "verificado": "europepmc",
+    "uso": "ovario remanente y piometra del muñón en gatas"
+   },
+   {
+    "cita": "Sterman AA, Mankin KT, Barton CL. Stump Pyometra Secondary to Human Topical Estrogen Hormone Exposure in a Spayed Female Chihuahua. J Am Anim Hosp Assoc. 2019;55(6):e55604",
+    "id": "PMID:31525086; DOI:10.5326/jaaha-ms-6744",
+    "verificado": "europepmc",
+    "uso": "estrógenos tópicos"
+   },
+   {
+    "cita": "Ehrhardt C, Odunayo A, Pascutti K, Carvajal J, Ham K, Harris AN. Stump pyometra in a spayed female dog secondary to tamoxifen. Vet Med Sci. 2023;9(1):47-52",
+    "id": "PMID:36571806; PMCID:PMC9857122; DOI:10.1002/vms3.1041",
+    "verificado": "europepmc",
+    "uso": "tamoxifeno"
+   }
+  ],
+  "estado": "revisado con poca evidencia"
+ },
+ {
+  "codigo": "GEN-REP-484",
+  "nombre": "Prostatitis aguda / absceso prostático",
+  "J_nueva": "Fiebre (sin cifra publicada), decaimiento y anorexia (sin cifra publicada), dolor abdominal caudal o al tacto rectal (sin cifra publicada), tenesmo o dolor al defecar (sin cifra publicada), esfuerzo para orinar o hematuria (sin cifra publicada), secreción prepucial purulenta o sangre por la uretra sin orinar (sin cifra publicada), marcha rígida; perro macho entero de mediana edad o mayor (mediana 9 años; Lea 2022)",
+  "resena": "Perros machos enteros (raramente castrados), mediana de edad 9 años (Lea 2022). Absceso prostático en 40 % de los casos de prostatitis de referencia (Lea 2022).",
+  "anamnesis": "Macho entero; HPB conocida; infección urinaria previa; fiebre y decaimiento agudos; dolor al defecar u orinar; secreción por el prepucio.",
+  "presentacion": "Macho entero febril y decaído con dolor caudal y signos urinarios o de defecación; puede llegar en sepsis si el absceso se rompe. Prostatitis aguda 63 % y crónica 37 % (Lea 2022).",
+  "examen": "Fiebre, taquicardia, deshidratación; tacto rectal con próstata aumentada, asimétrica o fluctuante y MUY dolorosa; dolor abdominal caudal; marcha rígida; en ruptura: abdomen agudo y shock.",
+  "discriminantes": "1) Próstata dolorosa al tacto rectal; 2) fiebre en macho entero; 3) prostatomegalia con cavidades en la ecografía (Lea 2022).",
+  "diferenciales": "HPB: próstata no dolorosa, sin fiebre; Neoplasia prostática: castrado posible, mineralización (Lea 2022); Pielonefritis: dolor lumbar, próstata normal; Discopatía lumbosacra: dolor espinal sin signos urinarios; Peritonitis: abdomen difuso.",
+  "lab_imagen": "Ecografía: prostatomegalia (hallazgo más común), cavitaciones; mineralización en 20 % (Lea 2022); cultivo de orina concordante con el prostático solo en 50 % (Lea 2022); resistencia antimicrobiana frecuente; leucocitosis.",
+  "lab_retirados_de_J": [],
+  "claves_motor": "prep, fieb, estr, nodef, hemu, dabd; sexo=me; prost=dolor; palp=caudal; leuco=alto",
+  "sin_clave": [
+   "Marcha rígida o encorvada",
+   "Dolor al defecar"
+  ],
+  "notas_motor": "Concordante (prost=dolor 40, prep 25, fieb 15).",
+  "referencias": [
+   {
+    "cita": "Lea C, Walker D, Blazquez CA, et al. Prostatitis and prostatic abscessation in dogs: retrospective study of 82 cases. Aust Vet J. 2022;100(6):223-229",
+    "id": "PMID:35176814; DOI:10.1111/avj.13150",
+    "verificado": "europepmc",
+    "uso": "reseña, tipos y hallazgos en 82 perros"
+   },
+   {
+    "cita": "Weese JS, Blondeau J, Boothe D, et al. International Society for Companion Animal Infectious Diseases (ISCAID) guidelines for the diagnosis and management of bacterial urinary tract infections in dogs and cats. Vet J. 2019;247:8-25",
+    "id": "PMID:30971357; DOI:10.1016/j.tvjl.2019.02.008",
+    "verificado": "europepmc",
+    "uso": "prostatitis bacteriana: diagnóstico"
+   },
+   {
+    "cita": "Cunto M, Ballotta G, Zambelli D. Benign prostatic hyperplasia in the dog. Anim Reprod Sci. 2022;247:107096",
+    "id": "PMID:36279818; DOI:10.1016/j.anireprosci.2022.107096",
+    "verificado": "europepmc",
+    "uso": "diferencial con HPB"
+   }
+  ],
+  "estado": "revisado"
+ },
+ {
+  "codigo": "GEN-URI-497",
+  "nombre": "Retención urinaria neurogénica",
+  "J_nueva": "Vejiga distendida (sin cifra publicada), goteo o incontinencia por rebosamiento (sin cifra publicada), paresia o parálisis de miembros posteriores (sin cifra publicada), dolor de columna (sin cifra publicada), no orina voluntariamente (sin cifra publicada); perro con hernia discal o trauma; gato con lesión medular o tras trauma (enfermedad medular, causa más frecuente de incontinencia en gatos: 18/45; Lonc 2020)",
+  "resena": "Perros y gatos con lesión medular (hernia discal, fractura/luxación, trauma pélvico o sacrocaudal —p. ej., tirón de cola en gatos—, embolia fibrocartilaginosa), neuropatías o disautonomía. En gatos con incontinencia, la enfermedad medular fue la causa más frecuente (18/45) y de peor pronóstico (Lonc 2020).",
+  "anamnesis": "Trauma (atropellamiento, caída, tirón de cola); paresia de inicio agudo; dolor de espalda; raza condrodistrófica; desde cuándo no orina; goteo constante.",
+  "presentacion": "Paciente con paresia o parálisis que no orina o gotea orina. Sin cifras publicadas por signo.",
+  "examen": "Vejiga grande; neurona motora superior (T3–L3): vejiga firme, difícil de exprimir; neurona motora inferior (sacra): vejiga flácida, fácil de exprimir, esfínter anal y reflejo perineal disminuidos (Gernone 2022). Examen neurológico: déficits propioceptivos, nocicepción profunda, dolor espinal.",
+  "discriminantes": "1) Vejiga grande con déficit neurológico; 2) uretra permeable al sondaje (separa de obstrucción); 3) tono de la vejiga y reflejo perineal según el nivel de la lesión.",
+  "diferenciales": "Obstrucción uretral: no pasa la sonda, sin déficit neurológico; Disinergia refleja: chorro que se interrumpe; Tromboembolismo aórtico (gato): pulsos femorales ausentes, miembros fríos; Incontinencia por esfínter: vejiga pequeña, goteo al dormir; Cistitis: vejiga pequeña.",
+  "lab_imagen": "Urianálisis y urocultivo (bacteriuria frecuente en vejiga neurogénica); radiografía de columna y pelvis; resonancia/TC; ecografía vesical (volumen residual).",
+  "lab_retirados_de_J": [],
+  "claves_motor": "paresia, dvert, incont, estr, olig, traum; vejiga=grande; paresq=post; nocic=aus; traumt=atrop/caida",
+  "sin_clave": [
+   "Vejiga fácil o difícil de exprimir",
+   "Reflejo perineal o tono anal disminuido",
+   "Cola flácida (lesión sacrocaudal)"
+  ],
+  "notas_motor": "Concordante con la literatura; el motor no distingue vejiga flácida (NMI) de espástica (NMS), dato que orienta el nivel de la lesión.",
+  "referencias": [
+   {
+    "cita": "Gernone F, Uva A, Cavalera MA, Zatelli A. Neurogenic Bladder in Dogs, Cats and Humans: A Comparative Review of Neurological Diseases. Animals (Basel). 2022;12(23):3233",
+    "id": "PMID:36496754; PMCID:PMC9739254; DOI:10.3390/ani12233233",
+    "verificado": "europepmc",
+    "uso": "fisiopatología y hallazgos según nivel de lesión"
+   },
+   {
+    "cita": "Lonc KM, Kaneene JB, Carneiro PAM, Kruger JM. Retrospective analysis of diagnoses and outcomes of 45 cats with micturition disorders presenting as urinary incontinence. J Vet Intern Med. 2020;34(1):216-226",
+    "id": "PMID:31859391; PMCID:PMC6979103; DOI:10.1111/jvim.15683",
+    "verificado": "europepmc",
+    "uso": "causas y pronóstico de incontinencia en 45 gatos"
+   }
+  ],
+  "estado": "revisado con poca evidencia"
+ },
+ {
+  "codigo": "GEN-REP-515",
+  "nombre": "Síndrome de Ovario Remanente",
+  "J_nueva": "Perra: signos de celo en 70 % — secreción vulvar serosanguinolenta (frecuente, 82 % de las que muestran celo), atracción de machos (frecuente, 61 %), vulva edematosa (frecuente, 59 %); seudogestación (ocasional, 10 %) (Zambelli 2025). Gata: signos de celo en todas, sobre todo vocalización (100 %; Zambelli 2025), lordosis y revolcarse; hembra esterilizada, a menudo meses después de la cirugía",
+  "resena": "Perras y gatas esterilizadas. Perras: edad media 6,6 años al diagnóstico; esterilizadas a una media de 3 años; 53 % mestizas (Zambelli 2025). Gatas: signos desde inmediatamente después de la cirugía en 65 % (Zambelli 2025).",
+  "anamnesis": "Esterilización previa (en perras, signos en ≤7 meses en 54 %; Zambelli 2025); celo cíclico tras la cirugía; atracción de machos; descartar cremas, geles o parches de estrógenos de los propietarios (pueden coexistir; Guerini 2026).",
+  "presentacion": "Consulta por celo en una hembra esterilizada; 10 % de las perras se diagnostican incidentalmente (Zambelli 2025). Complicaciones: piometra del muñón, tumores mamarios, tumor de células de la granulosa (10 % de perras; Zambelli 2025).",
+  "examen": "Vulva aumentada y edematosa, secreción serosanguinolenta; gata con vocalización y lordosis; revisar mamas (nódulos) y masa abdominal.",
+  "discriminantes": "1) Signos de celo en hembra esterilizada; 2) citología vaginal con células cornificadas (fase folicular en la mayoría; Zambelli 2025); 3) sin exposición a estrógenos exógenos.",
+  "diferenciales": "Estrógenos exógenos (cremas del propietario): exposición conocida, puede coexistir (Guerini 2026); Piometra del muñón: descarga purulenta y fiebre; Vaginitis: sin signos de celo; Neoplasia vaginal o vulvar: masa; Tumor de células de la granulosa: masa ovárica.",
+  "lab_imagen": "Citología vaginal (fase folicular 40/68 perras y 20/23 gatas; Zambelli 2025); progesterona sérica (diestro), prueba de estimulación con GnRH/hCG; ecografía del pedículo ovárico; histopatología del tejido extirpado.",
+  "lab_retirados_de_J": [],
+  "claves_motor": "celoc, desv, masamam; espcuando=m6/m24/ant; hormq=estr (negativo)",
+  "sin_clave": [
+   "Seudogestación en hembra esterilizada"
+  ],
+  "notas_motor": "Concordante (celoc 50). hormq=estr −35: la literatura reporta coexistencia de ovario remanente y estrógenos exógenos (Guerini 2026), por lo que la penalización no debería descartarlo. espcuando=rec −10: en gatas 65 % muestran celo inmediatamente tras la cirugía (Zambelli 2025), por lo que no conviene penalizar en gatas.",
+  "referencias": [
+   {
+    "cita": "Zambelli D, Ballotta G, Guerra D, Cunto M. Ovarian Remnant Syndrome in Bitches and Queens: Clinical Aspects and Potential Neoplastic Transformations. Animals (Basel). 2025;15(21):3106",
+    "id": "PMID:41227437; PMCID:PMC12609093; DOI:10.3390/ani15213106",
+    "verificado": "europepmc",
+    "uso": "frecuencia de signos y tiempos en 70 perras y 23 gatas"
+   },
+   {
+    "cita": "Guerini A, Ballotta G, Cunto M, Paltrinieri C, Zambelli D. Persistent estrus signs in a spayed bitch following coexistence of ovarian remnant syndrome and exposure to exogenous estrogen: a case report. Vet Res Commun. 2026;50(6):556",
+    "id": "PMID:42711519; PMCID:PMC13553682; DOI:10.1007/s11259-026-11499-4",
+    "verificado": "europepmc",
+    "uso": "coexistencia con estrógenos exógenos"
+   }
+  ],
+  "estado": "revisado"
+ },
+ {
+  "codigo": "GEN-URI-465",
+  "nombre": "Uroabdomen",
+  "J_nueva": "Trauma reciente (atropellamiento, caída) o sondaje/cistocentesis previos (sin cifra publicada), orina poco o nada o micción con sangre (sin cifra publicada), dolor abdominal (sin cifra publicada), distensión abdominal u onda de fluido (sin cifra publicada), vómito y depresión progresivos (sin cifra publicada), vejiga no palpable (sin cifra publicada); perros y gatos, más en machos tras trauma",
+  "resena": "Perros y gatos de cualquier edad. Gatos: serie de 53 casos de referencia (Hornsey 2021). Causas: trauma contuso o pélvico, obstrucción uretral, iatrogenia (sondaje, cistocentesis, palpación de una vejiga obstruida, cirugía), ruptura espontánea (p. ej., en distocia; Lim 2024).",
+  "anamnesis": "Atropellamiento o caída en horas o días previos; desobstrucción uretral o sondaje reciente; cirugía urinaria o esterilización; dejó de orinar o solo orina sangre.",
+  "presentacion": "Decaimiento y vómito progresivos tras un trauma o procedimiento, con abdomen doloroso o distendido. Supervivencia 74 % en gatos (Hornsey 2021).",
+  "examen": "Dolor abdominal, onda de fluido, vejiga pequeña o no palpable (puede palparse en rupturas pequeñas o ureterales), deshidratación; bradicardia con hiperpotasemia; lesiones de trauma (fracturas pélvicas).",
+  "discriminantes": "1) Trauma o procedimiento urinario reciente con líquido libre abdominal; 2) creatinina y potasio del líquido abdominal mayores que en sangre; 3) vejiga no palpable con poca o nula orina.",
+  "diferenciales": "Hemoabdomen: líquido hemorrágico, mucosas pálidas; Peritonitis séptica: líquido séptico, fiebre; IRA: sin líquido libre; Obstrucción uretral: vejiga grande; Ascitis por hipoalbuminemia: sin trauma.",
+  "lab_imagen": "Relación creatinina líquido/sangre y potasio líquido/sangre elevadas; azotemia (creatinina asociada a supervivencia en gatos; Hornsey 2021); hiperpotasemia, hiponatremia; ecografía FAST con líquido libre; cistouretrografía de contraste para localizar la ruptura.",
+  "lab_retirados_de_J": [],
+  "claves_motor": "dabd, olig, traum, dist, ascitis, vom, hemu; traumt=atrop/caida; vejiga=peq; palp=fluido; nak=hiperk; eco=efus; cxtipo=uro",
+  "sin_clave": [
+   "Fractura pélvica asociada"
+  ],
+  "notas_motor": "Concordante. Falta en r el antecedente de sondaje/desobstrucción reciente (ant=obsu) como causa iatrogénica.",
+  "referencias": [
+   {
+    "cita": "Hornsey SJ, Halfacree Z, Kulendra E, Parker S, Kulendra N. Factors affecting survival to discharge in 53 cats diagnosed with uroabdomen: a single-centre retrospective analysis. J Feline Med Surg. 2021;23(2):115-120",
+    "id": "PMID:32573338; PMCID:PMC10741345; DOI:10.1177/1098612x20932267",
+    "verificado": "europepmc",
+    "uso": "serie de 53 gatos, factores pronósticos"
+   },
+   {
+    "cita": "Lim S, Hennig GS, Niedzwecki A, Yankin I. Uroabdomen secondary to spontaneous bladder rupture in a dog with dystocia. J Vet Emerg Crit Care (San Antonio). 2024;34(5):497-501",
+    "id": "PMID:39185780; DOI:10.1111/vec.13415",
+    "verificado": "europepmc",
+    "uso": "ruptura vesical espontánea en distocia"
+   }
+  ],
+  "estado": "revisado con poca evidencia"
+ },
+ {
+  "codigo": "GEN-URI-146",
+  "nombre": "Urolitiasis Uretral",
+  "J_nueva": "Esfuerzo para orinar con chorro débil, gotas o sin orina (sin cifra publicada), hematuria (sin cifra publicada), dolor abdominal caudal (sin cifra publicada), vejiga grande y dura si obstruye (sin cifra publicada), vómito y letargo si hay azotemia (sin cifra publicada); perro macho de raza pequeña (Yorkshire, Maltés, Chihuahua), Dálmata o Bulldog (uratos); gato macho",
+  "resena": "Machos (uretra larga y estrecha; en perros el hueso peneano es sitio de impactación). Perros machos de raza pequeña (Yorkshire terrier, Maltés, Chihuahua) con uretra estrecha; uratos en Dálmata y Bulldog (mutación SLC2A9) y en razas con anomalía portovascular (Yorkshire, Pug) (Lulich 2016). Gatos machos.",
+  "anamnesis": "Cálculos previos o cistotomía; infección urinaria recurrente (estruvita por bacterias ureasa positivas en perros); dieta; esfuerzo para orinar de horas a días; chorro que se interrumpe.",
+  "presentacion": "Macho con esfuerzo para orinar y gotas de sangre; obstrucción completa = urgencia con uremia e hiperpotasemia.",
+  "examen": "Vejiga grande y dolorosa si obstruye; cálculo palpable en uretra perineal o detrás del hueso peneano; sonda que no avanza; bradicardia en hiperpotasemia.",
+  "discriminantes": "1) Macho con esfuerzo improductivo y vejiga grande; 2) resistencia al sondaje o cálculo palpable; 3) urolitos radiopacos en la uretra.",
+  "diferenciales": "Neoplasia uretral o prostática: perro mayor, masa en el trígono o uretra; Prostatitis/HPB: próstata aumentada al tacto; Cistitis: vejiga pequeña; Retención neurogénica: déficit neurológico, sonda pasa; Estenosis uretral: cirugía o trauma previos.",
+  "lab_imagen": "Radiografía de todo el tracto incluyendo uretra peneana (estruvita y oxalato radiopacos; urato y cistina poco radiopacos); ecografía; urianálisis (cristaluria), cultivo; análisis del cálculo; azotemia e hiperpotasemia si obstruye.",
+  "lab_retirados_de_J": [],
+  "claves_motor": "estr, hemu, olig, nodef, brad, dabd; sexo=me/mc; vejiga=grande; nak=hiperk; eco=vej; orinq=obst; crist=estru/oxal; ant=obsu",
+  "sin_clave": [
+   "Cálculo palpable en la uretra",
+   "Resistencia al paso de la sonda uretral",
+   "Chorro de orina débil o interrumpido"
+  ],
+  "notas_motor": "La entrada urolit_c es solo canina; el gato macho se cubre con obs_uret_f. La raza (Dálmata, Bulldog, Yorkshire, Schnauzer) no se usa en el motor. crist=oxal no suma en urolit_c.",
+  "referencias": [
+   {
+    "cita": "Lulich JP, Berent AC, Adams LG, et al. ACVIM Small Animal Consensus Recommendations on the Treatment and Prevention of Uroliths in Dogs and Cats. J Vet Intern Med. 2016;30(5):1564-1574",
+    "id": "PMID:27611724; PMCID:PMC5032870; DOI:10.1111/jvim.14559",
+    "verificado": "europepmc",
+    "uso": "razas, tipos de urolitos y manejo (consenso ACVIM)"
+   }
+  ],
+  "estado": "revisado con poca evidencia"
+ },
+ {
+  "codigo": "GEN-URI-335",
+  "nombre": "Urolitiasis Vesical",
+  "J_nueva": "Hematuria, a menudo al final de la micción (sin cifra publicada), polaquiuria (sin cifra publicada), disuria/estranguria (sin cifra publicada), micción fuera de lugar (sin cifra publicada), puede ser asintomática (hallazgo incidental; Lulich 2016); signos recurrentes pese al tratamiento; perro (hembra con estruvita infecciosa; razas pequeñas con oxalato; Dálmata y Bulldog con urato) y gato (11,8–22 % de los gatos con signos de vías bajas; Sævik 2011, Gerber 2005)",
+  "resena": "Perros y gatos. Gatos: urolitiasis en 22 % (Gerber 2005) y 11,8 % (Sævik 2011) de los gatos con signos de vías bajas. Perros: estruvita asociada a infección (más en hembras); uratos en Dálmata y Bulldog y en anomalía portovascular (Yorkshire, Pug) (Lulich 2016).",
+  "anamnesis": "Signos urinarios recurrentes o que no responden a antibióticos; infecciones urinarias previas; dietas; urolitos previos; hepatopatía (uratos).",
+  "presentacion": "Hematuria y polaquiuria recurrentes; a veces hallazgo incidental en imagen sin signos (Lulich 2016). En gatos, el dolor fue menos frecuente en los que tenían urolitos (Gerber 2005).",
+  "examen": "Constantes normales; vejiga pequeña o normal, a veces se palpan cálculos o crepitación; dolor leve en abdomen caudal. Si la vejiga está grande = obstrucción uretral.",
+  "discriminantes": "1) Signos de vías bajas recurrentes; 2) urolitos visibles en radiografía o ecografía; 3) en perras, infección urinaria recurrente con estruvita.",
+  "diferenciales": "Cistitis bacteriana: sin urolitos en imagen; Cistitis idiopática felina: gato joven sin urolitos; Neoplasia vesical: masa en el trígono, perro mayor; Pólipos vesicales: masa pedunculada; Obstrucción uretral: vejiga grande.",
+  "lab_imagen": "Radiografía (estruvita y oxalato radiopacos) y ecografía (urolitos con sombra acústica); urianálisis con cristaluria (estruvita, oxalato, urato); urocultivo; análisis del cálculo extraído (consenso ACVIM: Lulich 2016).",
+  "lab_retirados_de_J": [],
+  "claves_motor": "estr, hemu, incont; crist=estru/oxal; eco=vej; vejiga=n; ant=obsu; cc=obeso",
+  "sin_clave": [
+   "Polaquiuria (micciones frecuentes y escasas)",
+   "Hematuria al final de la micción",
+   "Cálculos palpables en la vejiga"
+  ],
+  "notas_motor": "La entrada del motor (urolit_f) es solo felina: no hay una entrada canina para urolitiasis vesical no obstructiva (urolit_c es obstructiva). En gatos con urolitos el dolor es menos frecuente (Gerber 2005).",
+  "referencias": [
+   {
+    "cita": "Lulich JP, Berent AC, Adams LG, et al. ACVIM Small Animal Consensus Recommendations on the Treatment and Prevention of Uroliths in Dogs and Cats. J Vet Intern Med. 2016;30(5):1564-1574",
+    "id": "PMID:27611724; PMCID:PMC5032870; DOI:10.1111/jvim.14559",
+    "verificado": "europepmc",
+    "uso": "tipos, razas y manejo (consenso ACVIM)"
+   },
+   {
+    "cita": "Gerber B, Boretti FS, Kley S, et al. Evaluation of clinical signs and causes of lower urinary tract disease in European cats. J Small Anim Pract. 2005;46(12):571-577",
+    "id": "PMID:16355731; DOI:10.1111/j.1748-5827.2005.tb00288.x",
+    "verificado": "europepmc",
+    "uso": "frecuencia de urolitos y menor dolor en gatos"
+   },
+   {
+    "cita": "Sævik BK, Trangerud C, Ottesen N, Sørum H, Eggertsdóttir AV. Causes of lower urinary tract disease in Norwegian cats. J Feline Med Surg. 2011;13(6):410-417",
+    "id": "PMID:21440473; PMCID:PMC10832705; DOI:10.1016/j.jfms.2010.12.012",
+    "verificado": "europepmc",
+    "uso": "frecuencia de urolitiasis en gatos"
+   }
+  ],
+  "estado": "revisado"
+ },
+ {
+  "codigo": "GEN-REP-523",
+  "nombre": "Vaginitis / Vulvovaginitis",
+  "J_nueva": "Descarga vulvar persistente no hemorrágica, mucoide o purulenta: signo diagnóstico principal (sin cifra publicada; Johnson 1991), lamido de la vulva y polaquiuria (ocasional, ≈10 %; Johnson 1991), vulva irritada o pliegue perivulvar con dermatitis (sin cifra publicada), atracción de machos (sin cifra publicada); SIN fiebre, decaimiento ni PU/PD; cachorra antes del primer celo (juvenil) o perra adulta con anomalía genital o urinaria",
+  "resena": "Perras (rara en gatas). Juvenil: hembras <1 año antes del primer celo; 90 % se resuelve con o sin tratamiento (Johnson 1991). Adultas: asociada a anomalías de los genitales (35 %) o del tracto urinario (26 %) (Johnson 1991): vulva retraída, pliegue perivulvar, estenosis o banda vaginal, infección urinaria, cuerpo extraño, TVT.",
+  "anamnesis": "Edad y si ya tuvo celo; esterilización; descarga de semanas o meses; lamido; incontinencia o infección urinaria; obesidad (vulva retraída); cuerpo extraño (espigas) en zonas rurales; masa vaginal (TVT en perras con acceso a la calle).",
+  "presentacion": "Perra alerta y sana con descarga vulvar y lamido; consulta no urgente.",
+  "examen": "Constantes normales; descarga en vulva y pelo perivulvar; vulva retraída o dermatitis del pliegue; vaginoscopia y tacto vaginal (bandas, estenosis, cuerpo extraño, masa).",
+  "discriminantes": "1) Descarga vulvar sin signos sistémicos; 2) cachorra prepúber o anomalía vulvar/vaginal; 3) útero normal en ecografía (descarta piometra).",
+  "diferenciales": "Piometra: hembra entera tras celo, PU/PD, fiebre, útero aumentado; Celo normal: descarga serosanguinolenta, vulva edematosa, citología cornificada; Infección urinaria: polaquiuria y cultivo positivo; TVT u otra neoplasia vaginal: masa friable sangrante; Ovario remanente: celo en esterilizada.",
+  "lab_imagen": "Citología vaginal (neutrófilos), vaginoscopia, urianálisis y urocultivo, cultivo vaginal (interpretación difícil: flora normal); ecografía para descartar piometra; vaginografía si se sospecha anomalía.",
+  "lab_retirados_de_J": [],
+  "claves_motor": "desv, lamv, incont; sexo=he/hc; edad=e0–e1; desvq=pus/mucosa",
+  "sin_clave": [
+   "Vulva retraída o pliegue perivulvar con dermatitis",
+   "Atracción de machos sin celo"
+  ],
+  "notas_motor": "El motor da a lamv 25 y a desv 20: según Johnson 1991 el lamido y la polaquiuria solo aparecen en ≈10 %, y el dato principal es la descarga persistente no hemorrágica; convendría que desv pese más que lamv. Los pesos negativos para fiebre, PU/PD y decaimiento coinciden con la literatura.",
+  "referencias": [
+   {
+    "cita": "Johnson CA. Diagnosis and treatment of chronic vaginitis in the bitch. Vet Clin North Am Small Anim Pract. 1991;21(3):523-531",
+    "id": "PMID:1858247; DOI:10.1016/s0195-5616(91)50058-9",
+    "verificado": "europepmc",
+    "uso": "presentación, frecuencia del lamido y causas en adultas"
+   },
+   {
+    "cita": "Chmurska-Gąsowska M, Bojarski B, Sowińska N, Strus M. Changes in Leukogram and Erythrogram Results in Bitches with Vaginitis. Animals (Basel). 2021;11(5):1403",
+    "id": "PMID:34069046; PMCID:PMC8156665; DOI:10.3390/ani11051403",
+    "verificado": "europepmc",
+    "uso": "cambios hematológicos leves"
+   }
+  ],
+  "estado": "revisado con poca evidencia"
+ }
+]
