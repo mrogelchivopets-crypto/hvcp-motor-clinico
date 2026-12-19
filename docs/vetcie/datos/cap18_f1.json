@@ -1,0 +1,866 @@
+[
+ {
+  "codigo": "GEN-TOX-522",
+  "nombre": "Araneísmo",
+  "J_nueva": "Viuda negra (Latrodectus): dolor intenso y difuso, sin cifra publicada; rigidez muscular y calambres, sin cifra publicada; abdomen rígido y doloroso, sin cifra publicada; temblores y agitación, sin cifra publicada; sialorrea y vómito, sin cifra publicada; parálisis flácida ascendente en el gato, sin cifra publicada. Reclusa (Loxosceles): lesión cutánea que en 2–5 días se vuelve necrótica, sin cifra publicada; perro o gato de cualquier edad con acceso a bodegas, leña o escombros; el gato es muy sensible a la viuda negra",
+  "resena": "Perros y gatos de cualquier edad, sin predisposición racial ni sexual documentada. El gato es especialmente sensible al veneno de la viuda negra (Twedt 1999, reporte de caso; Peterson & Talcott 2013). Los animales pequeños y jóvenes tienen cuadros más graves (sin cifra publicada).",
+  "anamnesis": "Araña vista o encontrada (viuda negra: negra brillante con reloj de arena rojo; reclusa o «araña violinista»: café con mancha en forma de violín); acceso a bodegas, garajes, leña, cajas o escombros; inicio de dolor y rigidez en minutos a horas (viuda negra) o lesión de piel que empeora en días (reclusa). La mayoría de las veces no se ve la araña y el diagnóstico es de presunción. En El Salvador existen Latrodectus y Loxosceles, pero no se encontró casuística veterinaria local.",
+  "presentacion": "Viuda negra: dolor intenso, rigidez, calambres, inquietud o colapso. Reclusa: herida o placa de piel enrojecida que se oscurece y se necrosa; rara vez decaimiento y orina oscura por hemólisis (loxoscelismo sistémico). Sin cifras publicadas en perros y gatos.",
+  "examen": "Viuda negra: hiperestesia, rigidez de miembros y abdomen («abdomen en tabla»), fasciculaciones o temblores, taquicardia e hipertensión arterial; en el gato, parálisis flácida, sialorrea e insuficiencia respiratoria. Reclusa: lesión en diana (centro pálido o negro, halo eritematoso), edema local, necrosis que se delimita en días; temperatura normal o fiebre leve; mucosas pálidas o ictéricas si hay hemólisis.",
+  "discriminantes": "Araña vista o encontrada; dolor y rigidez muscular desproporcionados sin herida evidente (viuda negra); lesión necrótica en diana que progresa en días (reclusa).",
+  "diferenciales": "Escorpionismo: dolor local intenso con sialorrea, temblores y midriasis, alacrán visto; Tétanos: rigidez con orejas erguidas y «risa sardónica», instalación en días tras una herida; Intoxicación por metaldehído o micotoxinas: temblores y convulsiones con hipertermia tras ingestión, sin dolor localizado; Abdomen agudo (pancreatitis, peritonitis): dolor abdominal con vómito y fiebre, sin rigidez generalizada; Necrosis cutánea por quemadura, inyección o vasculitis: antecedente en la anamnesis y ausencia de araña.",
+  "lab_imagen": "CK aumentada en la forma neurotóxica; hemólisis, anemia, hemoglobinuria y azotemia en el loxoscelismo sistémico (raro); presión arterial alta en la forma neurotóxica (medir). Sin prueba confirmatoria disponible.",
+  "lab_retirados_de_J": [
+   "hemólisis"
+  ],
+  "claves_motor": "picad, edloc, rigid, temb, dabd, despiel, hiperest, paresia, sial; venanim=arana; pielq=picad; palp=difuso; pas=alto/salto",
+  "sin_clave": [
+   "Taquicardia",
+   "Calambres o espasmos musculares dolorosos",
+   "Lesión en diana con centro necrótico"
+  ],
+  "notas_motor": "k incluye 'despiel' (útil para la reclusa) pero no 'dabd' ni 'temb', que solo pesan en s; para la viuda negra el discriminante es dolor con rigidez y abdomen rígido (palp=difuso), que el motor no premia. 'hemu' (hematuria) se usa como sustituto de pigmenturia por hemólisis.",
+  "referencias": [
+   {
+    "cita": "Twedt DC, Cuddon PA, Horn TW. Black widow spider envenomation in a cat. J Vet Intern Med. 1999;13(6):613-616",
+    "id": "PMID:10587265; DOI:10.1892/0891-6640(1999)013<0613:bwseia>2.3.co;2",
+    "verificado": "europepmc",
+    "uso": "sensibilidad del gato a la viuda negra (reporte de caso; solo se verificó la referencia, sin resumen)"
+   },
+   {
+    "cita": "Nagy AL, Ardelean S, Chapuis RJJ, et al. Zootoxins and Domestic Animals: A European View. Toxins (Basel). 2024;16(1):48",
+    "id": "PMID:38251264; PMCID:PMC10818608; DOI:10.3390/toxins16010048",
+    "verificado": "europepmc",
+    "uso": "escasez de casos documentados de Loxosceles y Latrodectus en animales"
+   },
+   {
+    "cita": "Peterson ME, Talcott PA (eds). Small Animal Toxicology. 3.ª ed. Elsevier Saunders; 2013",
+    "id": "libro (capítulo no verificado)",
+    "verificado": "libro de referencia indicado en las instrucciones; no se leyó el capítulo ni se le atribuyen cifras",
+    "uso": "cuadro clínico de latrodectismo y loxoscelismo"
+   }
+  ],
+  "estado": "revisado con poca evidencia; para validar por la Dirección"
+ },
+ {
+  "codigo": "GEN-TOX-477",
+  "nombre": "Envenenamiento ofídico (vipéridos)",
+  "J_nueva": "Edema o dolor intenso en el sitio de la mordedura, frecuente (principal hallazgo físico; Hackett 2002, sin porcentaje); herida por colmillos o punción, sin cifra publicada; aumento de volumen de la cara o el hocico, frecuente (la mayoría mordidos en la cabeza; Hackett 2002); equimosis o sangrado en el sitio y petequias, sin cifra publicada; taquicardia, debilidad o colapso, sin cifra publicada; hipotensión en los graves, sin cifra publicada; perro joven a adulto (mediana 3.7 años) en zona rural o periurbana; el gato se presenta menos",
+  "resena": "Perros de cualquier edad (3 meses a 12 años; mediana 3.7 años) y sin predisposición sexual (Hackett 2002). Los perros pequeños se hospitalizan más tiempo (Hackett 2002) y los de menor peso y mayor edad tienen peor pronóstico (Carotenuto 2021; Witsil 2015). Los cachorros responden de forma similar al tratamiento (Southern 2021). Gatos con menos frecuencia; mortalidad descrita mayor en gatos (16 % en 18 gatos; Hoose 2013).",
+  "anamnesis": "Mordedura vista o perro que vuelve del monte, cafetal, potrero o patio con la cara hinchada; serpiente identificada (en El Salvador: cascabel Crotalus, barba amarilla o tamagás Bothrops/Porthidium); hora del evento (mediana 1 h hasta la consulta; Hackett 2002); mordeduras más frecuentes por la tarde y en la estación cálida (Hackett 2002). Un retraso largo hasta la consulta empeora el pronóstico en perros mayores de 10 años (Witsil 2015).",
+  "presentacion": "Hinchazón dolorosa y rápida de la cara, el hocico o un miembro; sangrado por las punciones; debilidad, decaimiento o colapso; menos a menudo signos neurológicos (fasciculaciones, ataxia, paresia) con algunas cascabeles (5.4 % de los tratados; Julius 2012).",
+  "examen": "Edema progresivo y doloroso alrededor de una o dos punciones, equimosis y a veces necrosis; taquicardia, mucosas pálidas, TLLC prolongado y pulso débil en el choque; hipotensión; petequias o sangrado de mucosas en la coagulopatía; posible obstrucción de vía aérea si la mordedura es en cara o cuello; fasciculaciones o paresia raras.",
+  "discriminantes": "Edema local doloroso y progresivo con marcas de colmillos; serpiente vista o exposición en monte o patio; sangrado o equimosis en el sitio con coagulopatía.",
+  "diferenciales": "Picadura de himenópteros: edema facial con urticaria, sin punciones dobles ni coagulopatía; Mordedura de serpiente coral: poco edema y dolor local, signos neurológicos (paresia, sialorrea, disfagia) horas después; Absceso o celulitis por mordedura de perro o gato: fiebre y dolor de días, sin coagulopatía; Intoxicación por rodenticida anticoagulante: sangrado sin herida ni edema local; Reacción alérgica o angioedema: edema facial pruriginoso, sin dolor intenso ni punciones.",
+  "lab_imagen": "Equinocitosis, trombocitopenia, leucocitosis y tiempo de coagulación activado prolongado (hallazgos iniciales principales; Hackett 2002); tiempo de coagulación en tubo seco a 20 min prolongado; TP/TTPa prolongados; hemoconcentración o anemia; lesión renal aguda en 29 % de perros tratados con antiveneno (16/56; Martinez 2020); CK elevada; hipopotasemia en la forma neurotóxica (Julius 2012).",
+  "lab_retirados_de_J": [],
+  "claves_motor": "picad, edloc, herida, petq, colap, hinch, tlc, pali, letar, fasc, paresia; venanim=serp_v; vensitio=cara/miembro; toxt=serp; perf=hipo; pas=bajo",
+  "sin_clave": [
+   "Marcas de colmillos (dos punciones)",
+   "Equimosis en el sitio de la mordedura",
+   "Taquicardia"
+  ],
+  "notas_motor": "k incluye 'expt' y 'colap', que no discriminan; falta 'hinch' (edema facial), que corresponde a la mordedura en la cabeza, la localización más frecuente (Hackett 2002). 'edloc' con peso 25 coincide con la literatura.",
+  "referencias": [
+   {
+    "cita": "Hackett TB, Wingfield WE, Mazzaferro EM, Benedetti JS. Clinical findings associated with prairie rattlesnake bites in dogs: 100 cases (1989-1998). J Am Vet Med Assoc. 2002;220(11):1675-1680",
+    "id": "PMID:12051509; DOI:10.2460/javma.2002.220.1675",
+    "verificado": "europepmc",
+    "uso": "reseña, localización, signos y laboratorio"
+   },
+   {
+    "cita": "Witsil AJ, Wells RJ, Woods C, Rao S. 272 cases of rattlesnake envenomation in dogs: Demographics and treatment including safety of F(ab')2 antivenom use in 236 patients. Toxicon. 2015;105:19-26",
+    "id": "PMID:26341419; DOI:10.1016/j.toxicon.2015.08.028",
+    "verificado": "europepmc",
+    "uso": "pronóstico por edad y retraso"
+   },
+   {
+    "cita": "Carotenuto SE, Bergman PJ, Ray JR, McKee T. Retrospective comparison of three antivenoms for the treatment of dogs with crotalid envenomation. J Am Vet Med Assoc. 2021;259(5):503-509",
+    "id": "PMID:34388014; DOI:10.2460/javma.259.5.503",
+    "verificado": "europepmc",
+    "uso": "factores de mal pronóstico"
+   },
+   {
+    "cita": "Martinez J, Londoño LA, Schaer M. Retrospective evaluation of acute kidney injury in dogs with pit viper envenomation (2008-2017): 56 cases. J Vet Emerg Crit Care. 2020;30(6):698-705",
+    "id": "PMID:32975046; DOI:10.1111/vec.13007",
+    "verificado": "europepmc",
+    "uso": "lesión renal aguda"
+   },
+   {
+    "cita": "Julius TM, Kaelble MK, Leech EB, et al. Retrospective evaluation of neurotoxic rattlesnake envenomation in dogs and cats: 34 cases (2005-2010). J Vet Emerg Crit Care. 2012;22(4):460-469",
+    "id": "PMID:22805363; DOI:10.1111/j.1476-4431.2012.00775.x",
+    "verificado": "europepmc",
+    "uso": "forma neurotóxica"
+   },
+   {
+    "cita": "Hoose JA, Carr A. Retrospective analysis of clinical findings and outcome of cats with suspected rattlesnake envenomation in Southern California: 18 cases (2007-2010). J Vet Emerg Crit Care. 2013;23(3):314-320",
+    "id": "PMID:23648179; DOI:10.1111/vec.12051",
+    "verificado": "europepmc",
+    "uso": "gatos"
+   },
+   {
+    "cita": "Southern CJ, Allen-Durrance AE, Schaer M. Pit viper envenomation in pediatric dogs: 5 cases. Clin Case Rep. 2021;9(11):e05065",
+    "id": "PMID:34804530; PMCID:PMC8588840; DOI:10.1002/ccr3.5065",
+    "verificado": "europepmc",
+    "uso": "cachorros"
+   }
+  ],
+  "estado": "revisado"
+ },
+ {
+  "codigo": "GEN-TOX-519",
+  "nombre": "Envenenamiento por Serpiente Coral",
+  "J_nueva": "Vómito o sialorrea, común (42 % de perros, 33 % de gatos; Sullivan 2024); poco edema y poco dolor local, sin cifra publicada; debilidad que progresa a paresia o parálisis flácida, ocasional (déficits neurológicos periféricos 20 %; Sullivan 2024); ataxia y reflejos disminuidos, ocasional (incluidos en el 20 %); orina oscura (pigmenturia por hemólisis), común en perros (38 %; Sullivan 2024); hipoventilación o dificultad respiratoria, ocasional (12 % de perros requirió ventilación mecánica; Sullivan 2024); perro o gato con serpiente de anillos rojo, amarillo y negro vista; signos en minutos a horas",
+  "resena": "Perros y gatos de cualquier edad (edad media 4 años en los ventilados; Campos 2019). En la serie de Sullivan 2024, 83 perros y 9 gatos; la hemólisis y la ventilación mecánica se vieron solo en perros.",
+  "anamnesis": "Serpiente coral vista o llevada (anillos rojo, amarillo y negro; Micrurus spp. en El Salvador); el perro jugó o mordió la serpiente; inicio de signos con mediana de 30 min (5–240 min) en los casos graves (Campos 2019), aunque la descripción clásica señala latencia de hasta 12 h; poco o ningún cambio en la piel del sitio.",
+  "presentacion": "Exposición sin signos o con vómito y sialorrea; luego debilidad, incapacidad para levantarse, voz o deglución alteradas y respiración superficial; orina roja u oscura en perros.",
+  "examen": "Mordedura difícil de encontrar, sin edema importante; parálisis flácida ascendente con reflejos espinales disminuidos (motoneurona inferior), ptosis y disfagia; respiración superficial e hipoventilación (SpO2 y ETCO2); mucosas normales o pálidas si hay hemólisis; megaesófago transitorio descrito (Heinz 2020).",
+  "discriminantes": "Coral identificada con poco edema local; parálisis flácida ascendente con hipoventilación; pigmenturia (hemólisis) en el perro.",
+  "diferenciales": "Envenenamiento por vipéridos: edema local doloroso y progresivo con equimosis y coagulopatía; Polirradiculoneuritis aguda o botulismo: parálisis flácida sin exposición a serpiente, instalación en días; Parálisis por garrapatas: parálisis ascendente con garrapatas, sin vómito ni hemólisis; Intoxicación por organofosforados: miosis, sialorrea, fasciculaciones y bradicardia, no parálisis flácida pura; Miastenia gravis: debilidad que empeora con el ejercicio y mejora con reposo.",
+  "lab_imagen": "Hemólisis con hemoglobinemia y hemoglobinuria (pigmenturia) en 38 % de perros (25/66), no en gatos; CK elevada; lesión renal aguda rara pero frecuente en los ventilados con pigmenturia (Sullivan 2024); hipercapnia en gases; radiografía: megaesófago o neumonía por aspiración (Heinz 2020). Sin coagulopatía importante.",
+  "lab_retirados_de_J": [],
+  "claves_motor": "picad, paresia, sial, vom, disfag, disn, atax, hemu, letar; venanim=serp_c; paresq=asc; patron=rapsup",
+  "sin_clave": [
+   "Pigmenturia (orina roja u oscura)",
+   "Ptosis o caída de párpados",
+   "Hipoventilación (respiración superficial con hipercapnia)",
+   "Reflejos espinales disminuidos"
+  ],
+  "notas_motor": "k solo tiene 'picad': el diagnóstico depende casi por completo de venanim=serp_c. Faltan en s 'vom' (signo más frecuente, 42 %) y 'hemu' (pigmenturia por hemólisis en 38 % de perros); 'edloc' con peso negativo es coherente. Conviene premiar paresq=asc.",
+  "referencias": [
+   {
+    "cita": "Sullivan JM, Aasen TL, Fisher CJ, Schaer M. Retrospective Evaluation of Clinical and Clinicopathologic Findings, Case Management, and Outcome for Dogs and Cats Exposed to Micrurus fulvius (Eastern Coral Snake): 92 Cases (2021-2022). Toxins (Basel). 2024;16(6):246",
+    "id": "PMID:38922141; PMCID:PMC11209501; DOI:10.3390/toxins16060246",
+    "verificado": "europepmc",
+    "uso": "frecuencias de signos, hemólisis y ventilación"
+   },
+   {
+    "cita": "Campos S, Allen-Durrance AE, Schaer M, Lynch A. Retrospective evaluation of Micrurus fulvius (Eastern coral snake) envenomation and the use of mechanical ventilation in dogs and a cat (2011-2016): 8 cases. J Vet Emerg Crit Care. 2019;29(6):662-667",
+    "id": "PMID:31625672; DOI:10.1111/vec.12892",
+    "verificado": "europepmc",
+    "uso": "tiempo de inicio e hipoventilación"
+   },
+   {
+    "cita": "Heinz JA, Mankin J, Pashmakova M. Transient Megaesophagus Following Coral Snake Envenomation in Three Dogs (2013-2018). J Am Anim Hosp Assoc. 2020;56(6):320",
+    "id": "PMID:33113557; DOI:10.5326/jaaha-ms-6915",
+    "verificado": "europepmc",
+    "uso": "megaesófago y aspiración"
+   }
+  ],
+  "estado": "revisado"
+ },
+ {
+  "codigo": "GEN-TOX-520",
+  "nombre": "Escorpionismo",
+  "J_nueva": "Dolor local intenso con poco edema, sin cifra publicada; sialorrea, sin cifra publicada; vómito, sin cifra publicada; temblores, espasmos o hipertonía muscular, sin cifra publicada; taquicardia, sin cifra publicada; dificultad respiratoria y taquipnea en los graves, sin cifra publicada; midriasis, sin cifra publicada; colapso, sin cifra publicada; perro o gato, más grave en cachorros y animales pequeños",
+  "resena": "Perros y gatos; los cuadros graves se describen en animales pequeños y cachorros (sin cifra publicada). Solo hay reportes de casos y estudios experimentales en perros.",
+  "anamnesis": "Alacrán visto o encontrado (en casa, zapatos, leña, escombros); aullido o cojera súbita; inicio inmediato del dolor. En Centroamérica predominan los alacranes del género Centruroides (sin casuística veterinaria local verificada).",
+  "presentacion": "Dolor súbito en una pata o la cara, el animal se lame o cojea; sialorrea, vómito, inquietud; en los graves, dificultad respiratoria, temblores y colapso. Un caso canino grave presentó disnea, sialorrea y colapso inmediatos (Hefer 2026).",
+  "examen": "Punción pequeña, a veces invisible, con dolor a la palpación y poco edema; taquicardia e hipertensión arterial (Hefer 2026; efecto adrenérgico descrito en modelos caninos experimentales, Abroug 2003); taquipnea; nistagmo, espasmos e hipertonía generalizada en los graves (Hefer 2026); midriasis; hipertermia o arritmias ventriculares en la evolución (Hefer 2026).",
+  "discriminantes": "Alacrán visto; dolor local intenso desproporcionado con poco edema; signos autonómicos (sialorrea, taquicardia, hipertensión) de inicio inmediato.",
+  "diferenciales": "Picadura de himenópteros: edema y urticaria marcados, abejas o avispas vistas; Araneísmo (viuda negra): rigidez y abdomen rígido, araña vista; Mordedura de vipérido: edema progresivo con equimosis y coagulopatía; Intoxicación por organofosforados: miosis, bradicardia y diarrea, sin dolor local; Intoxicación por sapo: encías rojas y sialorrea tras morder un sapo.",
+  "lab_imagen": "Hiperglucemia por estrés y aumento leve de ALT, AST y CK (modelo experimental con Tityus serrulatus; Ribeiro 2010); ECG con taquicardia o arritmias ventriculares; presión arterial alta.",
+  "lab_retirados_de_J": [],
+  "claves_motor": "picad, edloc, sial, vom, temb, fasc, midr, disn, taqp, colap, hiperest, arrit; venanim=escorp; pas=alto/salto",
+  "sin_clave": [
+   "Taquicardia",
+   "Dolor local intenso con poco edema",
+   "Espasmos o hipertonía muscular"
+  ],
+  "notas_motor": "'edloc' (texto «edema o dolor intenso») pesa 20 y está en k, pero el discriminante clínico es dolor con poco edema: un signo de «dolor local sin edema» separaría mejor el escorpionismo de los vipéridos y los himenópteros.",
+  "referencias": [
+   {
+    "cita": "Hefer S, Weingram T, Klainbart S. Clinical manifestations and management of Androctonus bicolor envenomation in a dog: A previously undescribed clinical case. Toxicon. 2026;281:109188",
+    "id": "PMID:42264194; DOI:10.1016/j.toxicon.2026.109188",
+    "verificado": "europepmc",
+    "uso": "cuadro clínico en un perro (reporte de caso)"
+   },
+   {
+    "cita": "Ribeiro EL, Pinto MC, Labarrère CR, et al. Biochemical profile of dogs experimentally envenomed with Tityus serrulatus scorpion venom. Toxicon. 2010;55(6):1125-1131",
+    "id": "PMID:20060404; DOI:10.1016/j.toxicon.2010.01.001",
+    "verificado": "europepmc",
+    "uso": "bioquímica (experimental)"
+   },
+   {
+    "cita": "Abroug F, Nouira S, El Atrous S, et al. A canine study of immunotherapy in scorpion envenomation. Intensive Care Med. 2003;29(12):2266-2276",
+    "id": "PMID:12955186; DOI:10.1007/s00134-003-1947-0",
+    "verificado": "europepmc",
+    "uso": "efecto hemodinámico adrenérgico (experimental)"
+   },
+   {
+    "cita": "Peterson ME, Talcott PA (eds). Small Animal Toxicology. 3.ª ed. Elsevier Saunders; 2013",
+    "id": "libro (capítulo no verificado)",
+    "verificado": "libro de referencia indicado en las instrucciones; no se leyó el capítulo ni se le atribuyen cifras",
+    "uso": "cuadro clínico general"
+   }
+  ],
+  "estado": "revisado con poca evidencia; para validar por la Dirección"
+ },
+ {
+  "codigo": "GEN-TOX-478",
+  "nombre": "Exposición tóxica no identificada",
+  "J_nueva": "Inicio agudo de signos en un animal previamente sano, sin cifra publicada; signos neurológicos (temblores, convulsiones, ataxia, depresión), sin cifra publicada; signos digestivos (vómito, diarrea, sialorrea), sin cifra publicada; alteración pupilar (midriasis o miosis), sin cifra publicada; alteración de la FC o de la temperatura, sin cifra publicada; mucosas marrón, rojas o pálidas según el agente, sin cifra publicada; varios animales del hogar afectados; perro joven o curioso, gato con acceso al exterior",
+  "resena": "Perros y gatos; predominan perros jóvenes por conducta exploratoria (descrito en varias series de este capítulo, p. ej., mediana 1 año en marihuana; Binagia 2024). Sin predisposición racial.",
+  "anamnesis": "Inicio súbito en animal sano; acceso a basura, medicamentos, productos agrícolas, cebos, garaje o patio de noche; vecino con conflictos o envenenamientos previos en la zona; varios animales afectados; el propietario puede negar la exposición (68 % lo negó en intoxicación por marihuana; Binagia 2024). Preguntar tiempo desde la posible exposición, productos en la casa y fármacos (Lee 2013).",
+  "presentacion": "Cuadro agudo sin causa clara: convulsiones, temblores, vómito, debilidad o cambios de conducta.",
+  "examen": "Buscar el síndrome tóxico (toxíndrome): colinérgico (miosis, sialorrea, bradicardia, fasciculaciones), simpaticomimético (midriasis, taquicardia, hipertermia, agitación), sedante (depresión, bradicardia, hipotermia), hemorrágico (palidez, petequias, derrames) o metahemoglobinemia (mucosas marrón, cianosis); olor del aliento o restos en pelo y boca; temperatura, FC, glucemia y pupilas (Khan 2018).",
+  "discriminantes": "Inicio agudo en un animal sano con exposición posible; patrón de signos que encaja con un toxíndrome; varios animales afectados a la vez.",
+  "diferenciales": "Epilepsia idiopática: perro de 1–5 años con crisis previas e interictal normal; Hipoglucemia (insulinoma, sepsis, cachorro toy): glucemia baja sin exposición; Encefalitis o moquillo: fiebre, secreción oculonasal y curso de días; Golpe de calor: exposición a calor o ejercicio, hipertermia > 41 °C; Encefalopatía hepática o urémica: enfermedad previa, aliento urémico o ictericia (Khan 2018).",
+  "lab_imagen": "Glucosa, electrolitos, perfil hepático y renal, gases y lactato para orientar el agente; hematocrito y tiempos de coagulación; color de la sangre (metahemoglobina); sedimento urinario (cristales de oxalato); prueba de drogas humanas en orina con baja sensibilidad para THC en perros (Fitzgerald 2021); guardar vómito, contenido gástrico, orina y suero para análisis toxicológico.",
+  "lab_retirados_de_J": [],
+  "claves_motor": "expt, midr, mios, temb, conv, atax, ment, vom, sial, methb; s_exptnr=si; exppos=sapo/med/garaje/cebo/agro; toxt=otro; gluc; temp",
+  "sin_clave": [
+   "Varios animales del hogar afectados a la vez",
+   "Taquicardia",
+   "Olor anormal del aliento o restos del producto en pelo o boca"
+  ],
+  "notas_motor": "'midr' en k con peso 10 no discrimina (aparece en sapo, ivermectina, THC, permetrina); 'methb' en k corresponde a paracetamol y nitritos, no a un tóxico desconocido. Es un diagnóstico de exclusión: conviene que el motor lo proponga solo cuando expt está presente y ningún tóxico específico sume.",
+  "referencias": [
+   {
+    "cita": "Khan SA. Differential Diagnosis of Common Acute Toxicologic Versus Nontoxicologic Illness. Vet Clin North Am Small Anim Pract. 2018;48(6):1069-1079",
+    "id": "PMID:30342563; PMCID:PMC7132477; DOI:10.1016/j.cvsm.2018.07.003",
+    "verificado": "europepmc",
+    "uso": "diferenciales tóxicos frente a no tóxicos"
+   },
+   {
+    "cita": "Lee JA. Emergency management and treatment of the poisoned small animal patient. Vet Clin North Am Small Anim Pract. 2013;43(4):757-771",
+    "id": "PMID:23747259; DOI:10.1016/j.cvsm.2013.03.010",
+    "verificado": "europepmc",
+    "uso": "anamnesis toxicológica y abordaje inicial"
+   },
+   {
+    "cita": "Binagia EM, Gregory EA, Yankin I. Clinical examination findings and electrolyte abnormalities of dogs with marijuana/tetrahydrocannabinol toxicity: 223 cases (January 2017-July 2021). J Am Vet Med Assoc. 2024;262(8):1047-1054",
+    "id": "PMID:38608656; DOI:10.2460/javma.24.02.0092",
+    "verificado": "europepmc",
+    "uso": "negación de la exposición por el propietario"
+   },
+   {
+    "cita": "Fitzgerald AH, Zhang Y, Fritz S, et al. Detecting and quantifying marijuana metabolites in serum and urine of 19 dogs affected by marijuana toxicity. J Vet Diagn Invest. 2021;33(5):1002-1007",
+    "id": "PMID:34247555; PMCID:PMC8366259; DOI:10.1177/10406387211027227",
+    "verificado": "europepmc",
+    "uso": "límite de la prueba de drogas humanas en orina"
+   }
+  ],
+  "estado": "revisado con poca evidencia"
+ },
+ {
+  "codigo": "GEN-TOX-471",
+  "nombre": "Intoxicación por AINE",
+  "J_nueva": "Vómito, común (37 %; Steele 2021); anorexia, sin cifra publicada; vómito con sangre o melena, ocasional (sospecha de úlcera gastrointestinal 13 %; Steele 2021); dolor abdominal, sin cifra publicada; orina poco o nada o poliuria por lesión renal, ocasional (lesión renal aguda 14 %; Steele 2021); depresión, ataxia o convulsiones con dosis muy altas, sin cifra publicada; perro joven (mediana 2.5 años en la serie más grave) que ingirió ibuprofeno, naproxeno o un AINE veterinario; el gato es más sensible",
+  "resena": "Sobre todo perros (15 823 perros frente a 1 244 gatos en el registro de la ASPCA 2005–2010; Khan & McLean 2012); jóvenes, mediana 2.5 años en una serie tratada con hemoperfusión (Her 2026). El gato es más sensible por menor glucuronidación (Khan & McLean 2012, sin cifra).",
+  "anamnesis": "Ingestión de un frasco o blíster (ibuprofeno es el más frecuente; Khan & McLean 2012) o administración por el propietario de un AINE humano (74 % de los casos fueron AINE humanos; Steele 2021); dosis estimada en mg/kg; tiempo desde la ingestión (mediana 4 h; Butty 2022); tratamiento previo con corticoides u otro AINE; días de anorexia (aumentan el riesgo de muerte; Steele 2021).",
+  "presentacion": "Exposición asintomática o vómito; en la evolución, vómito con sangre, melena, decaimiento y anorexia; con dosis muy altas, depresión, ataxia o convulsiones.",
+  "examen": "Deshidratación; dolor abdominal craneal; melena al tacto rectal; mucosas pálidas, taquicardia y TLLC prolongado si hay sangrado o perforación (abdomen agudo con fiebre en la perforación); depresión o coma con dosis neurotóxicas; vejiga pequeña en la oliguria.",
+  "discriminantes": "Ingestión o administración conocida de un AINE; vómito con sangre o melena tras la exposición; azotemia que aparece 24–72 h después.",
+  "diferenciales": "Gastroenteritis hemorrágica o parvovirus: diarrea con sangre, sin exposición, parvo positivo en no vacunados; Intoxicación por rodenticida anticoagulante: sangrado en varios sitios y derrames, sin úlcera; Úlcera por corticoides o mastocitoma: antecedente de tratamiento o masa cutánea; Intoxicación por uvas o etilenglicol: lesión renal sin hematemesis, exposición diferente; Pancreatitis: dolor abdominal craneal con comida grasosa, sin exposición.",
+  "lab_imagen": "Azotemia y aumento de SDMA a las 24–72 h; isostenuria; anemia regenerativa y proteínas bajas por sangrado; acidosis metabólica en dosis altas; neumoperitoneo en la perforación (radiografía o ecografía).",
+  "lab_retirados_de_J": [],
+  "claves_motor": "vom, hemat, mel, dabd, anor, olig, pupd, pali, ment, conv, atax, expt; toxt=aine; exppos=med; vomtipo=sangre; crea=m/s; hx=cort",
+  "sin_clave": [
+   "Dosis ingerida en mg/kg",
+   "Días de anorexia antes de la consulta"
+  ],
+  "notas_motor": "k incluye 'olig', que aparece tarde (lesión renal en 14 %); falta 'anor' y los signos neurológicos de dosis altas (74 % de los perros tratados con recambio plasmático ingirieron dosis neurotóxicas; Butty 2022).",
+  "referencias": [
+   {
+    "cita": "Steele C, Stefanovski D, Rondeau MP. Clinical outcomes and prognostic factors associated with nonsteroidal anti-inflammatory drug overdose in dogs presented to an emergency room. J Vet Emerg Crit Care. 2021;31(5):638-646",
+    "id": "PMID:34297883; DOI:10.1111/vec.13096",
+    "verificado": "europepmc",
+    "uso": "frecuencia de vómito, lesión renal y úlcera"
+   },
+   {
+    "cita": "Khan SA, McLean MK. Toxicology of frequently encountered nonsteroidal anti-inflammatory drugs in dogs and cats. Vet Clin North Am Small Anim Pract. 2012;42(2):289-306",
+    "id": "PMID:22381180; DOI:10.1016/j.cvsm.2012.01.003",
+    "verificado": "europepmc",
+    "uso": "epidemiología y agentes"
+   },
+   {
+    "cita": "Butty EM, Suter SE, Chalifoux NV, et al. Outcomes of nonsteroidal anti-inflammatory drug toxicosis treated with therapeutic plasma exchange in 62 dogs. J Vet Intern Med. 2022;36(5):1641-1647",
+    "id": "PMID:35930372; PMCID:PMC9511067; DOI:10.1111/jvim.16507",
+    "verificado": "europepmc",
+    "uso": "dosis y tiempo a la consulta"
+   },
+   {
+    "cita": "Her J, Labato MA, Langston CE, Butty EM. Elimination kinetics of nonsteroidal anti-inflammatory drugs during carbon hemoperfusion in 19 dogs with toxicosis. Am J Vet Res. 2026:1-8",
+    "id": "PMID:42981717; DOI:10.2460/ajvr.26.08.0349",
+    "verificado": "europepmc",
+    "uso": "edad de los perros afectados"
+   }
+  ],
+  "estado": "revisado"
+ },
+ {
+  "codigo": "GEN-TOX-234",
+  "nombre": "Intoxicación por Alimentos",
+  "J_nueva": "Agitación o inquietud, frecuente (33 de 44 perros con signos; Weingart 2021); taquicardia, frecuente (28/44); temblores, frecuente (22/44); vómito, común (21/44); jadeo o respiración rápida, común (14/44 en el examen); hipertermia, común (10/44); poliuria/polidipsia, ocasional (7/44); arritmias y convulsiones en los graves, sin cifra publicada; perro que comió chocolate (sobre todo oscuro o amargo); solo 28 % de los perros que lo ingieren tiene signos",
+  "resena": "Sobre todo perros, por su conducta alimentaria; gatos raramente. En la serie de Weingart 2021, 44 de 156 perros (28 %) tuvieron signos, y 28 de esos 44 ingirieron chocolate oscuro o amargo. (Xilitol, uvas o pasas y paracetamol tienen códigos propios.)",
+  "anamnesis": "Ingestión de chocolate (tipo y cantidad: el oscuro y amargo tiene más teobromina), café, bebidas energéticas o medicamentos con cafeína; tiempo desde la ingestión; fechas festivas. Si el alimento es otro (cebolla o ajo, masa cruda, comida grasosa), orientar al código específico.",
+  "presentacion": "Perro inquieto, hiperactivo, jadeante, con vómito y temblores tras comer chocolate; en los graves, convulsiones o colapso.",
+  "examen": "Taquicardia sinusal (28/44) y posibles arritmias ventriculares; taquipnea o jadeo (14/44); hipertermia (10/44); deshidratación (7/44) (Weingart 2021); hipertensión; temblores, hiperreflexia; olor a chocolate en el vómito.",
+  "discriminantes": "Ingestión de chocolate o cafeína; agitación con taquicardia y temblores; vómito con olor a chocolate.",
+  "diferenciales": "Intoxicación por micotoxinas tremorgénicas: temblores tras basura o comida con moho, sin taquicardia prominente; Intoxicación por anfetaminas o descongestionantes: cuadro casi idéntico con medicamentos humanos al alcance; Intoxicación por metaldehído: temblores y convulsiones con hipertermia tras cebo para caracoles; Intoxicación por xilitol: vómito y debilidad con hipoglucemia; Golpe de calor: exposición a calor y temperatura > 41 °C sin ingestión.",
+  "lab_imagen": "Hiperlactatemia (23/34), hipopotasemia (16/34), hiperglucemia leve (16/34) y aumento leve de ALT y AST (14/34) (Weingart 2021); ECG: taquicardia sinusal, complejos ventriculares prematuros.",
+  "lab_retirados_de_J": [],
+  "claves_motor": "vom, temb, taqp, arrit, conv, pupd, diar, fieb, hiperest, expt; toxt=metx; temp=alto/vhi",
+  "sin_clave": [
+   "Agitación o hiperactividad",
+   "Taquicardia",
+   "Vómito con olor a chocolate"
+  ],
+  "notas_motor": "El código GEN-TOX-234 («Intoxicación por alimentos», con xilitol, chocolate, uvas y cebolla en la v3.2) corresponde en el motor solo a metilxantinas (id metilx). Para validar si el código debe renombrarse a metilxantinas o dividirse; la cebolla o el ajo (anemia por cuerpos de Heinz) no tienen entrada en el motor. 'conv' pesa 5 y el signo más frecuente, la agitación, no tiene clave.",
+  "referencias": [
+   {
+    "cita": "Weingart C, Hartmann A, Kohn B. Chocolate ingestion in dogs: 156 events (2015-2019). J Small Anim Pract. 2021;62(11):979-983",
+    "id": "PMID:33788297; DOI:10.1111/jsap.13329",
+    "verificado": "europepmc",
+    "uso": "frecuencias de signos y laboratorio"
+   },
+   {
+    "cita": "Khan SA. Differential Diagnosis of Common Acute Toxicologic Versus Nontoxicologic Illness. Vet Clin North Am Small Anim Pract. 2018;48(6):1069-1079",
+    "id": "PMID:30342563; PMCID:PMC7132477; DOI:10.1016/j.cvsm.2018.07.003",
+    "verificado": "europepmc",
+    "uso": "diferenciales tóxicos frente a no tóxicos"
+   }
+  ],
+  "estado": "revisado; para validar por la Dirección"
+ },
+ {
+  "codigo": "GEN-TOX-470",
+  "nombre": "Intoxicación por carbamatos / organofosforados",
+  "J_nueva": "Temblores musculares y fasciculaciones, frecuente (signo de presentación más común; Klainbart 2019, sin porcentaje en el resumen); sialorrea, frecuente (sin porcentaje); miosis, frecuente (sin porcentaje); debilidad, frecuente (sin porcentaje); vómito y diarrea, frecuentes (sin porcentaje); bradicardia, más destacada en gatos, sin cifra publicada; dificultad respiratoria e insuficiencia respiratoria en los graves, ocasional (19 % requirió ventilación mecánica; Klainbart 2019); convulsiones, sin cifra publicada; perro o gato con acceso a «tres pasitos», insecticidas o cebos; en gatos predominan debilidad, ataxia, apatía y bradicardia",
+  "resena": "Perros y gatos de cualquier edad. En gatos el cuadro predominante es debilidad, ataxia, apatía, decúbito, anorexia y bradicardia, con menos signos muscarínicos evidentes (Klainbart 2022).",
+  "anamnesis": "Acceso a «tres pasitos» (carbamatos como aldicarb), insecticidas agrícolas, fumigación reciente o cebos; envenenamiento intencional (frecuente en la región); inicio en minutos a pocas horas; varios animales afectados; olor a producto químico en vómito o pelo.",
+  "presentacion": "Sialorrea profusa, temblores, vómito y diarrea, debilidad o colapso, dificultad respiratoria; en el gato, debilidad y decaimiento.",
+  "examen": "Miosis puntiforme; sialorrea, lagrimeo, broncorrea (crepitaciones); bradicardia o, a veces, taquicardia; fasciculaciones; FR alta o, en el gato, FR baja e hipotermia, que se asocian a muerte (Klainbart 2022); debilidad, depresión o convulsiones; en perros, la palidez, la mentación deprimida y el pedaleo se asociaron a muerte (Klainbart 2019).",
+  "discriminantes": "Miosis con sialorrea y fasciculaciones (síndrome colinérgico); bradicardia; exposición a «tres pasitos» o insecticida.",
+  "diferenciales": "Intoxicación por permetrina en gatos: fasciculaciones con midriasis, sin miosis ni bradicardia, pipeta aplicada; Intoxicación por metaldehído o micotoxinas: temblores con hipertermia, sin miosis; Intoxicación por sapo: sialorrea con encías rojas y manoteo de la boca; Envenenamiento por coral: parálisis flácida, sin miosis ni fasciculaciones; Intoxicación por marihuana: ataxia, hiperestesia e incontinencia, con midriasis.",
+  "lab_imagen": "Actividad de colinesterasa (butirilcolinesterasa) disminuida (confirmatoria); acidemia, hipercapnia en gatos, hipocloremia, proteínas totales y CK aumentadas, leucocitosis; en no sobrevivientes, trombocitopenia, TP prolongado, hipernatremia e hiperpotasemia (Klainbart 2019); neumonía por aspiración en 10 % de gatos (Klainbart 2022).",
+  "lab_retirados_de_J": [],
+  "claves_motor": "mios, sial, fasc, temb, vom, diar, brad, disn, conv, ment, atax, hipot, expt; toxt=carb; exppos=agro/cebo; ausc=crep; conc=estupor/coma",
+  "sin_clave": [
+   "Lagrimeo o broncorrea (secreciones abundantes)",
+   "Frecuencia respiratoria baja (hipoventilación)"
+  ],
+  "notas_motor": "Coincide con la literatura (fasc 25, mios 20, sial 15). Falta en s 'atax' e 'hipot' para el gato (Klainbart 2022); la debilidad no tiene clave propia y se registra como 'colap'.",
+  "referencias": [
+   {
+    "cita": "Klainbart S, Grabernik M, Kelmer E, et al. Clinical manifestations, laboratory findings, treatment and outcome of acute organophosphate or carbamate intoxication in 102 dogs: A retrospective study. Vet J. 2019;251:105349",
+    "id": "PMID:31492383; DOI:10.1016/j.tvjl.2019.105349",
+    "verificado": "europepmc",
+    "uso": "signos, laboratorio y pronóstico en perros"
+   },
+   {
+    "cita": "Klainbart S, Grabarnik M, Kelmer E, et al. Clinical manifestations, laboratory findings, treatment and outcome of acute organophosphate or carbamate intoxication in 39 cats. Vet Rec. 2022;191(1):e1633",
+    "id": "PMID:35437770; DOI:10.1002/vetr.1633",
+    "verificado": "europepmc",
+    "uso": "signos y pronóstico en gatos"
+   }
+  ],
+  "estado": "revisado"
+ },
+ {
+  "codigo": "GEN-TOX-493",
+  "nombre": "Intoxicación por etilenglicol",
+  "J_nueva": "Fase 1 (30 min–12 h): ataxia y marcha de «ebrio», sin cifra publicada; depresión, sin cifra publicada; vómito, sin cifra publicada; poliuria/polidipsia, sin cifra publicada. Fase 3 (24–72 h en perros, 12–24 h en gatos): orina poco o nada, sin cifra publicada; anorexia, letargo y vómito, sin cifra publicada; aliento urémico, sin cifra publicada; dolor a la palpación renal, sin cifra publicada; perro o gato con acceso a anticongelante o líquido de frenos; el gato es más sensible",
+  "resena": "Perros y gatos de cualquier edad; el gato es más sensible (dosis letal menor) y entra en lesión renal antes. Sin predisposición racial.",
+  "anamnesis": "Acceso a garaje, taller, radiador o líquido de frenos; recipiente o charco de anticongelante (sabor dulce); hora de la exposición: el pronóstico es bueno si el antídoto se da antes de 8 h en el perro (Connally 1996); en el gato la ventana es más corta (sin cifra verificada); mejoría aparente tras la fase de «ebriedad».",
+  "presentacion": "Temprana: ataxia como si estuviera ebrio, vómito, sed y orina abundante. Tardía: decaimiento profundo, vómito, no orina.",
+  "examen": "Temprano: ataxia, depresión, deshidratación, hipotermia leve; taquipnea por acidosis (respiración profunda). Tardío: deshidratación, aliento urémico, úlceras orales, riñones grandes y dolorosos, vejiga pequeña (oliguria o anuria), bradicardia por hiperpotasemia, convulsiones o coma.",
+  "discriminantes": "Ataxia aguda «de ebrio» con poliuria/polidipsia tras acceso a garaje o anticongelante; oliguria o anuria 1–3 días después; cristales de oxalato de calcio en orina.",
+  "diferenciales": "Intoxicación por uvas o pasas: lesión renal aguda con vómito, sin ataxia temprana ni cristales de oxalato; Intoxicación por AINE: lesión renal con hematemesis o melena; Leptospirosis: lesión renal con fiebre, ictericia y exposición a agua o roedores en época lluviosa; Intoxicación por ivermectina o marihuana: ataxia sin poliuria ni azotemia; Cetoacidosis diabética: poliuria con aliento cetónico e hiperglucemia.",
+  "lab_imagen": "Prueba de etilenglicol en sangre (primeras 12 h; puede dar falso positivo con otros glicoles); brecha osmolar y brecha aniónica aumentadas, acidosis metabólica; cristaluria de oxalato de calcio (monohidrato) en orina; densidad urinaria baja; hipocalcemia; azotemia e hiperpotasemia en la fase renal; lactato falsamente alto en algunos analizadores (Hopper 2013); ecografía con riñones hiperecoicos y «signo del halo» asociado a anuria (Adams 1991).",
+  "lab_retirados_de_J": [
+   "IRA (azotemia)"
+  ],
+  "claves_motor": "atax, vom, pupd, ment, olig, alurem, brad, conv, expt; toxt=eg; exppos=garaje; crist=oxal; crea=l/m/s; orina=dis/aus; patron=kuss",
+  "sin_clave": [
+   "Marcha de «ebrio» que mejora y luego empeora",
+   "Riñones grandes y dolorosos a la palpación"
+  ],
+  "notas_motor": "Coincide con las dos fases (atax, pupd, olig). 'alurem' y 'patron=kuss' (respiración profunda por acidosis) no tienen peso; crist=oxal (+45) y exppos=garaje (+35) son los discriminantes correctos.",
+  "referencias": [
+   {
+    "cita": "Connally HE, Thrall MA, Forney SD, Grauer GF, Hamar DW. Safety and efficacy of 4-methylpyrazole for treatment of suspected or confirmed ethylene glycol intoxication in dogs: 107 cases (1983-1995). J Am Vet Med Assoc. 1996;209(11):1880-1883",
+    "id": "PMID:8944802; DOI:10.2460/javma.1996.209.11.1880",
+    "verificado": "europepmc",
+    "uso": "ventana de tratamiento y pronóstico"
+   },
+   {
+    "cita": "Schweighauser A, Francey T. Ethylene glycol poisoning in three dogs: Importance of early diagnosis and role of hemodialysis as a treatment option. Schweiz Arch Tierheilkd. 2016;158(2):109-114",
+    "id": "PMID:27145686; DOI:10.17236/sat00051",
+    "verificado": "europepmc",
+    "uso": "fases clínicas"
+   },
+   {
+    "cita": "Adams WH, Toal RL, Breider MA. Ultrasonographic findings in dogs and cats with oxalate nephrosis attributed to ethylene glycol intoxication: 15 cases (1984-1988). J Am Vet Med Assoc. 1991;199(4):492-496",
+    "id": "PMID:1917665; DOI:10.2460/javma.1991.199.04.492",
+    "verificado": "europepmc",
+    "uso": "ecografía renal"
+   },
+   {
+    "cita": "Hopper K, Epstein SE. Falsely increased plasma lactate concentration due to ethylene glycol poisoning in 2 dogs. J Vet Emerg Crit Care. 2013;23(1):63-67",
+    "id": "PMID:23356706; DOI:10.1111/j.1476-4431.2012.00825.x",
+    "verificado": "europepmc",
+    "uso": "lactato falso"
+   },
+   {
+    "cita": "Connally HE, Thrall MA, Hamar DW. Safety and efficacy of high-dose fomepizole compared with ethanol as therapy for ethylene glycol intoxication in cats. J Vet Emerg Crit Care. 2010;20(2):191-206",
+    "id": "PMID:20487247; DOI:10.1111/j.1476-4431.2009.00492.x",
+    "verificado": "europepmc",
+    "uso": "gatos (ventana de tratamiento; solo se verificó la referencia)"
+   }
+  ],
+  "estado": "revisado"
+ },
+ {
+  "codigo": "GEN-TOX-491",
+  "nombre": "Intoxicación por lactonas macrocíclicas (ivermectina, doramectina)",
+  "J_nueva": "Ataxia, sin cifra publicada; midriasis con reflejo pupilar disminuido, sin cifra publicada; ceguera aguda (sin respuesta de amenaza), sin cifra publicada; temblores, sin cifra publicada; sialorrea, sin cifra publicada; depresión que progresa a estupor o coma, sin cifra publicada; bradicardia e hipoventilación en los graves, sin cifra publicada; perro de razas pastoras con mutación ABCB1 (Collie, Pastor australiano, Shetland) o cualquier perro o gato con sobredosis de producto para grandes animales",
+  "resena": "Perros, sobre todo razas con mutación ABCB1 (MDR1): Collie, Pastor australiano y Shetland (Hopper 2002; Wright 2011); también perros sin la mutación con dosis de 0.2–2.5 mg/kg (Merola 2009). Gatos expuestos por uso de pasta equina (Meekins 2015).",
+  "anamnesis": "Desparasitación con ivermectina o doramectina de uso en ganado o caballos (dosis no calculada), tratamiento de sarna demodécica, ingestión de pasta equina o de heces de caballo o ganado recién tratados; signos en horas tras la dosis oral (consulta a las 3 h en Hopper 2002; 12 h tras aplicación ótica en gatos, Meekins 2015) o hasta 2 días tras la inyección subcutánea (Hopper 2002).",
+  "presentacion": "Marcha tambaleante, temblores, sialorrea, no ve, decaimiento progresivo hasta no levantarse o estar en coma.",
+  "examen": "Midriasis con reflejo pupilar disminuido y ausencia de respuesta de amenaza; fondo de ojo con edema y pliegues retinianos (Kenny 2008); ataxia, temblores, hiperestesia; depresión, estupor o coma; bradicardia, hipotermia; hipoventilación que puede requerir ventilación mecánica (Hopper 2002).",
+  "discriminantes": "Raza pastora o antiparasitario de grandes animales en la anamnesis; ceguera aguda con midriasis; depresión progresiva con temblores.",
+  "diferenciales": "Intoxicación por marihuana: ataxia con hiperestesia e incontinencia urinaria, sin ceguera; Intoxicación por permetrina (gato): fasciculaciones y convulsiones con hipertermia; Desprendimiento de retina hipertensivo o SARDS: ceguera sin ataxia ni depresión; Encefalitis o moquillo: fiebre y curso de días; Intoxicación por organofosforados: miosis y sialorrea con bradicardia.",
+  "lab_imagen": "Hemograma y química generalmente normales; ivermectina en suero (confirmatoria); genotipo ABCB1 (MDR1); electrorretinografía disminuida (Kenny 2008; Meekins 2015).",
+  "lab_retirados_de_J": [],
+  "claves_motor": "atax, midr, ment, temb, sial, brad, hipot, hiperest, ojo, expt; toxt=ivm; conc=estupor/coma",
+  "sin_clave": [
+   "Ceguera aguda (sin respuesta de amenaza)",
+   "Raza con mutación ABCB1 (MDR1)",
+   "Hipoventilación (respiración superficial con hipercapnia)"
+  ],
+  "notas_motor": "Coincide con la literatura; falta un signo de ceguera aguda, que es el discriminante frente a marihuana y otros tóxicos con ataxia y midriasis, y una pregunta de raza ABCB1 (el motor tiene razamg para miastenia, pero no para MDR1).",
+  "referencias": [
+   {
+    "cita": "Merola V, Khan S, Gwaltney-Brant S. Ivermectin toxicosis in dogs: a retrospective study. J Am Anim Hosp Assoc. 2009;45(3):106-111",
+    "id": "PMID:19411645; DOI:10.5326/0450106",
+    "verificado": "europepmc",
+    "uso": "dosis tóxicas y susceptibilidad"
+   },
+   {
+    "cita": "Hopper K, Aldrich J, Haskins SC. Ivermectin toxicity in 17 collies. J Vet Intern Med. 2002;16(1):89-94",
+    "id": "PMID:11822811; DOI:10.1892/0891-6640(2002)016<0089:itic>2.3.co;2",
+    "verificado": "europepmc",
+    "uso": "curso clínico, coma y ventilación"
+   },
+   {
+    "cita": "Kenny PJ, Vernau KM, Puschner B, Maggs DJ. Retinopathy associated with ivermectin toxicosis in two dogs. J Am Vet Med Assoc. 2008;233(2):279-284",
+    "id": "PMID:18627233; DOI:10.2460/javma.233.2.279",
+    "verificado": "europepmc",
+    "uso": "ceguera y retinopatía"
+   },
+   {
+    "cita": "Meekins JM, Guess SC, Rankin AJ. Retinopathy associated with ivermectin toxicosis in five cats. J Am Vet Med Assoc. 2015;246(11):1238-1241",
+    "id": "PMID:25970221; DOI:10.2460/javma.246.11.1238",
+    "verificado": "europepmc",
+    "uso": "gatos"
+   },
+   {
+    "cita": "Wright HM, Chen AV, Talcott PA, Poppenga RH, Mealey KL. Intravenous fat emulsion as treatment for ivermectin toxicosis in three dogs homozygous for the ABCB1-1Δ gene mutation. J Vet Emerg Crit Care. 2011;21(6):666-672",
+    "id": "PMID:22316260; DOI:10.1111/j.1476-4431.2011.00687.x",
+    "verificado": "europepmc",
+    "uso": "razas ABCB1 y signos"
+   }
+  ],
+  "estado": "revisado"
+ },
+ {
+  "codigo": "GEN-TOX-492",
+  "nombre": "Intoxicación por marihuana (THC)",
+  "J_nueva": "Ataxia, frecuente (88 %; Binagia 2024); hiperestesia o sobresalto exagerado, frecuente (75 %); letargo, frecuente (63 %); goteo de orina o incontinencia, común (46 %); taquicardia, común (37 %); vómito, común (26 %); hipertermia, común (23 %); midriasis, sin cifra en la serie grande (6 de 15 perros; Lauinger 2022); bradicardia, sin cifra publicada; perro joven (mediana 1 año) que salió a la calle o a un parque",
+  "resena": "Perros jóvenes (mediana 1 año; 1 mes a 12 años) (Binagia 2024). Gatos con menos frecuencia (Brutlag & Hommerding 2018).",
+  "anamnesis": "Inicio agudo de signos neurológicos tras salir a la calle o a un lugar público (28 %); el propietario niega la exposición en 68 % (Binagia 2024); ingestión de comestibles con cannabis, colillas o heces humanas en parques (Lauinger 2022); signos 3–6 h después en esa serie.",
+  "presentacion": "Perro tambaleante que se sobresalta con el ruido o el tacto y gotea orina, decaído pero despertable.",
+  "examen": "Ataxia con hiperestesia (combinación en 70 %) y con incontinencia urinaria (36 %) (Binagia 2024); midriasis; constantes vitales a menudo normales, pero hipertermia (23 %), taquicardia (37 %) e hipertensión (61 % de los medidos) (Binagia 2024); bradicardia e hipotermia en ingestiones grandes; estupor en algunos.",
+  "discriminantes": "Ataxia con hiperestesia en un perro joven; goteo de orina; inicio agudo tras paseo, aunque el propietario niegue la exposición.",
+  "diferenciales": "Intoxicación por ivermectina: ceguera y depresión progresiva, raza pastora o antiparasitario; Intoxicación por etilenglicol: ataxia con poliuria y acceso a anticongelante, azotemia en días; Síndrome vestibular: inclinación de cabeza y nistagmo, sin hiperestesia; Intoxicación por benzodiacepinas u otros sedantes humanos: sin hiperestesia; Encefalitis: fiebre y curso de días.",
+  "lab_imagen": "Química casi normal; hiperpotasemia leve (51 %) e hipercalcemia ionizada leve (79 %) (Binagia 2024); la prueba humana de drogas en orina tiene baja sensibilidad en perros (Fitzgerald 2021).",
+  "lab_retirados_de_J": [],
+  "claves_motor": "atax, hiperest, incont, letar, ment, vom, midr, fieb, brad, expt; toxt=thc; pas=alto/salto",
+  "sin_clave": [
+   "Taquicardia",
+   "Propietario niega la exposición"
+  ],
+  "notas_motor": "k coincide con los signos más frecuentes. 'brad' (s 10) contradice la literatura reciente: la taquicardia fue más común (37 %; Binagia 2024); el motor no tiene signo de taquicardia. Falta 'letar' (63 %) y 'vom' (26 %).",
+  "referencias": [
+   {
+    "cita": "Binagia EM, Gregory EA, Yankin I. Clinical examination findings and electrolyte abnormalities of dogs with marijuana/tetrahydrocannabinol toxicity: 223 cases (January 2017-July 2021). J Am Vet Med Assoc. 2024;262(8):1047-1054",
+    "id": "PMID:38608656; DOI:10.2460/javma.24.02.0092",
+    "verificado": "europepmc",
+    "uso": "frecuencias de signos, constantes y electrolitos"
+   },
+   {
+    "cita": "Lauinger CA, Peacock R. Marijuana toxicosis in dogs in Melbourne, Australia, following suspected ingestion of human faeces: 15 cases (2011-2020). Aust Vet J. 2022;100(3):90-97",
+    "id": "PMID:34786688; DOI:10.1111/avj.13134",
+    "verificado": "europepmc",
+    "uso": "fuente (heces humanas) y midriasis"
+   },
+   {
+    "cita": "Brutlag A, Hommerding H. Toxicology of Marijuana, Synthetic Cannabinoids, and Cannabidiol in Dogs and Cats. Vet Clin North Am Small Anim Pract. 2018;48(6):1087-1102",
+    "id": "PMID:30342565; DOI:10.1016/j.cvsm.2018.07.008",
+    "verificado": "europepmc",
+    "uso": "revisión general y gatos"
+   },
+   {
+    "cita": "Fitzgerald AH, Zhang Y, Fritz S, et al. Detecting and quantifying marijuana metabolites in serum and urine of 19 dogs affected by marijuana toxicity. J Vet Diagn Invest. 2021;33(5):1002-1007",
+    "id": "PMID:34247555; PMCID:PMC8366259; DOI:10.1177/10406387211027227",
+    "verificado": "europepmc",
+    "uso": "prueba de orina"
+   }
+  ],
+  "estado": "revisado"
+ },
+ {
+  "codigo": "GEN-TOX-495",
+  "nombre": "Intoxicación por metaldehído",
+  "J_nueva": "Ataxia, frecuente (69 %; Dutil 2023); convulsiones, frecuente (65 %); sialorrea, frecuente (58 %); temblores y espasmos musculares, frecuente (58 %); hiperestesia, sin cifra publicada; vómito, sin cifra publicada; hipertermia, sin cifra publicada; taquicardia y taquipnea, sin cifra publicada; perro con acceso a cebo para caracoles; signos en la primera hora en la mitad de los casos",
+  "resena": "Sobre todo perros (cualquier edad y raza); gatos con menos frecuencia.",
+  "anamnesis": "Acceso a cebo para caracoles y babosas (gránulos o pellets, a menudo azul o verde) en jardín o cultivo, o envenenamiento intencional; signos a las 2.9 h de media, en 50 % dentro de la primera hora; más casos en verano o en época de uso del cebo (Bates 2012).",
+  "presentacion": "Temblores intensos, convulsiones, sialorrea y jadeo de inicio rápido («shake and bake»); signos en 77 % de los perros expuestos (Bates 2012).",
+  "examen": "Temblores y fasciculaciones continuos, hiperestesia, convulsiones; hipertermia secundaria a la actividad muscular; taquicardia, taquipnea; nistagmo; midriasis; olor a formaldehído o material azul-verde en el vómito.",
+  "discriminantes": "Cebo para caracoles en la anamnesis; temblores intensos con hipertermia; inicio dentro de la primera hora.",
+  "diferenciales": "Intoxicación por micotoxinas tremorgénicas: cuadro casi idéntico tras basura o comida con moho; Intoxicación por organofosforados: miosis, bradicardia y diarrea; Intoxicación por chocolate: agitación y taquicardia con menos convulsiones, ingesta de chocolate; Intoxicación por permetrina (gato): pipeta aplicada; Epilepsia o estatus epiléptico: crisis previas, sin temblor continuo entre crisis.",
+  "lab_imagen": "Acidosis metabólica; CK aumentada; hipoglucemia o hiperglucemia; aumento hepático tardío poco frecuente (4.6 %; Bates 2012); metaldehído en contenido gástrico, vómito o suero.",
+  "lab_retirados_de_J": [],
+  "claves_motor": "temb, fasc, conv, sial, atax, hiperest, vom, fieb, taqp, calor, expt; toxt=metald; exppos=cebo; temp=vhi",
+  "sin_clave": [
+   "Material azul o verde en el vómito",
+   "Taquicardia"
+  ],
+  "notas_motor": "Falta 'atax' (signo más frecuente, 69 %; Dutil 2023) en k y en s. 'calor' (exposición a calor o ejercicio) se usa como sustituto de hipertermia, lo que puede confundir con golpe de calor: es mejor temp=vhi, que ya suma.",
+  "referencias": [
+   {
+    "cita": "Dutil GF, Berny P. A prospective study on clinical signs, management, outcomes, and delayed neurologic sequelae due to metaldehyde poisoning in 26 dogs. Open Vet J. 2023;13(5):510-514",
+    "id": "PMID:37304610; PMCID:PMC10257464; DOI:10.5455/ovj.2023.v13.i5.2",
+    "verificado": "europepmc",
+    "uso": "frecuencias de signos"
+   },
+   {
+    "cita": "Bates NS, Sutton NM, Campbell A. Suspected metaldehyde slug bait poisoning in dogs: a retrospective analysis of cases reported to the Veterinary Poisons Information Service. Vet Rec. 2012;171(13):324",
+    "id": "PMID:22859414; DOI:10.1136/vr.100734",
+    "verificado": "europepmc",
+    "uso": "tiempo de inicio, signos y mortalidad"
+   }
+  ],
+  "estado": "revisado"
+ },
+ {
+  "codigo": "GEN-TOX-494",
+  "nombre": "Intoxicación por micotoxinas tremorgénicas",
+  "J_nueva": "Temblores generalizados de inicio agudo, frecuente (5 de 5 perros; Hart 2026); ataxia, sin cifra publicada (3 de 5 en esa serie); hiperestesia o hiperexcitabilidad a estímulos, sin cifra publicada; sialorrea, sin cifra publicada; taquipnea y taquicardia, sin cifra publicada; vómito, ocasional (1 de 5 según el propietario; Hart 2026); hipertermia secundaria y convulsiones en los graves, sin cifra publicada; perro que comió basura, compost, nueces o comida con moho en los 30 min a 2 h previos",
+  "resena": "Perros de cualquier edad (menos de 1 a 12 años en Hart 2026); los gatos rara vez se afectan por su conducta alimentaria.",
+  "anamnesis": "Ingestión de basura orgánica, compost, pan, nueces o frutas caídas con moho, o material desconocido en un paseo; inicio de temblores entre minutos y 2 h después (Hart 2026; Novotna 2023).",
+  "presentacion": "Temblores generalizados súbitos, inquietud, marcha inestable; a veces convulsiones.",
+  "examen": "Temblores generalizados, ataxia cerebelosa o vestibular, hiperexcitabilidad al ruido y al tacto, sialorrea, taquipnea, taquicardia; hipertermia secundaria; estrabismo o nistagmo en algunos (Hart 2026).",
+  "discriminantes": "Acceso a basura, compost o comida con moho; temblores generalizados de inicio agudo; restos de basura en el vómito.",
+  "diferenciales": "Intoxicación por metaldehído: cuadro casi idéntico con cebo para caracoles; Intoxicación por chocolate: agitación y taquicardia tras comer chocolate; Intoxicación por organofosforados: miosis, sialorrea, bradicardia y diarrea; Intoxicación por permetrina (gato): pipeta aplicada; Hipocalcemia puerperal (eclampsia): perra lactando, sin acceso a basura.",
+  "lab_imagen": "Química generalmente normal o con CK y lactato aumentados; penitrem A y otras micotoxinas en vómito o contenido gástrico por inmunoensayo o HPLC-MS/MS (confirmatorio, no disponible en urgencias) (Hart 2026).",
+  "lab_retirados_de_J": [],
+  "claves_motor": "temb, conv, atax, hiperest, sial, vom, fieb, taqp, vest, expt; basura=si; toxt=mico; temp=alto/vhi",
+  "sin_clave": [
+   "Restos de basura o comida con moho en el vómito",
+   "Taquicardia"
+  ],
+  "notas_motor": "k coincide (temb 25). Falta 'atax' e 'hiperest', que la literatura describe junto al temblor (Hart 2026). 'vom' en k con peso 10 está sobrevalorado: el vómito se reportó en 1 de 5 perros.",
+  "referencias": [
+   {
+    "cita": "Hart L, Rehagel C, Kuhn M, et al. Five cases of tremorgenic mycotoxicosis in dogs - clinical aspects and analytical methods. Vet Res Commun. 2026;50(5):517",
+    "id": "PMID:42579237; PMCID:PMC13461703; DOI:10.1007/s11259-026-11458-z",
+    "verificado": "europepmc",
+    "uso": "signos clínicos y confirmación analítica (texto completo leído)"
+   },
+   {
+    "cita": "Novotna T, Sitarova B, Hoskova Z, et al. Tremorgenic mycotoxin poisoning in a dog: A case report. Vet Med (Praha). 2023;68(12):483-489",
+    "id": "PMID:38303997; PMCID:PMC10828776; DOI:10.17221/82/2023-vetmed",
+    "verificado": "europepmc",
+    "uso": "compost como fuente"
+   }
+  ],
+  "estado": "revisado con poca evidencia"
+ },
+ {
+  "codigo": "GEN-TOX-472",
+  "nombre": "Intoxicación por paracetamol",
+  "J_nueva": "Gato: mucosas o sangre color marrón (chocolate), sin cifra publicada; cianosis, sin cifra publicada; dificultad respiratoria o taquipnea, sin cifra publicada; edema de la cara y de las patas, sin cifra publicada; depresión y debilidad, sin cifra publicada. Perro: vómito, sin cifra publicada; dolor abdominal, sin cifra publicada; ictericia a las 24–72 h, sin cifra publicada. Gato de cualquier edad al que se le dio paracetamol (el gato es extremadamente sensible); perro con ingestión accidental de dosis altas",
+  "resena": "Gatos de cualquier edad: muy sensibles (bastan dosis muy bajas); los machos podrían ser más susceptibles (estudio experimental; Rumbeiha 1995). Perros con ingestión de dosis altas; es el segundo fármaco más frecuente en intoxicaciones medicamentosas de perros en una serie canadiense (29 de 223; Kennedy 2025).",
+  "anamnesis": "El propietario le dio paracetamol (acetaminofén) para el dolor o la fiebre, o el animal ingirió tabletas; productos combinados para gripe; tiempo desde la administración (signos en el gato en pocas horas).",
+  "presentacion": "Gato: encías color café o azuladas, respiración con dificultad, cara y patas hinchadas, decaimiento. Perro: vómito y decaimiento; ictericia en días.",
+  "examen": "Gato: mucosas marrón o cianóticas con SpO2 engañosa, taquipnea, taquicardia, edema facial y de extremidades, hipotermia, depresión; sangre color chocolate. Perro: dolor abdominal craneal, ictericia, signos de insuficiencia hepática; metahemoglobinemia también posible con dosis muy altas.",
+  "discriminantes": "Mucosas color marrón (metahemoglobinemia) en un gato; edema facial y de las patas; administración de paracetamol por el propietario.",
+  "diferenciales": "Asma felina o edema pulmonar: dificultad respiratoria con mucosas cianóticas, no marrón, y crepitaciones o sibilancias; Intoxicación por cebolla o ajo: anemia por cuerpos de Heinz sin metahemoglobinemia marcada y con curso de días; Reacción alérgica o picadura de himenópteros: edema facial con urticaria, mucosas rosadas; Hepatopatía aguda por otras causas (leptospirosis, xilitol): ictericia sin metahemoglobinemia; Intoxicación por nitritos o benzocaína: metahemoglobinemia con otra exposición.",
+  "lab_imagen": "Metahemoglobinemia (sangre marrón en papel, metahemoglobina medida); cuerpos de Heinz y anemia hemolítica en gatos; ALT, bilirrubina y ácidos biliares elevados y coagulopatía por necrosis hepática en perros (Villar 1998); hemoglobinuria.",
+  "lab_retirados_de_J": [],
+  "claves_motor": "methb, cian, disn, taqp, urtic, icter, vom, dabd, ment, hipot, expt; toxt=paracet; exppos=med; especie=f; muc=marron",
+  "sin_clave": [
+   "Edema de las patas (manos) en el gato",
+   "SpO2 baja que no corrige con oxígeno"
+  ],
+  "notas_motor": "Coincide (methb 40, cian 20). 'urtic' (urticaria o edema facial) sirve para el edema facial, pero arrastra puntaje de reacción alérgica. En el perro el discriminante es hepático (icter, hep_lab=alta), que no está en las reglas.",
+  "referencias": [
+   {
+    "cita": "Villar D, Buck WB, Gonzalez JM. Ibuprofen, aspirin and acetaminophen toxicosis and treatment in dogs and cats. Vet Hum Toxicol. 1998;40(3):156-162",
+    "id": "PMID:9610496",
+    "verificado": "europepmc",
+    "uso": "órganos diana en perro (hígado) y gato (eritrocitos)"
+   },
+   {
+    "cita": "Rumbeiha WK, Lin YS, Oehme FW. Comparison of N-acetylcysteine and methylene blue, alone or in combination, for treatment of acetaminophen toxicosis in cats. Am J Vet Res. 1995;56(11):1529-1533",
+    "id": "PMID:8585668",
+    "verificado": "europepmc",
+    "uso": "metahemoglobinemia e insuficiencia hepática en gatos (experimental)"
+   },
+   {
+    "cita": "Kennedy J, Chicoine A, Loewen J, Parker S, Cowan V. Pharmaceutical exposure and toxicosis in dogs: A retrospective study of 223 cases from a Canadian veterinary teaching hospital (2018 to 2023). Can Vet J. 2025;66(11):1218-1229",
+    "id": "PMID:41142969; PMCID:PMC12548679",
+    "verificado": "europepmc",
+    "uso": "frecuencia en perros"
+   },
+   {
+    "cita": "Khan SA. Differential Diagnosis of Common Acute Toxicologic Versus Nontoxicologic Illness. Vet Clin North Am Small Anim Pract. 2018;48(6):1069-1079",
+    "id": "PMID:30342563; PMCID:PMC7132477; DOI:10.1016/j.cvsm.2018.07.003",
+    "verificado": "europepmc",
+    "uso": "diferenciales tóxicos frente a no tóxicos"
+   }
+  ],
+  "estado": "revisado con poca evidencia"
+ },
+ {
+  "codigo": "GEN-TOX-473",
+  "nombre": "Intoxicación por permetrina en gatos",
+  "J_nueva": "Temblores o fasciculaciones musculares, frecuente (86 %; Boland 2010); sacudidas o espasmos (twitching), común (41 %); hiperestesia, común (41 %); convulsiones, común (33 %); fiebre, común (29 %); sialorrea, común (24 %); ataxia, común (24 %); midriasis, ocasional (19 %); ceguera transitoria, ocasional (12 %); gato al que se le aplicó una pipeta o producto antipulgas para perros",
+  "resena": "Solo gatos (por deficiencia de glucuronidación); cualquier edad; los gatitos tienen peor pronóstico (Dymond 2008). Más casos en verano (Boland 2010).",
+  "anamnesis": "Aplicación de pipeta (spot-on) o producto antipulgas de perro con permetrina al gato, o contacto estrecho con un perro recién tratado; signos en horas; 96.9 % de los expuestos tuvo signos (Sutton 2007).",
+  "presentacion": "Gato con temblores, sacudidas y convulsiones horas después de aplicar la pipeta.",
+  "examen": "Fasciculaciones y temblores generalizados, hiperestesia, convulsiones; hipertermia por actividad muscular o hipotermia como complicación (29 %; Boland 2010); midriasis; sialorrea; producto en la piel de la nuca.",
+  "discriminantes": "Pipeta o producto de perro aplicado al gato; fasciculaciones con hiperestesia; ausencia de miosis.",
+  "diferenciales": "Intoxicación por organofosforados: miosis, sialorrea abundante y bradicardia; Intoxicación por ivermectina: depresión progresiva y ceguera, sin fasciculaciones intensas; Hipoglucemia: glucemia < 60 mg/dL, sin pipeta; Encefalopatía hepática (shunt): gato joven con signos tras comer y sialorrea; Epilepsia: crisis sin temblor continuo entre ellas.",
+  "lab_imagen": "Sin pruebas confirmatorias rutinarias; alteraciones electrolíticas (26 %), hipoproteinemia (12 %) y neumonía por aspiración (12 %) como complicaciones (Boland 2010); CK aumentada.",
+  "lab_retirados_de_J": [],
+  "claves_motor": "temb, fasc, conv, hiperest, fieb, sial, atax, midr, hipot, expt; toxt=perm; especie=f",
+  "sin_clave": [
+   "Producto antipulgas visible en la nuca",
+   "Ceguera transitoria"
+  ],
+  "notas_motor": "Coincide (temb y fasc 25). Falta 'hiperest' (41 %) y 'fieb' (29 %) en s.",
+  "referencias": [
+   {
+    "cita": "Boland LA, Angles JM. Feline permethrin toxicity: retrospective study of 42 cases. J Feline Med Surg. 2010;12(2):61-71",
+    "id": "PMID:19897392; PMCID:PMC10911430; DOI:10.1016/j.jfms.2009.09.018",
+    "verificado": "europepmc",
+    "uso": "frecuencias de signos y complicaciones"
+   },
+   {
+    "cita": "Sutton NM, Bates N, Campbell A. Clinical effects and outcome of feline permethrin spot-on poisonings reported to the Veterinary Poisons Information Service (VPIS), London. J Feline Med Surg. 2007;9(4):335-339",
+    "id": "PMID:17627861; PMCID:PMC10822630; DOI:10.1016/j.jfms.2007.05.003",
+    "verificado": "europepmc",
+    "uso": "proporción sintomática y mortalidad"
+   },
+   {
+    "cita": "Dymond NL, Swift IM. Permethrin toxicity in cats: a retrospective study of 20 cases. Aust Vet J. 2008;86(6):219-223",
+    "id": "PMID:18498556; DOI:10.1111/j.1751-0813.2008.00298.x",
+    "verificado": "europepmc",
+    "uso": "signos característicos y pronóstico en gatitos"
+   }
+  ],
+  "estado": "revisado"
+ },
+ {
+  "codigo": "GEN-TOX-196",
+  "nombre": "Intoxicación por Rodenticidas",
+  "J_nueva": "Letargo, frecuente (86 % de los perros con signos; Paulin 2024); dificultad respiratoria, frecuente (55 %; hemotórax o hemorragia pulmonar); hemorragia externa visible, común (44 %); hemorragia en piel o mucosas (petequias, equimosis, hematomas), frecuente (73 %; Stroope 2022); mucosas pálidas, sin cifra publicada; tos o hemoptisis, sin cifra publicada; sangrado oral (13 %), nasal (11 %) o urinario (7 %), ocasional (Stroope 2022); cojera por hemartrosis, sin cifra publicada; perro que tuvo acceso a veneno para ratas 3–7 días antes",
+  "resena": "Sobre todo perros (los positivos pesaron menos; Waddell 2013); gatos con menos frecuencia. Cualquier edad.",
+  "anamnesis": "Acceso a raticida (bromadiolona y otros de segunda generación en 92 %; Paulin 2024) o a roedores envenenados; ingestión vista o restos de cebo en el vómito; los signos aparecen 3–7 días después de la ingestión; solo 30 % de las intoxicaciones tuvo signos (Paulin 2024).",
+  "presentacion": "Decaimiento, dificultad respiratoria, sangrado visible, hematomas o cojera, días después de la exposición.",
+  "examen": "Mucosas pálidas, taquicardia y taquipnea; silencio ventral por hemotórax (sitio de hemorragia más común: 37–43 %; Stroope 2022; Paulin 2024); crepitaciones por hemorragia pulmonar; hematomas, equimosis, epistaxis, sangrado gingival; distensión abdominal (hemoabdomen 24 %); ruidos cardíacos apagados (hemopericardio 13 %) (Stroope 2022); hemartrosis.",
+  "discriminantes": "Acceso a raticida; sangrado en varios sitios o en cavidades (hemotórax) sin trauma; tiempos de coagulación muy prolongados con plaquetas suficientes para no explicar el sangrado.",
+  "diferenciales": "Trombocitopenia inmunomediada o ehrlichiosis: petequias y equimosis con trombocitopenia marcada y TP normal, garrapatas; Hemoabdomen por neoplasia esplénica: perro geriátrico, sangrado abdominal único; Trauma: anamnesis de atropello y lesiones externas; Envenenamiento por vipéridos: sangrado con edema local y herida; Coagulación intravascular diseminada: enfermedad grave subyacente.",
+  "lab_imagen": "TP prolongado primero (factor VII), luego TTPa; trombocitopenia moderada por consumo en 24 % (Paulin 2024); anemia y proteínas bajas; derrame pleural, pericárdico o abdominal en ecografía T-FAST o radiografía; positivo en cribado de rodenticida (Waddell 2013).",
+  "lab_retirados_de_J": [],
+  "claves_motor": "petq, hemext, epist, pali, disn, taqp, tos, letar, hemu, dist, cojera, expt; toxt=rod; exppos=cebo; ausc=sv/apag; tfast=pleural/peric; secr=sang; vomtipo=sangre",
+  "sin_clave": [
+   "Hematomas o equimosis extensas",
+   "Hemartrosis (articulación inflamada sin trauma)"
+  ],
+  "notas_motor": "Falta 'letar' (86 % de los sintomáticos; Paulin 2024) y 'taqp'; 'disn' y ausc=sv coinciden con el hemotórax, que es el sitio más frecuente. Conviene premiar tfast=pleural.",
+  "referencias": [
+   {
+    "cita": "Paulin MV, Bray S, Laudhittirut T, et al. Anticoagulant rodenticide toxicity in dogs: A retrospective study of 349 confirmed cases in Saskatchewan. Can Vet J. 2024;65(5):496-503",
+    "id": "PMID:38694735; PMCID:PMC11017940",
+    "verificado": "europepmc",
+    "uso": "frecuencias de signos y sitios de hemorragia"
+   },
+   {
+    "cita": "Stroope S, Walton R, Mochel JP, Yuan L, Enders B. Retrospective Evaluation of Clinical Bleeding in Dogs With Anticoagulant Rodenticide Toxicity-A Multi-Center Evaluation of 62 Cases (2010-2020). Front Vet Sci. 2022;9:879179",
+    "id": "PMID:35677932; PMCID:PMC9168750; DOI:10.3389/fvets.2022.879179",
+    "verificado": "europepmc",
+    "uso": "sitios de hemorragia"
+   },
+   {
+    "cita": "Waddell LS, Poppenga RH, Drobatz KJ. Anticoagulant rodenticide screening in dogs: 123 cases (1996-2003). J Am Vet Med Assoc. 2013;242(4):516-521",
+    "id": "PMID:23363284; DOI:10.2460/javma.242.4.516",
+    "verificado": "europepmc",
+    "uso": "diferenciales con cribado negativo"
+   }
+  ],
+  "estado": "revisado"
+ },
+ {
+  "codigo": "GEN-TOX-476",
+  "nombre": "Intoxicación por sapo",
+  "J_nueva": "Sialorrea, frecuente (78 %; Reeves 2004); encías rojas (mucosas orales hiperémicas) o se manotea la boca, frecuente (63 %); convulsiones, común (31 %); otros signos neurológicos (ataxia, nistagmo, desorientación, estupor), frecuente (signo más común; Roberts 2000, sin porcentaje); decúbito o colapso, sin cifra publicada; respiración rápida, sin cifra publicada; vómito, sin cifra publicada; arritmias (taquicardia o bradicardia sinusal), sin cifra publicada; perro de raza pequeña (76 %; terriers) que mordió un sapo en el patio de noche en época lluviosa",
+  "resena": "Perros, sobre todo de raza pequeña (76 %), con predominio de Jack Russell, Silky y Fox terrier (Reeves 2004); los de menor peso requieren más hospitalización (Roberts 2000). Gatos raramente.",
+  "anamnesis": "Mordió o lamió un sapo (Rhinella marina) en el patio o jardín, de noche, sobre todo en la estación lluviosa o cálida (Roberts 2000; Reeves 2004); exposición presenciada en 54 de 94 casos (Roberts 2000); inicio en minutos.",
+  "presentacion": "Babeo profuso, encías muy rojas, se pasa las patas por la boca, inquietud o convulsiones.",
+  "examen": "Mucosas orales hiperémicas (rojo ladrillo), sialorrea espumosa; signos neurológicos (ataxia, nistagmo, estupor, convulsiones); taquipnea; taquicardia o bradicardia y arritmia sinusal en el ECG (Roberts 2000); hipertermia por convulsiones; midriasis.",
+  "discriminantes": "Encías rojas con sialorrea profusa y manoteo de la boca; contacto con sapo de noche en época lluviosa; perro pequeño.",
+  "diferenciales": "Intoxicación por organofosforados: miosis, fasciculaciones y bradicardia, sin encías rojas; Cuerpo extraño oral o quemadura por cáusticos: sialorrea con lesión visible en la boca; Picadura de himenópteros en la boca: edema facial o lingual y urticaria; Epilepsia: crisis sin sialorrea previa ni mucosas rojas; Intoxicación por metaldehído: temblores con hipertermia tras cebo.",
+  "lab_imagen": "ECG: arritmia sinusal, taquicardia o bradicardia sinusal, a veces arritmias ventriculares (Roberts 2000); hiperpotasemia posible; glucosa.",
+  "lab_retirados_de_J": [],
+  "claves_motor": "sial, bocaroja, conv, atax, ment, vest, arrit, brad, taqp, vom, midr, colap, expt; venanim=sapo; toxt=sapo; exppos=sapo",
+  "sin_clave": [
+   "Taquicardia"
+  ],
+  "notas_motor": "Coincide (sial 20, bocaroja 25). 'picad' en k (mordedura de animal venenoso) es discutible: el perro muerde el sapo, no al revés; se mantiene porque el motor agrupa la exposición en venanim. Faltan en s los signos neurológicos no convulsivos (ataxia, estupor), que Roberts 2000 describe como los más comunes.",
+  "referencias": [
+   {
+    "cita": "Reeves MP. A retrospective report of 90 dogs with suspected cane toad (Bufo marinus) toxicity. Aust Vet J. 2004;82(10):608-611",
+    "id": "PMID:15887382; DOI:10.1111/j.1751-0813.2004.tb12598.x",
+    "verificado": "europepmc",
+    "uso": "frecuencias de signos y razas"
+   },
+   {
+    "cita": "Roberts BK, Aronsohn MG, Moses BL, et al. Bufo marinus intoxication in dogs: 94 cases (1997-1998). J Am Vet Med Assoc. 2000;216(12):1941-1944",
+    "id": "PMID:10863593; DOI:10.2460/javma.2000.216.1941",
+    "verificado": "europepmc",
+    "uso": "signos, ECG y estacionalidad"
+   }
+  ],
+  "estado": "revisado"
+ },
+ {
+  "codigo": "GEN-TOX-475",
+  "nombre": "Intoxicación por uvas o pasas",
+  "J_nueva": "Vómito, frecuente (100 % de 43 perros con azotemia; Eubig 2005); letargo, anorexia y diarrea, comunes (sin porcentaje en el resumen); dolor abdominal, sin cifra publicada; orina poco o nada, sin cifra publicada (asociada a mal pronóstico); ataxia o debilidad, sin cifra publicada (mal pronóstico); restos de uvas o pasas en el vómito; perro de cualquier raza; la dosis tóxica es impredecible",
+  "resena": "Perros de cualquier edad y raza, sin relación clara con la dosis. En gatos la toxicidad no está establecida (Shaw & Zoltowska 2026, sin resumen).",
+  "anamnesis": "Ingestión de uvas, pasas, pan o galletas con pasas; también tamarindo o crémor tártaro (ácido tartárico propuesto como tóxico; Wegenast 2022); tiempo desde la ingestión; vómito en las primeras horas.",
+  "presentacion": "Vómito en las primeras 24 h; luego decaimiento, anorexia y, en los graves, disminución de la orina.",
+  "examen": "Deshidratación, dolor abdominal o renal, aliento urémico y úlceras orales tardías; vejiga pequeña en la oliguria o anuria; ataxia o debilidad en los graves.",
+  "discriminantes": "Ingestión de uvas, pasas o tamarindo; vómito temprano seguido de oliguria; restos en el vómito.",
+  "diferenciales": "Intoxicación por etilenglicol: ataxia de «ebrio» temprana, cristales de oxalato; Intoxicación por AINE: hematemesis o melena con azotemia; Leptospirosis: fiebre, ictericia y exposición a agua o roedores; Gastroenteritis por indiscreción alimentaria: vómito sin azotemia; Intoxicación por lirios (gato): especie y planta diferentes.",
+  "lab_imagen": "Azotemia en 24–72 h; producto calcio × fósforo alto (95 %), hiperfosfatemia (90 %) e hipercalcemia (62 %) en los evaluados; el calcio muy alto es de mal pronóstico (Eubig 2005); isostenuria, glucosuria, cilindros; necrosis tubular proximal (Morrow 2005).",
+  "lab_retirados_de_J": [],
+  "claves_motor": "vom, anor, letar, diar, dabd, olig, alurem, atax, expt; toxt=uva; crea=l/m/s; orina=dis/aus",
+  "sin_clave": [
+   "Restos de uvas o pasas en el vómito"
+  ],
+  "notas_motor": "Falta 'letar' y 'anor' en s; 'olig' en k aparece tarde (24–72 h) y se asocia a mal pronóstico. El motor no tiene tamarindo ni crémor tártaro en toxt.",
+  "referencias": [
+   {
+    "cita": "Eubig PA, Brady MS, Gwaltney-Brant SM, et al. Acute renal failure in dogs after the ingestion of grapes or raisins: a retrospective evaluation of 43 dogs (1992-2002). J Vet Intern Med. 2005;19(5):663-674",
+    "id": "PMID:16231710; DOI:10.1111/j.1939-1676.2005.tb02744.x",
+    "verificado": "europepmc",
+    "uso": "signos, laboratorio y pronóstico"
+   },
+   {
+    "cita": "Morrow CM, Valli VE, Volmer PA, Eubig PA. Canine renal pathology associated with grape or raisin ingestion: 10 cases. J Vet Diagn Invest. 2005;17(3):223-231",
+    "id": "PMID:15945377; DOI:10.1177/104063870501700302",
+    "verificado": "europepmc",
+    "uso": "lesión tubular"
+   },
+   {
+    "cita": "Wegenast CA, Meadows ID, Anderson RE, et al. Acute kidney injury in dogs following ingestion of cream of tartar and tamarinds and the connection to tartaric acid as the proposed toxic principle in grapes and raisins. J Vet Emerg Crit Care. 2022;32(6):812-816",
+    "id": "PMID:35869755; DOI:10.1111/vec.13234",
+    "verificado": "europepmc",
+    "uso": "ácido tartárico y tamarindo"
+   },
+   {
+    "cita": "Shaw A, Zoltowska A. Are fresh or dried Vitis vinifera fruit (grapes or raisins) toxic to cats when ingested? Vet Rec. 2026;199(5):220-221",
+    "id": "PMID:42695549; PMCID:PMC13543696; DOI:10.1002/vetr.71140",
+    "verificado": "europepmc",
+    "uso": "gatos (solo se verificó la referencia)"
+   }
+  ],
+  "estado": "revisado"
+ },
+ {
+  "codigo": "GEN-TOX-474",
+  "nombre": "Intoxicación por xilitol",
+  "J_nueva": "Vómito, frecuente entre los sintomáticos (25 de 39; DuHadway 2015); letargo o debilidad, común (12 de 39); ataxia, temblores o convulsiones por hipoglucemia, sin cifra publicada; colapso, sin cifra publicada; ictericia y sangrado en la insuficiencia hepática (rara), sin cifra publicada; solo 20 % de los perros tiene signos al llegar; perro que comió chicle, dulces o mantequilla de maní sin azúcar",
+  "resena": "Perros de cualquier edad y raza. En gatos no se ha descrito el mismo efecto.",
+  "anamnesis": "Ingestión de chicles, caramelos, mantequilla de maní, productos horneados o medicamentos «sin azúcar» con xilitol; dosis estimada (mediana 0.32 g/kg; DuHadway 2015); tiempo desde la ingestión (mediana 93 min hasta los signos); haber tenido signos antes de llegar y no haber recibido inducción del vómito se asocian a hepatopatía (Lovell 2025).",
+  "presentacion": "Vómito y decaimiento en las primeras horas; debilidad, temblores o convulsiones por hipoglucemia; muchos llegan asintomáticos (80 %; DuHadway 2015).",
+  "examen": "Debilidad, ataxia, mentación deprimida, temblores o convulsiones; mucosas normales al inicio; en la forma hepática (12–72 h), ictericia, petequias o sangrado y dolor abdominal craneal.",
+  "discriminantes": "Ingestión de producto «sin azúcar» con xilitol; hipoglucemia en un perro previamente sano; vómito temprano.",
+  "diferenciales": "Insulinoma: perro mayor con debilidad episódica e hipoglucemia sin exposición; Hipoglucemia juvenil o sepsis: cachorro toy o animal febril; Intoxicación por chocolate: agitación y taquicardia, sin hipoglucemia; Sobredosis de insulina o sulfonilureas: diabético en tratamiento o medicamentos humanos al alcance; Hepatopatía aguda por otras causas (leptospirosis, paracetamol): ictericia sin hipoglucemia temprana.",
+  "lab_imagen": "Hipoglucemia (≤ 60 mg/dL) en 30 de 192 perros, y la glucemia baja después de la consulta en la mayoría (DuHadway 2015); hipopotasemia, asociada a hepatopatía (Lovell 2025); ALT o bilirrubina elevadas (hepatopatía en 49.5 % de 95 perros; Lovell 2025); hipofosfatemia; coagulopatía en la insuficiencia hepática.",
+  "lab_retirados_de_J": [],
+  "claves_motor": "vom, letar, ment, atax, temb, conv, colap, icter, petq, expt; toxt=xil; gluc=lo; nak=hipok; hep_lab=alta",
+  "sin_clave": [
+   "Producto «sin azúcar» en la anamnesis"
+  ],
+  "notas_motor": "Falta 'letar' (segundo signo más común) y 'atax'. gluc=lo (+20) es el discriminante correcto; conviene una regla con nak=hipok y hep_lab=alta para la forma hepática.",
+  "referencias": [
+   {
+    "cita": "DuHadway MR, Sharp CR, Meyers KE, Koenigshof AM. Retrospective evaluation of xylitol ingestion in dogs: 192 cases (2007-2012). J Vet Emerg Crit Care. 2015;25(5):646-654",
+    "id": "PMID:26220654; DOI:10.1111/vec.12350",
+    "verificado": "europepmc",
+    "uso": "signos, glucemia y dosis"
+   },
+   {
+    "cita": "Lovell T, Peterson K, Kundu D, Mochel JP, Walton RAL. Retrospective Evaluation of the Incidence and Risk Factors Associated With the Development of a Hepatopathy in Xylitol Ingestion: 95 Dogs (2018-2022). J Vet Emerg Crit Care. 2025;35(5):571-576",
+    "id": "PMID:41056358; DOI:10.1111/vec.70041",
+    "verificado": "europepmc",
+    "uso": "hepatopatía e hipopotasemia"
+   }
+  ],
+  "estado": "revisado"
+ },
+ {
+  "codigo": "GEN-TOX-521",
+  "nombre": "Picaduras de Himenópteros",
+  "J_nueva": "Edema, dolor y eritema en el sitio de la picadura (cara 39 %, pata 28 %, boca 21 %; Chapman 2024); signos solo en la piel (edema, urticaria, eritema), común (48 %); piel más signos digestivos o respiratorios (vómito, diarrea, disnea), común (41 %); signos cardiovasculares o neurológicos (colapso, debilidad, choque), ocasional (11 %); orina oscura (pigmenturia por hemólisis o rabdomiólisis) tras picaduras múltiples, sin cifra publicada; perro joven (mediana 1.7 años) y pequeño (mediana 9.9 kg), picado en un paseo en la estación cálida",
+  "resena": "Sobre todo perros; mediana 1.7 años y 9.85 kg; 80 % de raza pura (bulldog francés, dachshund, labrador, yorkshire); los menores de 2 años, menores de 10 kg, de raza pura o picados en la boca tienen más riesgo de reacción sistémica grave (Chapman 2024). Gatos con menos frecuencia (sin cifra publicada).",
+  "anamnesis": "Picadura vista o enjambre (abejas, avispas u hormigas); en paseo (85 %), estación cálida (69 % en verano); abejas en 69 % de los identificados (Chapman 2024); número de picaduras: con enjambre (abejas africanizadas en la región) aumenta el riesgo de hemólisis, rabdomiólisis y lesión renal en 24–72 h (Nagy 2024; Lee 2025); picaduras previas (más de 40 % con reacción local desarrolló reacción sistémica en una nueva picadura; Chapman 2024).",
+  "presentacion": "Cara, hocico o pata hinchados de forma súbita, ronchas, se rasca; vómito, diarrea o dificultad respiratoria; colapso en la anafilaxia; orina oscura días después de picaduras múltiples.",
+  "examen": "Edema facial, periorbitario o auricular (Nagy 2024), urticaria, eritema; aguijones en la piel; taquicardia, hipotensión, mucosas pálidas y TLLC prolongado en la anafilaxia; estridor si hay edema de la vía aérea; dolor abdominal; mucosas ictéricas o pálidas y pigmenturia en la envenenación masiva.",
+  "discriminantes": "Picadura o insectos vistos; edema facial súbito con urticaria; muchas picaduras (enjambre) para el riesgo de hemólisis y lesión renal.",
+  "diferenciales": "Mordedura de vipérido: edema doloroso con punciones y coagulopatía, sin urticaria; Reacción alérgica a vacunas o fármacos: antecedente de vacunación o fármaco en horas; Celulitis o absceso facial (raíz dental): curso de días y fiebre; Intoxicación por sapo: sialorrea y encías rojas, sin edema; Anemia hemolítica inmunomediada: hemólisis sin picaduras recientes.",
+  "lab_imagen": "Edema de la pared de la vesícula biliar en 28 % de los ecografiados y ALT elevada en 50 % de los analizados (Chapman 2024); en la envenenación masiva: hemólisis (esferocitos), CK elevada, mioglobinuria o hemoglobinuria, azotemia y coagulopatía (Lee 2025); hemólisis posible incluso tras una sola picadura de avispa (Yokota 2026).",
+  "lab_retirados_de_J": [],
+  "claves_motor": "picad, edloc, urtic, hinch, prur, vom, diar, disn, colap, tlc, hemu, icter; venanim=abeja; vennum=mult; vensitio=cara; perf=hipo",
+  "sin_clave": [
+   "Aguijones visibles en la piel",
+   "Pigmenturia (orina roja u oscura)",
+   "Edema de la vía aérea con estridor"
+  ],
+  "notas_motor": "Coincide (picad, urtic, edloc, hinch). Falta 'vom' y 'diar' con peso suficiente (41 % con signos digestivos o respiratorios; Chapman 2024) y el antecedente de picadura previa como factor de riesgo.",
+  "referencias": [
+   {
+    "cita": "Chapman E, West EA, Kosnik M, et al. Natural History and Risk Factors of Hymenoptera Venom Allergy in Dogs. Animals (Basel). 2024;14(22):3220",
+    "id": "PMID:39595273; PMCID:PMC11591281; DOI:10.3390/ani14223220",
+    "verificado": "europepmc",
+    "uso": "reseña, localización y grados de reacción (texto completo leído)"
+   },
+   {
+    "cita": "Nagy AL, Ardelean S, Chapuis RJJ, et al. Zootoxins and Domestic Animals: A European View. Toxins (Basel). 2024;16(1):48",
+    "id": "PMID:38251264; PMCID:PMC10818608; DOI:10.3390/toxins16010048",
+    "verificado": "europepmc",
+    "uso": "signos locales y dosis por picaduras múltiples"
+   },
+   {
+    "cita": "Lee JM, Lee SK, Lee ST. Case Report: Multi organ dysfunction in a dog following massive paper wasp (Polistes rothneyi) envenomation. Front Vet Sci. 2025;12:1558937",
+    "id": "PMID:40134764; PMCID:PMC11933012; DOI:10.3389/fvets.2025.1558937",
+    "verificado": "europepmc",
+    "uso": "envenenación masiva (reporte de caso)"
+   },
+   {
+    "cita": "Yokota S, Taira H, Ikezawa H, Ishii S, Yuki M. Mastoparan as a Potential Cause of Hemolytic Anemia Due to a Suspected Single Wasp Sting in a Dog. J Vet Emerg Crit Care. 2026;36(1):132-137",
+    "id": "PMID:41582904; DOI:10.1111/vec.70091",
+    "verificado": "europepmc",
+    "uso": "hemólisis tras una picadura"
+   }
+  ],
+  "estado": "revisado"
+ }
+]
