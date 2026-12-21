@@ -11,3 +11,4 @@ tests/fixtures/anterior.html
 tests/fixtures/base_git.html
 catalogo/informe_revision.md
 !.env.exportacion.ejemplo
+__pycache__/
