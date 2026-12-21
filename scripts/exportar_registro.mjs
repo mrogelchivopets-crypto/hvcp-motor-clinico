@@ -1,6 +1,10 @@
 // Exporta el registro del hospital a una carpeta (OneDrive) sin intervención:
-//   Registro_Motor_Clinico_HVCP.xlsx        → el Excel vigente (mismas hojas que «Exportar a Excel» del panel)
-//   historico/Registro_..._AAAA-MM-DD.xlsx  → copia del día (queda la última versión de cada día)
+//   Registro_Motor_Clinico_HVCP.xlsx        → el Excel del MES EN CURSO (mismas hojas que «Exportar a Excel» del panel)
+//   meses/Registro_..._AAAA-MM.xlsx         → un Excel por mes (fecha del caso, hora de El Salvador); se rehacen en cada
+//                                             exportación porque un caso de fin de mes puede cerrarse al mes siguiente
+//   historico/Registro_..._AAAA-MM-DD.xlsx  → copia del día del Excel del mes en curso (queda la última versión de cada día)
+// Desde el 21/12/2026 el Excel se divide por meses: el libro con todo el registro superó los ~7 MB que la tarea en la nube
+// puede subir a OneDrive. El registro completo sigue en datos/registro.json.
 //   datos/registro.json                     → casos, cierres, sesiones y perfiles de médico en bruto, para el análisis diario
 //   exportacion.log                         → una línea por ejecución
 //   Tablero_Motor_Clinico.html y Reportes/tablero/casos.json → el tablero, regenerado en cada exportación
@@ -112,14 +116,22 @@ async function exportar(cfg) {
       await regCargar();
       if (REG.err) return { error: REG.err };
       await cargarXLSX();
-      const wb = regLibro("Todo el registro");
-      const b64 = XLSX.write(wb, { bookType: "xlsx", type: "base64" });
+      // Un libro por mes: regLibro usa REG.casos (y REG.cierres, que queda completo), igual que el filtro del panel.
+      const mesDe = (f) => new Intl.DateTimeFormat("en-CA", { timeZone: "America/El_Salvador", year: "numeric", month: "2-digit" }).format(new Date(f));
+      const porMes = new Map();
+      for (const c of REG.casos) { const m = mesDe(c.f); if (!porMes.has(m)) porMes.set(m, []); porMes.get(m).push(c); }
+      const todos = REG.casos, meses = {};
+      for (const [m, cs] of [...porMes.entries()].sort()) {
+        REG.casos = cs;
+        meses[m] = XLSX.write(regLibro("Mes " + m), { bookType: "xlsx", type: "base64", compression: true });
+      }
+      REG.casos = todos;
       const datos = { generado: new Date().toISOString(), version_motor: MOTOR_VER, casos: REG.todos,
         cierres: Object.fromEntries(REG.cierresTodos || new Map()), sesiones: REG.ses || [],
         // Perfiles de médico (también sin casos); null si la cuenta no puede leerlos (falta la migración 11)
         medicos: REG.meds ? REG.meds.map((m) => ({ id: m.id, nombre: m.nombre, activo: m.activo, creado: m.creado })) : null };
       await sb.auth.signOut();
-      return { b64, datos, n: REG.todos.length, cerrados: REG.todos.filter((c) => cerrado(REG.cierresTodos.get(c.id))).length };
+      return { meses, mesActual: mesDe(new Date()), datos, n: REG.todos.length, cerrados: REG.todos.filter((c) => cerrado(REG.cierresTodos.get(c.id))).length };
     }, { url: cfg.SUPABASE_URL, key: cfg.SUPABASE_PUBLISHABLE_KEY, email: cfg.LECTOR_EMAIL, pass: cfg.LECTOR_PASSWORD });
     if (r.error) throw new Error(r.error);
     if (errores.length) throw new Error("Errores en el motor: " + errores.join(" | "));
@@ -134,19 +146,29 @@ async function main() {
   const cfg = await leerConfig();
   const carpeta = cfg.CARPETA;
   await mkdir(join(carpeta, "historico"), { recursive: true });
+  await mkdir(join(carpeta, "meses"), { recursive: true });
   await mkdir(join(carpeta, "datos"), { recursive: true });
   await mkdir(join(carpeta, "Reportes", "tablero"), { recursive: true });
   const log = join(carpeta, "exportacion.log");
   const motor = actualizarMotor();
   try {
     const r = await exportar(cfg);
-    const xlsx = Buffer.from(r.b64, "base64");
-    const ok = await escribirSeguro(join(carpeta, `${NOMBRE}.xlsx`), xlsx);
-    await escribirSeguro(join(carpeta, "historico", `${NOMBRE}_${hoySV()}.xlsx`), xlsx);
+    let ok = true;
+    for (const [m, b64] of Object.entries(r.meses)) {
+      const xlsx = Buffer.from(b64, "base64");
+      ok = (await escribirSeguro(join(carpeta, "meses", `${NOMBRE}_${m}.xlsx`), xlsx)) && ok;
+    }
+    // Mes en curso. Si aún no hay casos del mes (primer día, temprano), el Excel principal queda como estaba.
+    const actual = r.meses[r.mesActual];
+    if (actual) {
+      const xlsx = Buffer.from(actual, "base64");
+      ok = (await escribirSeguro(join(carpeta, `${NOMBRE}.xlsx`), xlsx)) && ok;
+      await escribirSeguro(join(carpeta, "historico", `${NOMBRE}_${hoySV()}.xlsx`), xlsx);
+    }
     await escribirSeguro(join(carpeta, "datos", "registro.json"), JSON.stringify(r.datos));
     let tab;
     try { tab = generarTablero(carpeta); } catch (e) { tab = "tablero: ERROR " + String(e.stderr || e.message).trim().split(/\r?\n/).pop(); }
-    const linea = `${ahoraSV()} · OK · ${r.n} casos (${r.cerrados} cerrados) · ${motor} · ${tab}${ok ? "" : " · el Excel principal estaba abierto: se actualizará en la próxima ejecución"}`;
+    const linea = `${ahoraSV()} · OK · ${r.n} casos (${r.cerrados} cerrados) · ${motor} · Excel por meses (${Object.keys(r.meses).length}) · ${tab}${ok ? "" : " · algún Excel estaba abierto: se actualizará en la próxima ejecución"}`;
     await appendFile(log, linea + "\n");
     console.log(linea);
   } catch (e) {

@@ -1,5 +1,28 @@
 # Historial de cambios del Motor Clínico
 
+## Exportación: Excel dividido por meses y comprimido; la nube reemplaza a la PC · 21/12/2026 · 12:50
+
+Autorizado por la Dirección General el 21/12/2026, después de la prueba en paralelo nube frente a PC del 15 al 18/12/2026 (evaluación en `Registro del motor/prueba_nube/Evaluacion_prueba_paralelo_2026-12-15_al_18.md`). Sin código de caso de origen. **El motor no cambia:** `index.html`, `MC_BUILD` y `version.json` siguen igual.
+
+**Cambio** (`scripts/exportar_registro.mjs`)
+- `Registro_Motor_Clinico_HVCP.xlsx` ahora tiene solo el **mes en curso**. Además, en `meses/` hay un Excel por mes (`Registro_Motor_Clinico_HVCP_AAAA-MM.xlsx`), según la fecha del caso en hora de El Salvador. Todos los libros tienen las mismas hojas que antes; los indicadores de cada libro son los de su mes.
+- `historico/` guarda la copia del día del Excel del mes en curso.
+- Los Excel se escriben **comprimidos**: SheetJS los guardaba sin comprimir.
+- El log agrega «Excel por meses (n)».
+- Motivo: el libro con todo el registro llegó a 7,52 MB y ya no cabía en el límite de ~7 MB con que la tarea en la nube sube archivos a OneDrive.
+
+**Verificación** con el registro real (21/12/2026, 715 casos):
+- Noviembre: 305 casos, 1,00 MB. Diciembre: 410 casos, 1,35 MB. 305 + 410 = 715, igual que `registro.json`.
+- El libro de noviembre comprimido y el mismo sin comprimir tienen el mismo contenido en las 8 hojas. La única fila distinta es «Generado».
+- Antes, el libro de diciembre sin comprimir pesaba 4,39 MB.
+
+**Otros**
+- `README.md` y la nota del tablero (`scripts/tablero/generar_tablero_html.py`) mencionan los Excel por mes.
+- `docs/tarea_nube_oficial.md`: instrucción de la tarea oficial en la nube (10:01 y 16:01), que exporta y analiza en la carpeta real.
+- La tarea de Windows de la PC queda solo como respaldo manual. Pendiente para la Dirección General:
+  - crear la rutina en la nube;
+  - quitar en la PC la tarea «HVCP Motor - Exportar registro» y la tarea de Claude «hvcp-analisis-diario-motor».
+
 ## v8.0 — compilación 2026-12-21a · Lote 1 del VetCIE-1 v3.6: 50 pesos de signos con frecuencia publicada (M70) · 21/12/2026 · 12:02
 
 Autorizada por la Dirección General el 21/12/2026. Origen: frecuencias de signos publicadas en el VetCIE-1 v3.6 (sin código de caso de origen).

@@ -190,9 +190,10 @@ Todas excluyen los casos anulados y los de prueba o docencia. La hora es la de E
 
 ## Excel automático en OneDrive y análisis diario
 
-- **Exportación dos veces al día (10:00 y 16:00).** La tarea de Windows «HVCP Motor - Exportar registro» (`scripts/programar_exportacion.ps1`) corre `scripts/exportar_registro.mjs` y guarda en `Documentos\Motor\Registro del motor`:
-  - `Registro_Motor_Clinico_HVCP.xlsx`: el Excel vigente, con las mismas hojas que «Exportar a Excel» del panel.
-  - `historico\`: una copia por día.
+- **Exportación dos veces al día (10:00 y 16:00).** Desde el 21/12/2026 la hace una tarea programada en la nube de Claude Code (texto en `docs/tarea_nube_oficial.md`), después de una prueba en paralelo con la PC del 15 al 18/12/2026. La PC ya no exporta: la tarea de Windows «HVCP Motor - Exportar registro» (`scripts/programar_exportacion.ps1`) queda solo como respaldo manual. La exportación corre `scripts/exportar_registro.mjs` y guarda en `Documentos\Motor\Registro del motor`:
+  - `Registro_Motor_Clinico_HVCP.xlsx`: el Excel del **mes en curso**, con las mismas hojas que «Exportar a Excel» del panel.
+  - `meses\Registro_Motor_Clinico_HVCP_AAAA-MM.xlsx`: un Excel por mes, según la fecha del caso (desde el 21/12/2026; el libro con todo el registro pasó de 7 MB).
+  - `historico\`: una copia por día del Excel del mes en curso.
   - `datos\registro.json`: los datos en bruto para el análisis.
   - `exportacion.log`: el resultado de cada ejecución.
 - **Requisitos de la exportación:**
