@@ -3364,6 +3364,41 @@ R("pioderma","citop",["cocos"],15,"Cocos en la citología de piel");
   // 4 · Desempate: el motor ya desempata a igual puntaje por hallazgos a favor y luego por gravedad (prio). Probado poner la gravedad
   //     primero: en el registro perdía 4 aciertos en el top-1 (MC-5GJPWF, MC-ZX78HR, MC-HAQ7YA, MC-PSB3AV), así que no se cambia.
 })();
+// ═══ 21/12/2026 · M70 · Lote 1 del VetCIE-1 v3.6: 50 pesos de signos con frecuencia publicada · autorizado por la Dirección General ═══
+// Escala aprobada: +10 «frecuente» (> 50 %), +5 «común» (20–50 %). Solo se agrega el peso si el diagnóstico no tenía peso positivo para ese signo.
+// Excluidos a propósito: sepsis·taqp, metaldehido·atax, miastenia·tos, coral·atax, taponamiento·ascitis, permetrina·hipot, pancreatitis·hipot, tea·hipot.
+(()=>{const D=id=>DX.find(x=>x.id===id), S=(id,k,w)=>{const d=D(id); if(d&&!(d.s[k]>0)) d.s[k]=w};
+  S("ge_aguda","hemq",5), S("ge_aguda","anor",5), S("ge_aguda","letar",5);
+  S("shga","hemat",5);
+  S("intusus","masaab",5), S("intusus","pesop",10), S("intusus","letar",10);
+  S("hepatopatia","mel",5), S("hepatopatia","pupd",5);
+  S("enc_hep","pupd",5);
+  S("hipotir","alop",10);
+  S("lepto","dabd",5), S("lepto","taqp",5);
+  S("tea","arrit",10), S("tea","taqp",10);
+  S("rodent","dist",5);
+  S("estructural","paresia",5);
+  S("permetrina","atax",5), S("permetrina","hiperest",5), S("permetrina","fieb",5);
+  S("sapo","ment",10);
+  S("linfoma_med","pupd",10), S("linfoma_med","anor",10), S("linfoma_med","vom",5);
+  S("parvo","pali",5), S("parvo","tlc",5);
+  S("pancreatitis","fieb",5);
+  S("colangitis","diar",5), S("colangitis","letar",10);
+  S("ahim","anor",10), S("ahim","fieb",5), S("ahim","vom",5);
+  S("moquillo","anor",5), S("moquillo","letar",10), S("moquillo","vom",5);
+  S("metilx","fieb",5);
+  S("xilitol","letar",5);
+  S("uvas","anor",5);
+  S("golpe_calor","letar",5);
+  S("temblor","fieb",5);
+  S("neo_esplen","colap",5);
+  S("thc","fieb",5), S("thc","letar",10), S("thc","vom",5);
+  S("neo_uri","anor",5), S("neo_uri","letar",5);
+  S("poliartritis","anor",5);
+  S("barro_biliar","letar",5);
+  S("coral","vom",5);
+  S("himen","disn",5);
+})();
 const ST = {hxs:new Set(),motivo2:null,soapSel:new Set(),openSys:new Set(),motivo:null,esp:null,peso:null,edad:null,sexo:null,hemo:null,vac:new Set(),signs:new Set(),ans:{},open:new Set(),
   fl:{tipo:"rl",desh:"0",horas:"24",perd:0,form:"b",ped:false,na:"",iris:{crea:"",sdma:"",upc:"",pas:""}}};
 
@@ -4161,7 +4196,7 @@ const VCAP={"14":"Enfermedades de la Piel y Tejido Subcutáneo","01":"Enfermedad
 // ═══════════════════════════════════════════════════════════════
 // V6 (v8.0): única fuente de la versión. Se usa en el título, el encabezado, la nota SOAP, el pie y el registro.
 // version.json (raíz del repositorio) debe tener los mismos valores: «Nuevo paciente» lo compara para actualizar.
-const MC_VERSION="8.0", MC_BUILD="2026-12-19c";
+const MC_VERSION="8.0", MC_BUILD="2026-12-21a";
 const MOTOR_VER=MC_VERSION; // nombre anterior (registro, scripts de catálogo, exportación y retroalimentación)
 document.title="HVCP ER Motor Clínico v"+MC_VERSION+" · registro en línea";
 {const h=document.getElementById("htitle");if(h)h.textContent="Motor Clínico de Urgencias v"+MC_VERSION+" · registro en línea";}

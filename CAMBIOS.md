@@ -1,5 +1,92 @@
 # Historial de cambios del Motor Clínico
 
+## v8.0 — compilación 2026-12-21a · Lote 1 del VetCIE-1 v3.6: 50 pesos de signos con frecuencia publicada (M70) · 21/12/2026 · 12:02
+
+Autorizada por la Dirección General el 21/12/2026. Origen: frecuencias de signos publicadas en el VetCIE-1 v3.6 (sin código de caso de origen).
+
+**Cambio** (bloque IIFE «M70», antes de `const ST = {`)
+- Solo pesos positivos en `s` de diagnósticos existentes, con la escala aprobada: +10 «frecuente» (> 50 %), +5 «común» (20–50 %).
+- Cada peso se aplica solo si el diagnóstico no tiene peso positivo para ese signo. Antes del cambio, ninguno de los 50 tenía peso.
+- No cambian `k`, `r`, `need` ni otros pesos. Tampoco DX, SIGNS, QS, MOTIVOS, fluidoterapia, tratamientos, medicamentos, exámenes ni la SOAP.
+- **Pesos:**
+  - ge_aguda: hemq 5, anor 5, letar 5;
+  - shga: hemat 5;
+  - intusus: masaab 5, pesop 10, letar 10;
+  - hepatopatia: mel 5, pupd 5;
+  - enc_hep: pupd 5;
+  - hipotir: alop 10;
+  - lepto: dabd 5, taqp 5;
+  - tea: arrit 10, taqp 10;
+  - rodent: dist 5;
+  - estructural: paresia 5;
+  - permetrina: atax 5, hiperest 5, fieb 5;
+  - sapo: ment 10;
+  - linfoma_med: pupd 10, anor 10, vom 5;
+  - parvo: pali 5, tlc 5;
+  - pancreatitis: fieb 5;
+  - colangitis: diar 5, letar 10;
+  - ahim: anor 10, fieb 5, vom 5;
+  - moquillo: anor 5, letar 10, vom 5;
+  - metilx: fieb 5;
+  - xilitol: letar 5;
+  - uvas: anor 5;
+  - golpe_calor: letar 5;
+  - temblor: fieb 5;
+  - neo_esplen: colap 5;
+  - thc: fieb 5, letar 10, vom 5;
+  - neo_uri: anor 5, letar 5;
+  - poliartritis: anor 5;
+  - barro_biliar: letar 5;
+  - coral: vom 5;
+  - himen: disn 5.
+- **Excluidos a propósito:**
+  - sepsis·taqp: hace bajar a la neumonía bacteriana de MC-D7QJN2 y al shock hipovolémico de MC-BZ66VN;
+  - metaldehido·atax: desplaza al síndrome de temblor;
+  - miastenia·tos, coral·atax, taponamiento·ascitis, permetrina·hipot, pancreatitis·hipot y tea·hipot: frecuencia ambigua o ya cubierta por M67.
+
+**Verificación, antes del commit**
+- `node --check` del script inline: OK. Los 50 pesos quedan aplicados en el motor cargado.
+- **Registro** (exportación del 21/12/2026, 712 casos, 440 con cierre evaluable; compilación 2026-12-19c frente a M70):
+  - 1.er lugar 271 → 271, top-3 336 → 336 (igual que la medición previa de la Dirección).
+  - Cambia la posición del cierre en 5 casos, todos fuera del top-3 antes y después:
+    - MC-U5GKTG 4.º → 5.º;
+    - MC-25375V 4.º → 5.º;
+    - MC-38VGBW 7.º → 8.º;
+    - MC-CN3GM9 10.º → 11.º;
+    - MC-29ARUZ: el cierre no está en la lista, antes ni después.
+  - MC-N5Z6T5 no cambia de posición: cierre 3.º, pero el 1.er lugar pasa de sepsis a colangitis.
+  - **Cambian de 1.er lugar 8 casos:**
+    - MC-29ARUZ: pancreatitis → gastroenteritis aguda;
+    - MC-JFAUFQ: tétanos → moquillo;
+    - MC-N5Z6T5: sepsis → colangitis;
+    - MC-84JXE5: pancreatitis → colangitis;
+    - MC-89V2EU: leptospirosis → moquillo;
+    - MC-JJA8P7: SHGA → gastroenteritis aguda;
+    - MC-AWUGAQ: ICC → leptospirosis;
+    - MC-3JERVF: giardiasis → gastroenteritis aguda.
+- **Simulación por perfiles** (`tests/simulacion_motor.mjs 1384 HEAD`, 173 perfiles × 8):
+  - top-1 76.0 → 76.4 %, top-3 91.8 → 92.1 %.
+  - Mejoran colangitis, AHIM, xilitol, THC y coral. Empeora sapo, 100 → 87.5 %.
+  - La medición previa de la Dirección (947 → 947, top-3 1167 → 1166) usó otro generador de casos, por eso las cifras no coinciden.
+  - Con 3000 casos: 75.1 → 75.5 % y 91.4 → 91.6 %. Mejoran 7 perfiles; empeoran rabia (58.8 → 52.9 %) y sapo (88.2 → 82.4 %).
+- **`tests/escenarios_dx.mjs`:**
+  - típico: top-1 94.3 → 93.9 %, top-3 99.8 → 99.7 %;
+  - sin preguntas: top-1 66.2 → 66.0 %, top-3 82.7 → 83.6 %.
+  - Típico, bajan en top-1 (siguen en el top-3):
+    - gastroenteritis aguda 100 → 86.1 %: el cachorro da parvovirosis;
+    - neoplasia esplénica 83.3 → 66.7 %: frente a hemoabdomen;
+    - torsión esplénica 75 → 58.3 %: frente a intususcepción y neoplasia esplénica;
+    - barro biliar 75 → 50 %: frente a colangitis.
+  - Típico, suben: SHGA 88.9 → 100 %, xilitol 77.8 → 83.3 %, neoplasia urinaria 93.3 → 100 %.
+  - Sin preguntas: pancreatitis 83.3 → 16.7 % en top-1 (sigue 100 % en el top-3); rabia 51.1 → 8.9 % en top-3.
+- **`tests/equivalencia.spec.js` contra HEAD (2026-12-19c; 800 casos, `EQ_REPORTE=1`):**
+  - 345 casos con algún puntaje distinto;
+  - 139 con otro top-5, 17 con otro 1.er lugar;
+  - 81 con otra lista de alta probabilidad.
+  - Alertas: 5 casos, solo en los avisos informativos «Pregunta que más ayuda a diferenciar» y «Resultados que pueden cambiar el diagnóstico». Ninguna alerta clínica cambia.
+- **`v8.spec.js`, `flujo.spec.js` y `sesion.spec.js`:** 44 aprobadas, 5 omitidas.
+- El Excel VetCIE-1 no requiere cambios: no cambian códigos, nombres, sinónimos ni tratamientos.
+
 ## v8.0 — compilación 2026-12-19c · SNAP moquillo (distemper) en los exámenes del cierre (M69) · 19/12/2026 · 17:50
 
 Autorizada por la Dirección General el 19/12/2026 («Aprueba M69» y luego «Publica»; propuesta de la tarea programada de las 16:35, numerada M69 porque M68 ya estaba usada). Caso de origen: MC-UQDKVD (moquillo confirmado por laboratorio; el resultado solo pudo escribirse en «Otros» como «DISTEMPER»). **No cambia ningún puntaje.**
