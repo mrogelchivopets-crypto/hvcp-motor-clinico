@@ -3366,6 +3366,7 @@ R("pioderma","citop",["cocos"],15,"Cocos en la citología de piel");
 })();
 // ═══ 21/12/2026 · M70 · Lote 1 del VetCIE-1 v3.6: 50 pesos de signos con frecuencia publicada · autorizado por la Dirección General ═══
 // Escala aprobada: +10 «frecuente» (> 50 %), +5 «común» (20–50 %). Solo se agrega el peso si el diagnóstico no tenía peso positivo para ese signo.
+// M70b (21/12/2026): se quitó sapo·ment (frecuencia del conjunto neurológico, no del estado mental; sacaba a la rabia del top-3).
 // Excluidos a propósito: sepsis·taqp, metaldehido·atax, miastenia·tos, coral·atax, taponamiento·ascitis, permetrina·hipot, pancreatitis·hipot, tea·hipot.
 (()=>{const D=id=>DX.find(x=>x.id===id), S=(id,k,w)=>{const d=D(id); if(d&&!(d.s[k]>0)) d.s[k]=w};
   S("ge_aguda","hemq",5), S("ge_aguda","anor",5), S("ge_aguda","letar",5);
@@ -3379,7 +3380,6 @@ R("pioderma","citop",["cocos"],15,"Cocos en la citología de piel");
   S("rodent","dist",5);
   S("estructural","paresia",5);
   S("permetrina","atax",5), S("permetrina","hiperest",5), S("permetrina","fieb",5);
-  S("sapo","ment",10);
   S("linfoma_med","pupd",10), S("linfoma_med","anor",10), S("linfoma_med","vom",5);
   S("parvo","pali",5), S("parvo","tlc",5);
   S("pancreatitis","fieb",5);
@@ -4196,7 +4196,7 @@ const VCAP={"14":"Enfermedades de la Piel y Tejido Subcutáneo","01":"Enfermedad
 // ═══════════════════════════════════════════════════════════════
 // V6 (v8.0): única fuente de la versión. Se usa en el título, el encabezado, la nota SOAP, el pie y el registro.
 // version.json (raíz del repositorio) debe tener los mismos valores: «Nuevo paciente» lo compara para actualizar.
-const MC_VERSION="8.0", MC_BUILD="2026-12-21a";
+const MC_VERSION="8.0", MC_BUILD="2026-12-21b";
 const MOTOR_VER=MC_VERSION; // nombre anterior (registro, scripts de catálogo, exportación y retroalimentación)
 document.title="HVCP ER Motor Clínico v"+MC_VERSION+" · registro en línea";
 {const h=document.getElementById("htitle");if(h)h.textContent="Motor Clínico de Urgencias v"+MC_VERSION+" · registro en línea";}

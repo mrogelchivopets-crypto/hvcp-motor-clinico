@@ -1,5 +1,34 @@
 # Historial de cambios del Motor Clínico
 
+## v8.0 — compilación 2026-12-21b · Corrección de M70: se quita el peso sapo·estado mental alterado (M70b) · 21/12/2026 · 12:52
+
+Autorizada por la Dirección General el 21/12/2026.
+- **Cambio:** en el bloque M70 se quita solo `S("sapo","ment",10)`. Los otros 49 pesos de M70 y el resto del motor no cambian.
+- El sapo no tenía peso para `ment` antes de M70 (verificado en el motor cargado de 2026-12-19c), y así queda.
+- **Motivo:**
+  - En `tests/escenarios_dx.mjs`, escenario «sin preguntas», la rabia bajó en el top-3 de 92 a 16 de 180 combinaciones (51.1 → 8.9 %).
+  - Lo causaba solo este peso: con estado mental alterado, sialorrea, paresia, convulsiones y ataxia, el sapo sumaba +10 y sacaba a la rabia del 3.er lugar.
+  - El VetCIE-1 v3.6 da «frecuente» al conjunto de signos neurológicos (ataxia, nistagmo, desorientación, estupor), no al estado mental por separado. Es el mismo tipo de frecuencia ambigua que ya se excluyó en otros 6 pesos de M70.
+- **Pancreatitis, escenario «sin preguntas»** (83.3 → 16.7 % en 1.er lugar con M70): no es un defecto del motor y no se corrige.
+  - El escenario ahora incluye fiebre porque M70 le dio peso, y con ese mismo paciente la compilación 2026-12-19c da el mismo resultado.
+  - Según la medición de la Dirección, con los signos antiguos M70 da 150 de 180 en 1.er lugar, igual que antes. El top-3 es 100 % en ambos casos.
+
+**Verificación, antes del commit** (contra `HEAD` 2026-12-21a)
+- `node --check` del script inline: OK. En el motor cargado quedan 49 pesos de M70; sapo·ment sin peso.
+- **Registro** (exportación del 21/12/2026, 712 casos, 440 con cierre evaluable):
+  - frente a 2026-12-21a: 1.er lugar 271 → 271, top-3 336 → 336; ningún caso cambia de posición ni de 1.er lugar;
+  - frente a 2026-12-19c: 271 → 271 y 336 → 336.
+- **`tests/escenarios_dx.mjs`:**
+  - rabia, sin preguntas: top-3 8.9 → 51.1 % (16 → 92 de 180), igual que en 2026-12-19c;
+  - sapo, sin preguntas: 1.º en las 180 combinaciones, antes y después;
+  - ningún otro diagnóstico cambia;
+  - totales: típico top-1 93.9 %, top-3 99.7 % (iguales); sin preguntas top-1 66.0 %, top-3 83.6 → 83.9 %.
+- **Simulación por perfiles** (`tests/simulacion_motor.mjs 1384 HEAD`): top-1 76.5 % y top-3 92.1 %, sin cambios; ningún perfil mejora ni empeora.
+- **`tests/equivalencia.spec.js` contra HEAD (2026-12-21a; 800 casos, `EQ_REPORTE=1`):** 799 idénticos y 1 distinto.
+  - El caso distinto (n.º 37): el sapo (42) sale del 3.er lugar de la lista, sin cambio en el 1.º (estreñimiento 90).
+  - Lista de alta probabilidad y alertas: sin cambios.
+- **`v8.spec.js`, `flujo.spec.js` y `sesion.spec.js`:** 44 aprobadas, 5 omitidas.
+- El Excel VetCIE-1 no requiere cambios: no cambian códigos, nombres, sinónimos ni tratamientos.
 ## Exportación: Excel dividido por meses y comprimido; la nube reemplaza a la PC · 21/12/2026 · 12:50
 
 Autorizado por la Dirección General el 21/12/2026, después de la prueba en paralelo nube frente a PC del 15 al 18/12/2026 (evaluación en `Registro del motor/prueba_nube/Evaluacion_prueba_paralelo_2026-12-15_al_18.md`). Sin código de caso de origen. **El motor no cambia:** `index.html`, `MC_BUILD` y `version.json` siguen igual.
