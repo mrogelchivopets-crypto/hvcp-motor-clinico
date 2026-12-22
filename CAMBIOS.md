@@ -1,5 +1,29 @@
 # Historial de cambios del Motor Clínico
 
+## v8.0 — compilación 2026-12-22a · «Dolor agudo no controlado» con dolor ausente o leve en el examen (M71) · 22/12/2026 · 12:58
+
+Autorizada y mandada a publicar por la Dirección General el 22/12/2026, en el análisis programado de las 10:35. Casos de origen: MC-WVQ4VB, MC-FCRAS5, MC-NPEPPW y MC-NHM5TS.
+- **Cambio** (bloque IIFE «M71», antes de `const ST = {`): «dolor_pseudo» (GEN-SIS-467) suma la regla `["dolorx",["0","1"],-25]`. Con dolor 0 o 1 en el examen resta 25 puntos. No cambia ningún otro diagnóstico, peso ni regla.
+- **Motivo:** con la compilación 2026-12-21b, «Dolor agudo no controlado» quedaba 1.º en 4 cierres del registro y no se confirmaba en ninguno:
+  - MC-WVQ4VB: hernia diafragmática, dolor 1;
+  - MC-FCRAS5: fractura, dolor 1;
+  - MC-NPEPPW: anaplasmosis;
+  - MC-NHM5TS: ehrlichiosis, dolor 0.
+
+**Verificación, antes del commit** (contra `HEAD` 2026-12-21b)
+- `node --check` del script inline: OK.
+- **Registro** (exportación del 22/12/2026 a las 10:02; 496 casos desde el inicio del análisis, 332 cierres evaluables):
+  - 1.er lugar 206 → 207; top-3 258 → 258.
+  - Mejoran: MC-NHM5TS (2.º → 1.º), MC-QKJAFE (4.º → 3.º) y MC-GWXDSL (10.º → 9.º).
+  - Bajan, como se anticipó y aprobó: MC-E36RTU (2.º → 5.º) y MC-L62LRL (5.º → fuera de la lista). Los dos se cerraron como «dolor agudo» con dolor 0 en el examen; la sección de M52 ya los considera cierres inconsistentes.
+  - «Dolor agudo» queda 1.º en 5 casos del registro, antes en 11. Cambia el 1.er lugar en 6 casos (MC-WVQ4VB, MC-Q8S8Y7, MC-VLDG9T, MC-FLP8GY, MC-NHM5TS y MC-E67HN3).
+- **`tests/equivalencia.spec.js` contra HEAD (800 casos, `EQ_REPORTE=1`):** 781 idénticos y 19 distintos.
+  - Los 19 tienen dolor 0 o 1 en el examen. Solo baja el puntaje de «dolor_pseudo»; ningún otro diagnóstico cambia de puntaje.
+  - Cambia el top-5 en 2: n.º 216 (dolor_pseudo 85 → 60, peritonitis pasa a 1.ª) y n.º 613 (dolor_pseudo 75 sale del top-5 y de la lista de alta).
+  - La lista de alertas no cambia en ningún caso.
+- **`tests/v8.spec.js`:** 41 aprobadas y 1 fallida. La fallida es la prueba del Excel, porque la nube no descarga la biblioteca XLSX de cdnjs; también falla con la compilación 2026-12-21b.
+- El Excel VetCIE-1 no requiere cambios: no cambian códigos, nombres, sinónimos ni tratamientos.
+
 ## v8.0 — compilación 2026-12-21b · Corrección de M70: se quita el peso sapo·estado mental alterado (M70b) · 21/12/2026 · 12:52
 
 Autorizada por la Dirección General el 21/12/2026.

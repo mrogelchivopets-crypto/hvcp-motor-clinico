@@ -3399,6 +3399,10 @@ R("pioderma","citop",["cocos"],15,"Cocos en la citología de piel");
   S("coral","vom",5);
   S("himen","disn",5);
 })();
+// ─── 22/12/2026 · M71 · «Dolor agudo no controlado» con dolor ausente o leve en el examen (autorizada por la Dirección General) ───
+// Con el motor 2026-12-21b quedaba 1.º en 4 cierres y no se confirmaba en ninguno (MC-WVQ4VB, MC-FCRAS5, MC-NPEPPW, MC-NHM5TS).
+// Regla: dolor del examen (ex.dolor → «dolorx») 0 o 1 → −25. Solo cambia «dolor_pseudo».
+(()=>{const d=DX.find(x=>x.id==="dolor_pseudo");if(d&&!d.r.some(r=>r[0]==="dolorx"&&String(r[1])==="0,1"))d.r.push(["dolorx",["0","1"],-25,"Dolor ausente o leve en el examen: la taquipnea no se explica por dolor"]);})();
 const ST = {hxs:new Set(),motivo2:null,soapSel:new Set(),openSys:new Set(),motivo:null,esp:null,peso:null,edad:null,sexo:null,hemo:null,vac:new Set(),signs:new Set(),ans:{},open:new Set(),
   fl:{tipo:"rl",desh:"0",horas:"24",perd:0,form:"b",ped:false,na:"",iris:{crea:"",sdma:"",upc:"",pas:""}}};
 
@@ -4196,7 +4200,7 @@ const VCAP={"14":"Enfermedades de la Piel y Tejido Subcutáneo","01":"Enfermedad
 // ═══════════════════════════════════════════════════════════════
 // V6 (v8.0): única fuente de la versión. Se usa en el título, el encabezado, la nota SOAP, el pie y el registro.
 // version.json (raíz del repositorio) debe tener los mismos valores: «Nuevo paciente» lo compara para actualizar.
-const MC_VERSION="8.0", MC_BUILD="2026-12-21b";
+const MC_VERSION="8.0", MC_BUILD="2026-12-22a";
 const MOTOR_VER=MC_VERSION; // nombre anterior (registro, scripts de catálogo, exportación y retroalimentación)
 document.title="HVCP ER Motor Clínico v"+MC_VERSION+" · registro en línea";
 {const h=document.getElementById("htitle");if(h)h.textContent="Motor Clínico de Urgencias v"+MC_VERSION+" · registro en línea";}
