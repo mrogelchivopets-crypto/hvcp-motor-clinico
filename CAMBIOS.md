@@ -1,5 +1,61 @@
 # Historial de cambios del Motor Clínico
 
+## v8.0 — compilación 2026-12-27a · Sinónimos y aviso del cierre sin código; «Orina poco o nada» (M72) · 27/12/2026 · 13:22
+
+Autorizada por la Dirección General el 27/12/2026, a partir del análisis del registro de ese día (793 casos, 490 cierres evaluables). La escala de dolor, también propuesta, queda fuera por decisión de la Dirección.
+
+**1 · Cierres escritos a mano sin código**
+- **Problema:** 19 cierres del registro se guardaron con texto libre, sin código VetCIE-1, y cuentan como fallos del motor. Casi todos tenían código en el catálogo (p. ej. «erlichia», «metritis», «luxación coxofemoral bilateral», «intoxicación por raticidas», «herida por cortopunzante», «dirofilaria», «muerte embrionaria»).
+  - Causa: cuando el texto no coincidía con ningún nombre, el cierre lo guardaba sin avisar; y la búsqueda solo reconocía partes exactas de palabras («erlichia» no encontraba «Ehrlichiosis»).
+- **Sinónimos del catálogo** (`VCIE`, y el Excel VetCIE-1 v3.7):
+  - PER-INF-HEM-003 Ehrlichiosis canina: Erliquiosis;
+  - GEN-TRA-480 Fractura o luxación: Luxación coxofemoral; Luxación de cadera;
+  - GEN-REP-343 Endometritis: Metritis;
+  - GEN-REP-245 Piometra: Metritis posparto;
+  - GEN-TRA-524 Herida por corte, laceración o punción: herida infectada; púas de puercoespín;
+  - PER-TRA-MIS-038 Traumatismo: Traumatismo por caída; Caída de altura;
+  - GEN-CIR-508 Infección del sitio quirúrgico: Herida quirúrgica inflamada (y «ISQ incisional», que ya estaba en el Excel);
+  - GEN-URI-335 Urolitiasis vesical: Microlitiasis vesical;
+  - GEN-TOX-196 Intoxicación por rodenticidas: Raticidas; Veneno para ratas;
+  - GEN-PAR-002 Amebiasis: Entamoeba histolytica;
+  - GEN-PAR-190 Dirofilariasis: Dirofilaria; Gusano del corazón;
+  - GEN-REP-505 Muerte fetal: Muerte embrionaria (y «momificación fetal», que ya estaba en el Excel).
+- **Solo para el buscador** (`VC_SINON`, faltas de ortografía vistas): erlichia, erlichiosis, ehrlichia, erliquia; entamoeba hystolitica; raticida; corto punzante.
+- **Búsqueda tolerante:** sin coincidencias exactas, el buscador del cierre y las sugerencias ofrecen nombres parecidos (`vcParecidos`): cada palabra de 5 letras o más se compara con el inicio de las palabras del catálogo que empiezan con la misma letra, con hasta 1 diferencia (5–6 letras) o 2 (7 o más). «parbo», «moquiyo» y «piometria» encuentran Parvovirosis, Moquillo y Piometra.
+- **Aviso siempre:** al elegir «No está en VetCIE-1», el cierre muestra un aviso aunque no haya parecidos: el diagnóstico sin código no cuenta en los indicadores ni sirve para mejorar el motor; revisar la ortografía o buscar por otro nombre; sin diagnóstico confirmado, usar «Sin diagnóstico definitivo». El médico puede seguir y guardarlo sin código.
+- Sin código equivalente en el catálogo (siguen como texto libre si el médico lo decide): atelectasia lobar, sospecha de insulinoma, arco aórtico derecho persistente, pólipos (sin localización), colecta uterina y paciente sano.
+- Los 19 cierres ya guardados no se cambian.
+
+**2 · «Orina poco o nada»** (bloque IIFE «M72», antes de `const ST = {`)
+- **Problema:** 8 cierres de infección urinaria (GEN-URI-153 y su equivalente GEN-URI-027); ninguno en el top-3. En 5 se marcó «Orina poco o nada» (MC-KTJ3DA, MC-GWXDSL, MC-JYR3H6, MC-APGS6E, MC-9VJVUN), que el motor lee como oliguria (obstrucción, falla renal); el médico lo usaba también para la polaquiuria.
+- **Cambio:**
+  - el signo se llama «Orina poco o nada (poca orina en el día)»;
+  - pregunta nueva cuando está marcado, «Cuando dice que orina poco, ¿qué se observa?»: poca orina en todo el día o no orina (oliguria o anuria) / orina muchas veces, en gotas o chorritos (polaquiuria) / intenta orinar y no le sale nada (esfuerzo sin resultado);
+  - con «polaquiuria» o «esfuerzo sin resultado», el signo cuenta como ese signo. En hembras deja de contar como oliguria; en machos se suma sin quitarla, para que la obstrucción uretral siga en la lista;
+  - la pregunta y «¿Vejiga a la palpación?» se muestran mientras el signo esté marcado;
+  - sin respuesta, el signo se lee como hasta ahora.
+- No cambian pesos, reglas ni diagnósticos.
+
+**Verificación, antes del commit** (contra `HEAD` 2026-12-22a)
+- `node --check` del script inline: OK.
+- **Registro** (exportación del 27/12/2026, 793 casos, 490 cierres evaluables): 1.er lugar 302 → 302, top-3 370 → 370; ningún caso cambia. Ningún caso guardado tiene la pregunta nueva.
+- **Efecto de la pregunta** en los 23 cierres con «Orina poco o nada», si el médico responde «polaquiuria» (el peor supuesto para los demás diagnósticos):
+  - infección urinaria: MC-9VJVUN fuera de la lista → 1.º; MC-APGS6E fuera → 2.º; MC-JYR3H6 13.º → 6.º; MC-GWXDSL 9.º → 4.º; MC-KTJ3DA (gato macho) 5.º igual;
+  - bajan un lugar: MC-F29BRD (obstrucción uretral) 1.º → 2.º, MC-SSALQ9 (urolitiasis uretral) 1.º → 2.º, MC-Q8RYRL (hiperplasia prostática) 4.º → 6.º;
+  - las otras 7 obstrucciones uretrales siguen 1.ª.
+- **Casos de ejemplo:** gato macho con «polaquiuria» sin palpar la vejiga: obstrucción uretral 1.ª (antes del ajuste para machos desaparecía de la lista); con vejiga distendida: obstrucción 1.ª (125). Perra con «polaquiuria»: cistitis 1.ª.
+- **Buscador:** de los 19 textos del registro, 13 encuentran su código. De los 6 sin código equivalente: «pólipos» sugiere Pólipos nasales y «colecta uterina» Piometra del muñón y Maceración fetal; atelectasia e insulinoma no sugieren nada; «paciente sano» y «arco aórtico» solo dan coincidencias descartables.
+- **`tests/escenarios_dx.mjs`:** sin cambios en ningún diagnóstico ni escenario (típico 93.9 % / 99.7 %; sin preguntas 66.0 % / 83.9 %); 0 errores de página.
+- **`tests/equivalencia.spec.js`** (800 casos, `EQ_REPORTE=1`): top-5, lista de alta probabilidad y alertas sin cambios en los 800.
+  - Los 800 difieren en la vista de signos, por el nombre nuevo de «Orina poco o nada».
+  - 24 casos, todos con ese signo marcado, difieren además en puntajes y en la SOAP, por la pregunta nueva y la de la vejiga.
+- **`v8.spec.js`, `flujo.spec.js` y `sesion.spec.js`:** 44 aprobadas, 5 omitidas.
+
+**Excel VetCIE-1 v3.7** (`scripts/vetcie/construir_v37.py`)
+- Subido a OneDrive (`Documentos/Motor/VetCIE-1_HVCP_Clasificador_v3.7.xlsx`); la v3.6 no se editó.
+- Cambian solo 26 celdas: los sinónimos de los 12 diagnósticos en «Clasificador Principal» (columna E) y en «Índice Alfabético» (columna D), el título y la portada. Formato y demás hojas iguales.
+- Los 12 sinónimos coinciden con `index.html`. CLAUDE.md apunta a la v3.7.
+
 ## v8.0 — compilación 2026-12-22a · «Dolor agudo no controlado» con dolor ausente o leve en el examen (M71) · 22/12/2026 · 12:58
 
 Autorizada y mandada a publicar por la Dirección General el 22/12/2026, en el análisis programado de las 10:35. Casos de origen: MC-WVQ4VB, MC-FCRAS5, MC-NPEPPW y MC-NHM5TS.
