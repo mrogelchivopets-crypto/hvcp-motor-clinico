@@ -1,5 +1,92 @@
 # Historial de cambios del Motor Clínico
 
+## v8.0 — compilación 2026-12-28a · neoplasias en el cierre: carcinoma de células escamosas, neoplasia metastásica, extensión y búsqueda completa (M73) · 28/12/2026 · 12:02
+
+Pedida por la Dirección General el 28/12/2026 a partir del caso MC-S22JKB (diagnóstico definitivo: carcinoma de células escamosas con metástasis). El catálogo no tenía el carcinoma de células escamosas cutáneo ni una entrada para la neoplasia metastásica, y el buscador del cierre cortaba en 8 resultados («neoplasia» o «tumor» dejaban fuera diagnósticos). Los puntos 1, 2 y 4 se publican en la página oficial. El punto 3 (extensión) va como **prueba piloto** en `piloto/index.html` hasta que la Dirección lo autorice. No cambian el motor, sus diagnósticos ni sus puntajes.
+
+**1 · Códigos nuevos del capítulo 02** (`VCIE` y Excel VetCIE-1 v3.8). Son los números libres siguientes al GEN-NEO-530, el más alto del clasificador v3.7.
+- **GEN-NEO-531 Carcinoma de células escamosas cutáneo**: plano nasal, pabellón auricular, dígito o subungueal.
+  - Sinónimos: carcinoma epidermoide; carcinoma espinocelular; CCE; SCC; carcinoma escamoso de piel; carcinoma de células escamosas digital; cáncer de piel.
+  - Solo para el buscador (`VC_SINON`): plano nasal, pabellón auricular, oreja, nariz, dígito, dedo, subungueal, lecho ungueal, queratosis actínica.
+  - Excel: reseña (gatos blancos y perros poco pigmentados con exposición solar; perros grandes de pelaje negro en el dígito), lesión costrosa o ulcerada que no cicatriza, cojera y uña deformada en el dígito, diferenciales (en el gato, carcinoma digital metastásico de un carcinoma pulmonar).
+  - Referencias: Withrow & MacEwen's Small Animal Clinical Oncology, 6.ª ed. (2020); Ettinger, 9.ª ed. (2024).
+- **GEN-NEO-532 Neoplasia maligna con metástasis, primario no determinado**.
+  - Sinónimos: metástasis; enfermedad metastásica; carcinomatosis; metástasis pulmonares; cáncer.
+  - Solo para el buscador: metastásico, diseminación, nódulos pulmonares, primario desconocido.
+  - Se usa cuando no se identificó el tumor primario; si se conoce, se registra el primario.
+- Las dos están fuera del motor (solo catálogo de cierre), con estado «revisado y para validar» en el Excel.
+
+**2 · Sinónimos de neoplasias existentes** (al final de los que ya tenían):
+- GEN-NEO-503 Neoplasia oral: carcinoma de células escamosas oral; carcinoma epidermoide oral; carcinoma amigdalino; CCE oral; SCC; tumor oral; cáncer oral;
+- GEN-NEO-165 Neoplasias Cutáneas: tumor de piel; tumor cutáneo; cáncer de piel; carcinoma basocelular; tricoblastoma; adenoma sebáceo; histiocitoma; lipoma;
+- GEN-NEO-260 Neoplasia Pulmonar: tumor pulmonar; cáncer de pulmón; carcinoma pulmonar; adenocarcinoma pulmonar; carcinoma broncoalveolar; masa pulmonar;
+- GEN-NEO-120 Sarcoma de Tejidos Blandos: sarcoma de partes blandas; tumor y cáncer de tejidos blandos; hemangiopericitoma; tumor de la vaina nerviosa periférica; liposarcoma; sarcoma asociado al sitio de inyección;
+- GEN-NEO-378 Osteosarcoma: tumor óseo; cáncer de hueso; sarcoma osteogénico; osteosarcoma apendicular;
+- GEN-NEO-382 Melanoma Maligno: melanoma; tumor melanocítico; melanoma oral, digital y subungueal;
+- GEN-NEO-187 Mastocitoma Cutáneo: mastocitoma; tumor de mastocitos; tumor de células cebadas; MCT; tumor de piel;
+- GEN-NEO-202 Neoplasia Hepática: tumor hepático; cáncer de hígado; carcinoma y adenoma hepatocelular; colangiocarcinoma; masa hepática;
+- GEN-NEO-212 Neoplasia del Bazo: tumor esplénico; tumor del bazo; cáncer de bazo; masa esplénica;
+- GEN-NEO-157 Linfoma Multicéntrico: linfoma; linfosarcoma; linfoma canino; tumor de ganglios; cáncer de ganglios linfáticos.
+
+**Propuesta para la Dirección: duplicados** (no se borró ni cambió ningún código)
+- **Mamaria:** GEN-NEO-071 «Neoplasias Mamarias», GEN-NEO-292 «Neoplasia Mamaria» y GEN-NEO-461 «Tumor de Glándula Mamaria».
+  - Se propone **GEN-NEO-071** como preferido: es el código del diagnóstico del motor (`neo_mam`) y el único usado en el registro (6 cierres).
+  - Las otras dos quedarían marcadas «duplicado: usar GEN-NEO-071» en el Excel; en el motor, como equivalentes en `DX_EQUIV` para que un cierre con ellas cuente como acierto.
+- **Testicular:** GEN-NEO-145 «Tumor Testicular» y GEN-NEO-395 «Neoplasia Testicular»; ninguna está en el motor.
+  - Se propone **GEN-NEO-145**: tiene el único cierre del registro (1).
+  - GEN-NEO-395 quedaría marcada como duplicado, con equivalencia 395 → 145.
+- La Dirección decide; hasta entonces el buscador muestra las tres mamarias y las dos testiculares.
+
+**3 · Extensión de la neoplasia en el cierre — PRUEBA PILOTO** (`piloto/index.html`, compilación 2026-12-28a-piloto)
+- Campo opcional «Extensión de la neoplasia». Aparece cuando el diagnóstico definitivo o un concomitante es del capítulo 02. Opciones: Localizada / Metástasis en linfonodo regional / Metástasis a distancia / No evaluada.
+- Con «Metástasis a distancia» aparece «Sitio de metástasis» (varios): pulmón, hígado, bazo, hueso, piel, otro.
+- No bloquea el guardado. Si al guardar ya no hay neoplasia en el cierre, la extensión se borra.
+- Se guarda en el cierre como `tests.ext` (`loc`, `ln`, `dist`, `ne`) y `tests.ext_sitio` (arreglo: `pul`, `hig`, `baz`, `hue`, `piel`, `otro`). El servidor guarda `tests` completo, así que no hace falta cambiar la base de datos (las columnas fijas de `guardar_cierre` no tienen `ext`).
+- Exportación (en las dos páginas): columna «Extensión de la neoplasia» en la hoja «Casos» (p. ej. «Metástasis a distancia (pulmón, hueso)») y su entrada en el «Diccionario».
+- El código está también en `index.html` con `M73_EXT=false`. Para pasarlo a oficial: `M73_EXT=true` en `index.html`, nueva compilación y quitar el piloto (como en M68).
+
+**4 · Búsqueda completa en el cierre** (`regBuscaVC`, `vcRango`, `vcPintar`)
+- Se calculan todas las coincidencias y se muestran las 8 primeras, con el botón «Ver todas (N)» para el resto.
+- Orden:
+  1. el nombre o el código empieza con lo escrito;
+  2. todo lo escrito está en el nombre;
+  3. solo en sinónimos: igual a un sinónimo > un sinónimo empieza con lo escrito > en cualquier parte.
+  - Dentro de cada grupo, orden alfabético.
+- Sin coincidencias exactas sigue la búsqueda de nombres parecidos de M72.
+
+**MC-S22JKB**
+- No está en la exportación del registro de las 10:02 del 28/12/2026 (795 casos): se registró después. No se tocó.
+- El médico puede cerrarlo, o reabrirlo si ya lo cerró sin código. En la página oficial: GEN-NEO-531 con la base de la confirmación, y la metástasis en las notas (GEN-NEO-532 no corresponde, porque el primario se conoce). En el piloto: GEN-NEO-531 + «Metástasis a distancia» y sus sitios (probado con un caso de prueba).
+
+**Verificación, antes del commit** (contra `HEAD` 2026-12-27a)
+- `node --check` del script inline: OK.
+- **Registro** (exportación del 28/12/2026 10:02, 795 casos, 491 cierres evaluables): los 10 primeros presuntivos de cada caso, con su puntaje, son idénticos en los 795; indicadores (aciertos, capítulos, por diagnóstico, fuera del motor, por médico, Crítico ER, RCP) idénticos.
+- **`tests/equivalencia.spec.js`** (800 casos, `EQ_REPORTE=1`): 800 idénticos.
+- **`v8.spec.js`, `v8_medicos`, `flujo.spec.js`, `m49.spec.js` y `sesion.spec.js`:** 61 aprobadas, 8 omitidas. Las 3 variantes WebKit de `v8_consola` fallan porque este equipo no tiene WebKit, igual que con `HEAD`.
+- **Búsquedas** (página real):
+  - «carcinoma de células escamosas» → 1.º GEN-NEO-531, 2.º Neoplasia oral;
+  - «metástasis» → GEN-NEO-532;
+  - «epidermoide», «SCC», «CCE», «escamoso» → GEN-NEO-531 y Neoplasia oral; «espinocelular» → GEN-NEO-531;
+  - «cáncer» → GEN-NEO-532, GEN-NEO-531 y las 8 neoplasias con «cáncer» en los sinónimos (8 + «Ver todas (10)»);
+  - «carcinoma» → 7 entradas; «tumor» → 8 + «Ver todas (16)»; «neoplasia» → 8 + «Ver todas (17)», que muestra las 17;
+  - «erlichia» sigue encontrando Ehrlichiosis canina (M72).
+- **Teléfono (390 × 844):** búsqueda, «Ver todas» y el campo de extensión del piloto sin desbordes ni errores de página.
+  - Cierre de prueba en el piloto: GEN-NEO-531 + metástasis a distancia (pulmón, hueso) → `tests` = `{ext:"dist", ext_sitio:["pul","hue"]}`; en la exportación, «Metástasis a distancia (pulmón, hueso)».
+  - Con «Localizada» los sitios se borran.
+  - La página oficial no muestra el campo.
+- **Catálogo frente al Excel v3.8** (código, capítulo, nombre y sinónimos de los 359 códigos): las entradas de M73 coinciden. Quedan las 10 diferencias de redacción que ya había entre `HEAD` y la v3.7 (FEL-HEP-MET-042, GEN-CIR-513, GEN-DEN-501, GEN-DEN-507, GEN-MUS-504, GEN-REP-506, GEN-TOX-519, GEN-TOX-521), de propuestas anteriores. No se tocaron: se pueden alinear en una próxima versión.
+
+**Excel VetCIE-1 v3.8** (`scripts/vetcie/construir_v38.py`)
+- Subido a OneDrive (`Documentos/Motor/VetCIE-1_HVCP_Clasificador_v3.8.xlsx`); la v3.7 no se editó.
+- Cambios:
+  - 2 filas nuevas completas (28 columnas) en «Clasificador Principal», en orden alfabético dentro del capítulo 02, con el formato de la fila vecina;
+  - 2 filas en «Índice Alfabético» (renumerado, 359);
+  - sinónimos de las 10 neoplasias (columna E del Clasificador y D del índice);
+  - título, filtro y portada (capítulo 02: 32 → 34; total: 357 → 359; versión 3.8).
+- Las demás hojas, el formato, las combinaciones y los anchos quedan iguales.
+- La columna P de los códigos nuevos se escribió con el mismo criterio que las neoplasias fuera del motor (cirugía con la anestesia disponible, citología, referir), porque el motor no tiene tratamiento para ellos.
+- CLAUDE.md sigue apuntando a la v3.7 hasta que la Dirección valide la v3.8.
+
 ## v8.0 — compilación 2026-12-27a · Sinónimos y aviso del cierre sin código; «Orina poco o nada» (M72) · 27/12/2026 · 13:22
 
 Autorizada por la Dirección General el 27/12/2026, a partir del análisis del registro de ese día (793 casos, 490 cierres evaluables). La escala de dolor, también propuesta, queda fuera por decisión de la Dirección.
