@@ -4222,7 +4222,7 @@ const VCAP={"14":"Enfermedades de la Piel y Tejido Subcutáneo","01":"Enfermedad
 // ═══════════════════════════════════════════════════════════════
 // V6 (v8.0): única fuente de la versión. Se usa en el título, el encabezado, la nota SOAP, el pie y el registro.
 // version.json (raíz del repositorio) debe tener los mismos valores: «Nuevo paciente» lo compara para actualizar.
-const MC_VERSION="8.0", MC_BUILD="2026-12-28a";
+const MC_VERSION="8.0", MC_BUILD="2026-12-28b";
 const MOTOR_VER=MC_VERSION; // nombre anterior (registro, scripts de catálogo, exportación y retroalimentación)
 document.title="HVCP ER Motor Clínico v"+MC_VERSION+" · registro en línea";
 {const h=document.getElementById("htitle");if(h)h.textContent="Motor Clínico de Urgencias v"+MC_VERSION+" · registro en línea";}
@@ -4802,9 +4802,9 @@ function regAviso4dx(x,E){
 }
 // M73 (28/12/2026; caso MC-S22JKB): extensión de la neoplasia en el cierre. Opcional, no bloquea el guardado; aparece si el
 // diagnóstico definitivo o un concomitante es del capítulo 02. Se guarda en tests.ext y tests.ext_sitio (arreglo; solo con
-// metástasis a distancia): el servidor guarda «tests» completo, sin cambiar la base de datos. Prueba piloto: M73_EXT es
-// true solo en piloto/index.html; la exportación lee el dato en las dos páginas.
-const M73_EXT=false;
+// metástasis a distancia): el servidor guarda «tests» completo, sin cambiar la base de datos. M73_EXT:
+// oficial desde la compilación 2026-12-28b (antes, prueba piloto en piloto/).
+const M73_EXT=true;
 const EXT_OPC=[["loc","Localizada"],["ln","Metástasis en linfonodo regional"],["dist","Metástasis a distancia"],["ne","No evaluada"]];
 const EXT_SITIO=[["pul","Pulmón"],["hig","Hígado"],["baz","Bazo"],["hue","Hueso"],["piel","Piel"],["otro","Otro"]];
 function regEsNeo(E){return [E&&E.dx,...((E&&E.con)||[])].some(d=>d&&(d.cap==="02"||(VC.get(d.c)||[])[3]==="02"))}

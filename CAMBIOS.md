@@ -1,5 +1,19 @@
 # Historial de cambios del Motor Clínico
 
+## v8.0 — compilación 2026-12-28b · M73: la extensión de la neoplasia en el cierre pasa a la versión oficial · 28/12/2026 · 13:19
+
+Autorizada por la Dirección General el 28/12/2026, después de la prueba piloto de la compilación 2026-12-28a.
+- `M73_EXT=true` en `index.html`: el campo opcional «Extensión de la neoplasia» y «Sitio de metástasis» se muestran en el cierre oficial cuando el diagnóstico definitivo o un concomitante es del capítulo 02 (detalle en la sección 2026-12-28a).
+- `piloto/index.html` vuelve a ser una página que redirige a la versión oficial; se quita `piloto/version.json`.
+- Sin otros cambios. Siguen pendientes de decisión de la Dirección los duplicados mamarios y testiculares (sección 2026-12-28a) y la validación del Excel VetCIE-1 v3.8 (CLAUDE.md sigue en la v3.7).
+
+**Verificación, antes del commit** (contra `HEAD` 2026-12-28a)
+- `node --check` del script inline: OK.
+- Registro (795 casos, 491 evaluables): presuntivos e indicadores idénticos.
+- `tests/equivalencia.spec.js` (800 casos): idénticos.
+- `v8`, `v8_medicos`, `flujo`, `m49` y `sesion`: 61 aprobadas, 8 omitidas (las 3 variantes WebKit de `v8_consola` fallan porque este equipo no tiene WebKit).
+- Página oficial en el teléfono (390 × 844): cierre de prueba GEN-NEO-531 + metástasis a distancia (pulmón, hueso) guardado como `{ext:"dist", ext_sitio:["pul","hue"]}` y exportado como «Metástasis a distancia (pulmón, hueso)»; sin desbordes ni errores de página.
+
 ## v8.0 — compilación 2026-12-28a · neoplasias en el cierre: carcinoma de células escamosas, neoplasia metastásica, extensión y búsqueda completa (M73) · 28/12/2026 · 12:02
 
 Pedida por la Dirección General el 28/12/2026 a partir del caso MC-S22JKB (diagnóstico definitivo: carcinoma de células escamosas con metástasis). El catálogo no tenía el carcinoma de células escamosas cutáneo ni una entrada para la neoplasia metastásica, y el buscador del cierre cortaba en 8 resultados («neoplasia» o «tumor» dejaban fuera diagnósticos). Los puntos 1, 2 y 4 se publican en la página oficial. El punto 3 (extensión) va como **prueba piloto** en `piloto/index.html` hasta que la Dirección lo autorice. No cambian el motor, sus diagnósticos ni sus puntajes.
