@@ -4222,7 +4222,7 @@ const VCAP={"14":"Enfermedades de la Piel y Tejido Subcutáneo","01":"Enfermedad
 // ═══════════════════════════════════════════════════════════════
 // V6 (v8.0): única fuente de la versión. Se usa en el título, el encabezado, la nota SOAP, el pie y el registro.
 // version.json (raíz del repositorio) debe tener los mismos valores: «Nuevo paciente» lo compara para actualizar.
-const MC_VERSION="8.0", MC_BUILD="2026-12-28b";
+const MC_VERSION="8.0", MC_BUILD="2026-12-28c";
 const MOTOR_VER=MC_VERSION; // nombre anterior (registro, scripts de catálogo, exportación y retroalimentación)
 document.title="HVCP ER Motor Clínico v"+MC_VERSION+" · registro en línea";
 {const h=document.getElementById("htitle");if(h)h.textContent="Motor Clínico de Urgencias v"+MC_VERSION+" · registro en línea";}
@@ -4237,6 +4237,11 @@ const VC_SINON={"GEN-HEP-023":"colecistitis mucocele biliar","GEN-URI-335":"sedi
   "PER-INF-HEM-003":"erlichia erlichiosis ehrlichia erliquia","GEN-PAR-002":"entamoeba hystolitica histolitica","GEN-TOX-196":"raticida","GEN-TRA-524":"corto punzante",
   // M73 (28/12/2026): sitio y términos de búsqueda de los códigos nuevos de neoplasias.
   "GEN-NEO-531":"plano nasal pabellon auricular oreja nariz digito dedo subungueal lecho ungueal queratosis actinica","GEN-NEO-532":"metastasico metastatica diseminacion nodulos pulmonares primario desconocido"};
+// M73 (28/12/2026): duplicados del catálogo, decisión de la Dirección. No se borran ni cambian códigos: el buscador los muestra
+// después del preferido con «duplicado: use …», y en los indicadores cuentan como el preferido (y como contemplados por el motor
+// si el preferido lo está: GEN-NEO-071 es el diagnóstico «neo_mam» del motor).
+const VC_DUP={"GEN-NEO-292":"GEN-NEO-071","GEN-NEO-461":"GEN-NEO-071","GEN-NEO-395":"GEN-NEO-145"};
+Object.assign(DX_EQUIV,{"GEN-NEO-292":"GEN-NEO-071","GEN-NEO-461":"GEN-NEO-071","GEN-NEO-395":"GEN-NEO-145"});
 const VC_NORM=VCIE.map(r=>[r,(r[0]+" "+r[1]+" "+(r[2]||"")+" "+(VC_SINON[r[0]]||"")).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase()]);
 const MOTOR_C=new Set(DX.map(d=>d.c));Object.keys(DX_EQUIV).forEach(c=>{if(MOTOR_C.has(DX_EQUIV[c]))MOTOR_C.add(c)}); // los códigos equivalentes cuentan como contemplados por el motor
 const REG_INICIO=new Date(2026,9,1);
@@ -4879,7 +4884,7 @@ function regBuscaVC(q,dest){
   // M73 (28/12/2026): todas las coincidencias, ordenadas (nombre o código que empieza con lo escrito > todo en el nombre >
   // solo en sinónimos: igual a un sinónimo > un sinónimo empieza con lo escrito > en cualquier parte); se muestran 8 y
   // «Ver todas (N)» abre el resto (antes se cortaba en 8 y en «neoplasia» o «tumor» quedaban fuera diagnósticos).
-  let hits=VC_NORM.filter(([r,s])=>parts.every(p=>s.includes(p))).map(([r])=>[r,vcRango(r,t,parts)]).sort((a,b)=>a[1]-b[1]||VC_NOM.get(a[0][0]).localeCompare(VC_NOM.get(b[0][0]))).map(x=>[x[0]]),pare=false;
+  let hits=VC_NORM.filter(([r,s])=>parts.every(p=>s.includes(p))).map(([r])=>[r,VC_DUP[r[0]]?Math.max(vcRango(r,t,parts),vcRango(VC.get(VC_DUP[r[0]]),t,parts))+0.5:vcRango(r,t,parts)]).sort((a,b)=>a[1]-b[1]||VC_NOM.get(a[0][0]).localeCompare(VC_NOM.get(b[0][0]))).map(x=>[x[0]]),pare=false;
   // M72: sin coincidencias exactas, se buscan nombres parecidos (faltas de ortografía, p. ej. «erlichia» → Ehrlichiosis).
   if(!hits.length){const v=new Set(vcParecidos(t));hits=VC_NORM.filter(([r])=>v.has(r[0])).slice(0,8);pare=hits.length>0}
   VC_ULT[dest==="con"?"con":"dx"]={hits,pare};vcPintar(dest==="con"?"con":"dx",false);
@@ -4898,7 +4903,7 @@ function vcRango(r,t,parts){
 function vcPintar(dest,todas){
   const box=document.getElementById(dest==="con"?"regvcres2":"regvcres"),U=VC_ULT[dest];if(!box||!U)return;
   const L=todas?U.hits:U.hits.slice(0,8);
-  box.innerHTML=(U.pare?`<div class="muted">Sin coincidencias exactas. ¿Es alguno de estos?</div>`:"")+(L.length?L.map(([r])=>`<button class="reg-vc" onclick="regPick('${r[0]}','${dest}')"><span>${esc(r[1])}</span><span class="code">${esc(r[0])}${MOTOR_C.has(r[0])?"":" · fuera del motor"}</span></button>`).join(""):`<div class="muted">Sin coincidencias en VetCIE-1.</div>`)
+  box.innerHTML=(U.pare?`<div class="muted">Sin coincidencias exactas. ¿Es alguno de estos?</div>`:"")+(L.length?L.map(([r])=>`<button class="reg-vc" onclick="regPick('${r[0]}','${dest}')"><span>${esc(r[1])}</span><span class="code">${esc(r[0])}${VC_DUP[r[0]]?" · duplicado: use "+esc(VC_DUP[r[0]]):MOTOR_C.has(r[0])?"":" · fuera del motor"}</span></button>`).join(""):`<div class="muted">Sin coincidencias en VetCIE-1.</div>`)
     +(!todas&&U.hits.length>8?`<button class="mot2b reg-vctodas" onclick="vcPintar('${dest}',true)">Ver todas (${U.hits.length})</button>`:"");
 }
 function regPick(c,dest){const r=VC.get(c);if(!r)return;const o={c:r[0],n:r[1],cap:r[3]};if(dest==="con"){if(!REG.ed.con.some(x=>x.c===c)&&(!REG.ed.dx||REG.ed.dx.c!==c))REG.ed.con.push(o)}else{REG.ed.dx=o;REG.ed.sinDx=false;REG.sugDx=null}regRender()}

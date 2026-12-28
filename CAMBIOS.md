@@ -1,5 +1,33 @@
 # Historial de cambios del Motor Clínico
 
+## v8.0 — compilación 2026-12-28c · M73: duplicados mamarios y testiculares; VetCIE-1 v3.8 validada y v3.9 · 28/12/2026 · 15:10
+
+Autorizada por la Dirección General el 28/12/2026: aplica la propuesta de duplicados de M73 y valida el Excel VetCIE-1 v3.8.
+
+**Duplicados** (no se borra ni se cambia ningún código)
+- Preferidos: **GEN-NEO-071** Neoplasias Mamarias (diagnóstico `neo_mam` del motor) y **GEN-NEO-145** Tumor Testicular.
+- Duplicados: GEN-NEO-292 Neoplasia Mamaria y GEN-NEO-461 Tumor de Glándula Mamaria → GEN-NEO-071; GEN-NEO-395 Neoplasia Testicular → GEN-NEO-145.
+- `DX_EQUIV`: en los indicadores, un cierre con un duplicado cuenta como el preferido. GEN-NEO-292 y GEN-NEO-461 pasan a contar como contemplados por el motor; GEN-NEO-395 sigue fuera, como GEN-NEO-145.
+- Buscador del cierre (`VC_DUP`): el duplicado sale siempre después de su preferido, marcado «duplicado: use GEN-NEO-…». El médico todavía puede elegirlo.
+- Ningún cierre del registro usa los duplicados (071: 6 cierres; 145: 1), así que los indicadores no cambian.
+
+**Excel VetCIE-1 v3.9** (`scripts/vetcie/construir_v39.py`)
+- La v3.8 queda validada por la Dirección. La v3.9 es la v3.8 con los duplicados marcados en «Estado de revisión» (columna AB) de los 5 códigos («código preferido…» o «duplicado: usar…»), más el título y la portada.
+- Cambian solo esas 7 celdas; formato y demás hojas iguales.
+- Subida a OneDrive (`Documentos/Motor/VetCIE-1_HVCP_Clasificador_v3.9.xlsx`); la v3.8 no se editó. CLAUDE.md apunta a la v3.9.
+- Catálogo frente al Excel: sin diferencias nuevas (siguen las 10 de redacción anteriores a M73).
+
+**Verificación, antes del commit** (contra `HEAD` 2026-12-28b)
+- `node --check` del script inline: OK.
+- Registro (795 casos, 491 evaluables): presuntivos e indicadores idénticos.
+- `tests/equivalencia.spec.js` (800 casos): idénticos.
+- `v8`, `v8_medicos`, `flujo`, `m49` y `sesion`: 61 aprobadas, 8 omitidas (las 3 variantes WebKit de `v8_consola` fallan porque este equipo no tiene WebKit).
+- Búsquedas:
+  - «mamaria» → GEN-NEO-071, luego los duplicados 292 y 461 marcados;
+  - «neoplasia mamaria» → GEN-NEO-071 y después GEN-NEO-292;
+  - «testicular» → GEN-NEO-145 antes de GEN-NEO-395;
+  - las búsquedas de M73 sin cambios.
+
 ## v8.0 — compilación 2026-12-28b · M73: la extensión de la neoplasia en el cierre pasa a la versión oficial · 28/12/2026 · 13:19
 
 Autorizada por la Dirección General el 28/12/2026, después de la prueba piloto de la compilación 2026-12-28a.
